@@ -244,6 +244,36 @@ nav b{display:block;font-size:19px;margin-bottom:1px}
 .mp-stake-custom input{width:100%;min-width:0;text-align:center}
 .mp-stake-note{font-size:11px;opacity:.7;text-align:center;margin:7px 0 0}
 
+/* Online match lobby refresh */
+#mpPick{background:var(--card);border:1px solid var(--bd2);border-radius:18px;padding:12px;margin:10px 0;}
+#mpPick>h3{font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;opacity:.72;margin:14px 2px 7px!important}
+#mpPick>h3:first-child{margin-top:2px!important}
+#mpPick .mp-cat{justify-content:flex-start;margin:6px 0 10px;gap:7px}
+#mpPick .mp-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+#mpPick .mp-tile{display:flex;align-items:center;gap:9px;text-align:left;min-height:52px;padding:9px 11px;border-radius:13px;font-size:13px}
+#mpPick .mp-tile b{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;margin:0;border-radius:10px;background:var(--card);font-size:20px}
+#mpPick .mp-tile.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card))}
+.mp-selected-game{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ac) 40%,var(--bd));border-radius:13px;background:color-mix(in srgb,var(--ac) 8%,var(--inp));margin:10px 0}
+.mp-selected-game .ico{font-size:26px}.mp-selected-game b{display:block;font-size:14px}.mp-selected-game small{display:block;font-size:11px;opacity:.7;margin-top:2px}
+.mp-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#mpPick .mp-series-settings,#mpPick .mp-stake-settings{margin:0;padding:10px;border-radius:13px;min-width:0}
+#mpPick .mp-series-presets{justify-content:flex-start;gap:5px}
+#mpPick .mp-series-presets .chip{padding:7px 9px;font-size:11px}
+#mpPick .mp-series-custom{flex-wrap:wrap;gap:5px}.mp-series-custom input{width:64px;min-width:0;padding:7px}
+#mpPick .mp-stake-options{grid-template-columns:1fr;gap:5px}
+#mpPick .mp-stake-options .chip{padding:7px 8px;font-size:11px}
+#mpPick .mp-stake-custom input{padding:7px;min-width:0}
+#mpPick .mp-stake-note{text-align:left;font-size:10px}
+.mp-challenge-row{display:flex;gap:8px;margin-top:11px}.mp-challenge-row .b{width:100%;padding:12px}
+.mp-mode-note{font-size:11px;line-height:1.45}
+.mp-friend-card{padding:10px 12px}
+.mp-friend-head{justify-content:flex-start}.mp-friend-head .mp-friend-pill{margin-left:auto}
+.mp-friend-avatar{width:66px;min-width:66px;height:82px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:radial-gradient(circle at 50% 25%,color-mix(in srgb,var(--ac) 24%,var(--card)),var(--inp) 72%);border:1px solid var(--gl)}
+.mp-friend-avatar .cv{max-width:66px;max-height:80px}
+.mp-friend-profile{display:flex;align-items:center;gap:10px;margin:8px 0}
+.mp-friend-profile .meta{min-width:0;flex:1}.mp-friend-profile .meta b{display:block;font-size:14px}.mp-friend-profile .meta small{font-size:10px;opacity:.65}
+@media(max-width:390px){.mp-settings-grid{grid-template-columns:1fr}#mpPick .mp-stake-options{grid-template-columns:1fr 1fr}}
+
 
 /* ---------- HEISTS (casino-table style, matches Keno) ---------- */
 .cz-table #hv{background:none;border:0;box-shadow:none;margin:0;padding:0}
@@ -4002,6 +4032,22 @@ let mpStakeCustomMode = false;
 let mpSeries = null;
 let mpRematchPending = false;
 let friendActivity = { status: 'waiting', game: '', outcome: '', metric: '', coins: 0, net: 0, updatedAt: 0, history: [] };
+let peerProfile = null;
+function mpProfileSnapshot() {
+  const p = P() || {};
+  const eq = {};
+  ['hair','hat','face','top','back','hold','aura'].forEach(k => {
+    const id = p.eq && p.eq[k];
+    if (typeof id === 'string' && id.length <= 48 && itemById(id)) eq[k] = id;
+  });
+  return { bt: p.bt === 'f' ? 'f' : 'm', hc: Math.max(0, Math.min(HAIRC.length - 1, Number(p.hc) || 0)), hcx: HEX.test(p.hcx || '') ? p.hcx : '', sk: Math.max(0, Math.min(SKINS.length - 1, Number(p.sk) || 0)), eq };
+}
+function cleanPeerProfile(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const p = { bt: raw.bt === 'f' ? 'f' : 'm', hc: Math.max(0, Math.min(HAIRC.length - 1, Number(raw.hc) || 0)), hcx: HEX.test(raw.hcx || '') ? raw.hcx : '', sk: Math.max(0, Math.min(SKINS.length - 1, Number(raw.sk) || 0)), eq: {} };
+  ['hair','hat','face','top','back','hold','aura'].forEach(k => { const id = raw.eq && raw.eq[k]; if (typeof id === 'string' && itemById(id)) p.eq[k] = id; });
+  return p;
+}
 function setFriendActivity(patch) {
   friendActivity = { ...friendActivity, ...patch, updatedAt: Date.now() };
   if (patch.outcome) friendActivity.history = [{ game: patch.game || 'Mini game', outcome: patch.outcome, metric: patch.metric || '', coins: Number(patch.coins || 0), net: Number(patch.net || 0), at: Date.now() }, ...(friendActivity.history || [])].slice(0, 5);
@@ -4013,7 +4059,8 @@ function friendActivityCard() {
   const status = a.status === 'playing' ? '🎮 Playing' : a.status === 'finished' ? '✅ Round finished' : a.status === 'waiting' ? '🟡 Waiting for activity' : '🟢 Connected';
   const result = a.outcome ? `<div class="mp-friend-row"><span>Latest result · ${escHTML(a.game || 'Mini game')}</span><b>${escHTML(a.outcome)}</b></div><div class="mp-friend-row"><span>Score</span><b>${escHTML(a.metric || '—')}</b></div><div class="mp-friend-row"><span>Match economy</span><b style="color:var(--ac)">Stake settled · ${Number(a.net || 0) >= 0 ? "+" : ""}${Number(a.net || 0).toLocaleString()} coins</b></div>` : `<div style="font-size:12px;opacity:.72">Your friend's mini-game results and coin rewards will appear here automatically.</div>`;
   const history = (a.history || []).slice(0,3).map(h => `<div class="mp-friend-row"><span>${escHTML(h.game)} · ${escHTML(h.outcome)}</span><b>${escHTML(h.metric || 'Completed')}</b></div>`).join('');
-  return `<section class="mp-friend-card" id="mpFriendActivity"><div class="mp-friend-head"><div><b>👤 ${name}</b><div style="font-size:10px;opacity:.65">FRIEND ACTIVITY</div></div><span class="mp-friend-pill">${status}</span></div>${result}${history ? `<div class="mp-friend-history">${history}</div>` : ''}</section>`;
+  const avatar = peerProfile ? charChibi(peerProfile, 62, false, true) : '<span style="font-size:28px">👤</span>';
+  return `<section class="mp-friend-card" id="mpFriendActivity"><div class="mp-friend-head"><div><b>FRIEND</b><div style="font-size:10px;opacity:.65">OPPONENT PROFILE</div></div><span class="mp-friend-pill">${status}</span></div><div class="mp-friend-profile"><div class="mp-friend-avatar">${avatar}</div><div class="meta"><b>${name}</b><small>${peerProfile ? 'Equipped character & cosmetics' : 'Waiting for friend character…'}</small></div></div>${result}${history ? `<div class="mp-friend-history">${history}</div>` : ''}</section>`;
 }
 function renderFriendActivity() {
   const card = $('#mpFriendActivity');
@@ -4466,6 +4513,7 @@ function wire(ch) {
     abortRound();
     if (!roomRelayFallbackActive) {
       peer = '';
+      peerProfile = null;
       mpSession = null;
       mpIncoming = null;
       if (tab === 'connect') tConnect();
@@ -4509,6 +4557,7 @@ function rx(m) {
       toast(peer + ' connected!');
       jingle(3);
     }
+    send({ t: 'profile', profile: mpProfileSnapshot() });
     if (tab === 'connect') tConnect();
   } else if (m.t === 'hi_ack' && typeof m.n === 'string') {
     const prevPeer = peer;
@@ -4518,6 +4567,11 @@ function rx(m) {
       toast(peer + ' connected!');
       jingle(3);
     }
+    send({ t: 'profile', profile: mpProfileSnapshot() });
+    if (tab === 'connect') tConnect();
+  } else if (m.t === 'profile') {
+    peerProfile = cleanPeerProfile(m.profile);
+    renderFriendActivity();
     if (tab === 'connect') tConnect();
   } else if (m.t === 'chat' && typeof m.n === 'string' && typeof m.m === 'string') {
     chat.push(m.n.slice(0, 20) + ': ' + m.m.slice(0, 300));
@@ -4567,6 +4621,7 @@ function rx(m) {
     const gObj = MP_GAMES.find(g => g.id === m.game);
     if (!gObj) return;
     setFriendActivity({ status: 'playing', game: MP_GAMES.find(g => g.id === m.game)?.name || m.game, outcome: '', metric: '', coins: 0, net: 0 });
+    peerProfile = cleanPeerProfile(m.profile) || peerProfile;
     mpIncoming = {
       game: m.game,
       w: Number(m.w),
@@ -4578,6 +4633,7 @@ function rx(m) {
     toast(mpIncoming.from + ' invited you to ' + gObj.name);
     renderMpStage();
   } else if (m.t === 'mp_accept') {
+    peerProfile = cleanPeerProfile(m.profile) || peerProfile;
     if (!mpSession || mpSession.started || Number(m.w) !== mpSession.w) return;
     setFriendActivity({ status: 'playing', game: MP_GAMES.find(g => g.id === mpSession.game)?.name || mpSession.game });
     if (mpSession && !mpSession.started) {
@@ -4620,6 +4676,7 @@ function rx(m) {
     m.qs.every(q => q && typeof q.q === 'string' && Array.isArray(q.o) && q.o.length === 4 && q.o.every(v => typeof v === 'string') && Number.isInteger(q.a) && q.a >= 0 && q.a < 4)
   ) {
     const qs = m.qs.map(q => ({ ...q, q: escHTML(q.q), o: q.o.map(escHTML), big: escHTML(q.big || '') }));
+    peerProfile = cleanPeerProfile(m.profile) || peerProfile;
     mpIncoming = {
       game: 'duel',
       w: m.w,
@@ -4672,7 +4729,7 @@ function copyPin() {
   try { navigator.clipboard.writeText(roomPin); toast('Room code copied'); } catch (e) { showCode = true; renderHostRoomBox(); }
 }
 function toggleCode() { showCode = !showCode; renderHostRoomBox(($('#rstat') || {}).textContent || ''); }
-const roomPlayers = () => `<div class="rm-pl"><div class="rm-p on"><span class="av">${avh(P())}</span><b>${escHTML(S.c)}</b><small>you${roomRole === 'host' ? ' · host' : ''}</small></div>${isTestBotConnected() ? `<div class="rm-p on"><span class="av">🤖</span><b>${TEST_BOT_NAME}</b><small>local simulator</small></div>` : peer ? `<div class="rm-p on"><span class="av">👤</span><b>${escHTML(peer)}</b><small>friend</small></div>` : `<div class="rm-p"><span class="av">⏳</span><b>Waiting…</b><small>share the code</small></div>`}</div>`;
+const roomPlayers = () => `<div class="rm-pl"><div class="rm-p on"><span class="av">${avh(P())}</span><b>${escHTML(S.c)}</b><small>you${roomRole === 'host' ? ' · host' : ''}</small></div>${isTestBotConnected() ? `<div class="rm-p on"><span class="av">🤖</span><b>${TEST_BOT_NAME}</b><small>local simulator</small></div>` : peer ? `<div class="rm-p on"><span class="av" style="display:grid;place-items:center;overflow:hidden">${peerProfile ? charChibi(peerProfile, 42, true, true) : '👤'}</span><b>${escHTML(peer)}</b><small>friend</small></div>` : `<div class="rm-p"><span class="av">⏳</span><b>Waiting…</b><small>share the code</small></div>`}</div>`;
 
 function renderHostRoomBox(statusText = '') {
   const box = $('#cbox');
@@ -4953,8 +5010,8 @@ function selectMpGame(id) {
     btn.classList.toggle('on', btn.dataset.g === id);
   });
   const gObj = MP_GAMES.find(g => g.id === id);
-  const descEl = $('#mpSelectedDesc');
-  if (descEl && gObj) descEl.textContent = gObj.ic + ' ' + gObj.name + ' — ' + gObj.desc;
+  const selected = $('.mp-selected-game');
+  if (selected && gObj) selected.innerHTML = `<span class="ico">${gObj.ic}</span><span><b>${escHTML(gObj.name)}</b><small>${escHTML(gObj.desc)}</small></span>`;
 }
 
 function buildGameSeed(gameId) {
@@ -5065,10 +5122,10 @@ function sendMpInvite() {
     renderMpStage();
     launchMpGame(mpSession);
   } else if (mpSelected === 'duel') {
-    send({ t: 'duel', w: 0, qs: seed.qs, n: S.c, sid });
+    send({ t: 'duel', w: 0, qs: seed.qs, n: S.c, sid, profile: mpProfileSnapshot() });
     renderMpStage();
   } else {
-    send({ t: 'mp_invite', game: mpSelected, w, seed, series: mpSeriesSnapshot(), n: S.c, sid });
+    send({ t: 'mp_invite', game: mpSelected, w, seed, series: mpSeriesSnapshot(), n: S.c, sid, profile: mpProfileSnapshot() });
     renderMpStage();
   }
 }
@@ -5095,7 +5152,7 @@ function acceptMpInvite() {
     myMetric: null, myLabel: '', oppMetric: null, oppLabel: ''
   };
   setFriendActivity({ status: 'playing', game: MP_GAMES.find(g => g.id === inc.game)?.name || inc.game, outcome: '', metric: '', coins: 0, net: 0 });
-  send({ t: 'mp_accept', sid: mpSession.sid, w });
+  send({ t: 'mp_accept', sid: mpSession.sid, w, profile: mpProfileSnapshot() });
   toast('Accepted · ' + w.toLocaleString() + ' coins staked');
   renderMpStage();
   launchMpGame(mpSession);
@@ -5244,23 +5301,92 @@ function mpRouletteLock() {
   if(area) area.insertAdjacentHTML('beforeend', `<div class="mp-scorebar"><span>Wheel result</span><b>${n} · ${color}</b></div><p class="mp-pred-note">Your predictions: ${labels.map(escHTML).join(' · ')} · ${hits} match points</p>`);
 }
 
+function rinfoMp() {
+  const total = rtot();
+  T('rltot', total.toLocaleString() + ' 🪙');
+  T('mpRInfo', total ? 'Chips placed · spin when ready' : 'Tap the table to stack chips.');
+  T('mpRBet', 'Bet 🪙 ' + S.bet);
+}
+function mpRoulettePlace(key) {
+  if (!mpSession || mpSession.myMetric != null || mpSession.game !== 'roulette') return;
+  rb[key] = (rb[key] || 0) + S.bet;
+  rbStack.push([key,S.bet]);
+  rsyncChips(); rinfoMp(); snd(600,.04,'triangle',.1);
+}
+
+// Multiplayer casino games share the exact chip denominations and custom bet control
+// used by the single-player Casino tab. The match escrow remains separate.
+function setMpCasinoBet(value) {
+  const n = Math.floor(Number(value));
+  if (!Number.isSafeInteger(n) || n < 1 || n > 1000000000) return toast('Enter a valid bet amount');
+  S.bet = n;
+  save();
+  document.querySelectorAll('#mpCasinoBet [data-mp-casino-bet]').forEach(b => {
+    b.classList.toggle('on', Number(b.dataset.mpCasinoBet) === n);
+  });
+  const input = $('#mpCasinoBetCustom');
+  if (input && document.activeElement !== input) input.value = String(n);
+  const rouletteBet = $('#mpRBet');
+  if (rouletteBet) rouletteBet.textContent = 'Bet 🪙 ' + n.toLocaleString();
+  snd(520, .04, 'triangle', .08);
+}
+function applyMpCasinoCustomBet(commit) {
+  const input = $('#mpCasinoBetCustom');
+  if (!input) return;
+  const cleaned = String(input.value || '').replace(/[^0-9]/g, '');
+  if (!cleaned) {
+    if (commit) input.value = String(S.bet);
+    return;
+  }
+  setMpCasinoBet(Math.min(1000000000, Math.max(1, parseInt(cleaned, 10))));
+}
+function mpCasinoBetControl() {
+  return `<div class="cz-bet mp-casino-bet" id="mpCasinoBet"><small>BET</small><div class="row">${[10,25,100,500].map(v => `<button class="bc ${S.bet === v ? 'on' : ''}" data-mp-casino-bet="${v}" onclick="setMpCasinoBet(${v})">${v}</button>`).join('')}<input id="mpCasinoBetCustom" type="number" min="1" max="1000000000" step="1" inputmode="numeric" aria-label="Custom online casino bet" placeholder="Custom" value="${S.bet}" oninput="applyMpCasinoCustomBet(false)" onchange="applyMpCasinoCustomBet(true)" onkeydown="if(event.key==='Enter'){applyMpCasinoCustomBet(true);this.blur()}" style="width:82px;padding:6px 8px;font-size:13px;font-weight:700;text-align:center"></div></div>`;
+}
+
 function launchMpGame(sess) {
   const st = $('#mpArena');
   if (!st) return;
   // Each player has already escrowed the displayed coin stake; settle after both scores arrive.
   const rid = startRound();
   const gObj = MP_GAMES.find(g => g.id === sess.game);
-  st.innerHTML = `<div class="mp-scorebar"><span>${gObj ? gObj.ic + ' ' + gObj.name : 'Match'}</span><span>${sess.w.toLocaleString()} coins staked · Winner takes pot</span><button class="chip" onclick="abortMpMatchRefund()">↩ Change game</button></div><div id="mpPlayArea"></div>`;
+  const casinoBetControl = MPCZ.includes(sess.game) ? mpCasinoBetControl() : '';
+  st.innerHTML = `<div class="mp-scorebar"><span>${gObj ? gObj.ic + ' ' + gObj.name : 'Match'}</span><span>${sess.w.toLocaleString()} coins staked · Winner takes pot</span><button class="chip" onclick="abortMpMatchRefund()">↩ Change game</button></div>${casinoBetControl}<div id="mpPlayArea"></div>`;
   const area = $('#mpPlayArea');
 
   if (sess.game === 'roulette') {
+    // Multiplayer roulette now uses the same wheel and chip table as Casino Roulette.
     mpRoulettePicks = [];
-    const groups = [
-      ['Pick a number', MP_ROULETTE_OPTIONS.filter(o=>o.kind==='number')],
-      ['Colors & parity', MP_ROULETTE_OPTIONS.filter(o=>['color','parity'].includes(o.kind))],
-      ['Dozens', MP_ROULETTE_OPTIONS.filter(o=>o.kind==='dozen')]
-    ];
-    area.innerHTML = `<div class="card"><div class="ft">🎡 ROULETTE PREDICTION DUEL</div><p class="mp-pred-note">The same wheel result is used for both players. Make up to 3 independent predictions. Exact number = 5 pts, dozen = 3 pts, color/parity = 2 pts.</p><div id="mpRouletteCount" class="mp-scorebar">0/3 selected</div>${groups.map(([title,opts])=>`<h4 style="margin:12px 0 5px">${title}</h4><div class="mp-pred-grid">${opts.map(o=>`<button class="mp-pred" data-mpr="${o.k}" onclick="mpRouletteToggle('${o.k}')">${o.label}<small>+${o.pts} pts</small></button>`).join('')}</div>`).join('')}<button class="b" style="width:100%" onclick="mpRouletteLock()">🔒 Lock predictions</button></div>`;
+    rb = {}; rbStack = [];
+    const cell = (k, l, cls, st) => `<button class="rt ${cls}" data-k="${k}" style="${st}" onclick="mpRoulettePlace('${k}')"><span>${l}</span></button>`;
+    let table = cell(0, '0', 'g0', 'grid-column:3/span 3;grid-row:1');
+    for (let r = 0; r < 12; r++) for (let c = 0; c < 3; c++) { const v = r * 3 + c + 1; table += cell(v, v, RED.includes(v) ? 'r' : 'k', `grid-column:${c + 3};grid-row:${r + 2}`); }
+    [['d1','1st 12',2],['d2','2nd 12',6],['d3','3rd 12',10]].forEach(([k,l,row]) => table += cell(k,l,'v',`grid-column:1;grid-row:${row}/span 4`));
+    [['low','1 - 18','',2],['even','EVEN','',4],['red','◆','r',6],['black','◆','k',8],['odd','ODD','',10],['high','19 - 36','',12]].forEach(([k,l,c,row]) => table += cell(k,l,'v '+c,`grid-column:2;grid-row:${row}/span 2`));
+    area.innerHTML = `<div class="cz-table" style="--h:100"><div class="cz-title"><span>🎡 Roulette</span><small id="mpRBet">Bet 🪙 ${S.bet}</small></div><div class="rl-wheel"><canvas id="rw"></canvas><div class="rl-res" id="rlres"></div></div><div class="rl-hist" id="rhist">Shared wheel result appears here</div><div class="rl-bar"><div class="rl-tot"><small>ON TABLE</small><b id="rltot">0 🪙</b></div><button class="rl-spin" id="mpRSpin">🎡 SPIN</button><div class="rl-mini"><button class="chip" id="mpRUndo">↩️</button><button class="chip" id="mpRClear">🗑</button></div></div><p id="mpRInfo" class="res">Tap the table to stack chips. Both players use the same result.</p><div class="rl-table">${table}</div><div class="sl-pt" style="grid-template-columns:repeat(3,1fr)"><div><span>Single number</span><b>x36</b></div><div><span>Dozens</span><b>x3</b></div><div><span>Outside bets</span><b>x2</b></div></div><p class="mp-mode-note">Your multiplayer match stake is already reserved above. Table chips set your round score and do not charge extra coins.</p></div>`;
+    wdraw();
+    const resultNum = Number(sess.seed?.number ?? WH[Math.random()*37|0]);
+    $('#mpRUndo').onclick = () => { if (mpSession?.myMetric != null || !rbStack.length) return; const [k,a] = rbStack.pop(); rb[k] = (rb[k]||0)-a; if (rb[k]<=0) delete rb[k]; rsyncChips(); rinfoMp(); };
+    $('#mpRClear').onclick = () => { if (mpSession?.myMetric != null) return; rb={}; rbStack=[]; rsyncChips(); rinfoMp(); };
+    $('#mpRSpin').onclick = async () => {
+      if (rid !== roundId || !mpSession || mpSession.myMetric != null) return;
+      const keys = Object.keys(rb), total = rtot();
+      if (!total) return toast('Tap the table to place chips');
+      $('#mpRSpin').disabled = true;
+      const payout = keys.reduce((sum,k)=>sum + rb[k]*rpay(k,resultNum),0);
+      const idx = WH.indexOf(resultNum), start = ra, target = -Math.PI/2 - (idx + .5)*S37;
+      const delta = ((target-start)%(2*Math.PI)+2*Math.PI)%(2*Math.PI), end = start+delta+8*Math.PI;
+      const t0 = performance.now();
+      await new Promise(resolve => { const frame = () => { if (rid !== roundId) return resolve(); const t=Math.min(1,(performance.now()-t0)/3000), e=1-Math.pow(1-t,3); ra=start+(end-start)*e; wdraw(ra,{a:-Math.PI/2-(1-e)*10,r:117-27*e}); if(t<1) trackRAF(frame); else resolve(); }; trackRAF(frame); });
+      if (rid !== roundId) return;
+      const color = resultNum===0?'Green':RED.includes(resultNum)?'Red':'Black';
+      const net = payout-total;
+      const rr=$('#rlres'); if(rr){rr.className='rl-res show '+(net>0?'win':net<0?'lose':'');rr.innerHTML=`<i class="d ${rcol(resultNum)}">${resultNum}</i><b>${net>0?'+'+net:net===0?'Push':net}</b>`;}
+      $('#rhist').innerHTML=`<i class="d ${rcol(resultNum)}">${resultNum}</i> ${color}`;
+      document.querySelectorAll('.rt').forEach(e=>{if(e.dataset.k===String(resultNum))e.classList.add('hit-num');if(rb[e.dataset.k]&&rpay(e.dataset.k,resultNum))e.classList.add('won');});
+      T('mpRInfo',`Result: ${resultNum} ${color} · Return ${payout} · Net ${net}`);
+      submitMpScore(payout,`${resultNum} ${color} · ${payout} return (${net>=0?'+':''}${net} net)`);
+    };
   } else if (MPCZ.includes(sess.game)) {
     area.innerHTML = `<div class="cz-table" id="mpPlay" style="--h:${MPCZ.indexOf(sess.game) * 50}"><div class="card" id="gv"></div></div>`;
     mpLive = { sid: sess.sid };
@@ -5317,36 +5443,6 @@ function launchMpGame(sess) {
       T('mpSlotTxt', r.join(' ') + ' (x' + mult + ')');
       submitMpScore(mult, r.join(' ') + ' · x' + mult);
     })();
-  } else if (sess.game === 'roulette') {
-    const winningNum = (sess.seed && typeof sess.seed.number === 'number') ? sess.seed.number : WH[Math.random() * 37 | 0];
-    const bets = [
-      ['red', '🔴 Red'],
-      ['black', '⚫ Black'],
-      ['even', 'Even'],
-      ['odd', 'Odd'],
-      ['low', '1–18'],
-      ['high', '19–36']
-    ];
-    area.innerHTML = `<p class="res">Shared wheel ready! Pick your bet, then spin.</p><div class="row">${bets.map(([k, lbl]) => `<button class="chip mp-rb" data-k="${k}">${lbl}</button>`).join('')}</div><div class="row"><button class="b" id="mpRSpin">🎡 Spin</button></div><p id="mpRRes" class="res"></p>`;
-    let picked = 'red';
-    area.querySelectorAll('.mp-rb').forEach(b => {
-      if (b.dataset.k === picked) b.classList.add('on');
-      b.onclick = () => {
-        picked = b.dataset.k;
-        area.querySelectorAll('.mp-rb').forEach(x => x.classList.toggle('on', x === b));
-      };
-    });
-    $('#mpRSpin').onclick = async () => {
-      if (rid !== roundId) return;
-      $('#mpRSpin').disabled = true;
-      T('mpRRes', 'Wheel spinning...');
-      await zz(900);
-      if (rid !== roundId) return;
-      const pay = rpay(picked, winningNum);
-      const colorIc = winningNum === 0 ? '🟢' : RED.includes(winningNum) ? '🔴' : '⚫';
-      T('mpRRes', winningNum + ' ' + colorIc + ' · Payout x' + pay);
-      submitMpScore(pay, winningNum + ' ' + colorIc + ' (x' + pay + ')');
-    };
   } else if (sess.game === 'coin') {
     const outcome = (sess.seed && (sess.seed.outcome === 0 || sess.seed.outcome === 1)) ? sess.seed.outcome : (Math.random() < .5 ? 0 : 1);
     area.innerHTML = `<div class="cstage" style="height:150px"><div class="cn" id="mpCn">👑</div></div><div class="row"><button class="b" id="mpH">👑 Heads</button><button class="b" id="mpT">🦅 Tails</button></div><p id="mpCRes" class="res"></p>`;
@@ -5722,28 +5818,28 @@ function _tConnect() {
     body = `${roomPlayers()}
       <div id="mpStageWrap"></div>
       <div id="mpPick">
-        <h3 style="font-size:14px;margin:10px 0 4px">1 · Pick a game</h3>
+        <h3>Choose your game</h3>
         <div class="mp-cat">${cats.map(([k, i, n]) => `<button class="chip ${mpCat === k ? 'on' : ''}" onclick="setMpCat('${k}')">${i} ${n}</button>`).join('')}</div>
-        <div class="mp-picker">${list.map(g => `<button class="mp-tile ${g.id === mpSelected ? 'on' : ''}" data-g="${g.id}" onclick="selectMpGame('${g.id}')"><b>${g.ic}</b>${escHTML(g.name)}</button>`).join('')}</div>
-        <p id="mpSelectedDesc" class="res" style="font-size:13px;opacity:.85">${ag.ic} ${escHTML(ag.name)} — ${escHTML(ag.desc)}</p>
-        <h3 style="font-size:14px;margin:10px 0 4px">2 · Match settings &amp; challenge</h3>
-        <div class="mp-series-settings">
-          <label>🏆 Match format · first to this many round wins</label>
-          <div class="mp-series-presets">${[3,5,10].map(n => `<button class="chip ${mpSeriesTarget===n?'on':''}" data-mp-target="${n}" onclick="setMpSeriesTarget(${n})">First to ${n}</button>`).join('')}</div>
-          <div class="mp-series-custom"><span style="font-size:12px;flex:1">Custom target (1–99)</span><input id="mpSeriesCustom" type="number" min="1" max="99" value="${mpSeriesTarget}" inputmode="numeric"><button class="chip" onclick="setMpSeriesCustom()">Apply</button></div>
-          <p class="mp-series-note" id="mpSeriesTargetLabel">${mpSeriesTarget} points to win</p>
-        </div>
-        <div class="mp-stake-settings">
-          <label>🪙 Coin stake · both players pay the same amount</label>
-          <div class="mp-stake-options">
-            ${[100,500].map(n => `<button class="chip ${!mpStakeCustomMode && mpStakeAmount===n?'on':''}" data-mp-stake="${n}" onclick="setMpStake(${n})">${n.toLocaleString()} coins · Recommended</button>`).join('')}
+        <div class="mp-picker">${list.map(g => `<button class="mp-tile ${g.id === mpSelected ? 'on' : ''}" data-g="${g.id}" onclick="selectMpGame('${g.id}')"><b>${g.ic}</b><span>${escHTML(g.name)}</span></button>`).join('')}</div>
+        <div class="mp-selected-game"><span class="ico">${ag.ic}</span><span><b>${escHTML(ag.name)}</b><small>${escHTML(ag.desc)}</small></span></div>
+        <h3>Match settings</h3>
+        <div class="mp-settings-grid">
+          <div class="mp-series-settings">
+            <label>🏆 First to</label>
+            <div class="mp-series-presets">${[3,5,10].map(n => `<button class="chip ${mpSeriesTarget===n?'on':''}" data-mp-target="${n}" onclick="setMpSeriesTarget(${n})">${n} wins</button>`).join('')}</div>
+            <div class="mp-series-custom"><input id="mpSeriesCustom" type="number" min="1" max="99" value="${mpSeriesTarget}" inputmode="numeric" aria-label="Custom wins"><button class="chip" onclick="setMpSeriesCustom()">Set</button></div>
+            <p class="mp-series-note" id="mpSeriesTargetLabel">${mpSeriesTarget} wins to take the match</p>
           </div>
-          <div class="mp-stake-custom"><input id="mpStakeCustom" type="number" min="1" max="100000000" step="1" inputmode="numeric" placeholder="Custom coin amount"><button class="chip" onclick="setMpStakeCustom()">Apply</button></div>
-          <p class="mp-stake-note" id="mpStakeLabel">Stake: ${mpStakeAmount.toLocaleString()} coins per player · pot: ${(mpStakeAmount*2).toLocaleString()}</p>
-          <p class="mp-stake-note">Your balance: ${P().clean.toLocaleString()} coins · Winner receives the 2-player pot; ties refund both stakes.</p>
+          <div class="mp-stake-settings">
+            <label>🪙 Stake per player</label>
+            <div class="mp-stake-options">${[100,500].map(n => `<button class="chip ${!mpStakeCustomMode && mpStakeAmount===n?'on':''}" data-mp-stake="${n}" onclick="setMpStake(${n})">${n.toLocaleString()} coins</button>`).join('')}</div>
+            <div class="mp-stake-custom"><input id="mpStakeCustom" type="number" min="1" max="100000000" step="1" inputmode="numeric" placeholder="Custom coins" aria-label="Custom coin stake"><button class="chip" onclick="setMpStakeCustom()">Set</button></div>
+            <p class="mp-stake-note" id="mpStakeLabel">Pot: ${(mpStakeAmount*2).toLocaleString()} coins</p>
+            <p class="mp-stake-note">Balance: ${P().clean.toLocaleString()} coins</p>
+          </div>
         </div>
-        <div class="row"><button class="b" onclick="sendMpInvite()">⚔️ Challenge ${escHTML(isTestBotConnected() ? TEST_BOT_NAME : (peer || 'friend'))}</button></div>
-        <p class="mp-mode-note">${isTestBotConnected() ? 'The local test partner auto-accepts and submits a simulated result after you finish.' : 'Your friend gets an invite. When they accept, the game opens for both of you and the higher result wins the round and earns match points. Both players stake the selected in-game coins; the winner takes the pot and a tie refunds both.'}</p>
+        <div class="mp-challenge-row"><button class="b" onclick="sendMpInvite()">⚔️ Challenge ${escHTML(isTestBotConnected() ? TEST_BOT_NAME : (peer || 'friend'))}</button></div>
+        <p class="mp-mode-note">Both players stake the same amount. Win rounds to reach the match target; the winner takes the pot. Ties refund both players.</p>
       </div>
       <details class="card" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">💬 Room chat</summary>
         <div id="clog" style="height:90px;overflow:auto;font-size:13px;margin:8px 0"></div>
