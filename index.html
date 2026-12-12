@@ -675,6 +675,81 @@ header .hname{min-width:0}
 .mp-pred.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 18%,var(--card));box-shadow:0 0 0 1px var(--ac) inset}
 .mp-pred small{display:block;font-size:10px;opacity:.65;font-weight:500;margin-top:3px}
 .mp-pred-note{font-size:12px;opacity:.72;text-align:center;margin:8px 0}
+/* roulette: horizontal casino table */
+.rl-wheel{width:min(100%,340px)}
+.rl-table{grid-template-columns:1.15fr repeat(12,minmax(0,1fr));grid-template-rows:repeat(3,48px) 36px 36px;grid-auto-rows:auto;gap:2px;padding:6px;margin:10px 0;border-width:4px;border-radius:14px}
+.rt{min-width:0;border-radius:4px;font-size:13px;border-width:1px}
+.rt.w{font-size:11px}
+.rt[data-c]::after{width:22px;height:22px;margin:-11px 0 0 -11px;font:900 8px/22px system-ui}
+.rl-res{width:112px;height:112px;margin:-56px 0 0 -56px}
+.rl-spin{max-width:200px;padding:15px}
+/* cheat menu number pad */
+.pin{max-width:240px;margin:12px auto}
+.pin-dots{display:flex;justify-content:center;gap:14px;margin-bottom:14px}
+.pin-dots i{width:14px;height:14px;border-radius:50%;border:2px solid #ffd24a}.pin-dots i.on{background:#ffd24a}
+.pin-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pin-keys button{height:56px;border-radius:16px;border:1px solid #8886;background:#8882;color:inherit;font:800 22px system-ui;cursor:pointer;touch-action:manipulation}
+.pin-keys button:active{background:#ffd24a;color:#000}
+/* board games */
+.bgi{text-align:center;font-size:12px;opacity:.75;margin:4px 0 8px}
+.bd8{display:grid;grid-template-columns:repeat(8,1fr);border:4px solid #7a4a22;border-radius:8px;overflow:hidden;touch-action:manipulation}
+.bd8 button{aspect-ratio:1;min-width:0;border:0;padding:0;font-size:min(8.5vw,32px);line-height:1;display:flex;align-items:center;justify-content:center}
+.bd8 .lt{background:#e9d3a7}.bd8 .dk{background:#1d6b41}.bd8 .sel{background:#ffd24a}.bd8 .mv{box-shadow:inset 0 0 0 3px #ffd24a}
+.bd8 i{font-style:normal}.pw{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}.pb{color:#111;text-shadow:0 0 2px #fff8}
+.bd8 .pc{width:76%;height:76%;border-radius:50%;border:2px solid #fff9;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 3px 0 #0007}.bd8 .pc.r{background:#c1121f}.bd8 .pc.k{background:#151515}
+.hand{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:8px 0}
+.dom{display:flex;flex-direction:column;width:30px;padding:0;border:1px solid #333;border-radius:6px;background:#f7f2e4;color:#111;font:800 15px/26px system-ui}.dom span+span{border-top:2px solid #999}
+.line{min-height:56px;padding:8px;border-radius:12px;background:#0a4526}
+.uc{width:44px;height:62px;border-radius:9px;border:3px solid #fff;color:#fff;font:900 20px system-ui;text-shadow:0 2px 0 #0008}
+.tyb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,56px);gap:2px}
+.tyb div{background:#0a5c34;border-radius:6px;font-size:9px;text-align:center;display:flex;flex-direction:column;justify-content:center;color:#fff;border:2px solid #ffffff33}.tyb .o0{border-color:#3b9bff}.tyb .o1{border-color:#ff4d6d}.tyb em{font-style:normal;min-height:12px}
+.tyb section{grid-area:2/2/6/6;align-self:center;text-align:center;font-weight:800}
+.bcv{display:block;width:100%;max-width:320px;margin:0 auto;border-radius:12px;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,64px);justify-content:center;gap:6px;margin-top:8px}.dpad button{padding:14px}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1}
+/* casino-style board tables */
+.bdt{position:relative;border-radius:22px;padding:10px 8px 12px;background:radial-gradient(ellipse at 50% 0,#14633c,#06301c 75%);border:6px solid #5a3a1a;box-shadow:inset 0 0 40px #0008,0 0 0 2px #ffd24a55;overflow:hidden}
+.bdt .bd8{border:4px solid #3a2410;border-radius:10px;margin-top:8px;box-shadow:0 6px 16px #000a}
+.bd8 .lt{background:#ecd9b0}.bd8 .dk{background:#2f7a4d}.bd8 button{position:relative}
+.bd8 .lm{box-shadow:inset 0 0 0 100px #ffd24a55}.bd8 .sel{background:#ffd24a}
+.bd8 .mv{box-shadow:none}.bd8 .mv::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#ffd24add;box-shadow:0 0 8px #ffd24a}
+.bd8 .mv.cap::after{width:88%;height:88%;background:none;border:3px solid #ffd24a;box-shadow:0 0 10px #ffd24a}
+.pw{color:#fff6dc;text-shadow:0 0 1px #000,0 0 2px #000,0 2px 3px #000a}.pb{color:#17171d;text-shadow:0 1px 1px #fff7,0 2px 3px #0008}
+.dp{width:76%;height:76%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;background:radial-gradient(circle at 35% 30%,var(--a),var(--b));box-shadow:0 3px 0 #0009,inset 0 0 0 3px #fff3,inset 0 0 0 6px #0003}
+.dp.r{--a:#ff6b6b;--b:#b3122e}.dp.k{--a:#5b606c;--b:#0d0f14}
+.cl-mid{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px 0 6px}.cl-col{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 12px #fff6}
+.cl-hand{gap:6px;margin:10px 0 2px}
+.uc{position:relative;isolation:isolate;overflow:hidden;width:46px;height:66px;border-radius:10px;border:3px solid #fff;box-shadow:0 3px 8px #000a;display:grid;place-items:center;touch-action:manipulation;transition:transform .15s}
+.uc::before{content:"";position:absolute;inset:14% 16%;border-radius:50%;background:#fff3;transform:rotate(30deg);z-index:-1}
+.uc.back{background:repeating-linear-gradient(45deg,#7a1220 0 6px,#a01a2c 6px 12px)!important}
+.cl-ctl{grid-template-columns:repeat(4,1fr)}.cl-ctl .bj-btn{font-size:18px}
+.tyb div{background:#0b3f26}.tyb .tp{position:relative}.tyb .tp::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c);border-radius:4px 4px 0 0}
+.tyb section{background:#0007;border-radius:14px;padding:6px;color:#fff;border:1px solid #fff3}.tyb section small{display:block;font:800 9px system-ui;letter-spacing:.2em;opacity:.6}
+.bdt .tyb{margin-top:8px}.bdt .bcv{margin-top:8px;max-width:330px}
+.bj-deal:disabled{opacity:.45;filter:grayscale(.6)}.bdt+.bj-deal{margin-top:10px}
+.dpad .bj-btn{padding:14px;font-size:18px}
+.bd8 .df{box-shadow:inset 0 0 0 3px #ff4d6d,inset 0 0 0 100px #ff4d6d55;animation:dmp .6s infinite}.bd8 .dt{box-shadow:inset 0 0 0 3px #3b9bff,inset 0 0 0 100px #3b9bff55;animation:dmp .6s infinite}
+/* dominoes + pool */
+.felt-dom{display:block;width:100%;background:none;margin:2px 0}
+.dmt,.plt{position:relative;border-radius:22px;padding:10px 8px 12px;border:6px solid #5a3a1a;box-shadow:inset 0 0 40px #0008,0 0 0 2px #ffd24a55;overflow:hidden}
+.dmt{background:radial-gradient(ellipse at 50% 30%,#46bb50,#1f8a31 78%)}
+.plt{background:radial-gradient(ellipse at 50% 0,#14633c,#06301c 75%);padding:8px}
+.dm-top,.pl-hud{display:flex;gap:8px;align-items:flex-start}
+.dm-p,.dm-me,.pl-p{border-radius:14px;padding:5px 8px;border:2px solid transparent;flex:1;min-width:0}
+.dm-p small,.dm-me small,.pl-p small,.dm-yard small{display:block;font:800 9px system-ui;letter-spacing:.22em;color:#fff;opacity:.6;margin-bottom:3px}
+.dm-p.act,.dm-me.act,.pl-p.act{border-color:#ffd24a;background:#0003;box-shadow:0 0 14px #ffd24a66}
+.dm-back{display:flex;flex-wrap:wrap;gap:3px}.dm-back svg{width:15px}
+.dm-yard{text-align:center;background:#0006;border:1px solid #fff4;border-radius:12px;padding:5px 10px;color:#fff}.dm-yard b{display:block;font-size:20px}.dm-yard small{font-size:8px;margin:0}
+.dm-msg{text-align:center;font:800 11px system-ui;letter-spacing:.08em;color:#ffd24a;margin:2px 0 4px;min-height:14px}
+.dmh{gap:6px;margin:4px 0 0}.dmh .dom{width:42px;touch-action:manipulation;transition:transform .15s}.dmh .dom.sel{transform:translateY(-10px)}
+.dm-end{cursor:pointer;animation:dmp .9s infinite}@keyframes dmp{50%{opacity:.45}}
+.dm-ctl{grid-template-columns:repeat(2,1fr)}
+.pl-p b{display:block;color:#fff;font-size:14px}.pl-tray{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;min-height:14px}
+.plb{width:13px;height:13px;border-radius:50%;box-shadow:inset -2px -2px 3px #0006,0 1px 2px #000a}.plb.off{opacity:.2}
+.plt .bcv{max-width:330px;margin-top:2px}
+.pl-pow{display:flex;align-items:center;gap:10px;margin-top:10px;font:800 10px system-ui;letter-spacing:.2em}.pl-pow input{flex:1;height:30px;accent-color:#ffd24a}.pl-pow b{min-width:26px;font-size:14px;letter-spacing:0}
+.pl-ctl{display:grid;grid-template-columns:1fr 3fr 1fr;gap:8px;margin-top:8px}.pl-ctl .bj-deal{margin:0;padding:12px}.pl-ctl .bj-btn{font-size:16px}
+.dom{width:40px;background:none;border:0;padding:0}.dom svg{display:block;width:100%}
+.ppow{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:700}.ppow input{flex:1;min-width:0;height:32px}.ppow .rl-spin{flex:0 0 96px;padding:11px}
 </style>
 </head>
 <body>
@@ -1004,11 +1079,8 @@ function suGo() {
 
 /* ---------- ANIME & JOJO COSMETICS ---------- */
 const SKINS = ['#ffe0c4', '#f4be91', '#d69765', '#9c623e', '#613c24'];
-const BODY_S = (c, extra = '') => `<path d="M26 150 Q27 98 60 96 Q93 98 94 150Z" fill="${c}"/>${extra}`;
+/* ---------- CASINO / GAMING / HEIST COSMETICS ---------- */
 const ITEMS = [];
-/* ---------- PIP: CHIBI STICKER CHARACTER ----------
-   Style rules so every cosmetic mixes cleanly: one ink outline (#2b1b3d),
-   flat fill, one cel-shadow overlay, one highlight overlay. Hair uses @HC, skin @SK. */
 const INK = '#2b1b3d';
 const pa = (d, f, w = 2.4) => `<path d="${d}" fill="${f}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
 const ci = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${INK}" stroke-width="2"/>`;
@@ -1016,154 +1088,90 @@ const ln = (d, c = INK, w = 2) => `<path d="${d}" fill="none" stroke="${c}" stro
 const sh = (d, o = .22) => `<path d="${d}" fill="#1a0b3a" opacity="${o}"/>`;
 const hl = d => `<path d="${d}" fill="#fff" opacity=".38"/>`;
 const sp = (x, y, r, f = '#fff') => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="${f}"/>`;
-const CAP = 'M25 62Q24 28 60 26Q96 28 95 62Q86 50 78 46Q70 54 60 44Q50 54 42 46Q34 50 25 62Z';
-const ARM_L = 'M41 108Q27 118 30 138Q37 141 43 135Z', ARM_R = 'M79 108Q93 118 90 138Q83 141 77 135Z';
-const TORSO = 'M40 150Q38 106 60 103Q82 106 80 150Z';
-const TOP = (c, fx = '', c2 = c) => pa(ARM_L, c2) + pa(ARM_R, c2) + pa(TORSO, c) + sh('M67 104Q80 108 80 150L69 150Q73 122 67 104Z') + hl('M45 112Q47 108 52 106Q48 114 47 126Z') + ci(33, 139, 4.5, '@SK') + ci(87, 139, 4.5, '@SK') + fx;
-const C = (id, s, n, p, o) => Object.assign({ id, s, n, p, c: 1 }, o);
+const tx = (x, y, s, t, f = '#fff') => `<text x="${x}" y="${y}" font-size="${s}" font-weight="900" text-anchor="middle" fill="${f}">${t}</text>`;
+const C = (s, id, n, p, o) => ITEMS.push(Object.assign({ id, s, n, p, c: 1 }, typeof o === 'string' ? { svg: o } : o));
 
-const CHIBI_ITEMS = [
-  // ===== HAIR =====
-  C('pip_bob', 'hair', 'Soft Bob', 0, { b: pa('M24 60Q20 96 34 100L86 100Q100 96 96 60Q94 30 60 28Q26 30 24 60Z', '@HC'), f: pa(CAP, '@HC') + sh('M80 46Q90 52 95 62Q96 40 82 33Z') + hl('M40 34Q50 29 60 30Q48 33 42 40Z') }),
-  C('pip_buns', 'hair', 'Twin Cloud Buns', 380, { b: ci(30, 30, 11, '@HC') + ci(90, 30, 11, '@HC') + hl('M24 26Q28 20 34 22Q28 24 26 30Z'), f: pa(CAP, '@HC') + ci(40, 34, 3.6, '#ff5a7a') + ci(80, 34, 3.6, '#ff5a7a') + hl('M46 32Q56 28 64 30Q54 32 48 38Z') }),
-  C('pip_pony', 'hair', 'High Ponytail', 400, { b: pa('M72 30Q110 22 108 72Q106 102 90 112Q102 78 84 44Z', '@HC'), f: pa(CAP, '@HC') + ci(80, 32, 5, '#ffd24a') + hl('M40 34Q50 29 60 30Q48 33 42 40Z') }),
-  C('pip_spikes', 'hair', 'Hero Spikes', 0, { b: '', f: pa('M24 64L18 42L32 42L28 22L44 27L50 10L60 25L72 8L76 27L92 22L90 42L104 42L96 64Q84 48 70 46L60 56L50 46Q36 48 24 64Z', '@HC') + hl('M50 20L56 32L46 32Z') + sh('M76 36L92 24L90 46L96 64Q88 50 76 40Z') }),
-  C('pip_fluff', 'hair', 'Cloud Fluff', 520, { b: ci(30, 44, 15, '@HC') + ci(60, 26, 17, '@HC') + ci(90, 44, 15, '@HC') + ci(22, 66, 10, '@HC') + ci(98, 66, 10, '@HC'), f: pa('M26 62Q22 28 60 24Q98 28 94 62Q92 52 84 46Q78 54 72 46Q66 54 60 46Q54 54 48 46Q42 54 36 46Q28 52 26 62Z', '@HC') + hl('M36 42Q40 38 44 40Q40 42 38 46Z') }),
-  C('pip_long', 'hair', 'Moonlit Long', 600, { b: pa('M23 58Q14 110 30 134L48 120L72 120L90 134Q106 110 97 58Q92 28 60 27Q28 28 23 58Z', '@HC') + sh('M72 120L90 134Q106 110 97 58Q92 90 72 120Z', .18), f: pa('M24 62Q24 28 60 26Q96 28 96 62Q80 52 62 36Q44 50 24 62Z', '@HC') + hl('M32 44Q40 34 52 30Q42 38 36 50Z') }),
-  C('pip_mohawk', 'hair', 'Rebel Mohawk', 480, { b: '', f: `<path d="M26 60Q26 30 60 29Q94 30 94 60Q86 52 78 48Q70 56 60 48Q50 56 42 48Q34 52 26 60Z" fill="@HC" opacity=".4"/>` + pa('M50 38L46 12L56 24L60 4L66 24L76 12L72 38Z', '@HC') + ln('M30 52Q34 40 46 34', INK, 1.6) + hl('M54 14L58 26L52 26Z') }),
-  // ===== HATS =====
-  C('pip_beanie', 'hat', 'Pom Beanie', 250, { hc: 50, svg: pa('M26 52Q26 22 60 22Q94 22 94 52Q60 46 26 52Z', '#ff6b5a') + pa('M24 50Q60 44 96 50L96 58Q60 52 24 58Z', '#ffd24a') + ln('M40 26Q38 38 40 47M80 26Q82 38 80 47', '#fff', 2.2) + ci(60, 17, 7, '#fff') }),
-  C('pip_catears', 'hat', 'Cat Ear Band', 400, { svg: pa('M30 42L27 14L50 30Z', '#ff9ecb') + pa('M90 42L93 14L70 30Z', '#ff9ecb') + `<path d="M32 34L31 22L41 29Z M88 34L89 22L79 29Z" fill="#ffd9ec"/>` + pa('M28 44Q60 20 92 44', 'none', 3.2) }),
-  C('pip_witchhat', 'hat', 'Stargazer Hat', 600, { hc: 50, svg: pa('M38 42L56 4L64 4L84 42Z', '#5b3fd1') + sh('M64 4L84 42L70 42Z') + pa('M16 44Q60 32 104 44Q60 54 16 44Z', '#3d2a8f') + ln('M40 36Q60 40 82 34', '#ffd24a', 3.4) + sp(60, 22, 5, '#ffd24a') }),
-  C('pip_crown', 'hat', 'Tiny Crown', 900, { hx: [30, 90, 34], svg: pa('M36 36L34 14L46 24L60 8L74 24L86 14L84 36Z', '#ffd24a') + hl('M38 30L37 20L42 25Z') + ci(60, 24, 3, '#ff4d6d') + ci(45, 31, 2.2, '#5ae2ff') + ci(75, 31, 2.2, '#5ae2ff') }),
-  // ===== FACE =====
-  C('pip_specs', 'face', 'Round Specs', 300, { svg: ci(46, 69, 11, '#bfe9ff44') + ci(74, 69, 11, '#bfe9ff44') + ln('M57 67Q60 64 63 67', INK, 2.4) + hl('M38 64Q41 60 46 60Q41 63 40 68Z') }),
-  C('pip_whiskers', 'face', 'Cat Whiskers', 220, { svg: ln('M24 74L36 76M24 80L36 80M96 74L84 76M96 80L84 80', INK, 1.8) + `<path d="M57 76Q60 74 63 76Q60 79 57 76Z" fill="#ff7a9a"/>` }),
-  C('pip_heartshades', 'face', 'Heart Shades', 420, { svg: pa('M46 82Q32 72 35 64Q40 57 46 64Q52 57 57 64Q60 72 46 82Z', '#ff5a7a') + `<g transform="translate(28 0)">${pa('M46 82Q32 72 35 64Q40 57 46 64Q52 57 57 64Q60 72 46 82Z', '#ff5a7a')}</g>` + ln('M56 66Q60 63 64 66') + hl('M38 64Q41 61 44 63Q40 64 39 68Z') }),
-  // ===== CLOTHES =====
-  C('pip_hoodie', 'top', 'Cozy Hoodie', 0, { svg: TOP('#7ee8c7', pa('M46 106Q60 118 74 106Q70 101 60 101Q50 101 46 106Z', '#5fcfae', 2) + pa('M48 138Q60 132 72 138L74 150H46Z', '#5fcfae', 2) + ln('M56 112V124M64 112V124', '#fff', 2)) }),
-  C('pip_overalls', 'top', 'Denim Overalls', 350, { svg: TOP('#fff3d6', pa('M44 150Q44 124 48 118H72Q76 124 76 150Z', '#4a7bd8') + pa('M48 118L47 105H54L54 118Z', '#4a7bd8', 2) + pa('M72 118L73 105H66L66 118Z', '#4a7bd8', 2) + ci(50, 119, 1.8, '#ffd24a') + ci(70, 119, 1.8, '#ffd24a') + pa('M54 130H66V138H54Z', '#3a64b8', 1.8), '#fff3d6') }),
-  C('pip_yukata', 'top', 'Sakura Yukata', 500, { svg: TOP('#ff9ecb', ln('M50 105L60 123L70 105', '#fff', 3) + pa('M39 126H81V139H39Z', '#7a5cff') + sp(48, 114, 3, '#fff') + sp(72, 146, 3, '#fff') + sp(46, 146, 3, '#fff'), '#ff9ecb') }),
-  C('pip_astro', 'top', 'Astro Suit', 700, { svg: TOP('#f4f6ff', pa('M44 106Q60 114 76 106Q76 101 60 101Q44 101 44 106Z', '#5a6bd8') + pa('M52 112H68V126H52Z', '#ff5a7a', 2) + ci(56, 119, 2, '#ffd24a') + ci(64, 119, 2, '#5ae2ff') + ln('M30 132H44M90 132H76', '#5a6bd8', 3), '#f4f6ff') }),
-  C('pip_tang', 'top', 'Dragon Jacket', 800, { svg: TOP('#2a2f55', ln('M60 106V150', '#ffd24a', 3) + pa('M48 105Q60 114 72 105L70 101Q60 106 50 101Z', '#ffd24a', 2) + ci(49, 124, 4, '#ff4d6d') + ci(71, 124, 4, '#ff4d6d') + ln('M45 138Q49 134 53 138M67 138Q71 134 75 138', '#ffd24a', 2)) }),
-  C('pip_robe', 'top', 'Moon Witch Robe', 650, { svg: TOP('#5b3fd1', pa('M44 106Q60 114 76 106Q76 101 60 101Q44 101 44 106Z', '#3d2a8f') + ln('M40 134H80', '#ffd24a', 3) + `<path d="M62 112Q53 120 62 128Q58 120 62 112Z" fill="#ffd24a"/>` + sp(70, 120, 3, '#ffd24a') + pa('M29 132H44L43 139H31Z', '#ffd24a', 2), '#5b3fd1') }),
-  // ===== BACK =====
-  C('pip_wings', 'back', 'Angel Wings', 900, { svg: pa('M42 116Q8 96 6 62Q30 70 40 96Z', '#fff') + pa('M78 116Q112 96 114 62Q90 70 80 96Z', '#fff') + sh('M42 116Q16 100 10 74Q28 90 42 104Z', .14) + ln('M20 78Q28 92 36 100M100 78Q92 92 84 100', INK, 1.4) }),
-  C('pip_pack', 'back', 'Adventure Pack', 500, { svg: pa('M30 128Q24 100 40 94L80 94Q96 100 90 128Z', '#ff9f43') + pa('M36 96Q60 88 84 96L84 102Q60 94 36 102Z', '#5ae2ff') + ci(32, 118, 4, '#ffd24a') }),
-  C('pip_cape', 'back', 'Hero Cape', 700, { svg: pa('M40 106Q10 130 14 150H106Q110 130 80 106Z', '#ff4d6d') + sh('M80 106Q110 130 106 150H84Q96 130 80 106Z') + ln('M16 146Q60 138 104 146', '#ffd24a', 3) }),
-  // ===== HELD =====
-  C('pip_balloon', 'hold', 'Star Balloon', 300, { svg: ln('M87 139Q96 100 100 58', INK, 1.6) + pa('M100 22L104 34L117 34L106 42L111 55L100 47L89 55L94 42L83 34L96 34Z', '#ffd24a') + hl('M98 28L100 34L95 34Z') }),
-  C('pip_boba', 'hold', 'Boba Cup', 250, { svg: ln('M89 124L93 106', '#ff5a7a', 3.4) + pa('M80 124H98L95 148H83Z', '#f4d9b0') + pa('M79 121H99V126H79Z', '#fff', 2) + ci(87, 143, 1.6, INK) + ci(91, 141, 1.6, INK) + ci(88, 137, 1.6, INK) }),
-  C('pip_wand', 'hold', 'Star Wand', 600, { svg: ln('M88 146L102 100', '#8a5a2b', 3.6) + pa('M104 86L107 93L114 93L108 98L110 105L104 101L98 105L100 98L94 93L101 93Z', '#ffd24a', 2) }),
-  // ===== AURA =====
-  C('pip_sparkle', 'aura', 'Sparkle Bloom', 600, { svg: `<ellipse cx="60" cy="80" rx="54" ry="62" fill="#ffd24a" opacity=".14"/>` + sp(14, 40, 7, '#ffd24a') + sp(106, 52, 6, '#fff') + sp(20, 110, 5, '#fff') + sp(104, 118, 7, '#ffd24a') + sp(60, 8, 5, '#fff') }),
-  C('pip_petals', 'aura', 'Sakura Drift', 550, { svg: `<g fill="#ff9ecb" stroke="${INK}" stroke-width="1.2"><ellipse cx="14" cy="50" rx="5" ry="3" transform="rotate(30 14 50)"/><ellipse cx="108" cy="40" rx="5" ry="3" transform="rotate(-25 108 40)"/><ellipse cx="10" cy="100" rx="5" ry="3" transform="rotate(-20 10 100)"/><ellipse cx="110" cy="96" rx="5" ry="3" transform="rotate(40 110 96)"/><ellipse cx="96" cy="14" rx="4" ry="2.5" transform="rotate(15 96 14)"/></g>` })
-];
-ITEMS.push(...CHIBI_ITEMS);
-/* ---------- ANIME-INSPIRED CHIBI COSMETICS (JoJo, Naruto, Gojo, DBZ, One Piece, Sailor Moon, Gurren, Demon Slayer-style) ---------- */
-const SPIRIT = c => pa('M60 10Q82 8 84 32Q92 36 98 58L110 106Q110 122 92 122L28 122Q10 122 10 106L22 58Q28 36 36 32Q38 8 60 10Z', c) + sh('M84 32Q92 36 98 58L110 106Q110 122 92 122L80 122Q96 90 84 32Z', .18) + ln('M46 28L54 31M74 28L66 31', INK, 2.2);
-const CLOUD = '<path d="M46 122Q44 116 50 117Q52 112 58 116Q62 114 62 119Q64 124 58 124H48Z" fill="#ff3b4e" stroke="#2b1b3d" stroke-width="1.6" stroke-linejoin="round"/>';
-const ANIME_ITEMS = [
-  // ===== HAIR =====
-  C('jo_pomp', 'hair', 'Delinquent Pompadour', 420, { b: pa('M28 60L26 82L38 74Z M92 60L94 82L82 74Z', '@HC'), f: pa('M26 62Q20 30 44 16Q68 2 90 22Q102 36 94 62Q86 48 76 44Q60 40 44 44Q34 48 26 62Z', '@HC') + hl('M44 20Q62 12 80 22Q62 18 48 30Z') + ln('M36 50Q42 44 50 45', INK, 1.4) }),
-  C('gio_rolls', 'hair', 'Golden Side Rolls', 520, { b: pa('M24 60Q22 92 36 98L46 82L74 82L84 98Q98 92 96 60Z', '@HC'), f: pa(CAP, '@HC') + ci(27, 52, 7, '@HC') + ci(25, 68, 6.5, '@HC') + ci(93, 52, 7, '@HC') + ci(95, 68, 6.5, '@HC') + hl('M44 32Q56 28 66 30Q54 32 46 38Z') }),
-  C('dio_mane', 'hair', 'Flared Vampire Mane', 560, { b: pa('M24 58L10 70L24 76L14 92L34 90L86 90L106 92L96 76L110 70L96 58Z', '@HC'), f: pa('M26 62L20 36L38 36L44 20L55 28L60 14L65 28L76 20L82 36L100 36L94 62Q80 48 60 48Q40 48 26 62Z', '@HC') + hl('M46 30L52 40L44 40Z') }),
-  C('nar_spike', 'hair', 'Shinobi Spikes', 380, { b: '', f: pa('M26 62L16 46L34 42L30 24L46 30L52 12L62 28L74 14L78 30L96 30L93 54Q84 50 74 52L60 46L46 52Q36 50 27 56Z', '@HC') + sh('M78 42L96 36L92 58Q86 48 78 42Z') }),
-  C('levi_cut', 'hair', 'Sharp Undercut', 360, { b: '', f: pa('M25 62Q24 30 60 28Q96 30 95 62L88 52L80 60L72 48L60 58L48 48L40 60L32 52Z', '@HC') + sh('M25 62Q24 44 34 36L36 54Z', .3) + hl('M46 34Q58 30 70 34Q58 34 48 40Z') }),
-  C('moon_tails', 'hair', 'Moon Twin Tails', 540, { b: ci(30, 28, 10, '@HC') + ci(90, 28, 10, '@HC') + pa('M24 38Q4 84 16 132Q28 98 32 56Z', '@HC') + pa('M96 38Q116 84 104 132Q92 98 88 56Z', '@HC'), f: pa(CAP, '@HC') + ci(30, 28, 3.6, '#ff4d6d') + ci(90, 28, 3.6, '#ff4d6d') + hl('M42 34Q54 29 66 31Q54 33 44 40Z') }),
-  // ===== HATS =====
-  C('jo_cap', 'hat', 'Captain Cap', 400, { hc: 50, svg: pa('M28 50Q30 22 60 22Q90 22 92 50Z', '#1b1d2e') + pa('M26 46Q60 40 94 46L94 54Q60 48 26 54Z', '#14162a') + ln('M30 52Q22 66 34 74', '#ffd24a', 2.6) + ci(60, 33, 4, '#ffd24a') + hl('M38 30Q46 24 56 24Q46 28 40 36Z') }),
-  C('luf_straw', 'hat', 'Rubber Pirate Straw Hat', 450, { hc: 50, svg: pa('M12 46Q60 28 108 46Q60 58 12 46Z', '#f4d27a') + pa('M34 44Q36 16 60 16Q84 16 86 44Q60 38 34 44Z', '#f4d27a') + pa('M34 42Q60 36 86 42L86 48Q60 42 34 48Z', '#e03a3a', 2) + ln('M20 46Q60 36 100 46', '#c99a3a', 1.2) + hl('M42 26Q50 18 60 18Q50 22 44 32Z') }),
-  C('nar_band', 'hat', 'Leaf Headband', 300, { svg: pa('M24 46Q60 36 96 46L96 56Q60 46 24 56Z', '#2b3a8f') + pa('M46 43H74V57H46Z', '#c9d1e0', 2) + ln('M54 51Q60 46 66 51Q60 55 56 51', INK, 1.6) + pa('M96 50L109 57L100 62Z', '#2b3a8f', 1.6) }),
-  // ===== FACE =====
-  C('gojo_blind', 'face', 'Blindfold of Infinity', 400, { svg: pa('M26 58Q60 52 94 58L94 80Q60 86 26 80Z', '#1b1d2e') + ln('M32 63Q60 58 88 63', '#fff', 1.4) }),
-  C('kam_shades', 'face', 'Flame Triangle Shades', 440, { svg: pa('M32 62H58L45 80Z', '#ff6b3a') + pa('M62 62H88L75 80Z', '#ff6b3a') + ln('M58 64H62', INK, 2.4) + hl('M36 64H46L38 67Z') }),
-  C('dbz_scouter', 'face', 'Power Scouter', 460, { svg: pa('M31 58H59V82H31Z', '#5eff9c66', 2.2) + ln('M59 66H80', INK, 3) + ci(86, 68, 5.5, '#e8c04a') + hl('M34 61H44L34 68Z') }),
-  // ===== CLOTHES =====
-  C('jo_coat', 'top', 'Captain Long Coat', 650, { svg: TOP('#1b1d2e', pa('M44 106Q60 116 76 106Q74 100 60 101Q46 100 44 106Z', '#14162a', 2) + ln('M60 110V150', '#ffd24a', 2.2) + ln('M52 108Q60 126 68 108', '#ffd24a', 2.5) + ci(44, 109, 2.5, '#ffd24a') + ci(76, 109, 2.5, '#ffd24a')) }),
-  C('gio_suit', 'top', 'Rose Gold Suit', 700, { svg: TOP('#ff8fc4', pa('M52 104L60 128L68 104Z', '#fff', 2) + ci(68, 113, 3.2, '#ff4d6d') + ci(68, 113, 1, INK) + ci(49, 130, 2.6, '#fff') + ci(71, 138, 2.6, '#fff') + ci(36, 124, 2.4, '#fff') + ci(84, 124, 2.4, '#fff')) }),
-  C('nar_jacket', 'top', 'Orange Ninja Jacket', 550, { svg: TOP('#ff8a1f', pa('M46 106Q60 116 74 106Q72 101 60 101Q48 101 46 106Z', '#2b3a8f', 2) + ln('M60 112V150', '#2b3a8f', 2.4) + pa('M43 128H56V138H43Z', '#2b3a8f', 1.8) + pa('M64 128H77V138H64Z', '#2b3a8f', 1.8)) }),
-  C('aka_cloak', 'top', 'Red Cloud Cloak', 800, { svg: TOP('#1a1a22', pa('M42 106Q60 118 78 106L76 98Q60 106 44 98Z', '#2c2c3a', 2) + CLOUD + `<g transform="translate(14 14)">${CLOUD}</g>`) }),
-  C('gaku_uni', 'top', 'Gakuran Uniform', 480, { svg: TOP('#272b4a', pa('M46 106Q60 114 74 106L72 100Q60 106 48 100Z', '#1c2038', 2) + ln('M54 103L60 107L66 103', '#fff', 2) + ci(60, 116, 1.8, '#ffd24a') + ci(60, 126, 1.8, '#ffd24a') + ci(60, 136, 1.8, '#ffd24a') + ci(60, 145, 1.8, '#ffd24a')) }),
-  // ===== BACK =====
-  // ===== HELD =====
-  C('steel_ball', 'hold', 'Spinning Steel Ball', 450, { svg: ci(94, 136, 9, '#c9d1e0') + ln('M88 132Q94 127 99 134Q94 143 88 138', INK, 1.5) + hl('M89 130Q92 128 95 129Q91 131 90 134Z') + ln('M78 126L82 130M80 120L85 124', '#fff', 1.6) }),
-  C('katana', 'hold', 'Breathing Blade', 750, { svg: pa('M92 146L108 84L111 86L96 148Z', '#e8f0ff', 1.8) + pa('M88 134L99 138L98 141L87 137Z', '#ffd24a', 1.5) + ln('M89 141L92 149', '#2c2c3a', 4) }),
-  // ===== AURA =====
-  C('aura_menace', 'aura', 'Menacing Aura', 500, { svg: [[4, 28, -10], [92, 40, 8], [3, 94, 6], [95, 104, -8]].map(([x, y, r]) => { const d = 'M0 4H13V20H0M15 -2L17 2M20 -3L22 1'; return `<g transform="translate(${x} ${y}) rotate(${r})"><path d="${d}" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#b05cff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>`; }).join('') }),
-  C('aura_flame', 'aura', 'Golden Warrior Flame', 950, { svg: '<path d="M12 120Q4 80 24 60Q20 40 38 24Q40 40 50 30Q56 10 60 2Q66 20 72 30Q82 40 82 24Q100 40 96 60Q116 80 108 120Z" fill="#ffd24a" opacity=".55"/><path d="M28 118Q22 86 38 70Q36 54 50 44Q54 56 60 40Q68 56 72 44Q86 56 82 70Q98 86 92 118Z" fill="#fff7b0" opacity=".5"/>' })
-];
-ITEMS.push(...ANIME_ITEMS);
-/* ---------- ORIGINAL STYLE PACK: hair, hats, face, clothes, stands, held items, auras ---------- */
-const STRANDS = (d, w = 1.5) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" opacity=".55"/>`;
-const STAND = (c, d, glow, extra = '', crest = '') => `<g transform="translate(0 -22)">` +
-  `<ellipse cx="60" cy="70" rx="58" ry="66" fill="${glow}" opacity=".16"/>` +
-  pa('M8 112L14 54Q16 36 40 34L80 34Q104 36 106 54L112 112Q112 126 96 126L24 126Q8 126 8 112Z', c) +
-  sh('M80 34Q104 36 106 54L112 112Q112 126 96 126L84 126Q98 90 80 34Z', .24) +
-  pa('M44 36Q40 8 60 6Q80 8 76 36Z', c) + sh('M68 8Q80 10 76 36L68 36Q72 18 68 8Z', .22) + crest +
-  pa('M47 20H73L71 28H49Z', '#10142a', 2) + `<path d="M50 22H70L69 25H51Z" fill="${glow}"/>` +
-  pa('M6 48Q4 32 22 32Q36 34 34 50Q28 58 14 56Z', d) + pa('M114 48Q116 32 98 32Q84 34 86 50Q92 58 106 56Z', d) +
-  hl('M12 40Q16 35 24 36Q16 38 14 46Z') +
-  ci(60, 66, 7, glow) + ln('M60 54V100M42 80H78', INK, 1.4) + extra +
-  ci(15, 108, 10, d) + ci(105, 108, 10, d) + ln('M10 104H20M100 104H110', INK, 1.6) + '</g>';
-const rays = (n, col) => [...Array(n)].map((_, i) => { const a = i * 360 / n; return `<path transform="rotate(${a} 60 6)" d="M57 -6L60 -16L63 -6Z" fill="${col}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`; }).join('');
-const NEW_ITEMS = [
-  // ===== HAIR (asian-style cuts, original designs) =====
-  C('ah_twoblock', 'hair', 'Two-Block Cut', 300, { b: '', f: pa('M25 62Q22 28 60 25Q98 28 95 62Q93 50 86 45Q74 41 60 42Q46 41 34 45Q27 50 25 62Z', '@HC') + sh('M25 62Q26 52 32 47L36 56Q30 56 25 62Z', .3) + sh('M95 62Q94 52 88 47L84 56Q90 56 95 62Z', .3) + STRANDS('M40 32Q48 28 56 30M50 36Q60 31 70 34M62 30Q76 28 86 36M34 42Q44 38 52 40M70 40Q80 38 88 42') + hl('M42 31Q52 26 64 28Q52 30 44 36Z') }),
-  C('ah_comma', 'hair', 'Comma Fringe', 340, { b: '', f: pa('M24 62Q22 28 60 25Q98 28 96 62Q91 47 82 43Q82 54 74 58Q70 46 62 44Q60 54 50 56Q46 46 38 45Q36 52 28 54Q25 58 24 62Z', '@HC') + sh('M82 43Q91 47 96 62Q97 38 84 32Z', .24) + STRANDS('M44 31Q52 28 60 30M64 29Q76 28 88 36M36 38Q42 34 46 38') + hl('M40 30Q50 26 62 28Q50 30 42 36Z') }),
-  C('ah_curtain', 'hair', 'Curtain Bangs', 360, { b: pa('M23 60Q20 86 29 96L40 82L34 60Z M97 60Q100 86 91 96L80 82L86 60Z', '@HC'), f: pa('M24 66Q20 28 60 25Q100 28 96 66Q93 52 80 46Q68 52 60 40Q52 52 40 46Q27 52 24 66Z', '@HC') + sh('M80 46Q93 52 96 66Q98 40 84 33Z', .24) + STRANDS('M60 28Q52 40 42 46M60 28Q68 40 78 46M44 34Q36 40 30 52M76 34Q84 40 90 52') + hl('M40 31Q50 26 62 28Q50 30 42 36Z') }),
-  C('ah_slick', 'hair', 'Slick Back', 380, { b: pa('M26 58Q22 76 30 84L38 70Z M94 58Q98 76 90 84L82 70Z', '@HC'), f: pa('M25 60Q22 28 60 24Q98 28 95 60Q91 44 82 37Q60 31 38 37Q29 44 25 60Z', '@HC') + sh('M82 37Q91 44 95 60Q96 36 84 30Z', .26) + STRANDS('M34 42Q50 30 68 30M32 50Q52 34 78 34M46 46Q64 36 86 40') + hl('M38 34Q52 27 70 29Q54 30 42 38Z') }),
-  C('ah_perm', 'hair', 'Soft Wavy Perm', 420, { b: pa('M23 58Q18 80 28 92Q32 86 34 78L36 60Z M97 58Q102 80 92 92Q88 86 86 78L84 60Z', '@HC'), f: pa('M24 62Q20 28 60 24Q100 28 96 62Q93 52 88 48Q84 56 78 50Q74 58 68 50Q62 58 56 50Q50 58 44 50Q38 58 32 50Q27 54 24 62Z', '@HC') + sh('M88 48Q93 52 96 62Q98 38 86 31Z', .24) + STRANDS('M36 36Q44 28 54 31Q62 26 72 30Q82 28 88 36') + hl('M38 32Q48 26 60 27Q48 30 40 38Z') }),
-  C('ah_topknot', 'hair', 'Samurai Top Knot', 450, { b: ci(60, 15, 10, '@HC') + hl('M54 11Q58 7 64 9Q58 10 56 16Z'), f: pa('M25 60Q22 30 60 26Q98 30 95 60Q91 46 82 40Q60 34 38 40Q29 46 25 60Z', '@HC') + pa('M52 26H68V32H52Z', '#e11d48', 1.8) + ln('M56 26V32M64 26V32', '#fff', 1.2) + sh('M82 40Q91 46 95 60Q96 38 84 32Z', .26) + STRANDS('M36 42Q50 34 52 30M84 42Q70 34 68 30') }),
-  C('ah_buzz', 'hair', 'Clean Buzz', 120, { b: '', f: `<path d="M26 60Q24 30 60 28Q96 30 94 60Q90 46 82 42Q60 36 38 42Q30 46 26 60Z" fill="@HC" opacity=".8"/>` + `<g fill="${INK}" opacity=".3">${[[40, 38], [48, 34], [56, 32], [64, 32], [72, 34], [80, 38], [34, 46], [86, 46], [60, 38], [46, 40], [74, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1"/>`).join('')}</g>` }),
-  C('ah_messy', 'hair', 'Messy Texture Crop', 340, { b: '', f: pa('M24 62L21 46L31 49L28 32L40 38L42 22L52 32L60 20L68 32L78 22L80 38L92 32L89 49L99 46L96 62Q92 52 84 46Q72 52 60 44Q48 52 36 46Q28 52 24 62Z', '@HC') + sh('M80 38L92 32L89 49L99 46L96 62Q92 52 84 46Z', .24) + STRANDS('M44 34L48 42M60 28L60 40M76 34L72 42') + hl('M46 30L52 28L50 36Z') }),
-  C('ah_layers', 'hair', 'Shoulder Layers', 520, { b: pa('M23 58Q14 100 26 132L40 118L46 124L60 116L74 124L80 118L94 132Q106 100 97 58Z', '@HC') + sh('M74 124L80 118L94 132Q106 100 97 58Q92 96 74 124Z', .2), f: pa('M24 62Q22 28 60 25Q98 28 96 62Q86 50 74 42Q62 50 60 44Q58 50 46 42Q34 50 24 62Z', '@HC') + STRANDS('M60 28Q50 38 36 48M60 28Q70 38 84 48M30 66Q28 92 32 112M90 66Q92 92 88 112') + hl('M38 32Q50 26 62 28Q50 30 42 38Z') }),
-  C('ah_braid', 'hair', 'Long Rear Braid', 480, { b: pa('M54 98Q60 104 66 98L68 112Q60 120 52 112Z', '@HC') + [0, 1, 2, 3, 4].map(i => pa(`M${52 + (i % 2) * 2} ${106 + i * 9}Q60 ${100 + i * 9} ${68 - (i % 2) * 2} ${106 + i * 9}Q60 ${118 + i * 9} ${52 + (i % 2) * 2} ${106 + i * 9}Z`, '@HC', 1.8)).join('') + ci(60, 152, 4, '#e11d48'), f: pa('M25 60Q22 28 60 24Q98 28 95 60Q91 44 82 38Q60 30 38 38Q29 44 25 60Z', '@HC') + sh('M82 38Q91 44 95 60Q96 36 84 30Z', .26) + STRANDS('M34 44Q50 32 66 30M44 46Q60 36 80 36') + hl('M38 33Q52 26 70 28Q54 30 42 38Z') }),
-  C('ah_flame', 'hair', 'Swept Flame Crest', 560, { b: '', f: pa('M24 62Q20 36 34 26Q30 14 46 8Q44 20 54 14Q56 4 64 0Q64 14 72 10Q80 6 88 12Q82 20 90 24Q100 34 96 62Q90 48 80 44Q62 38 40 44Q30 48 24 62Z', '@HC') + sh('M72 10Q80 6 88 12Q82 20 90 24Q100 34 96 62Q92 36 72 10Z', .26) + STRANDS('M46 36Q52 22 58 12M62 36Q70 22 78 14M36 44Q34 34 38 26') + hl('M48 12L52 20L44 20Z') }),
-  C('ah_spiral', 'hair', 'Spiral Curl Crown', 540, { b: '', f: pa('M25 62Q22 30 60 26Q98 30 95 62Q90 50 84 46Q60 40 36 46Q30 50 25 62Z', '@HC') + [[34, 38], [48, 30], [62, 28], [76, 30], [88, 38]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="@HC" stroke="${INK}" stroke-width="2"/><path d="M${x - 4} ${y}Q${x} ${y - 5} ${x + 4} ${y}Q${x} ${y + 3} ${x - 1} ${y}" fill="none" stroke="${INK}" stroke-width="1.3" opacity=".6"/>`).join('') + hl('M44 24Q52 20 60 22Q52 24 46 28Z') }),
-  // ===== HATS =====
-  C('ah_newsboy', 'hat', 'Newsboy Cap', 280, { hc: 44, svg: pa('M24 52Q24 22 60 20Q96 22 96 52Q60 44 24 52Z', '#6b4f3a') + sh('M72 22Q96 24 96 52Q84 46 72 46Z', .22) + ln('M60 20Q58 34 60 47M40 26Q40 38 42 48M80 26Q80 38 78 48', INK, 1.2) + ci(60, 19, 3, '#8a6b4f') + pa('M24 50Q60 42 96 50Q98 58 60 58Q22 58 24 50Z', '#4a3626') + hl('M34 28Q44 22 56 22Q44 26 38 34Z') }),
-  C('ah_fedora', 'hat', 'Noir Fedora', 450, { hc: 38, svg: pa('M28 44Q28 16 60 14Q92 16 92 44Z', '#2d2f3a') + sh('M74 16Q92 18 92 44L78 44Q80 26 74 16Z', .26) + ln('M50 18Q60 24 70 18', INK, 1.8) + pa('M28 40H92L92 47H28Z', '#b3122e', 1.8) + pa('M6 48Q60 38 114 48Q104 58 60 58Q16 58 6 48Z', '#23252f') + hl('M32 24Q42 17 54 17Q42 21 36 30Z') }),
-  C('ah_tophat', 'hat', 'Gentleman Top Hat', 650, { hc: 30, svg: pa('M34 40L36 4H84L86 40Z', '#17181f') + sh('M72 4H84L86 40H76Z', .3) + pa('M34 32H86V40H34Z', '#7a5cff', 1.8) + ci(60, 36, 3, '#ffd24a') + pa('M14 42Q60 34 106 42Q96 54 60 54Q24 54 14 42Z', '#17181f') + hl('M40 8H46L45 30H41Z') }),
-  C('ah_bandana', 'hat', 'Pirate Bandana', 200, { hc: 42, svg: pa('M24 52Q24 22 60 20Q96 22 96 52Q60 40 24 52Z', '#d9263d') + sh('M72 22Q96 24 96 52Q84 44 72 42Z', .22) + `<g fill="#fff" opacity=".85">${[[40, 32], [52, 28], [64, 28], [76, 32], [34, 42], [46, 38], [58, 36], [70, 38], [84, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7"/>`).join('')}</g>` + pa('M92 46L108 38L106 54L112 60L96 58Z', '#d9263d', 1.8) + ln('M24 50Q60 38 96 50', INK, 1.4) + hl('M34 30Q44 24 56 24Q44 28 38 36Z') }),
-  C('ah_phones', 'hat', 'Studio Headphones', 380, { svg: ln('M24 66Q22 18 60 18Q98 18 96 66', INK, 8) + ln('M24 66Q22 18 60 18Q98 18 96 66', '#7a5cff', 4.4) + pa('M14 56H28L28 80H14Q10 68 14 56Z', '#1b1d2e') + pa('M106 56H92L92 80H106Q110 68 106 56Z', '#1b1d2e') + ci(21, 68, 4, '#00ffa3') + ci(99, 68, 4, '#00ffa3') + hl('M34 24Q46 18 60 18Q46 22 38 30Z') }),
-  C('ah_hachi', 'hat', 'Hachimaki Band', 260, { svg: pa('M24 50Q60 38 96 50L96 60Q60 48 24 60Z', '#f4f4f8') + ci(60, 50, 5, '#e11d48') + ln('M24 54Q60 42 96 54', INK, 0) + pa('M96 52L112 62L108 70L98 62Z', '#f4f4f8', 1.8) + pa('M96 56L108 78L102 80L94 62Z', '#f4f4f8', 1.8) }),
-  // ===== FACE =====
-  C('ah_scar', 'face', 'Battle Scar', 150, { svg: ln('M36 52L52 82', '#c1121f', 2.4) + ln('M40 62L46 60M43 69L49 67M46 75L52 73', '#c1121f', 1.6) }),
-  C('ah_mask', 'face', 'Phantom Eye Mask', 260, { svg: pa('M28 62Q60 52 92 62Q96 76 78 76Q66 76 60 70Q54 76 42 76Q24 76 28 62Z', '#1b1d2e') + pa('M40 68Q46 64 52 70Q46 74 40 68Z M68 70Q74 64 80 68Q74 74 68 70Z', '#fff', 1.6) + hl('M32 60Q44 56 54 58Q40 60 34 66Z') }),
-  C('ah_surg', 'face', 'Street Face Mask', 200, { svg: pa('M36 74Q60 70 84 74L82 92Q60 100 38 92Z', '#eef2ff') + ln('M40 80H80M40 86H80', '#b8c2e8', 1.4) + ln('M36 76Q30 74 28 68M84 76Q90 74 92 68', INK, 1.6) }),
-  C('ah_star', 'face', 'Star Face Paint', 180, { svg: sp(36, 82, 6, '#ffd24a') + sp(84, 82, 6, '#ff5a7a') + ln('M33 82H39M36 79V85', INK, 0) }),
-  // ===== CLOTHES =====
-  C('ah_biker', 'top', 'Studded Biker Jacket', 600, { svg: TOP('#1b1d2e', pa('M44 106L60 126L76 106L72 100Q60 108 48 100Z', '#2a2d44', 2) + ln('M60 126V150', '#c9d1e0', 2.4) + [[44, 112], [76, 112], [44, 120], [76, 120], [50, 106], [70, 106]].map(([x, y]) => ci(x, y, 1.6, '#c9d1e0')).join('') + ln('M36 128H46M74 128H84', '#c9d1e0', 2) + pa('M52 104L60 118L68 104', 'none', 1.6)) }),
-  C('ah_bomber', 'top', 'Street Bomber', 450, { svg: TOP('#2f6f4f', pa('M44 106Q60 114 76 106Q72 101 60 101Q48 101 44 106Z', '#e11d48', 2) + pa('M40 144H80V150H40Z', '#e11d48', 1.8) + ln('M60 112V144', '#ffd24a', 2) + sp(48, 124, 4, '#ffd24a') + pa('M28 134H42L41 140H30Z', '#e11d48', 1.8), '#2f6f4f') }),
-  C('ah_trench', 'top', 'Noir Trench Coat', 700, { svg: TOP('#8b7355', pa('M42 104L60 124L78 104L74 99Q60 108 46 99Z', '#6e5a40', 2) + pa('M38 138H82V150H38Z', '#6e5a40', 1.6) + ln('M60 118V150', '#4a3b28', 1.8) + ci(54, 126, 2, '#ffd24a') + ci(54, 136, 2, '#ffd24a') + ci(66, 126, 2, '#ffd24a') + ci(66, 136, 2, '#ffd24a') + pa('M40 128H80', 'none', 0) + ln('M42 130H78', '#4a3b28', 3)) }),
-  C('ah_haori', 'top', 'Samurai Haori', 650, { svg: TOP('#1f2a52', pa('M42 104L52 150H44Z M78 104L68 150H76Z', '#f4f4f8', 1.8) + pa('M52 104L60 118L68 104L72 100Q60 108 48 100Z', '#f4f4f8', 2) + `<g fill="#f4f4f8" opacity=".9">${[[36, 124], [84, 124], [38, 140], [82, 140]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>` + pa('M52 124H68V132H52Z', '#7a5cff', 1.6)) }),
-  // ===== STANDS (original guardian spirits) =====
-  C('stand_cyan', 'back', 'Crystal Guardian Stand', 1200, { stand: 1, svg: STAND('#7ad7ff', '#4aa8e8', '#bff3ff', pa('M52 76L60 90L68 76L60 70Z', '#e6fbff', 1.6) + pa('M28 60L36 70L30 78L22 70Z M92 60L98 70L90 78L84 70Z', '#bff3ff', 1.6), rays(5, '#bff3ff')) }),
-  C('stand_gold', 'back', 'Sun Titan Stand', 1500, { stand: 1, svg: STAND('#ffd24a', '#e0a800', '#fff3b0', pa('M44 90H76L72 108H48Z', '#fff3b0', 1.6) + ln('M48 96H72M50 102H70', INK, 1.2), rays(7, '#ffe680')) }),
-  C('sp_shadow', 'back', 'Shadow Wraith Stand', 1450, { stand: 1, svg: STAND('#5a3fa8', '#3a2680', '#ff4d9a', pa('M12 120L20 140L30 126L40 146L50 128L60 150L70 128L80 146L90 126L100 140L108 120Z', '#3a2680', 2) + ci(60, 90, 5, '#ff4d9a'), pa('M52 4L60 -8L68 4Z', '#ff4d9a', 1.6)) }),
-  C('sp_rose', 'back', 'Rose Phantom Stand', 1600, { stand: 1, svg: STAND('#ff8fa8', '#d9486a', '#fff0f4', `<path d="M14 120Q30 96 22 74Q40 92 34 120M106 120Q90 96 98 74Q80 92 86 120" fill="none" stroke="#2f8f5a" stroke-width="3.4" stroke-linecap="round"/>` + [[26, 82], [96, 90], [30, 104], [92, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#ff3b6a" stroke="${INK}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="1.8" fill="#ffd0dc"/>`).join(''), pa('M54 6Q60 -6 66 6Z', '#ff3b6a', 1.6)) }),
-  C('sp_clock', 'back', 'Clockwork Sentinel Stand', 1800, { stand: 1, svg: STAND('#c58b4a', '#8a5a2b', '#ffe9b0', `<circle cx="60" cy="90" r="13" fill="#f4e7c4" stroke="${INK}" stroke-width="2"/><path d="M60 90V81M60 90L67 94" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="58" y="75" width="4" height="4" fill="${INK}" transform="rotate(${i * 45} 60 90)"/>`).join(''), rays(6, '#ffd24a')) }),
-  // ===== HELD ITEMS =====
-  C('ah_rose', 'hold', 'Single Rose', 280, { svg: ln('M90 146L98 108', '#2f8f5a', 3) + pa('M94 128Q86 124 84 130Q90 134 95 130Z', '#3fbf6f', 1.6) + `<circle cx="99" cy="102" r="8" fill="#e11d48" stroke="${INK}" stroke-width="2"/><path d="M95 102Q99 96 103 102Q99 106 96 104" fill="none" stroke="#ffb3c6" stroke-width="1.6"/>` }),
-  C('ah_cane', 'hold', 'Gold-Tip Cane', 420, { svg: ln('M92 148L96 96', '#1b1d2e', 4.2) + ln('M96 96Q98 84 106 86Q110 90 104 94', '#1b1d2e', 4.2) + ci(92, 148, 3.2, '#ffd24a') + ci(106, 90, 3.6, '#ffd24a') }),
-  C('ah_watch', 'hold', 'Gold Pocket Watch', 380, { svg: ln('M90 128Q84 112 78 106', '#ffd24a', 1.8) + ci(92, 138, 10, '#ffd24a') + ci(92, 138, 7.2, '#fff8dc') + ln('M92 138V132M92 138L97 141', INK, 1.8) + hl('M85 132Q88 129 92 129Q88 132 86 136Z') }),
-  C('ah_arrow', 'hold', 'Mystic Arrow', 520, { svg: ln('M90 148L106 98', '#8a5a2b', 3) + pa('M106 98L103 86L112 94Z', '#c9d1e0', 1.8) + pa('M90 148L84 144L90 140Z M90 148L96 150L94 142Z', '#e11d48', 1.6) + hl('M104 92L107 90L106 96Z') }),
-  // ===== AURAS =====
-  C('ah_rings', 'aura', 'Pulse Rings', 520, { svg: [0, 1, 2].map(i => `<ellipse cx="60" cy="82" rx="${46 + i * 9}" ry="${58 + i * 8}" fill="none" stroke="#7a5cff" stroke-width="${3 - i * .7}" opacity="${.7 - i * .2}" stroke-dasharray="${8 + i * 4} ${6 + i * 3}"/>`).join('') + sp(14, 46, 6, '#fff') + sp(106, 120, 6, '#7a5cff') }),
-  C('ah_petalburst', 'aura', 'Flower Burst', 640, { svg: [[14, 40], [104, 36], [8, 96], [110, 104], [60, 4], [18, 130], [102, 140]].map(([x, y], i) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(r => `<ellipse rx="3.4" ry="6" cy="-6" fill="${i % 2 ? '#ff9ecb' : '#ffd24a'}" stroke="${INK}" stroke-width="1" transform="rotate(${r})"/>`).join('')}<circle r="2.4" fill="#fff"/></g>`).join('') })
-];
-const NEW_IDS = new Set(NEW_ITEMS.map(i => i.id));
-for (let k = ITEMS.length - 1; k >= 0; k--) if (NEW_IDS.has(ITEMS[k].id)) ITEMS.splice(k, 1);
-ITEMS.push(...NEW_ITEMS);
+/* hair: rounded shapes only; f = front, b = behind the head */
+const HR = (id, n, p, f, lines, b = '') => C('hair', id, n, p, { b, f: pa(f, '@HC') + `<g opacity=".45">${ln(lines, INK, 1.5)}</g>` + hl('M38 34Q48 27 61 28Q48 32 42 40Z') });
+const DOME = 'M24 64C20 36 36 23 60 23C84 23 100 36 96 64';
+const PART = DOME + 'C92 52 88 46 80 42C68 52 50 52 40 46C32 50 28 54 24 64Z';
+const BACKLONG = pa('M24 54C12 80 24 92 17 112C14 128 28 136 42 126L78 126C92 136 106 128 103 112C96 92 108 80 96 54C88 22 32 22 24 54Z', '@HC') + sh('M78 126C92 136 106 128 103 112C96 92 108 80 96 56C92 92 92 112 78 126Z', .18);
+HR('h_crop', 'Textured Crop', 0, DOME + 'C93 52 90 47 85 45Q80 51 73 46Q67 52 60 46Q53 52 46 46Q40 51 35 46C29 49 26 55 24 64Z', 'M42 32Q50 34 52 42M58 29Q67 32 68 42M73 32Q81 35 82 41');
+HR('h_bob', 'Soft Bob', 0, PART, 'M80 42Q70 30 56 27', pa('M24 52C14 74 16 96 30 102Q40 104 43 92L77 92Q80 104 90 102C104 96 106 74 96 52C86 22 34 22 24 52Z', '@HC'));
+HR('h_side', 'Side Part', 250, DOME + 'C93 50 90 45 84 42C74 49 52 52 36 43C29 48 26 55 24 64Z', 'M38 42Q52 30 76 30M46 46Q62 42 78 34');
+HR('h_curtain', 'Curtain Cut', 350, 'M23 70C17 36 36 23 60 23C84 23 103 36 97 70C90 66 90 52 80 46C70 45 63 40 60 32C57 40 50 45 40 46C30 52 30 66 23 70Z', 'M60 25V33M52 30Q44 40 33 44M68 30Q76 40 87 44');
+HR('h_slick', 'Slick Back', 400, DOME + 'C92 46 82 37 60 36C38 37 28 46 24 64Z', 'M36 40Q46 28 66 27M46 36Q60 30 80 34M30 48Q34 40 40 37');
+C('hair', 'h_curls', 'Curly Afro', 500, { b: [[30, 38, 16], [48, 24, 17], [72, 24, 17], [90, 38, 16], [21, 58, 13], [99, 58, 13]].map(a => ci(...a, '@HC')).join(''), f: [[30, 45, 9], [41, 35, 11], [56, 32, 12], [72, 33, 11], [86, 41, 10]].map(a => ci(...a, '@HC')).join('') + ln('M37 33q5-5 9 0M55 28q6-4 9 2M75 32q6-3 8 3', '#ffffff66') });
+HR('h_waves', 'Long Waves', 600, PART, 'M80 42Q70 30 56 27M30 46Q34 34 46 30', BACKLONG);
+HR('h_pony', 'High Ponytail', 450, DOME + 'C90 46 76 40 60 42C46 40 32 46 24 64Z', 'M34 40Q56 26 82 30M48 39Q62 30 84 33', pa('M78 30C106 18 116 46 106 66C98 82 112 92 100 106C84 100 82 82 92 66C98 52 92 42 80 42Z', '@HC') + ci(83, 32, 6, '#e11d48'));
+HR('h_buns', 'Space Buns', 500, PART, 'M80 42Q70 30 56 27', ci(31, 28, 13, '@HC') + ci(89, 28, 13, '@HC') + ln('M25 26q6-7 12-1M83 25q6-6 12 1', INK, 1.4));
+const BRAID = x => [0, 1, 2, 3, 4].map(i => `<ellipse cx="${x}" cy="${78 + i * 10}" rx="${9 - i}" ry="7" fill="@HC" stroke="${INK}" stroke-width="2"/>`).join('') + ci(x, 128, 3.5, '#ffd24a');
+HR('h_braids', 'Twin Braids', 550, PART, 'M80 42Q70 30 56 27', BRAID(22) + BRAID(98));
+const LOC = (x, y) => ln(`M${x} 46Q${x + (x < 60 ? -5 : 5)} 70 ${x} ${y}`, INK, 10) + ln(`M${x} 46Q${x + (x < 60 ? -5 : 5)} 70 ${x} ${y}`, '@HC', 6.5);
+HR('h_locs', 'Loose Locs', 650, DOME + 'C90 48 78 41 60 41C42 41 30 48 24 64Z', 'M38 40Q40 30 48 26M54 39Q54 30 60 24M70 39Q70 30 68 25M83 42Q82 33 76 28', [19, 28, 92, 101].map((x, i) => LOC(x, i % 3 ? 112 : 100)).join(''));
 
+/* hats: hc = hair is trimmed above this line so nothing pokes through */
+const DOMEHAT = c => pa('M22 51C20 12 100 12 98 51Q60 43 22 51Z', c) + sh('M74 22C90 27 99 36 98 51L84 48Q86 32 74 22Z');
+C('hat', 'a_beanie', 'Heist Beanie', 250, { hc: 46, svg: DOMEHAT('#24252e') + pa('M22 45Q60 36 98 45L98 55Q60 46 22 55Z', '#353744') + ln('M36 43v8M48 41v8M60 40v8M72 41v8M84 43v8', INK, 1.3) });
+C('hat', 'a_cap', 'Gamer Snapback', 300, { hc: 46, svg: DOMEHAT('#6d3df5') + pa('M28 48Q60 40 92 48Q106 56 94 57Q60 47 26 57Q14 56 28 48Z', '#4a24b8') + tx(60, 37, 12, 'GG') });
+C('hat', 'a_fedora', 'High Roller Fedora', 500, { hc: 46, svg: pa('M30 46C28 8 50 14 60 19C70 14 92 8 90 46Z', '#f1ede4') + pa('M30 38Q60 32 90 38L90 47Q60 41 30 47Z', '#b3122f', 1.8) + pa('M10 49Q60 36 110 49Q96 60 60 52Q24 60 10 49Z', '#f1ede4') + pa('M76 40L80 22L89 25L85 42Z', '#fff', 1.6) + tx(83, 35, 9, '♠', INK) });
+C('hat', 'a_hard', 'Vault Crew Helmet', 450, { hc: 46, svg: DOMEHAT('#ffc21a') + pa('M18 48Q60 40 102 48L102 55Q60 47 18 55Z', '#e0a100') + ci(60, 30, 7, '#dff8ff') + hl('M32 36Q38 24 50 21Q40 30 38 40Z') });
+C('hat', 'a_top', 'Jackpot Top Hat', 700, { hc: 46, svg: pa('M32 48L29 4H91L88 48Z', '#17181f') + pa('M31 34H89L88 46H32Z', '#ffd24a', 1.8) + tx(60, 45, 12, '777', '#b3122f') + pa('M16 50Q60 38 104 50Q60 60 16 50Z', '#17181f') });
+C('hat', 'a_visor', 'Dealer Visor', 280, pa('M27 46Q60 34 93 46L93 52Q60 41 27 52Z', '#0d7a45') + pa('M28 50Q60 40 92 50Q102 62 82 58Q60 52 38 58Q18 62 28 50Z', '#22c97855'));
+C('hat', 'a_headset', 'Pro Headset', 420, ln('M22 66C16 8 104 8 98 66', INK, 9) + ln('M22 66C16 8 104 8 98 66', '#30d5ff', 5) + pa('M15 54H29V80H15Q9 67 15 54Z', '#1b1d2e') + pa('M105 54H91V80H105Q111 67 105 54Z', '#1b1d2e') + ln('M20 78Q26 94 45 86') + ci(46, 86, 3.5, '#ff4d6d'));
+C('hat', 'a_crown', 'Casino King Crown', 1500, pa('M38 34L34 8L49 20L60 4L71 20L86 8L82 34Q60 27 38 34Z', '#ffd24a') + ci(60, 21, 4, '#e11d48') + ci(46, 27, 2.5, '#30d5ff') + ci(74, 27, 2.5, '#30d5ff'));
 
+/* face */
+C('face', 'f_domino', 'Bandit Mask', 250, pa('M25 62Q42 54 60 63Q78 54 95 62Q96 82 76 80Q66 78 60 72Q54 78 44 80Q24 82 25 62Z', '#17181f') + `<g fill="#fff"><ellipse cx="46" cy="69" rx="7" ry="6"/><ellipse cx="74" cy="69" rx="7" ry="6"/></g>` + ci(46, 69, 3.5, INK) + ci(74, 69, 3.5, INK));
+C('face', 'f_bandana', 'Outlaw Bandana', 220, pa('M27 76Q60 70 93 76Q86 92 60 106Q34 92 27 76Z', '#b3122f') + sp(46, 83, 4) + sp(62, 92, 4) + sp(76, 82, 4));
+C('face', 'f_shades', 'Poker Face Shades', 350, pa('M31 62H57Q56 80 44 79Q32 78 31 62Z', '#14151c') + pa('M63 62H89Q88 78 76 79Q64 80 63 62Z', '#14151c') + ln('M57 65H63') + hl('M35 65H43L36 74Z') + hl('M67 65H75L68 74Z'));
+C('face', 'f_pixel', 'Deal With It Pixels', 450, `<path d="M27 62H93V68H87V74H81V80H69V74H63V68H57V74H51V80H39V74H33V68H27Z" fill="#111"/><path d="M39 68h6v6h6v6h-6v-6h-6zM69 68h6v6h6v6h-6v-6h-6z" fill="#fff"/>`);
+C('face', 'f_nvg', 'Night Vision Goggles', 600, ln('M25 66H95', INK, 6) + ci(46, 69, 12, '#2f3a2f') + ci(74, 69, 12, '#2f3a2f') + ci(46, 69, 7, '#4dff88') + ci(74, 69, 7, '#4dff88') + ci(43, 66, 2, '#fff') + ci(71, 66, 2, '#fff'));
+C('face', 'f_monocle', 'Tycoon Monocle', 400, `<circle cx="74" cy="69" r="11" fill="#bfe9ff33" stroke="#ffd24a" stroke-width="3.5"/>` + ln('M83 76Q92 92 84 108', '#ffd24a', 1.6));
+
+/* clothes */
+const ARMS = c => pa('M41 108Q27 118 30 138Q37 141 43 135Z', c) + pa('M79 108Q93 118 90 138Q83 141 77 135Z', c);
+const TOP = (id, n, p, c, fx, c2 = c) => C('top', id, n, p, ARMS(c2) + pa('M40 150Q38 106 60 103Q82 106 80 150Z', c) + sh('M67 104Q80 108 80 150H69Q73 122 67 104Z') + ci(33, 139, 4.5, '@SK') + ci(87, 139, 4.5, '@SK') + fx);
+const SHIRT = pa('M49 105L60 134L71 105Q60 101 49 105Z', '#fff', 1.8);
+const BOW = pa('M50 106L60 111L70 106V118L60 113L50 118Z', '#b3122f', 1.6);
+TOP('t_hoodie', 'Lucky Hoodie', 0, '#22252f', pa('M46 106Q60 120 74 106Q68 101 60 101Q52 101 46 106Z', '#3a3f4f', 2) + tx(60, 137, 18, '♣', '#3ddc84'));
+TOP('t_dealer', 'Dealer Vest', 350, '#fff', pa('M41 112L52 105L60 130L68 105L79 112L80 150H40Z', '#0f6b42') + BOW + ci(60, 136, 2, '#ffd24a') + ci(60, 144, 2, '#ffd24a'), '#f1f1f5');
+TOP('t_tux', 'Midnight Tuxedo', 700, '#14151c', SHIRT + BOW + ln('M47 106L58 136M73 106L62 136', '#4a4d63', 3) + pa('M68 123l4 4 4-4-1 8h-6z', '#e11d48', 1));
+TOP('t_stealth', 'Stealth Rig', 450, '#20222b', pa('M46 103Q60 112 74 103V111Q60 119 46 111Z', '#33364a', 2) + ln('M45 110L76 146M75 110L44 146', '#8b6a3e', 4) + pa('M46 136H74V144H46Z', '#8b6a3e', 1.6) + ci(60, 128, 4, '#c9d1e0'));
+TOP('t_stripes', 'Busted Stripes', 300, '#f4f4f8', ln('M41 116H79M40 128H80M40 140H80', '#20222b', 6) + pa('M50 108H70V118H50Z', '#ff9f1a', 1.6) + tx(60, 116, 8, '0777', INK));
+TOP('t_jersey', 'Esports Jersey', 400, '#6d3df5', pa('M40 120L80 134V142L40 128Z', '#30d5ff', 1.4) + ln('M50 105L60 115L70 105', '#fff', 3) + tx(62, 149, 13, '01'));
+TOP('t_track', 'Gold Chain Tracksuit', 650, '#b3122f', ln('M60 106V150', '#fff', 2) + ln('M36 112Q31 124 33 134M84 112Q89 124 87 134', '#fff', 2.5) + ln('M48 106Q60 140 72 106', '#ffd24a', 4) + ci(60, 126, 6, '#ffd24a') + tx(60, 129, 8, '$', INK));
+TOP('t_royal', 'Royal Flush Jacket', 1200, '#3b1d6e', SHIRT + ln('M46 107L58 138M74 107L62 138', '#ffd24a', 4) + tx(49, 147, 11, '♠', '#ffd24a') + tx(71, 147, 11, '♥', '#ffd24a'));
+
+/* back */
+const BILL = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})">${pa('M-9-5H9V5H-9Z', '#59d98a', 1.4)}${tx(0, 3, 8, '$', INK)}</g>`;
+C('back', 'b_duffel', 'Loot Duffel', 500, BILL(92, 92, 25) + BILL(104, 100, 50) + pa('M14 108Q18 94 40 96L96 100Q114 104 108 134Q60 148 18 134Q8 122 14 108Z', '#3f4a3a') + ln('M22 110H104', '#c9d1e0', 2.5));
+C('back', 'b_sacks', 'Cash Sacks', 650, [22, 98].map(x => pa(`M${x - 8} 94L${x - 4} 102C${x - 24} 116 ${x - 22} 142 ${x} 142C${x + 22} 142 ${x + 24} 116 ${x + 4} 102L${x + 8} 94Z`, '#c9a46a') + tx(x, 130, 20, '$', INK)).join(''));
+C('back', 'b_cards', 'Card Fan', 800, [-70, -46, -24, 24, 46, 70].map((a, i) => `<g transform="rotate(${a} 60 126)">${pa('M49 42H71V76H49Z', '#fff', 2)}${tx(60, 58, 14, '♠♥♦♣♠♥'[i], i % 2 ? '#d9263d' : INK)}</g>`).join(''));
+C('back', 'b_vault', 'Open Vault', 1400, ci(60, 90, 54, '#8d96a8') + ci(60, 90, 43, '#c9d1e0') + [0, 45, 90, 135].map(a => `<path transform="rotate(${a} 60 90)" d="M20 90H100" stroke="#5d6576" stroke-width="5"/>`).join('') + ci(60, 90, 16, '#ffd24a'));
+C('back', 'b_wings', 'Neon Glitch Wings', 1800, [['M44 112L4 70L24 78L10 46L48 98Z', '#30d5ff'], ['M76 112L116 70L96 78L110 46L72 98Z', '#ff3bd9']].map(a => pa(...a)).join(''));
+
+/* held (right hand is at 87,139) */
+const CHIP = (y, c) => `<ellipse cx="96" cy="${y}" rx="13" ry="5" fill="${c}" stroke="${INK}" stroke-width="2"/>` + ln(`M87 ${y}h4M101 ${y}h4`, '#fff', 2.5);
+C('hold', 'd_chips', 'Chip Stack', 200, ['#b3122f', '#1b6fd1', '#17181f', '#0f8a50', '#ffb21a'].map((c, i) => CHIP(144 - i * 6, c)).join(''));
+C('hold', 'd_aces', 'Pocket Aces', 350, [[-14, '♠', INK], [14, '♥', '#d9263d']].map(([a, s, c]) => `<g transform="rotate(${a} 90 140)">${pa('M80 108H100V138H80Z', '#fff', 2)}${tx(90, 121, 11, 'A', c)}${tx(90, 134, 12, s, c)}</g>`).join(''));
+C('hold', 'd_pad', 'Game Controller', 400, pa('M72 128Q92 122 110 128Q118 148 106 148L99 141H83L76 148Q64 148 72 128Z', '#2c2f42') + ln('M80 134h9M84.5 130v9', '#fff', 2.5) + ci(99, 132, 2.6, '#ff4d6d') + ci(105, 136, 2.6, '#30d5ff'));
+C('hold', 'd_dice', 'Lucky Dice', 300, [[84, 122, -12], [96, 102, 18]].map(([x, y, r]) => `<g transform="rotate(${r} ${x + 9} ${y + 9})">${pa(`M${x} ${y}h19v19h-19z`, '#e11d48', 2)}<g fill="#fff"><circle cx="${x + 5}" cy="${y + 5}" r="2"/><circle cx="${x + 9.5}" cy="${y + 9.5}" r="2"/><circle cx="${x + 14}" cy="${y + 14}" r="2"/></g></g>`).join(''));
+C('hold', 'd_crowbar', 'Trusty Crowbar', 450, ln('M84 148L102 92Q106 80 114 88', INK, 9) + ln('M84 148L102 92Q106 80 114 88', '#e0413a', 5));
+C('hold', 'd_diamond', 'Stolen Diamond', 1600, pa('M82 116L90 106H104L112 116L97 138Z', '#8eeaff') + ln('M82 116H112M90 106L97 138L104 106', '#fff', 1.4) + sp(112, 100, 7) + sp(78, 106, 5));
+
+/* effects */
+C('aura', 'e_rain', 'Money Rain', 700, [[14, 24, -25], [104, 18, 20], [8, 74, 15], [110, 68, -18], [16, 122, -10], [106, 118, 24]].map(a => BILL(...a)).join(''));
+C('aura', 'e_suits', 'Suit Orbit', 600, ['♠', '♥', '♦', '♣', '♠', '♥'].map((s, i) => tx([14, 106, 8, 112, 22, 98][i], [34, 30, 82, 86, 130, 134][i], 18, s, i % 3 ? '#ff4d6d' : '#c9a6ff')).join(''));
+C('aura', 'e_laser', 'Laser Tripwires', 850, ln('M0 30L120 66M0 104L120 46M0 132L120 96', '#ff2b4f55', 7) + ln('M0 30L120 66M0 104L120 46M0 132L120 96', '#ff5a72', 2));
+C('aura', 'e_pixel', 'Level Up Pixels', 750, `<g fill="#3bffb0">${[[10, 40], [18, 90], [104, 36], [108, 100], [28, 12], [90, 10]].map(([x, y]) => `<path d="M${x} ${y}h4v4h4v4h-4v4h-4v-4h-4v-4h4z"/>`).join('')}</g>`);
+C('aura', 'e_jackpot', 'Jackpot Lights', 1100, `<ellipse cx="60" cy="80" rx="55" ry="68" fill="#ffd24a" opacity=".13"/>` + [...Array(16)].map((_, i) => ci(Math.round(60 + 55 * Math.cos(i * Math.PI / 8)), Math.round(78 + 68 * Math.sin(i * Math.PI / 8)), 4, i % 2 ? '#ff4d6d' : '#ffd24a')).join(''));
 
 function charChibi(p, sz = 120, head = false, still = false) {
   const eq = p.eq || {};
   const g = s => {
     const i = itemById(eq[s]);
-    return i && i.c ? i : (s === 'top' ? itemById('pip_hoodie') : s === 'hair' ? itemById(p.bt === 'f' ? 'pip_bob' : 'pip_spikes') : null);
+    return i && i.c ? i : (s === 'top' ? itemById('t_hoodie') : s === 'hair' ? itemById(p.bt === 'f' ? 'h_bob' : 'h_crop') : null);
   };
   const sv = s => { const i = g(s); return i ? i.svg || '' : ''; };
   const hi = g('hair');
@@ -1184,7 +1192,7 @@ function charChibi(p, sz = 120, head = false, still = false) {
   return out.replace(/@HC/g, hc).replace(/@SK/g, skin);
 }
 
-const SLOTS = [['hair', '💇', 'Hair'], ['hat', '🎩', 'Hats'], ['face', '😬', 'Face'], ['top', '🧥', 'Clothes'], ['back', '👻', 'Stands'], ['hold', '⚔️', 'Held'], ['aura', 'ゴ', 'Auras']];
+const SLOTS = [['hair', '💇', 'Hair'], ['hat', '🎩', 'Hats'], ['face', '😬', 'Face'], ['top', '🧥', 'Clothes'], ['back', '🎒', 'Back'], ['hold', '🎲', 'Held'], ['aura', '✨', 'Effects']];
 const itemById = id => ITEMS.find(i => i.id === id);
 const HAIRC = ['#18181b', '#facc15', '#f8fafc', '#ea580c', '#7c3aed', '#ec4899', '#0284c7', '#dc2626', '#6b4423', '#14b8a6', '#94a3b8', '#1e3a8a'];
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -1200,9 +1208,9 @@ function charSVG(p, sz = 120, head = false, still = false) {
 const cleanCos = v => {
   const own = {}, eq = {};
   if (v.own && typeof v.own === 'object') for (const k of Object.keys(v.own)) if (itemById(k)) own[k] = 1;
-  own.pip_spikes = 1;
-  own.pip_bob = 1;
-  own.pip_hoodie = 1;
+  own.h_crop = 1;
+  own.h_bob = 1;
+  own.t_hoodie = 1;
   if (v.eq && typeof v.eq === 'object') {
     for (const [s, id] of Object.entries(v.eq)) {
       const i = itemById(id);
@@ -1231,7 +1239,7 @@ const THEMES = [
   ['white', 'White']
 ];
 const AVATARS = ['😎', '🤠', '🦊', '👑', '🐺', '🎩', '🤖', '👻', '😀', '😂', '🥳', '😴', '🤔', '😡', '😭', '🥶', '🥵', '🤑', '😈', '💀', '🔥', '💯', '💎', '🍀', '🎰', '🎲', '🃏', '🕵️', '🧺', '🎯', '🏆', '🚀', '⚡', '🌙', '☀️', '🌸', '🍜', '🍣', '🧋', '🎧', '🎮', '🎵', '❤️', '💜', '🐱', '🐉', '🦈', '🦁', '🐸'];
-const mk = () => ({ clean: 500, dirty: 0, st: {}, wl: 0, em: '😎', av: null, job: null, qp: {}, qc: {}, sk: 0, own: { pip_bob: 1, pip_hoodie: 1, pip_spikes: 1 }, eq: {}, wf: 0, bt: 'm', hc: 0, hcx: '' });
+const mk = () => ({ clean: 500, dirty: 0, st: {}, wl: 0, em: '😎', av: null, job: null, qp: {}, qc: {}, sk: 0, own: { h_bob: 1, t_hoodie: 1, h_crop: 1 }, eq: {}, wf: 0, bt: 'm', hc: 0, hcx: '' });
 const freshState = () => ({ p: { Player: mk() }, c: 'Player', t: 'amoled', bet: 10, cg: 'blackjack', wmsg: '', muted: false, vol: .8, jp: 2500 });
 
 function normalizeState(raw) {
@@ -1425,11 +1433,488 @@ function done(g, b, m, t, who = S.c) {
   }
 }
 
+/* ---------- BOARD GAMES ---------- */
+let bgk = 'chess';
+const BG = { chess: ['♟️', 'Chess'], dama: ['🔴', 'Dama'], domino: ['🎲', 'Dominoes'], pool: ['🎱', 'Pool'], clash: ['🃏', 'Color Clash'], tycoon: ['🏙️', 'Tycoon'], snake: ['🐍', 'Snake'] };
+const BGI = {
+  chess: 'You are white. Checkmate the dealer. Pawns promote to queens.', dama: 'Captures are a must and go both ways. Kings fly.',
+  domino: 'Match either end of the chain. First to empty your hand wins.', pool: '8-ball. Pot your group, then the 8. Fouls reset the cue ball.',
+  clash: 'Match colour or symbol. Empty your hand first.', tycoon: '15 turns. Buy, collect rent, finish richer than the dealer.', snake: 'Swipe or use arrows. Each apple pays 5 coins.'
+};
+const rnd = a => a[Math.random() * a.length | 0];
+const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let BF = {}, bgBet = 0, bgOver = true;
+const bx = h => { const e = $('#bgx'); if (e) e.innerHTML = h; };
+const say = t => T('res', t);
+const btn = (l, fn, cls = 'chip') => `<button class="${cls}" onclick="${fn}">${l}</button>`;
+function tBoard() {
+  const keys = Object.keys(BG), g = BG[bgk], h = keys.indexOf(bgk) * 50;
+  bgOver = true;
+  $('#main').innerHTML = `<div class="tiles cz">${keys.map((k, i) => `<button class="tl ${k === bgk ? 'on' : ''}" style="--h:${i * 50}" onclick="bgPick('${k}')"><b>${BG[k][0]}</b>${BG[k][1]}</button>`).join('')}</div>
+  <div class="cz-table" style="--h:${h}"><div class="cz-title"><span>${g[0]} ${g[1]}</span><small id="czbet">${bgk === 'snake' ? 'Free' : 'Bet 🪙 ' + S.bet}</small></div>
+  <div id="bgx"><p class="bgi">${BGI[bgk]}</p></div><p id="res" class="res"></p><div class="row" style="justify-content:center">${btn(bgk === 'snake' ? 'Start' : 'Play, win pays x2', 'bgStart()', 'rl-spin')}</div></div>
+  ${bgk === 'snake' ? '' : `<div class="cz-bet"><small>BET</small><div class="row">${[10, 25, 100, 500].map(v => `<button class="bc ${S.bet === v ? 'on' : ''}" data-b="${v}" onclick="setBet(${v})">${v}</button>`).join('')}</div></div>`}`;
+}
+function bgPick(k) { abortRound(); bgk = k; tBoard(); }
+function bgStart() {
+  abortRound();
+  bgBet = bgk === 'snake' ? 0 : stake();
+  if (bgk !== 'snake' && !bgBet) return;
+  bgOver = false;
+  say(bgk === 'snake' ? '' : 'Game on. Leaving now forfeits the bet.');
+  BF[bgk]();
+}
+function bgEnd(m, t) { if (bgOver) return; bgOver = true; done(BG[bgk][1], bgBet, m, t); save(); refresh(); }
+
+/* shared casino-style board table */
+let bdBan = null, bdRe = null, lm = [], dlast = null, dshow = false;
+const sqn = i => 'abcdefgh'[i & 7] + (8 - (i >> 3));
+const dtxt = () => { const d = dlast, g = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' }[String(d.p).toLowerCase()]; return `Dealer: ${bgk === 'chess' ? g + ' ' : ''}${d.path.map(sqn).join(' → ')}${d.x ? (bgk === 'chess' ? ' captured' : ' captured ' + d.x) : ''}`; };
+function showDm() { if (!dlast) return; dshow = true; if (bdRe) bdRe(); trackTimeout(() => { dshow = false; if (bdRe && !bgOver) bdRe(); }, 3000); }
+const hp = (n, v, act) => `<div class="pl-p ${act ? 'act' : ''}"><small>${n}</small><b>${v}</b></div>`;
+const banHtml = b => b ? `<div class="bj-ban ${b.k}"><span>${b.t}</span><b>${b.k === 'win' ? 'YOU WIN' : b.k === 'push' ? 'DRAW' : opn() + ' WINS'}</b></div>` : '';
+const fin = (m, t) => { bdBan = { k: m === 2 ? 'win' : m === 1 ? 'push' : 'lose', t }; if (bdRe) bdRe(); bgEnd(m, t); };
+/* chess + dama share one 8x8 board */
+let B = [], sel = -1, opts = [], chain = -1;
+const on8 = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+const DIAG = [[1, 1], [1, -1], [-1, 1], [-1, -1]], ORTH = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const grid = (face, tap) => {
+  const ch = bgk === 'chess', mine = p => p && (ch ? white(p) : side(p) === 1), n1 = B.filter(mine).length, n2 = B.filter(p => p && !mine(p)).length;
+  const chk = ch && !bgOver && inCheck(B, true) ? ' · CHECK' : '';
+  bx(`<div class="bdt"><div class="pl-hud">${hp('DEALER', n2 + ' pieces', chain === -2 && !bgOver)}${hp('YOU', n1 + ' pieces' + chk, chain !== -2 && !bgOver)}</div><p class="dm-msg">${dshow && dlast ? dtxt() : ''}</p><div class="bd8">${B.map((p, i) => `<button class="${((i >> 3) + i) % 2 ? 'dk' : 'lt'} ${dshow && dlast ? (dlast.path[0] === i ? 'df' : dlast.path.includes(i) ? 'dt' : '') : ''} ${i === sel ? 'sel' : ''} ${lm.includes(i) ? 'lm' : ''} ${opts.some(m => m.t === i) ? 'mv' + (p ? ' cap' : '') : ''}" onclick="${tap}(${i})">${face(p)}</button>`).join('')}</div>${banHtml(bdBan)}</div><div class="bj-ctl dm-ctl"><button class="bj-btn dbl" style="grid-column:1/-1" ${dlast ? '' : 'disabled'} onclick="showDm()">👁 SHOW DEALER'S LAST MOVE</button></div>`);
+};
+
+const white = p => p === p.toUpperCase();
+function cgen(b, w) {
+  const out = [];
+  b.forEach((p, f) => {
+    if (!p || white(p) !== w) return;
+    const r = f >> 3, c = f & 7, k = p.toLowerCase();
+    const add = (y, x) => { if (!on8(y, x)) return false; const q = b[y * 8 + x]; if (!q || white(q) !== w) out.push({ f, t: y * 8 + x }); return !q; };
+    if (k === 'p') {
+      const d = w ? -1 : 1;
+      if (on8(r + d, c) && !b[f + d * 8]) { out.push({ f, t: f + d * 8 }); if (r === (w ? 6 : 1) && !b[f + d * 16]) out.push({ f, t: f + d * 16 }); }
+      for (const x of [c - 1, c + 1]) { const t = (r + d) * 8 + x; if (on8(r + d, x) && b[t] && white(b[t]) !== w) out.push({ f, t }); }
+    } else if (k === 'n') [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].forEach(([y, x]) => add(r + y, c + x));
+    else if (k === 'k') [...DIAG, ...ORTH].forEach(([y, x]) => add(r + y, c + x));
+    else (k === 'b' ? DIAG : k === 'r' ? ORTH : [...DIAG, ...ORTH]).forEach(([y, x]) => { for (let n = 1; add(r + y * n, c + x * n); n++); });
+  });
+  return out;
+}
+function capply(b, m) { const n = b.slice(); let p = n[m.f]; if (p.toLowerCase() === 'p' && (m.t < 8 || m.t > 55)) p = white(p) ? 'Q' : 'q'; n[m.t] = p; n[m.f] = ''; return n; }
+const inCheck = (b, w) => { const k = b.indexOf(w ? 'K' : 'k'); return cgen(b, !w).some(m => m.t === k); };
+const clegal = (b, w) => cgen(b, w).filter(m => !inCheck(capply(b, m), w));
+const CV = { p: 1, n: 3, b: 3.2, r: 5, q: 9, k: 200 };
+const cscore = b => b.reduce((s, p) => s + (p ? (white(p) ? -1 : 1) * CV[p.toLowerCase()] : 0), 0);
+const cface = p => p ? `<i class="${white(p) ? 'pw' : 'pb'}">${{ p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' }[p.toLowerCase()]}\uFE0E</i>` : '';
+BF.chess = () => { lm = []; dlast = null; dshow = false; bdBan = null; bdRe = () => grid(cface, 'ctap'); B = [...'rnbqkbnrpppppppp', ...Array(32).fill(''), ...'PPPPPPPPRNBQKBNR']; sel = -1; opts = []; grid(cface, 'ctap'); };
+function ctap(i) {
+  dshow = false;
+  if (bgOver || chain === -2) return;
+  const m = opts.find(o => o.t === i);
+  if (!m) { sel = i; opts = B[i] && white(B[i]) ? clegal(B, true).filter(o => o.f === i) : []; return grid(cface, 'ctap'); }
+  lm = [m.f, m.t]; B = capply(B, m); sel = -1; opts = []; grid(cface, 'ctap');
+  const replies = clegal(B, false);
+  if (!replies.length) return fin(inCheck(B, false) ? 2 : 1, inCheck(B, false) ? 'Checkmate, you win' : 'Stalemate');
+  chain = -2;
+  trackTimeout(() => {
+    const sc = replies.map(r => { const n = capply(B, r); return Math.min(...cgen(n, true).map(x => cscore(capply(n, x)))) + Math.random() * .3; });
+    const rm = replies[sc.indexOf(Math.max(...sc))]; lm = [rm.f, rm.t]; dlast = { path: [rm.f, rm.t], p: B[rm.f], x: B[rm.t] ? 1 : 0 }; B = capply(B, rm); chain = -1; grid(cface, 'ctap');
+    if (!clegal(B, true).length) fin(inCheck(B, true) ? 0 : 1, inCheck(B, true) ? 'Checkmate, dealer wins' : 'Stalemate');
+    else say(inCheck(B, true) ? 'Check!' : 'Your move');
+  }, 350);
+}
+
+/* dama: 1 = you, 2 = dealer, +2 = king */
+const side = p => p ? (p % 2 ? 1 : 2) : 0;
+function dpiece(b, f) {
+  const p = b[f], me = side(p), caps = [], moves = [];
+  for (const [y, x] of DIAG) {
+    let r = (f >> 3) + y, c = (f & 7) + x, hit = -1;
+    for (let n = 1; on8(r, c); n++, r += y, c += x) {
+      const t = r * 8 + c;
+      if (b[t]) { if (side(b[t]) === me || hit >= 0) break; hit = t; if (p < 3 && n > 1) break; }
+      else if (hit >= 0) { if (p > 2 || n === 2) caps.push({ f, t, x: hit }); if (p < 3) break; }
+      else { if (p > 2 || (n === 1 && y === (me === 1 ? -1 : 1))) moves.push({ f, t }); if (p < 3) break; }
+    }
+  }
+  return { caps, moves };
+}
+function dall(b, s) { const a = b.map((p, i) => side(p) === s ? dpiece(b, i) : null).filter(Boolean); const c = a.flatMap(x => x.caps); return c.length ? c : a.flatMap(x => x.moves); }
+function dapply(b, m) { const n = b.slice(); n[m.t] = n[m.f]; n[m.f] = 0; if (m.x != null) n[m.x] = 0; return n; }
+const dcrown = i => { if (B[i] === 1 && i < 8) B[i] = 3; if (B[i] === 2 && i > 55) B[i] = 4; };
+const dface = p => p ? `<i class="dp ${side(p) === 1 ? 'r' : 'k'}">${p > 2 ? '👑' : ''}</i>` : '';
+BF.dama = () => { lm = []; dlast = null; dshow = false; bdBan = null; bdRe = () => grid(dface, 'dtap'); B = [...Array(64)].map((_, i) => ((i >> 3) + i) % 2 ? (i < 24 ? 2 : i > 39 ? 1 : 0) : 0); sel = chain = -1; opts = []; grid(dface, 'dtap'); };
+function dtap(i) {
+  dshow = false;
+  if (bgOver || chain === -2) return;
+  const m = opts.find(o => o.t === i);
+  if (!m) { if (chain >= 0) return; const all = dall(B, 1); sel = i; opts = all.filter(o => o.f === i); if (!opts.length && all[0] && all[0].x != null) say('You must capture'); return grid(dface, 'dtap'); }
+  lm = [m.f, m.t]; B = dapply(B, m);
+  const more = m.x != null ? dpiece(B, m.t).caps : [];
+  if (more.length) { chain = sel = m.t; opts = more; say('Keep capturing'); return grid(dface, 'dtap'); }
+  dcrown(m.t); sel = -1; opts = []; chain = -2; grid(dface, 'dtap'); trackTimeout(dbot, 400);
+}
+function dbot() {
+  const all = dall(B, 2);
+  if (!all.length) return fin(2, 'You win');
+  const score = all.map(m => { const n = dapply(B, m); return Math.random() - (dall(n, 1).some(x => x.x != null) ? 3 : 0); });
+  let m = all[score.indexOf(Math.max(...score))];
+  lm = [m.f]; dlast = { path: [m.f], p: B[m.f], x: 0 }; while (m) { B = dapply(B, m); const to = m.t; lm[1] = to; dlast.path.push(to); if (m.x != null) dlast.x++; m = m.x != null ? dpiece(B, to).caps[0] : null; if (!m) dcrown(to); }
+  chain = -1; grid(dface, 'dtap');
+  if (!dall(B, 1).length) fin(0, 'Dealer wins'); else say('Your move');
+}
+
+/* dominoes */
+let dm;
+const PIPS = [[], [[2, 2]], [[1, 1], [3, 3]], [[1, 1], [2, 2], [3, 3]], [[1, 1], [3, 1], [1, 3], [3, 3]], [[1, 1], [3, 1], [2, 2], [1, 3], [3, 3]], [[1, 1], [3, 1], [1, 2], [3, 2], [1, 3], [3, 3]]];
+/* one bone in half-tile units: a = top/left value, b = bottom/right; back = face down */
+function bone(x, y, a, b, flat, back) {
+  const w = flat ? 2 : 1, h = flat ? 1 : 2, X = x + .03, Y = y + .03, W = w - .06, H = h - .06;
+  const pips = (v, ox, oy) => PIPS[v].map(([i, j]) => `<circle cx="${ox + (flat ? j : i) / 4}" cy="${oy + (flat ? i : j) / 4}" r=".1" fill="#14161b"/>`).join('');
+  const line = `<path d="${flat ? `M${x + 1} ${y + .13}v.74` : `M${x + .13} ${y + 1}h.74`}" stroke="${back ? '#ffd24a' : '#80868c'}" stroke-width=".05" stroke-linecap="round"/>`;
+  return `<rect x="${X}" y="${Y + .1}" width="${W}" height="${H}" rx=".14" fill="#0b3d14" opacity=".5"/><rect x="${X}" y="${Y + .04}" width="${W}" height="${H}" rx=".14" fill="${back ? '#10301c' : '#c9cec8'}"/><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx=".14" fill="${back ? '#1d4f37' : '#fdfdfb'}"/>` + line + (back ? '' : pips(a, x, y) + pips(b, x + (flat ? 1 : 0), y + (flat ? 0 : 1)));
+}
+const tile = (t, attr = '') => `<button ${attr.includes('class=') ? '' : 'class="dom"'} ${attr}><svg viewBox="0 0 1 2.1">${bone(0, 0, t[0], t[1], false)}</svg></button>`;
+const fits = (t, e) => !dm.line.length || t.includes(e);
+const ends = () => dm.line.length ? [dm.line[0][0], dm.line[dm.line.length - 1][1]] : [0, 0];
+/* the chain grows from the first tile: left arm snakes up, right arm snakes down */
+function chainSvg() {
+  const W = 12, out = []; let x0 = 5, x1 = 7, y0 = -.5, y1 = 1.5;
+  const put = (s, x, y, w, h) => { out.push(s); x0 = Math.min(x0, x); x1 = Math.max(x1, x + w); y0 = Math.min(y0, y); y1 = Math.max(y1, y + h); };
+  const mk = [];
+  if (dm.line.length) {
+    const [ca, cb] = dm.line[dm.c], cd = ca === cb;
+    put(cd ? bone(5.5, -.5, ca, cb, false) : bone(5, 0, ca, cb, true), cd ? 5.5 : 5, cd ? -.5 : 0, cd ? 1 : 2, cd ? 2 : 1);
+    const arm = (tiles, x, y, dir, vs, pd, side) => {
+      let end = [x + dir * .6, y + .5];
+      for (const [a, b] of tiles) {
+        const dbl = a === b, len = dbl ? 1 : 2;
+        if (dir > 0 ? x + len > W : x - len < 0) {
+          const col = dir > 0 ? x - 1 : x;
+          if (vs > 0) { const top = y + (pd ? 1.5 : 1); put(bone(col, top, a, b, false), col, top, 1, 2); y = top + 2; end = [col + .5, top + 2.6]; }
+          else { const top = y - (pd ? .5 : 0) - 2; put(bone(col, top, b, a, false), col, top, 1, 2); y = top - 1; end = [col + .5, top - .6]; }
+          dir = -dir; x = dir < 0 ? col + 1 : col; pd = false;
+        } else {
+          const left = dir > 0 ? x : x - len;
+          if (dbl) put(bone(left, y - .5, a, b, false), left, y - .5, 1, 2); else put(bone(left, y, dir > 0 ? a : b, dir > 0 ? b : a, true), left, y, 2, 1);
+          x += dir * len; pd = dbl; end = [x + dir * .6, y + .5];
+        }
+      }
+      mk[side] = end;
+    };
+    arm(dm.line.slice(dm.c + 1), cd ? 6.5 : 7, 0, 1, 1, cd, 1);
+    arm(dm.line.slice(0, dm.c).reverse().map(([a, b]) => [b, a]), cd ? 5.5 : 5, 0, -1, -1, cd, 0);
+  }
+  const [l, r] = ends(), p = dm.pick >= 0 ? dm.me[dm.pick] : null;
+  const m = mk.map((e, s) => { if (!e) return ''; const v = s ? r : l, on = p && !bgOver && p.includes(v); x0 = Math.min(x0, e[0] - .6); x1 = Math.max(x1, e[0] + .6); y0 = Math.min(y0, e[1] - .6); y1 = Math.max(y1, e[1] + .6); return `<g ${on ? `class="dm-end" onclick="dput(${dm.pick},${s})"` : ''}><circle cx="${e[0]}" cy="${e[1]}" r=".5" fill="${on ? '#ffd24a' : '#0004'}" stroke="#fff8" stroke-width=".05"/><text x="${e[0]}" y="${e[1] + .17}" text-anchor="middle" font-size=".5" font-weight="800" fill="${on ? '#000' : '#fffb'}">${v}</text></g>`; }).join('');
+  const h = Math.max(5, y1 - y0 + 1.2);
+  return `<svg class="felt-dom" viewBox="-.3 ${y0 - .6} 12.6 ${h}">${out.join('')}${m}</svg>`;
+}
+BF.domino = () => { const all = []; for (let a = 0; a < 7; a++) for (let b = a; b < 7; b++) all.push([a, b]); mix(all); dm = { me: all.splice(0, 7), ai: all.splice(0, 7), pile: all, line: [], c: 0, pick: -1, pass: 0, msg: 'Pick any tile to start', res: null }; ddraw(); };
+function ddraw() {
+  const [l, r] = ends(), can = dm.me.some(t => fits(t, l) || fits(t, r)), mine = !dm.wait && !bgOver;
+  bx(`<div class="dmt"><div class="dm-top"><div class="dm-p ${dm.wait && !bgOver ? 'act' : ''}"><small>${opn()} · ${dm.ai.length}</small><div class="dm-back">${dm.ai.map(() => `<svg viewBox="0 0 1 2.1">${bone(0, 0, 0, 0, false, 1)}</svg>`).join('')}</div></div><div class="dm-yard"><b>${dm.pile.length}</b><small>BONEYARD</small></div></div>
+  ${chainSvg()}<p class="dm-msg">${dm.msg}</p>
+  <div class="dm-me ${mine ? 'act' : ''}"><small>YOU</small><div class="hand dmh">${dm.me.map((t, i) => tile(t, `onclick="dplay(${i})" class="dom ${dm.pick === i ? 'sel' : ''}" style="opacity:${fits(t, l) || fits(t, r) ? 1 : .4}"`)).join('')}</div></div>
+  ${dm.res ? `<div class="bj-ban ${dm.res.k}"><span>${dm.res.t}</span><b>${dm.res.k === 'win' ? 'YOU WIN' : dm.res.k === 'push' ? 'DRAW' : opn() + ' WINS'}</b></div>` : ''}</div>
+  <div class="bj-ctl dm-ctl"><button class="bj-btn hit" ${mine && !can && dm.pile.length ? '' : 'disabled'} onclick="dpull()">DRAW</button><button class="bj-btn std" ${mine && !can && !dm.pile.length ? '' : 'disabled'} onclick="dpull()">PASS</button></div>`);
+}
+function place(hand, i, s) {
+  let t = hand.splice(i, 1)[0]; const e = ends()[s];
+  if (!dm.line.length) { dm.line = [t]; dm.c = 0; }
+  else { if (t[s ? 0 : 1] !== e) t = [t[1], t[0]]; if (s) dm.line.push(t); else { dm.line.unshift(t); dm.c++; } }
+  dm.pass = 0; snd(500, .05, 'square', .1);
+}
+function dplay(i) {
+  if (bgOver || dm.wait) return;
+  if (dm.pick === i) { dm.pick = -1; return ddraw(); }
+  const [l, r] = ends(), t = dm.me[i], a = fits(t, l), b = fits(t, r);
+  if (a && b && dm.line.length && l !== r) { dm.pick = i; dm.msg = 'Tap a glowing end'; return ddraw(); }
+  if (a || b) dput(i, a ? 0 : 1);
+}
+function dput(i, s) { if (bgOver || dm.wait) return; dm.pick = -1; if (mb) { const t = dm.me[i]; return mbDomMove({ k: 'p', t: [t[0], t[1]], s }); } place(dm.me, i, s); dm.msg = 'Dealer is thinking'; ddraw(); if (!dcheck()) dai(); }
+function dpull() {
+  if (bgOver || dm.wait) return;
+  if (mb) return mbDomMove({ k: dm.pile.length ? 'd' : 'x' });
+  if (dm.pile.length) { dm.me.push(dm.pile.pop()); dm.msg = 'You drew a tile'; ddraw(); } else { dm.pass++; dm.msg = 'You passed'; ddraw(); if (!dcheck()) dai(); }
+}
+function dai() {
+  dm.wait = true; ddraw();
+  trackTimeout(() => {
+    const [l, r] = ends(); let drew = 0;
+    const find = () => { let k = -1, bs = -1; dm.ai.forEach((t, i) => { const s = t[0] + t[1] + (t[0] === t[1] ? .5 : 0); if ((fits(t, l) || fits(t, r)) && s > bs) { bs = s; k = i; } }); return k; };
+    let i = find();
+    while (i < 0 && dm.pile.length) { dm.ai.push(dm.pile.pop()); drew++; i = find(); }
+    if (i < 0) { dm.pass++; dm.msg = (drew ? `Dealer drew ${drew} and ` : 'Dealer ') + 'passed'; } else { place(dm.ai, i, fits(dm.ai[i], l) ? 0 : 1); dm.msg = drew ? `Dealer drew ${drew}, then played` : 'Dealer played'; }
+    dm.wait = false; ddraw(); dcheck();
+  }, 800);
+}
+function dcheck() {
+  const pips = h => h.reduce((s, t) => s + t[0] + t[1], 0), a = pips(dm.me), b = pips(dm.ai);
+  let k = null;
+  if (!dm.me.length) k = [2, 'win', 'Domino! Hand empty'];
+  else if (!dm.ai.length) k = [0, 'lose', 'Dealer went out'];
+  else if (dm.pass >= 2) k = [a < b ? 2 : a === b ? 1 : 0, a < b ? 'win' : a === b ? 'push' : 'lose', `Blocked: you ${a}, dealer ${b}`];
+  if (k) { dm.res = { k: k[1], t: k[2] }; ddraw(); bgEnd(k[0], k[2]); }
+  return bgOver;
+}
+
+/* color clash: our own shedding card game */
+let cc;
+const CCOL = ['#c1121f', '#1667d9', '#12924f', '#d99a00'];
+const ccard = () => Math.random() < .08 ? { c: -1, v: rnd(['★', '+4']) } : { c: Math.random() * 4 | 0, v: rnd(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '⊘', '+2']) };
+const cok = k => k.c < 0 || k.c === cc.col || k.v === cc.top.v;
+const cbtn = (k, a = '') => `<button class="uc" style="background:${k.c < 0 ? '#222' : CCOL[k.c]}" ${a}>${k.v}</button>`;
+const deal = n => [...Array(n)].map(ccard);
+BF.clash = () => { const top = { c: Math.random() * 4 | 0, v: '5' }; cc = { me: deal(7), ai: deal(7), top, col: top.c, pick: -1, turn: 0, res: null }; cdraw(); };
+function cdraw() {
+  const ok = c => cok(c) && !cc.turn && !bgOver;
+  bx(`<div class="bdt"><div class="pl-hud">${hp(opn(), cc.ai.length + ' cards', cc.turn && !bgOver)}${hp('YOU', cc.me.length + ' cards', !cc.turn && !bgOver)}</div>
+  <div class="cl-mid"><button class="uc back" disabled>?</button>${cbtn(cc.top)}<b class="cl-col" style="background:${CCOL[cc.col]}"></b></div>
+  <div class="hand cl-hand">${cc.me.map((k, i) => cbtn(k, `onclick="cplay(${i})" style="background:${k.c < 0 ? '#222' : CCOL[k.c]};opacity:${ok(k) ? 1 : .4};transform:${cc.pick === i ? 'translateY(-10px)' : 'none'}"`)).join('')}</div>${banHtml(cc.res)}</div>
+  <div class="bj-ctl cl-ctl">${cc.pick >= 0 ? CCOL.map((c, i) => `<button aria-label="colour ${i + 1}" class="bj-btn" style="background:${c}" onclick="cgo(${i})">●</button>`).join('') : `<button class="bj-btn hit" style="grid-column:1/-1" ${cc.turn || bgOver ? 'disabled' : ''} onclick="cpull()">DRAW A CARD</button>`}</div>`);
+}
+function cput(hand, other, i, col) {
+  const k = hand.splice(i, 1)[0]; cc.top = k; cc.col = k.c < 0 ? col : k.c;
+  if (k.v[0] === '+') other.push(...deal(+k.v[1]));
+  snd(600, .05, 'triangle', .1);
+  return k.v === '⊘' || k.v[0] === '+';
+}
+function cplay(i) { if (bgOver || cc.turn || !cok(cc.me[i])) return; cc.pick = i; if (cc.me[i].c < 0) return cdraw(); cgo(0); }
+function cgo(col) { if (mb) return mbcGo(col); const again = cput(cc.me, cc.ai, cc.pick, col); cc.pick = -1; if (!cc.me.length) { cc.res = { k: 'win', t: 'You cleared your hand' }; cdraw(); return bgEnd(2, 'You cleared your hand'); } if (!again) cc.turn = 1; cdraw(); if (cc.turn) trackTimeout(cai, 700); }
+function cpull() { if (bgOver || cc.turn) return; if (mb) { cc.me.push(ccard()); cc.turn = 1; mbSend({ k: 'd' }); return cdraw(); } cc.me.push(ccard()); cc.turn = 1; cdraw(); trackTimeout(cai, 700); }
+function cai() {
+  const i = cc.ai.findIndex(cok);
+  let again = false;
+  if (i < 0) cc.ai.push(ccard()); else again = cput(cc.ai, cc.me, i, (cc.ai.find(k => k.c >= 0) || { c: 0 }).c);
+  if (!cc.ai.length) { cc.res = { k: 'lose', t: 'Dealer cleared their hand' }; cdraw(); return bgEnd(0, 'Dealer cleared their hand'); }
+  cc.turn = again ? 1 : 0; cdraw(); if (again) trackTimeout(cai, 700);
+}
+
+/* tycoon: our own casino-town property game */
+let ty;
+const TY = [['GO', 0], ['Dice Alley', 80], ['Chip St', 100], ['?', 0], ['Slot Row', 140], ['Tax', 0], ['Neon Pier', 160], ['Lucky Lane', 180], ['?', 0], ['Keno Court', 200], ['Rest', 0], ['Poker Ave', 220], ['Ace Plaza', 240], ['?', 0], ['Jack Blvd', 280], ['Tax', 0], ['Vault Sq', 320], ['Royal Way', 350], ['?', 0], ['High Roller', 400]];
+const tpos = i => i < 6 ? [1, i + 1] : i < 11 ? [i - 4, 6] : i < 16 ? [6, 16 - i] : [21 - i, 1];
+BF.tycoon = () => { ty = { pos: [0, 0], cash: [1200, 1200], own: {}, turn: 0, buy: -1, log: 'Your roll', res: null }; tdraw(); };
+const worth = p => ty.cash[p] + Object.keys(ty.own).reduce((s, i) => s + (ty.own[i] === p ? TY[i][1] : 0), 0);
+const tdp = () => { const m = mb ? mb.me : 0, o = 1 - m, e = ['🔵', '🔴']; if (mb) ty.wait = mb.turn !== mb.me; return hp(e[o] + ' ' + opn(), '$' + ty.cash[o], ty.wait && !bgOver) + hp(e[m] + ' YOU', '$' + ty.cash[m], !ty.wait && !bgOver); };
+function tdraw() {
+  bx(`<div class="bdt"><div class="pl-hud">${tdp()}</div>
+  <div class="tyb">${TY.map(([n, c], i) => { const [r, k] = tpos(i), o = ty.own[i]; return `<div style="grid-row:${r};grid-column:${k};--c:hsl(${i * 37} 70% 52%)" class="${c ? 'tp' : ''} ${o === 0 ? 'o0' : o === 1 ? 'o1' : ''}"><b>${n}</b>${c ? '<small>' + c + '</small>' : ''}<em>${ty.pos[0] === i ? '🔵' : ''}${ty.pos[1] === i ? '🔴' : ''}</em></div>`; }).join('')}
+  <section><small>TURN ${Math.min(15, ty.turn + 1)} / 15</small><b>${ty.log}</b></section></div>${banHtml(ty.res)}</div>
+  ${bgOver ? '' : ty.buy >= 0 ? `<div class="bj-ctl dm-ctl"><button class="bj-btn hit" onclick="tbuy(1)">BUY $${TY[ty.buy][1]}</button><button class="bj-btn std" onclick="tbuy(0)">SKIP</button></div>` : `<button class="bj-deal" ${ty.wait ? 'disabled' : ''} onclick="troll()">🎲 ROLL</button>`}`);
+}
+function tmove(p, d = 1 + (Math.random() * 6 | 0), cv = rnd([150, 100, 50, -50, -120])) {
+  const to = (ty.pos[p] + d) % 20, [n, c] = TY[to], who = mb ? (p === mb.me ? 'You' : 'Opponent') : (p ? 'Dealer' : 'You'); ty.last = { d, cv };
+  if (to < ty.pos[p]) ty.cash[p] += 200;
+  ty.pos[p] = to; ty.log = `${who} rolled ${d}: ${n}`;
+  if (n === 'Tax') ty.cash[p] -= 100;
+  if (n === '?') { const v = cv; ty.cash[p] += v; ty.log += v > 0 ? `, +$${v}` : `, -$${-v}`; }
+  if (c && ty.own[to] === 1 - p) { const rent = Math.round(c * .35); ty.cash[p] -= rent; ty.cash[1 - p] += rent; ty.log += `, rent $${rent}`; }
+  return c && ty.own[to] === undefined && ty.cash[p] >= c ? to : -1;
+}
+function tcheck() {
+  if (ty.cash[0] >= 0 && ty.cash[1] >= 0 && ty.turn < 15) return false;
+  const a = worth(0), b = worth(1), win = ty.cash[1] < 0 || (ty.cash[0] >= 0 && a > b);
+  ty.res = { k: win ? 'win' : 'lose', t: `You $${a}, dealer $${b}` }; bgEnd(win ? 2 : 0, ty.res.t); tdraw(); return true;
+}
+function troll() { if (mb) return mbtRoll(); if (bgOver || ty.wait) return; ty.buy = tmove(0); if (ty.buy < 0) tnext(); else tdraw(); }
+function tbuy(y) { if (mb) return mbtBuy(y); if (y) { ty.own[ty.buy] = 0; ty.cash[0] -= TY[ty.buy][1]; } ty.buy = -1; tnext(); }
+function tnext() {
+  tdraw(); if (ty.cash[0] < 0) return tcheck();
+  ty.wait = true;
+  trackTimeout(() => { const s = tmove(1); if (s >= 0 && ty.cash[1] - TY[s][1] > 100) { ty.own[s] = 1; ty.cash[1] -= TY[s][1]; ty.log += ', bought'; } ty.turn++; ty.wait = false; if (!tcheck()) tdraw(); }, 800);
+}
+
+/* pool: 8-ball, you vs dealer */
+const PCOL = ['#f4f4f0', '#f6c500', '#1456c8', '#d3202f', '#6d2fb5', '#f26a1b', '#12874a', '#8c1d2c', '#17171c'];
+const plc = n => PCOL[n > 8 ? n - 8 : n], plg = n => n === 8 ? '8' : n < 8 ? 'S' : 'T';
+BF.pool = () => {
+  bx(`<div class="plt"><div class="pl-hud"><div class="pl-p" id="pl0"></div><div class="pl-p" id="pl1"></div></div><p class="dm-msg" id="ptxt"></p>
+  <canvas id="pcv" class="bcv" width="600" height="1080"></canvas><div id="pban"></div></div>
+  <div class="pl-pow"><span>POWER</span><input id="ppow" type="range" min="10" max="100" value="60" aria-label="Shot power"><b id="ppv">60</b></div>
+  <div class="pl-ctl"><button class="bj-btn dbl" id="paL" aria-label="Aim left">◀</button><button class="bj-deal" id="pgo">SHOOT</button><button class="bj-btn dbl" id="paR" aria-label="Aim right">▶</button></div>`);
+  const cv = $('#pcv'), g = cv.getContext('2d'), R = 9;
+  g.scale(2, 2);
+  const mp = mb && mb.g === 'pool', rg = mp ? srng(mb.seed) : Math.random, prnd = a => a[rg() * a.length | 0], pmix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rg() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const HOLES = [[24, 24], [276, 24], [19, 270], [281, 270], [24, 516], [276, 516]];
+  const ball = (x, y, n) => ({ x, y, n, vx: 0, vy: 0 });
+  /* full rack: 8 in the middle, one solid and one stripe in the back corners */
+  const sd = prnd([1, 2, 3, 4, 5, 6, 7]), st = prnd([9, 10, 11, 12, 13, 14, 15]), rest = pmix([1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15].filter(n => n !== sd && n !== st));
+  const ord = []; for (let i = 0, k = 0; i < 15; i++) ord[i] = i === 4 ? 8 : i === 10 ? sd : i === 14 ? st : rest[k++];
+  let balls = [], q = 0; for (let j = 0; j < 5; j++) for (let i = 0; i <= j; i++) balls.push(ball(150 + (i * 2 - j) * 9.6, 170 - j * 16.6, ord[q++]));
+  let cue = ball(150, 400, 0), ang = -Math.PI / 2, turn = mp ? mb.me : 0, moving = false, scratch = false, aiming = false, grp = [null, null], broke = true, firstHit, potNow = [], mineAt = 0, msg = mp && mb.me ? 'Opponent breaks' : 'Break! Drag to aim, set power, shoot';
+  const circle = (x, y, r, f) => { g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const dashed = (x1, y1, x2, y2, c) => { g.strokeStyle = c; g.lineWidth = 1.5; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.setLineDash([]); };
+  const inG = (b, p) => grp[p] && plg(b.n) === grp[p];
+  const free = (x, y) => x > 31 + R && x < 269 - R && y > 31 + R && y < 509 - R && balls.every(b => Math.hypot(b.x - x, b.y - y) >= 2 * R + .5);
+  const spot = (px, py) => { let best = null, bd = 1e9; for (let x = 45; x <= 255; x += 15) for (let y = 45; y <= 495; y += 15) { const d = Math.hypot(x - px, y - py); if (d < bd && free(x, y)) { bd = d; best = [x, y]; } } return best || [px, py]; };
+  const hud = () => [0, 1].forEach(p => {
+    const el = $('#pl' + p); if (!el) return; const gp = grp[p], nums = gp ? (gp === 'S' ? [1, 2, 3, 4, 5, 6, 7] : [9, 10, 11, 12, 13, 14, 15]) : [];
+    const ic = n => `<i class="plb ${balls.some(b => b.n === n) ? '' : 'off'}" style="background:${n > 8 ? `linear-gradient(#fff 0 26%,${plc(n)} 26% 74%,#fff 74%)` : plc(n)}"></i>`;
+    const clr = gp && !balls.some(b => inG(b, p));
+    el.className = 'pl-p' + (turn === p && !bgOver ? ' act' : '');
+    el.innerHTML = `<small>${p ? opn() : 'YOU'}</small><b>${gp ? (gp === 'S' ? 'Solids' : 'Stripes') : 'Open table'}</b><div class="pl-tray">${nums.map(ic).join('')}${clr ? ic(8) : ''}</div>`;
+  });
+  const guide = () => {
+    const ux = Math.cos(ang), uy = Math.sin(ang);
+    let t = Math.min(ux > 0 ? (269 - cue.x) / ux : ux < 0 ? (31 - cue.x) / ux : 999, uy > 0 ? (509 - cue.y) / uy : uy < 0 ? (31 - cue.y) / uy : 999), hit = null;
+    for (const b of balls) { const dx = b.x - cue.x, dy = b.y - cue.y, p = dx * ux + dy * uy, qq = dx * dx + dy * dy - p * p; if (p > 0 && qq < 4 * R * R) { const d = p - Math.sqrt(4 * R * R - qq); if (d < t) { t = d; hit = b; } } }
+    const x = cue.x + ux * t, y = cue.y + uy * t;
+    dashed(cue.x, cue.y, x, y, '#fffc'); g.strokeStyle = '#fff9'; g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke();
+    if (hit) dashed(hit.x, hit.y, hit.x + (hit.x - x) * 2.4, hit.y + (hit.y - y) * 2.4, '#ffd24a');
+    const back = 14 + $('#ppow').value * .35; g.lineCap = 'round';
+    [['#d9a866', back, back + 150, 4], ['#4a2510', back + 100, back + 150, 6], ['#8fd3ff', back - 2, back, 4]].forEach(([c, a, b, w]) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(cue.x - ux * a, cue.y - uy * a); g.lineTo(cue.x - ux * b, cue.y - uy * b); g.stroke(); });
+  };
+  const paint = b => {
+    const n = b.n; circle(b.x + 2, b.y + 3, R, '#0006');
+    g.save(); g.beginPath(); g.arc(b.x, b.y, R, 0, 7); g.clip();
+    g.fillStyle = n > 8 || !n ? '#f6f6f2' : plc(n); g.fillRect(b.x - R, b.y - R, 2 * R, 2 * R);
+    if (n > 8) { g.fillStyle = plc(n); g.fillRect(b.x - R, b.y - 5.5, 2 * R, 11); }
+    g.restore();
+    if (n) { circle(b.x, b.y, 4.4, '#fff'); g.fillStyle = '#111'; g.font = '800 6.5px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, b.x, b.y + .4); }
+    const sh = g.createRadialGradient(b.x - 3, b.y - 3.5, 1, b.x, b.y, R); sh.addColorStop(0, '#fffa'); sh.addColorStop(.3, '#fff0'); sh.addColorStop(1, '#0007'); circle(b.x, b.y, R, sh);
+  };
+  const draw = () => {
+    if (!cv.isConnected) return;
+    const w = g.createLinearGradient(0, 0, 300, 540); w.addColorStop(0, '#8a5628'); w.addColorStop(1, '#4a2a10');
+    g.fillStyle = w; g.beginPath(); g.roundRect(0, 0, 300, 540, 22); g.fill();
+    g.fillStyle = '#0a4a2a'; g.fillRect(14, 14, 272, 512);
+    const f = g.createRadialGradient(150, 270, 30, 150, 270, 300); f.addColorStop(0, '#1fa65f'); f.addColorStop(1, '#0d6a3b');
+    g.fillStyle = f; g.fillRect(22, 22, 256, 496);
+    g.strokeStyle = '#ffffff22'; g.lineWidth = 1; g.beginPath(); g.moveTo(22, 400); g.lineTo(278, 400); g.stroke(); circle(150, 170, 2, '#ffffff44');
+    [75, 150, 225].forEach(x => { circle(x, 7, 2, '#ffe9b0'); circle(x, 533, 2, '#ffe9b0'); }); [90, 180, 360, 450].forEach(y => { circle(7, y, 2, '#ffe9b0'); circle(293, y, 2, '#ffe9b0'); });
+    HOLES.forEach(([x, y]) => { circle(x, y, 16.5, '#c99a3a'); circle(x, y, 14, '#050505'); });
+    balls.forEach(paint); if (!scratch) paint(cue);
+    if (!moving && !bgOver && !(mp && turn)) guide();
+    T('ptxt', msg);
+  };
+  const shoot = v => { if (mp && turn === 0) mbSend({ k: 's', a: ang, v }); cue.vx = Math.cos(ang) * v; cue.vy = Math.sin(ang) * v; moving = true; firstHit = null; potNow = []; mineAt = grp[turn] ? balls.filter(b => inG(b, turn)).length : -1; snd(520, .05, 'square', .1); trackRAF(step); };
+  const step = () => {
+    if (!cv.isConnected) return;
+    for (let s = 0; s < 8; s++) {
+      for (const b of scratch ? balls : [cue, ...balls]) {
+        b.x += b.vx / 8; b.y += b.vy / 8;
+        if (HOLES.some(h => Math.hypot(b.x - h[0], b.y - h[1]) < 15.5)) { b.gone = true; b.vx = b.vy = 0; snd(190, .14); if (b === cue) scratch = true; else potNow.push(b.n); continue; }
+        const nh = HOLES.some(h => Math.hypot(b.x - h[0], b.y - h[1]) < 24);
+        if (!nh && (b.x < 31 || b.x > 269)) { b.x = b.x < 31 ? 31 : 269; b.vx *= -.86; }
+        if (!nh && (b.y < 31 || b.y > 509)) { b.y = b.y < 31 ? 31 : 509; b.vy *= -.86; }
+        b.x = Math.max(20, Math.min(280, b.x)); b.y = Math.max(20, Math.min(520, b.y));
+      }
+      balls = balls.filter(b => !b.gone);
+      const live = scratch ? balls : [cue, ...balls];
+      for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
+        const a = live[i], b = live[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+        if (d >= 2 * R || !d) continue;
+        const nx = dx / d, ny = dy / d, o = R - d / 2, v = ((a.vx - b.vx) * nx + (a.vy - b.vy) * ny) * .98;
+        a.x -= nx * o; a.y -= ny * o; b.x += nx * o; b.y += ny * o;
+        if (v > 0) { a.vx -= v * nx; a.vy -= v * ny; b.vx += v * nx; b.vy += v * ny; if (!firstHit && (a === cue || b === cue)) firstHit = a === cue ? b : a; if (v > 1) snd(900, .02, 'triangle', Math.min(.12, v / 80)); }
+      }
+    }
+    const live = scratch ? balls : [cue, ...balls];
+    for (const b of live) { const sp = Math.hypot(b.vx, b.vy); if (!sp) continue; const k = Math.max(0, sp * .99 - .018) / sp; b.vx *= k; b.vy *= k; if (sp < .1) b.vx = b.vy = 0; }
+    if (live.some(b => b.vx || b.vy)) { draw(); return trackRAF(step); }
+    settle();
+  };
+  const finish = (win, t, remote) => { moving = false; hud(); draw(); $('#pban').innerHTML = `<div class="bj-ban ${win ? 'win' : 'lose'}"><span>${t}</span><b>${win ? 'YOU WIN' : opn() + ' WINS'}</b></div>`; if (mp) { if (!remote) mbSend({ k: 'e', win, t }); mbEnd(win ? 2 : 0, t); } else bgEnd(win ? 2 : 0, t); };
+  const applyState = s => { balls = s.balls.map(([n, x, y]) => ball(x, y, n)); cue = ball(s.cue[0], s.cue[1], 0); grp = [s.grp[1], s.grp[0]]; turn = s.turn ? 0 : 1; broke = false; scratch = false; msg = (s.foul ? `Foul: ${s.foul}. ` : '') + (turn ? 'Opponent shoots' : 'Your shot'); mb.pend = false; mb.ps = null; hud(); draw(); };
+  const settle = () => {
+    moving = false; const me = turn, op = 1 - turn;
+    if (mp && turn === 1 && !mb.done) { mb.pend = true; if (mb.ps) applyState(mb.ps); return; }
+    let foul = scratch, why = scratch ? 'scratch' : '';
+    if (!firstHit) { foul = true; why = why || 'no ball hit'; }
+    else if (grp[me]) { const ok = mineAt > 0 ? plg(firstHit.n) === grp[me] : firstHit.n === 8; if (!ok) { foul = true; why = why || 'wrong ball first'; } }
+    else if (firstHit.n === 8) { foul = true; why = why || 'hit the 8 first'; }
+    if (potNow.includes(8)) {
+      if (broke) { const p = spot(150, 170); balls.push(ball(p[0], p[1], 8)); potNow = potNow.filter(n => n !== 8); }
+      else return finish(me === 0 ? !(foul || mineAt !== 0) : (foul || mineAt !== 0), (foul || mineAt !== 0) ? `${me ? (mp ? 'Opponent' : 'Dealer') : 'You'} sank the 8 too early` : `${me ? (mp ? 'Opponent' : 'Dealer') : 'You'} sank the 8`);
+    }
+    if (!foul && !grp[me]) { const f = potNow.find(n => n !== 8); if (f) { grp[me] = plg(f); grp[op] = grp[me] === 'S' ? 'T' : 'S'; } }
+    const mine = foul ? 0 : potNow.filter(n => grp[me] && plg(n) === grp[me]).length;
+    if (!mine) turn = op;
+    broke = false;
+    if (scratch) { const p = spot(150, 400); cue = ball(p[0], p[1], 0); scratch = false; }
+    msg = (foul ? `Foul: ${why}. ` : '') + (turn ? (mp ? 'Opponent shoots' : 'Dealer shoots') : 'Your shot') + (foul ? ', cue ball reset' : '');
+    hud(); draw();
+    if (mp) mbSend({ k: 'st', balls: balls.map(b => [b.n, +b.x.toFixed(2), +b.y.toFixed(2)]), cue: [+cue.x.toFixed(2), +cue.y.toFixed(2)], grp, turn, foul: foul ? why : '' });
+    if (turn && !mp) trackTimeout(dealer, 700);
+  };
+  const clear = (a, b, skip) => balls.every(o => {
+    if (o === skip) return true;
+    const dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((o.x - a.x) * dx + (o.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(a.x + dx * t - o.x, a.y + dy * t - o.y) >= 2 * R - 1;
+  });
+  const dealer = () => {
+    const mine = grp[1] ? balls.filter(b => inG(b, 1)) : balls.filter(b => b.n !== 8), tg = grp[1] && !mine.length ? balls.filter(b => b.n === 8) : mine;
+    let best = null;
+    for (const b of tg) for (const [hx, hy] of HOLES) {
+      const d2 = Math.hypot(hx - b.x, hy - b.y), px = (hx - b.x) / d2, py = (hy - b.y) / d2, gh = { x: b.x - px * 2 * R, y: b.y - py * 2 * R }, d1 = Math.hypot(gh.x - cue.x, gh.y - cue.y);
+      if (d1 < 1 || gh.x < 31 || gh.x > 269 || gh.y < 31 || gh.y > 509) continue;
+      const cut = ((gh.x - cue.x) * px + (gh.y - cue.y) * py) / d1;
+      if (cut < .35 || !clear(cue, gh, b) || !clear(b, { x: hx, y: hy }, b)) continue;
+      const qq = cut / (1 + (d1 + d2) / 300);
+      if (!best || qq > best.q) best = { q: qq, gh, len: d1 + d2 / cut };
+    }
+    const near = tg.slice().sort((a, b) => Math.hypot(a.x - cue.x, a.y - cue.y) - Math.hypot(b.x - cue.x, b.y - cue.y))[0] || balls[0], aim = best ? best.gh : near;
+    ang = Math.atan2(aim.y - cue.y, aim.x - cue.x) + (Math.random() - .5) * .045; draw();
+    trackTimeout(() => shoot(best ? Math.min(14, 4 + best.len / 70) : broke ? 15 : 8), 800);
+  };
+  const point = e => { const r = cv.getBoundingClientRect(); ang = Math.atan2((e.clientY - r.top) * 540 / r.height - cue.y, (e.clientX - r.left) * 300 / r.width - cue.x); draw(); };
+  cv.onpointerdown = e => { if (moving || turn || bgOver) return; aiming = true; cv.setPointerCapture(e.pointerId); point(e); };
+  cv.onpointermove = e => { if (aiming) point(e); };
+  cv.onpointerup = cv.onpointercancel = () => { aiming = false; };
+  const nudge = (id, d) => { const el = $(id); el.onclick = () => { if (!moving && !turn && !bgOver) { ang += d; draw(); } }; };
+  nudge('#paL', -.012); nudge('#paR', .012);
+  if (mp) mb.recv = mv => {
+    if (mv.k === 's') { if (turn === 1 && !moving && !mb.done && Number.isFinite(mv.a) && Number.isFinite(mv.v)) { ang = mv.a; shoot(Math.max(0, Math.min(16, mv.v))); } }
+    else if (mv.k === 'st') { mb.ps = mv; if (!moving && mb.pend) applyState(mv); }
+    else if (mv.k === 'e') finish(!mv.win, mv.win ? 'Opponent sank the 8' : 'Opponent sank the 8 too early', true);
+  };
+  $('#ppow').oninput = () => { T('ppv', $('#ppow').value); if (!moving) draw(); };
+  $('#pgo').onclick = () => { if (!moving && !turn && !bgOver) shoot($('#ppow').value * .16); };
+  hud(); draw();
+};
+
+/* snake */
+let snDir;
+function snTurn(x, y) { if (snDir && (x !== -snDir.last[0] || y !== -snDir.last[1])) snDir.next = [x, y]; }
+BF.snake = () => {
+  bx(`<div class="bdt"><div class="pl-hud">${hp('APPLES', '<span id="snsc">0</span>')}${hp('REWARD', '<span id="snrw">0 🪙</span>')}</div><canvas id="scv" class="bcv" width="320" height="320"></canvas><div id="snban"></div></div>
+  <div class="dpad">${[['▲', 0, -1], ['◀', -1, 0], ['▼', 0, 1], ['▶', 1, 0]].map(([l, x, y]) => btn(l, `snTurn(${x},${y})`, 'bj-btn dbl')).join('')}</div>`);
+  const cv = $('#scv'), g = cv.getContext('2d');
+  let s = [[8, 8], [7, 8]], food = [12, 8], n = 0, from;
+  snDir = { next: [1, 0], last: [1, 0] };
+  cv.onpointerdown = e => { from = [e.clientX, e.clientY]; };
+  cv.onpointerup = e => { if (!from) return; const x = e.clientX - from[0], y = e.clientY - from[1]; if (Math.hypot(x, y) > 15) Math.abs(x) > Math.abs(y) ? snTurn(Math.sign(x), 0) : snTurn(0, Math.sign(y)); };
+  const draw = () => {
+    for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { g.fillStyle = (i + j) % 2 ? '#0e3322' : '#0a2819'; g.fillRect(i * 20, j * 20, 20, 20); }
+    const fx = food[0] * 20, fy = food[1] * 20;
+    g.fillStyle = '#ff4d6d'; g.beginPath(); g.arc(fx + 10, fy + 11, 7.5, 0, 7); g.fill(); g.fillStyle = '#fff8'; g.beginPath(); g.arc(fx + 7.5, fy + 8.5, 2, 0, 7); g.fill(); g.fillStyle = '#4ade80'; g.fillRect(fx + 10, fy + 1, 3, 4);
+    s.forEach(([x, y], i) => { g.fillStyle = i ? `hsl(${150 - Math.min(i, 30) * 1.5} 70% ${48 - Math.min(i, 30) * .4}%)` : '#ffd24a'; g.beginPath(); g.roundRect(x * 20 + 1, y * 20 + 1, 18, 18, i ? 6 : 8); g.fill(); });
+    const d = snDir.last; g.fillStyle = '#111';
+    [-1, 1].forEach(k => { g.beginPath(); g.arc(s[0][0] * 20 + 10 + (d[0] ? d[0] * 3 : k * 4), s[0][1] * 20 + 10 + (d[0] ? k * 4 : d[1] * 3), 2, 0, 7); g.fill(); });
+  };
+  const tick = () => {
+    const d = snDir.last = snDir.next, h = [s[0][0] + d[0], s[0][1] + d[1]];
+    if (h[0] < 0 || h[0] > 15 || h[1] < 0 || h[1] > 15 || s.slice(0, -1).some(q => q[0] === h[0] && q[1] === h[1])) {
+      bgOver = true; P().clean += n * 5; rec('Snake', n * 5, n >= 10, S.c); save(); refresh(); snd(140, .3, 'sawtooth', .1);
+      $('#snban').innerHTML = banHtml({ k: n ? 'win' : 'lose', t: `+${n * 5} 🪙` }).replace(/YOU WIN|DEALER WINS/, 'GAME OVER');
+      return say(`Game over: +${n * 5} 🪙`);
+    }
+    s.unshift(h);
+    if (h[0] === food[0] && h[1] === food[1]) { n++; T('snsc', n); T('snrw', n * 5 + ' 🪙'); snd(700, .08); do food = [Math.random() * 16 | 0, Math.random() * 16 | 0]; while (s.some(q => q[0] === food[0] && q[1] === food[1])); } else s.pop();
+    draw(); trackTimeout(tick, Math.max(80, 180 - n * 4));
+  };
+  draw(); trackTimeout(tick, 500);
+};
+
 /* ---------- NAVIGATION ---------- */
 let tab = 'home';
 const TABS = [
   ['home', '🏠', 'Home'],
   ['casino', '🎰', 'Casino'],
+  ['board', '♟️', 'Board'],
   ['skill', '🎯', 'Skill'],
   ['aim', '🎮', 'Aim'],
   ['quiz', '🧠', 'Quiz'],
@@ -1454,6 +1939,7 @@ function go(t) {
     home: tHome,
     style: tStyle,
     casino: tCasino,
+    board: tBoard,
     skill: tSkill,
     aim: tAim,
     quiz: tQuiz,
@@ -1522,6 +2008,7 @@ function tCasino() {
     <div class="cz-table" style="--h:${gi * 50}"><div class="cz-title"><span>${cg[0]} ${cg[1]}</span><small id="czbet">Bet 🪙 ${S.bet}</small></div><div class="card" id="gv"></div></div>
     <div class="cz-bet"><small>BET</small><div class="row">${[10, 25, 100, 500].map(v => `<button class="bc ${S.bet === v ? 'on' : ''}" data-b="${v}" onclick="setBet(${v})">${v}</button>`).join('')}<input id="customBetIn" type="number" min="1" step="1" inputmode="numeric" aria-label="Custom bet amount" placeholder="Custom" value="${S.bet}" oninput="applyCustomBet(this.value,false)" onchange="applyCustomBet(this.value,true)" onkeydown="if(event.key==='Enter'){applyCustomBet(this.value,true);this.blur()}" style="width:82px;padding:6px 8px;font-size:13px;font-weight:700;text-align:center"></div></div>`;
   G[S.cg]($('#gv'));
+  if (S.cg === 'roulette') $('#main').append($('#gv .rl-table'), $('#gv .sl-pt'));
   const on = $('.tiles.cz .tl.on');
   if (on && on.scrollIntoView) on.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
@@ -1950,12 +2437,16 @@ function rclr() {
   rsyncChips();
   rinfo('Table cleared');
 }
+function rtable(f) {
+  const cell = (k, l, cls, st) => `<button class="rt ${cls}" data-k="${k}" style="${st}" onclick="${f}('${k}')"><span>${l}</span></button>`;
+  let t = cell(0, '0', 'g0', 'grid-column:1;grid-row:1/span 3');
+  for (let v = 1; v <= 36; v++) t += cell(v, v, RED.includes(v) ? 'r' : 'k', `grid-column:${Math.ceil(v / 3) + 1};grid-row:${3 - (v - 1) % 3}`);
+  [['d1', '1st 12'], ['d2', '2nd 12'], ['d3', '3rd 12']].forEach(([k, l], i) => t += cell(k, l, 'w', `grid-column:${2 + i * 4}/span 4;grid-row:4`));
+  [['low', '1-18', ''], ['even', 'EVEN', ''], ['red', '◆', 'r'], ['black', '◆', 'k'], ['odd', 'ODD', ''], ['high', '19-36', '']].forEach(([k, l, c], i) => t += cell(k, l, 'w ' + c, `grid-column:${2 + i * 2}/span 2;grid-row:5`));
+  return t;
+}
 G.roulette = el => {
-  const cell = (k, l, cls, st) => `<button class="rt ${cls}" data-k="${k}" style="${st}" onclick="rpick('${k}')"><span>${l}</span></button>`;
-  let t = cell(0, '0', 'g0', 'grid-column:3/span 3;grid-row:1');
-  for (let r = 0; r < 12; r++) for (let c = 0; c < 3; c++) { const v = r * 3 + c + 1; t += cell(v, v, RED.includes(v) ? 'r' : 'k', `grid-column:${c + 3};grid-row:${r + 2}`); }
-  [['d1', '1st 12', 2], ['d2', '2nd 12', 6], ['d3', '3rd 12', 10]].forEach(([k, l, s]) => { t += cell(k, l, 'v', `grid-column:1;grid-row:${s}/span 4`); });
-  [['low', '1 - 18', '', 2], ['even', 'EVEN', '', 4], ['red', '◆', 'r', 6], ['black', '◆', 'k', 8], ['odd', 'ODD', '', 10], ['high', '19 - 36', '', 12]].forEach(([k, l, c, s]) => { t += cell(k, l, 'v ' + c, `grid-column:2;grid-row:${s}/span 2`); });
+  const t = rtable('rpick');
   el.innerHTML = `
     <div class="rl-wheel"><canvas id="rw"></canvas><div class="rl-res" id="rlres"></div></div>
     <div id="rhist" class="rl-hist"></div>
@@ -4013,13 +4504,20 @@ const MP_GAMES = [
   { id: 'plinko', cat: 'casino', ic: '🔻', name: 'Plinko', desc: 'Drop a peg ball and see who lands the higher multiplier' },
   { id: 'keno', cat: 'casino', ic: '🔢', name: 'Keno', desc: 'Shared 8-ball draw — pick 5 from 1–20; most hits wins' },
   { id: 'poker', cat: 'casino', ic: '♠️', name: 'Video Poker', desc: '5-card draw — hold cards & draw for the best hand' },
+  { id: 'chess', cat: 'board', ic: '♟️', name: 'Chess', desc: 'Live chess: host plays white. Checkmate wins the pot' },
+  { id: 'dama', cat: 'board', ic: '🔴', name: 'Dama', desc: 'Live dama: captures are a must, kings fly' },
+  { id: 'domino', cat: 'board', ic: '🎲', name: 'Dominoes', desc: 'Same deal for both, first to empty their hand wins' },
+  { id: 'pool', cat: 'board', ic: '🎱', name: 'Pool', desc: '8-ball, turn by turn. Pot your group, then the 8' },
+  { id: 'clash', cat: 'board', ic: '🃏', name: 'Color Clash', desc: 'Match colour or symbol, empty your hand first' },
+  { id: 'tycoon', cat: 'board', ic: '🏙️', name: 'Tycoon', desc: '15 rounds of buying and rent, richest wins' },
   { id: 'duel', cat: 'quiz', ic: '⚔️', name: 'Quiz Duel', desc: '5-question head-to-head trivia & flag battle' },
   { id: 'reaction', cat: 'arcade', ic: '⚡', name: 'Reaction Race', desc: 'Tap when green — fastest reaction time wins' },
   { id: 'skill', cat: 'arcade', ic: '🎯', name: 'Needle Stop', desc: 'Stop the needle inside the glowing zone' },
   { id: 'stroop', cat: 'arcade', ic: '🎨', name: 'Color Match', desc: 'Match the INK color fast — highest score wins' },
   { id: 'nrush', cat: 'arcade', ic: '🔢', name: 'Number Rush', desc: 'Tap 1 to 9 in order — fastest clear wins' },
   { id: 'simon', cat: 'arcade', ic: '🧩', name: 'Memory Pads', desc: 'Shared pad sequence — longest streak wins' },
-  { id: 'aim', cat: 'arcade', ic: '🎮', name: 'Dot Blitz', desc: 'Hit as many targets as possible in 8 seconds' }
+  { id: 'aim', cat: 'arcade', ic: '🎮', name: 'Dot Blitz', desc: 'Hit as many targets as possible in 8 seconds' },
+  { id: 'snake', cat: 'arcade', ic: '🐍', name: 'Snake', desc: 'Same apple layout for both — eat the most apples before you crash' }
 ];
 
 let mpCat = 'casino';
@@ -4659,6 +5157,8 @@ function rx(m) {
     mpSession.oppLabel = typeof m.label === 'string' ? m.label.slice(0, 40) : '';
     setFriendActivity({ status: 'finished', game: MP_GAMES.find(g => g.id === mpSession.game)?.name || mpSession.game, metric: mpSession.oppLabel });
     resolveMpSession();
+  } else if (m.t === 'mp_move' && mpSession && m.sid === mpSession.sid && m.mv && Number.isInteger(m.mv.q)) {
+    mbIn(m.mv);
   } else if (m.t === 'mp_round_update' && typeof m.game === 'string') {
     const safeOutcome = ['Won', 'Lost', 'Tie'].includes(m.outcome) ? m.outcome : 'Finished';
     setFriendActivity({
@@ -5016,6 +5516,7 @@ function selectMpGame(id) {
 
 function buildGameSeed(gameId) {
   if (gameId === 'duel') return { qs: duelQs() };
+  if (MPB.includes(gameId) || gameId === 'snake') return { n: (Math.random() * 2147483646 | 0) + 1 };
   if (gameId === 'keno') {
     const draw = [];
     while (draw.length < 8) {
@@ -5101,6 +5602,7 @@ function mpSeriesSnapshot() {
 function sendMpInvite() {
   if (!isRoomTransportOpen() && !isTestBotConnected()) return toast('Connect to a room first');
   if (mpSession && mpSession.started) return toast('Finish the active match first');
+  if (isTestBotConnected() && MPB.includes(mpSelected)) return toast('Board games need a real opponent');
   const w = Math.floor(Number(mpStakeAmount));
   if (!Number.isSafeInteger(w) || w < 1) return toast('Choose a coin stake first');
   if (P().clean < w) return toast('Not enough coins for this stake');
@@ -5111,7 +5613,7 @@ function sendMpInvite() {
   const sid = Math.random().toString(36).slice(2, 10);
   const seed = buildGameSeed(mpSelected);
   mpSession = {
-    sid, game: mpSelected, w, seed, series: mpSeriesSnapshot(),
+    sid, game: mpSelected, w, seed, host: true, series: mpSeriesSnapshot(),
     started: false, settled: false, stakeDebited: true, stakeSettled: false,
     myMetric: null, myLabel: '', oppMetric: null, oppLabel: ''
   };
@@ -5147,7 +5649,7 @@ function acceptMpInvite() {
   mpSeriesTarget = mpSeries.target;
   mpSession = {
     sid: inc.sid || Math.random().toString(36).slice(2, 10),
-    game: inc.game, w, series: mpSeriesSnapshot(), seed: inc.seed || {}, qs: inc.qs,
+    game: inc.game, w, host: false, series: mpSeriesSnapshot(), seed: inc.seed || {}, qs: inc.qs,
     started: true, settled: false, stakeDebited: true, stakeSettled: false,
     myMetric: null, myLabel: '', oppMetric: null, oppLabel: ''
   };
@@ -5344,6 +5846,137 @@ function mpCasinoBetControl() {
   return `<div class="cz-bet mp-casino-bet" id="mpCasinoBet"><small>BET</small><div class="row">${[10,25,100,500].map(v => `<button class="bc ${S.bet === v ? 'on' : ''}" data-mp-casino-bet="${v}" onclick="setMpCasinoBet(${v})">${v}</button>`).join('')}<input id="mpCasinoBetCustom" type="number" min="1" max="1000000000" step="1" inputmode="numeric" aria-label="Custom online casino bet" placeholder="Custom" value="${S.bet}" oninput="applyMpCasinoCustomBet(false)" onchange="applyMpCasinoCustomBet(true)" onkeydown="if(event.key==='Enter'){applyMpCasinoCustomBet(true);this.blur()}" style="width:82px;padding:6px 8px;font-size:13px;font-weight:700;text-align:center"></div></div>`;
 }
 
+/* ---------- ONLINE BOARD GAMES (turn-based, move sync) ---------- */
+const MPB = ['chess', 'dama', 'domino', 'pool', 'clash', 'tycoon'];
+let mb = null;
+const opn = () => mb ? String(peer || 'Opponent').toUpperCase().slice(0, 10) : 'DEALER';
+const srng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const mbSend = mv => { if (!mb || !mpSession) return; send({ t: 'mp_move', sid: mpSession.sid, mv: { ...mv, q: ++mb.seq } }); };
+function mbIn(mv) {
+  if (!mb || !mb.recv) return;
+  mb.rq = mb.rq || {}; mb.rn = mb.rn || 1;
+  if (mv.q < mb.rn || mv.q > mb.rn + 500) return;
+  mb.rq[mv.q] = mv;
+  while (mb.rq[mb.rn]) { const x = mb.rq[mb.rn]; delete mb.rq[mb.rn]; mb.rn++; mb.recv(x); }
+}
+function mbEnd(res, t) {
+  if (!mb || mb.done) return;
+  mb.done = true; bgOver = true;
+  const ban = { k: res === 2 ? 'win' : res === 1 ? 'push' : 'lose', t };
+  mb.ban = ban;
+  if (mb.g === 'domino') dm.res = ban; else if (mb.g === 'clash') cc.res = ban; else if (mb.g === 'tycoon') ty.res = ban;
+  if (mb.draw) mb.draw();
+  const sid = mpSession && mpSession.sid;
+  trackTimeout(() => { if (mpSession && mpSession.sid === sid) submitMpScore(res === 2 ? 1 : res === 1 ? .5 : 0, res === 2 ? 'Win' : res === 1 ? 'Draw' : 'Loss'); }, 1500);
+}
+function mbStart(area, sess) {
+  bgOver = false; bgk = sess.game;
+  mb = { g: sess.game, me: sess.host ? 0 : 1, seed: ((sess.seed && sess.seed.n) | 0) || 1, seq: 0, turn: 0, done: false };
+  area.innerHTML = '<div id="bgx"></div>';
+  onAbort(() => { mb = null; bgOver = true; });
+  ({ chess: mbChess, dama: mbDama, domino: mbDom, pool: () => BF.pool(), clash: mbClash, tycoon: mbTy })[sess.game]();
+}
+/* chess + dama */
+const mbMine = p => p && (mb.g === 'chess' ? white(p) === (mb.me === 0) : side(p) === mb.me + 1);
+function mbChess() { B = [...'rnbqkbnrpppppppp', ...Array(32).fill(''), ...'PPPPPPPPRNBQKBNR']; sel = -1; opts = []; lm = []; mb.draw = mbGrid; mb.recv = mv => mbApply(mv, false); mbGrid(); }
+function mbDama() { B = [...Array(64)].map((_, i) => ((i >> 3) + i) % 2 ? (i < 24 ? 2 : i > 39 ? 1 : 0) : 0); sel = -1; chain = -1; opts = []; lm = []; mb.draw = mbGrid; mb.recv = mv => mbApply(mv, false); mbGrid(); }
+function mbGrid() {
+  const ch = mb.g === 'chess', mine = mb.turn === mb.me && !mb.done, n1 = B.filter(mbMine).length, n2 = B.filter(p => p && !mbMine(p)).length;
+  const idx = [...Array(64).keys()]; if (mb.me) idx.reverse();
+  const chk = ch && !mb.done && inCheck(B, mb.me === 0) ? ' · CHECK' : '';
+  bx(`<div class="bdt"><div class="pl-hud">${hp(opn(), n2 + ' pieces', !mine && !mb.done)}${hp('YOU', n1 + ' pieces' + chk, mine)}</div><p class="dm-msg">${mb.done ? '' : mine ? 'Your move' : 'Waiting for opponent'}</p><div class="bd8">${idx.map(i => { const p = B[i]; return `<button class="${((i >> 3) + i) % 2 ? 'dk' : 'lt'} ${lm.includes(i) ? 'lm' : ''} ${i === sel ? 'sel' : ''} ${opts.some(m => m.t === i) ? 'mv' + (p ? ' cap' : '') : ''}" onclick="mbTap(${i})">${ch ? cface(p) : dface(p)}</button>`; }).join('')}</div>${banHtml(mb.ban)}</div>`);
+}
+function mbTap(i) {
+  if (!mb || mb.done || mb.turn !== mb.me || (mb.g !== 'chess' && mb.g !== 'dama')) return;
+  const ch = mb.g === 'chess', m = opts.find(o => o.t === i);
+  if (m) { const mv = { f: m.f, t: m.t, x: m.x }; mbSend({ k: 'm', ...mv }); return mbApply(mv, true); }
+  if (!ch && chain >= 0) return;
+  if (!mbMine(B[i])) { sel = -1; opts = []; return mbGrid(); }
+  sel = i;
+  if (ch) opts = clegal(B, mb.me === 0).filter(o => o.f === i);
+  else { const all = dall(B, mb.me + 1); opts = all.filter(o => o.f === i); if (!opts.length && all[0] && all[0].x != null) toast('You must capture'); }
+  mbGrid();
+}
+function mbApply(mv, isMine) {
+  if (mb.done) return;
+  const ch = mb.g === 'chess', mover = isMine ? mb.me : 1 - mb.me;
+  if (!isMine) { const lg = ch ? clegal(B, mover === 0) : dall(B, mover + 1); if (mb.turn !== mover || !lg.some(o => o.f === mv.f && o.t === mv.t)) return; }
+  lm = [mv.f, mv.t]; sel = -1; opts = [];
+  let next = 1 - mover;
+  if (ch) B = capply(B, mv);
+  else { B = dapply(B, mv); const more = mv.x != null ? dpiece(B, mv.t).caps : []; if (more.length) { chain = mv.t; next = mover; if (isMine) { sel = mv.t; opts = more; } } else { chain = -1; dcrown(mv.t); } }
+  mb.turn = next;
+  if (next !== mover) {
+    const lg = ch ? clegal(B, next === 0) : dall(B, next + 1);
+    if (!lg.length) { const won = mover === mb.me; if (ch && !inCheck(B, next === 0)) return mbEnd(1, 'Stalemate'); return mbEnd(won ? 2 : 0, ch ? 'Checkmate' : won ? 'Opponent has no moves' : 'You have no moves'); }
+  }
+  snd(480, .05, 'square', .1); mbGrid();
+}
+/* dominoes: the deal comes from the shared seed, moves are mirrored */
+function mbDom() {
+  const rg = srng(mb.seed), all = []; for (let a = 0; a < 7; a++) for (let b = a; b < 7; b++) all.push([a, b]);
+  for (let i = all.length - 1; i > 0; i--) { const j = rg() * (i + 1) | 0; [all[i], all[j]] = [all[j], all[i]]; }
+  const h0 = all.splice(0, 7), h1 = all.splice(0, 7);
+  dm = { me: mb.me ? h1 : h0, ai: mb.me ? h0 : h1, pile: all, line: [], c: 0, pick: -1, pass: 0, msg: '', res: null };
+  mb.draw = mbDomDraw; mb.recv = mv => mbDomApply(mv, false); mbDomDraw();
+}
+function mbDomDraw() { dm.wait = mb.turn !== mb.me; dm.msg = mb.done ? '' : dm.wait ? 'Opponent is playing' : dm.line.length ? 'Your move' : 'Play any tile to start'; ddraw(); }
+function mbDomMove(mv) { mbSend(mv); mbDomApply(mv, true); }
+function mbDomApply(mv, isMine) {
+  if (mb.done || (isMine ? mb.me : 1 - mb.me) !== mb.turn) return;
+  const hand = isMine ? dm.me : dm.ai;
+  if (mv.k === 'p' && Array.isArray(mv.t)) { const i = hand.findIndex(t => t[0] === mv.t[0] && t[1] === mv.t[1]); if (i < 0) return; place(hand, i, mv.s ? 1 : 0); mb.turn = 1 - mb.turn; }
+  else if (mv.k === 'd') { if (dm.pile.length) hand.push(dm.pile.pop()); }
+  else { dm.pass++; mb.turn = 1 - mb.turn; }
+  const pips = h => h.reduce((s, t) => s + t[0] + t[1], 0), a = pips(dm.me), b = pips(dm.ai);
+  if (!dm.me.length) return mbEnd(2, 'Domino! Hand empty');
+  if (!dm.ai.length) return mbEnd(0, 'Opponent went out');
+  if (dm.pass >= 2) return mbEnd(a < b ? 2 : a === b ? 1 : 0, `Blocked: you ${a}, opponent ${b}`);
+  mbDomDraw();
+}
+/* color clash: each player draws their own cards, penalty cards travel in the move */
+function mbClash() {
+  const rg = srng(mb.seed), top = { c: rg() * 4 | 0, v: '5' };
+  cc = { me: deal(7), ai: [...Array(7)].map(() => ({ c: 0, v: '?' })), top, col: top.c, pick: -1, turn: mb.me, res: null };
+  mb.draw = cdraw; mb.recv = mbcRecv; cdraw();
+}
+function mbcGo(col) {
+  const k = cc.me[cc.pick], give = [], again = cput(cc.me, give, cc.pick, col);
+  cc.pick = -1; cc.ai.push(...give.map(() => ({ c: 0, v: '?' })));
+  mbSend({ k: 'c', card: k, col: cc.col, give, again });
+  if (!cc.me.length) return mbEnd(2, 'You cleared your hand');
+  cc.turn = again ? 0 : 1; cdraw();
+}
+function mbcRecv(mv) {
+  if (mb.done || !cc.turn) return;
+  const okc = k => k && typeof k.v === 'string' && k.v.length < 4 && Number.isInteger(k.c) && k.c >= -1 && k.c < 4;
+  if (mv.k === 'c' && okc(mv.card)) { cc.ai.pop(); cc.top = mv.card; cc.col = Math.max(0, Math.min(3, mv.col | 0)); cc.me.push(...(Array.isArray(mv.give) ? mv.give.filter(okc).slice(0, 4) : [])); cc.turn = mv.again ? 1 : 0; snd(600, .05, 'triangle', .1); if (!cc.ai.length) return mbEnd(0, 'Opponent cleared their hand'); }
+  else if (mv.k === 'd') { cc.ai.push({ c: 0, v: '?' }); cc.turn = 0; }
+  cdraw();
+}
+/* tycoon: whoever rolls sends the dice and card, the other side replays it */
+function mbTy() {
+  ty = { pos: [0, 0], cash: [1200, 1200], own: {}, turn: 0, buy: -1, log: 'Host rolls first', res: null, pend: -1 };
+  mb.draw = tdraw; mb.recv = mbtRecv; tdraw();
+}
+function mbtRoll() { if (bgOver || mb.turn !== mb.me || ty.buy >= 0) return; ty.buy = tmove(mb.me); mbSend({ k: 'r', d: ty.last.d, cv: ty.last.cv }); if (ty.buy < 0) mbtNext(); else tdraw(); }
+function mbtBuy(y) { if (ty.buy < 0) return; if (y) { ty.own[ty.buy] = mb.me; ty.cash[mb.me] -= TY[ty.buy][1]; } ty.buy = -1; mbSend({ k: 'b', y: y ? 1 : 0 }); mbtNext(); }
+function mbtRecv(mv) {
+  if (mb.done) return; const op = 1 - mb.me;
+  if (mv.k === 'r' && mb.turn === op && ty.pend < 0 && Number.isInteger(mv.d) && mv.d >= 1 && mv.d <= 6) { const b = tmove(op, mv.d, [150, 100, 50, -50, -120].includes(mv.cv) ? mv.cv : 0); if (b >= 0) { ty.pend = b; tdraw(); } else mbtNext(); }
+  else if (mv.k === 'b' && ty.pend >= 0) { if (mv.y) { ty.own[ty.pend] = op; ty.cash[op] -= TY[ty.pend][1]; } ty.pend = -1; mbtNext(); }
+}
+function mbtNext() {
+  if (mb.turn === 1) ty.turn++;
+  mb.turn = 1 - mb.turn;
+  const me = mb.me, op = 1 - me;
+  if (ty.cash[0] < 0 || ty.cash[1] < 0 || ty.turn >= 15) {
+    const a = worth(me), b = worth(op), win = ty.cash[op] < 0 || (ty.cash[me] >= 0 && a > b);
+    return mbEnd(win ? 2 : (a === b && ty.cash[me] >= 0) ? 1 : 0, `You $${a}, opponent $${b}`);
+  }
+  tdraw();
+}
+
 function launchMpGame(sess) {
   const st = $('#mpArena');
   if (!st) return;
@@ -5358,11 +5991,7 @@ function launchMpGame(sess) {
     // Multiplayer roulette now uses the same wheel and chip table as Casino Roulette.
     mpRoulettePicks = [];
     rb = {}; rbStack = [];
-    const cell = (k, l, cls, st) => `<button class="rt ${cls}" data-k="${k}" style="${st}" onclick="mpRoulettePlace('${k}')"><span>${l}</span></button>`;
-    let table = cell(0, '0', 'g0', 'grid-column:3/span 3;grid-row:1');
-    for (let r = 0; r < 12; r++) for (let c = 0; c < 3; c++) { const v = r * 3 + c + 1; table += cell(v, v, RED.includes(v) ? 'r' : 'k', `grid-column:${c + 3};grid-row:${r + 2}`); }
-    [['d1','1st 12',2],['d2','2nd 12',6],['d3','3rd 12',10]].forEach(([k,l,row]) => table += cell(k,l,'v',`grid-column:1;grid-row:${row}/span 4`));
-    [['low','1 - 18','',2],['even','EVEN','',4],['red','◆','r',6],['black','◆','k',8],['odd','ODD','',10],['high','19 - 36','',12]].forEach(([k,l,c,row]) => table += cell(k,l,'v '+c,`grid-column:2;grid-row:${row}/span 2`));
+    const table = rtable('mpRoulettePlace');
     area.innerHTML = `<div class="cz-table" style="--h:100"><div class="cz-title"><span>🎡 Roulette</span><small id="mpRBet">Bet 🪙 ${S.bet}</small></div><div class="rl-wheel"><canvas id="rw"></canvas><div class="rl-res" id="rlres"></div></div><div class="rl-hist" id="rhist">Shared wheel result appears here</div><div class="rl-bar"><div class="rl-tot"><small>ON TABLE</small><b id="rltot">0 🪙</b></div><button class="rl-spin" id="mpRSpin">🎡 SPIN</button><div class="rl-mini"><button class="chip" id="mpRUndo">↩️</button><button class="chip" id="mpRClear">🗑</button></div></div><p id="mpRInfo" class="res">Tap the table to stack chips. Both players use the same result.</p><div class="rl-table">${table}</div><div class="sl-pt" style="grid-template-columns:repeat(3,1fr)"><div><span>Single number</span><b>x36</b></div><div><span>Dozens</span><b>x3</b></div><div><span>Outside bets</span><b>x2</b></div></div><p class="mp-mode-note">Your multiplayer match stake is already reserved above. Table chips set your round score and do not charge extra coins.</p></div>`;
     wdraw();
     const resultNum = Number(sess.seed?.number ?? WH[Math.random()*37|0]);
@@ -5393,6 +6022,8 @@ function launchMpGame(sess) {
     busy = 0; // startRound() sets busy=1, which made every casino button ignore taps
     G[sess.game]($('#gv'));
     onAbort(() => { mpLive = null; });
+  } else if (MPB.includes(sess.game)) {
+    busy = 0; mbStart(area, sess);
   } else if (sess.game === 'duel') {
     const qs = sess.qs || (sess.seed && sess.seed.qs) || duelQs();
     runQuiz(area, qs, null, sc => submitMpScore(sc, sc + '/5'), rid);
@@ -5626,6 +6257,35 @@ function launchMpGame(sess) {
         };
       });
     })();
+  } else if (sess.game === 'snake') {
+    const rg = srng(((sess.seed && sess.seed.n) | 0) || 1);
+    area.innerHTML = `<p class="res" id="mpSnHud">Apples: 0</p><canvas id="mpSn" width="320" height="320" style="width:100%;max-width:320px;touch-action:none;border-radius:12px;display:block;margin:auto"></canvas><div class="dpad">${[['▲', 0, -1], ['◀', -1, 0], ['▼', 0, 1], ['▶', 1, 0]].map(([l, x, y]) => btn(l, `mpSnT(${x},${y})`, 'bj-btn dbl')).join('')}</div>`;
+    const cv = $('#mpSn'), g = cv.getContext('2d');
+    let sn = [[8, 8], [7, 8]], d = [1, 0], nd = [1, 0], n = 0, food = [12, 8], over = false, from;
+    const t0 = Date.now(), hit = (a, q) => a[0] === q[0] && a[1] === q[1];
+    const turn = (x, y) => { if (x !== -d[0] || y !== -d[1]) nd = [x, y]; };
+    window.mpSnT = turn;
+    const key = e => { const m = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (m) { e.preventDefault(); turn(...m); } };
+    document.addEventListener('keydown', key);
+    cv.onpointerdown = e => { from = [e.clientX, e.clientY]; };
+    cv.onpointerup = e => { if (!from) return; const x = e.clientX - from[0], y = e.clientY - from[1]; if (Math.hypot(x, y) > 15) Math.abs(x) > Math.abs(y) ? turn(Math.sign(x), 0) : turn(0, Math.sign(y)); };
+    const draw = () => {
+      for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { g.fillStyle = (i + j) % 2 ? '#0e3322' : '#0a2819'; g.fillRect(i * 20, j * 20, 20, 20); }
+      g.fillStyle = '#ff4d6d'; g.beginPath(); g.arc(food[0] * 20 + 10, food[1] * 20 + 10, 7.5, 0, 7); g.fill();
+      sn.forEach(([x, y], i) => { g.fillStyle = i ? '#4ade80' : '#ffd24a'; g.beginPath(); g.roundRect(x * 20 + 1, y * 20 + 1, 18, 18, 6); g.fill(); });
+    };
+    const tick = () => {
+      if (rid !== roundId || over) { document.removeEventListener('keydown', key); return; }
+      d = nd; const h = [sn[0][0] + d[0], sn[0][1] + d[1]];
+      if (h[0] < 0 || h[0] > 15 || h[1] < 0 || h[1] > 15 || sn.slice(0, -1).some(q => hit(q, h)) || Date.now() - t0 > 60000) {
+        over = true; document.removeEventListener('keydown', key); snd(140, .3, 'sawtooth', .1);
+        T('mpSnHud', 'Crashed! Apples: ' + n); submitMpScore(n, n + ' apples'); return;
+      }
+      sn.unshift(h);
+      if (hit(h, food)) { n++; T('mpSnHud', 'Apples: ' + n); snd(700, .08); do food = [rg() * 16 | 0, rg() * 16 | 0]; while (sn.some(q => hit(q, food))); } else sn.pop();
+      draw(); trackTimeout(tick, Math.max(80, 180 - n * 4));
+    };
+    draw(); trackTimeout(tick, 600);
   } else if (sess.game === 'aim') {
     let hits = 0, left = 8;
     area.innerHTML = `<p class="res" id="mpAimHud">8s · Hits: 0</p><div id="mpAimBox" style="position:relative;height:210px;background:radial-gradient(#1c1c3a,#050510);border-radius:12px;overflow:hidden"></div>`;
@@ -5808,7 +6468,7 @@ function tConnect() {
 function _tConnect() {
   const on = isRoomTransportOpen() || isTestBotConnected();
   const link = isTestBotConnected() ? 'Local test partner' : (dc && dc.readyState === 'open') ? 'P2P' : (roomRelayFallbackActive ? 'Online relay' : 'Room');
-  const cats = [['casino', '🎰', 'Casino'], ['arcade', '🎮', 'Arcade'], ['quiz', '🧠', 'Quiz']];
+  const cats = [['casino', '🎰', 'Casino'], ['board', '♟️', 'Board'], ['arcade', '🎮', 'Arcade'], ['quiz', '🧠', 'Quiz']];
   if (!cats.some(c => c[0] === mpCat)) mpCat = 'casino';
   const list = MP_GAMES.filter(g => g.cat === mpCat);
   if (!list.some(g => g.id === mpSelected)) mpSelected = list[0].id;
@@ -5974,12 +6634,12 @@ function testBotMetric(game, playerMetric) {
   return { metric: botMetric, label: String(Number.isInteger(botMetric) ? botMetric : botMetric.toFixed(1)) };
 }
 
+let gyroPin = '';
 function openGyroPassPrompt() {
   if (S.c !== 'GYRO') return;
   gyroPassPromptOpen = true;
+  gyroPin = '';
   tSettings();
-  const inp = $('#gyroPassInput');
-  if (inp) inp.focus();
 }
 
 function closeGyroPassPrompt() {
@@ -5987,23 +6647,34 @@ function closeGyroPassPrompt() {
   tSettings();
 }
 
+function pinDots() { return [0, 1, 2, 3].map(i => `<i class="${i < gyroPin.length ? 'on' : ''}"></i>`).join(''); }
+function pinPad() {
+  const key = (l, fn, label) => `<button type="button" aria-label="${label || l}" onclick="${fn}">${l}</button>`;
+  return `<div class="pin"><div class="pin-dots" id="pinDots">${pinDots()}</div><div class="pin-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => key(n, `pinKey('${n}')`)).join('')}${key('✕', 'closeGyroPassPrompt()', 'Cancel')}${key(0, "pinKey('0')")}${key('⌫', 'pinDel()', 'Delete')}</div></div>`;
+}
+function pinDel() { gyroPin = gyroPin.slice(0, -1); T_pin(); }
+function T_pin() { const d = $('#pinDots'); if (d) d.innerHTML = pinDots(); }
+function pinKey(n) {
+  if (S.c !== 'GYRO' || gyroPin.length >= 4) return;
+  gyroPin += n;
+  T_pin();
+  snd(600, .04, 'triangle', .1);
+  if (gyroPin.length === 4) unlockGyroCheat();
+}
 function unlockGyroCheat() {
   if (S.c !== 'GYRO') return;
-  const inp = $('#gyroPassInput');
-  const val = inp ? inp.value : '';
-  if (val === 'xQc') {
+  if (gyroPin === '1997') {
     gyroCheatUnlocked = true;
     gyroPassPromptOpen = false;
+    gyroPin = '';
     jingle(4);
     toast('🔓 Cheat menu unlocked for GYRO');
     tSettings();
   } else {
     snd(140, .25, 'sawtooth', .15);
-    toast('❌ Incorrect password');
-    if (inp) {
-      inp.value = '';
-      inp.focus();
-    }
+    toast('❌ Incorrect PIN');
+    gyroPin = '';
+    T_pin();
   }
 }
 
@@ -6146,7 +6817,7 @@ function tSettings() {
   const cheat = !isGyro ? '' : !gyroCheatUnlocked ? `
     <div class="card set"><h3>🔐 Cheat menu</h3>
       <div class="row"><button class="b" onclick="openGyroPassPrompt()">🔑 Password</button></div>
-      ${gyroPassPromptOpen ? `<div class="row"><input id="gyroPassInput" type="password" placeholder="Password" style="flex:1" onkeydown="if(event.key==='Enter')unlockGyroCheat()"><button class="b" onclick="unlockGyroCheat()">Unlock</button><button class="chip" onclick="closeGyroPassPrompt()">Cancel</button></div>` : ''}
+      ${gyroPassPromptOpen ? pinPad() : ''}
     </div>` : `
     <div class="card set"><h3>⚡ Cheat menu <button class="chip" style="float:right" onclick="lockGyroCheat()">🔒 Lock</button></h3>
       <div class="row"><button class="chip ${cheatCurrency === 'clean' ? 'on' : ''}" onclick="setCheatCurrency('clean')">🪙 Coins</button><button class="chip ${cheatCurrency === 'dirty' ? 'on' : ''}" onclick="setCheatCurrency('dirty')">💵 Dirty</button></div>
@@ -6283,8 +6954,8 @@ function tHome() {
 }
 function tStyle() {
   const p = P(), eq = p.eq || {}, bt = ['m', 'f'].includes(p.bt) ? p.bt : 'm';
-  const defTop = 'pip_hoodie';
-  const defHair = bt === 'f' ? 'pip_bob' : 'pip_spikes';
+  const defTop = 't_hoodie';
+  const defHair = bt === 'f' ? 'h_bob' : 'h_crop';
   const list = ITEMS.filter(i => i.s === styleSlot);
   $('#main').innerHTML = `
     <div class="card style-stage"><div class="stage-fig">${charSVG(p, 155)}</div>
@@ -6311,9 +6982,9 @@ function setModel(b) {
   const p = P();
   p.bt = ['m', 'f'].includes(b) ? b : 'm';
   p.own = p.own || {};
-  p.own.pip_spikes = 1;
-  p.own.pip_bob = 1;
-  p.own.pip_hoodie = 1;
+  p.own.h_crop = 1;
+  p.own.h_bob = 1;
+  p.own.t_hoodie = 1;
   save(); refresh(); tStyle();
 }
 function setHairC(i) { P().hc = i; P().hcx = ''; save(); tStyle(); }
@@ -6340,7 +7011,7 @@ function setSkin(i) { P().sk = i; save(); tStyle(); }
 function wear(id, on) {
   const i = itemById(id), p = P();
   p.eq = p.eq || {};
-  if (on) p.eq[i.s] = id; else if (i.s === 'top') p.eq.top = 'pip_hoodie'; else delete p.eq[i.s];
+  if (on) p.eq[i.s] = id; else if (i.s === 'top') p.eq.top = 't_hoodie'; else delete p.eq[i.s];
   save(); tStyle();
 }
 function buyItem(id) {
@@ -6355,6 +7026,200 @@ save();
 refresh();
 go('home');
 if (!S.setup) openSetup();
+/* ---- Extra quiz banks + Millionaire (row = question|correct|wrong|wrong|wrong) ---- */
+(function(){
+  const pb = s => s.trim().split('\n').map(l => l.split('|'));
+  const ANIME = pb(`Who is the main protagonist of Naruto?|Naruto Uzumaki|Sasuke Uchiha|Kakashi Hatake|Rock Lee
+What is Luffy's dream in One Piece?|Become Pirate King|Find the All Blue|Defeat Shanks|Rule Wano
+Which anime has the Survey Corps fighting Titans?|Attack on Titan|Fire Force|Vinland Saga|Seraph of the End
+What is Goku's Saiyan birth name?|Kakarot|Vegeta|Raditz|Bardock
+Which notebook kills anyone whose name is written in it?|Death Note|Gantz Book|Black Clover Grimoire|Mirai Nikki
+Who directed Spirited Away?|Hayao Miyazaki|Makoto Shinkai|Satoshi Kon|Mamoru Hosoda
+What is Tanjiro's sister called in Demon Slayer?|Nezuko|Kanao|Shinobu|Mitsuri
+Which anime follows Edward and Alphonse Elric?|Fullmetal Alchemist|Soul Eater|Bleach|D.Gray-man
+Which Pokémon is #25 in the Pokédex?|Pikachu|Pichu|Raichu|Jigglypuff
+What is Izuku Midoriya's hero nickname in My Hero Academia?|Deku|Kacchan|Icyhot|Pinky
+Which studio made Spirited Away?|Studio Ghibli|Madhouse|Bones|Toei
+Which cursed spirit lives inside Yuji Itadori?|Sukuna|Mahito|Geto|Toji
+What is the name of Light Yagami's Shinigami?|Ryuk|Rem|Sidoh|Gelus
+How many push-ups, sit-ups and squats does Saitama do daily?|100|50|200|300
+What is the dog's name in Cowboy Bebop?|Ein|Pochi|Jiro|Shiro
+Which sport is played in Haikyu!!?|Volleyball|Basketball|Tennis|Badminton
+What is Sailor Moon's civilian name?|Usagi Tsukino|Ami Mizuno|Rei Hino|Makoto Kino
+What is Gon's father called in Hunter x Hunter?|Ging Freecss|Kite|Netero|Leorio
+What are the giant machines piloted by teens in Evangelion?|Evangelion units|Gundams|Jaegers|Titans
+Which anime stars the Soul Reaper Ichigo Kurosaki?|Bleach|Naruto|Fairy Tail|Blue Exorcist`);
+  const TVS = pb(`What is Walter White's alias in Breaking Bad?|Heisenberg|Scarface|The Chemist|Cap'n Cook
+Which show features the Iron Throne?|Game of Thrones|Vikings|The Witcher|Rings of Power
+What is the coffee shop in Friends?|Central Perk|Monk's Café|MacLaren's|Moe's
+In which town is Stranger Things set?|Hawkins|Derry|Sunnydale|Riverdale
+In The Office (US), which paper company do they work for?|Dunder Mifflin|Sabre|Vance Refrigeration|Prestige Worldwide
+What is the first game in Squid Game?|Red Light, Green Light|Tug of War|Marbles|Honeycomb
+What is Saul Goodman's real name?|Jimmy McGill|Gus Fring|Mike Ehrmantraut|Lalo Salamanca
+In which city is Peaky Blinders set?|Birmingham|Liverpool|London|Manchester
+What do the thieves wear in Money Heist?|Dalí masks|Guy Fawkes masks|Clown masks|Balaclavas
+What are zombies commonly called in The Walking Dead?|Walkers|Biters|Roamers|Shamblers
+What is Ross's pet monkey in Friends?|Marcel|Gunther|Bubbles|Abu
+What is the flight number in Lost?|815|714|242|316
+Which family does Wednesday belong to?|Addams|Munster|Cullen|Adams
+How many seasons did Friends run?|10|8|9|12
+Who is Jerry's neighbour in Seinfeld?|Kramer|Newman|George|Elaine
+Which series follows the Pearson family?|This Is Us|Parenthood|Modern Family|Brothers & Sisters
+Which monarch is central to The Crown?|Elizabeth II|Victoria|Elizabeth I|Mary I
+In The Simpsons, which town do they live in?|Springfield|Shelbyville|Quahog|Langley Falls
+In which show does Eleven have telekinesis?|Stranger Things|Dark|The OA|Black Mirror
+What is Leslie's surname in Parks and Recreation?|Knope|Swanson|Haverford|Perkins`);
+  const MOV = pb(`Which film has the line "I'll be back"?|The Terminator|Predator|Commando|Total Recall
+Who directed Titanic (1997)?|James Cameron|Steven Spielberg|Ridley Scott|Christopher Nolan
+Who is Simba's father in The Lion King?|Mufasa|Scar|Rafiki|Zazu
+Which pill does Neo take in The Matrix?|Red|Blue|Green|Yellow
+Who plays Jack Sparrow?|Johnny Depp|Orlando Bloom|Geoffrey Rush|Brad Pitt
+What condition does Dory have in Finding Nemo?|Short-term memory loss|Blindness|Deafness|Fear of water
+Who directed Inception?|Christopher Nolan|Denis Villeneuve|David Fincher|Zack Snyder
+What is the cowboy toy called in Toy Story?|Woody|Buzz|Rex|Slinky
+Which South Korean film won Best Picture at the 2020 Oscars?|Parasite|Burning|Train to Busan|Oldboy
+Which platform does the Hogwarts Express leave from?|9¾|7½|10|13
+Who carries the One Ring to Mount Doom?|Frodo Baggins|Gandalf|Aragorn|Legolas
+What is the snowman called in Frozen?|Olaf|Kristoff|Sven|Hans
+Which 1975 Spielberg film terrified beachgoers?|Jaws|Orca|Piranha|Deep Blue Sea
+Which Pixar film stars a rat who cooks?|Ratatouille|Up|Coco|Flushed Away
+Who plays Iron Man in the MCU?|Robert Downey Jr.|Chris Evans|Chris Hemsworth|Mark Ruffalo
+What car is the time machine in Back to the Future?|DeLorean|Mustang|Camaro|Corvette
+Which film features the ship the Black Pearl?|Pirates of the Caribbean|Hook|Peter Pan|Treasure Island
+In Jurassic Park, where is the dinosaur DNA found?|Mosquito in amber|Frozen tissue|Fossil bones|Bird eggs
+What is Peter Parker's aunt called?|May|Mary|Martha|Marge
+Which movie features the line "May the Force be with you"?|Star Wars|Star Trek|Dune|Avatar`);
+  const SCI = pb(`Which gas do plants absorb?|Carbon dioxide|Oxygen|Nitrogen|Helium
+What is the chemical symbol for gold?|Au|Ag|Go|Gd
+How many bones does an adult human have?|206|201|212|198
+Which planet is closest to the Sun?|Mercury|Venus|Mars|Earth
+What is the largest organ of the human body?|Skin|Liver|Heart|Lungs
+What is the hardest natural substance?|Diamond|Quartz|Steel|Granite
+Who developed the theory of relativity?|Albert Einstein|Isaac Newton|Niels Bohr|Galileo
+Which part of the cell is its powerhouse?|Mitochondria|Nucleus|Ribosome|Golgi body
+What is the speed of light, roughly?|300,000 km/s|150,000 km/s|30,000 km/s|3,000,000 km/s
+What is the most abundant gas in Earth's air?|Nitrogen|Oxygen|Argon|Carbon dioxide`);
+  const HIS = pb(`What is the capital of Japan?|Tokyo|Kyoto|Osaka|Nagoya
+In which year did World War II end?|1945|1944|1946|1939
+Who was the first US president?|George Washington|Abraham Lincoln|John Adams|Thomas Jefferson
+Which is the largest ocean?|Pacific|Atlantic|Indian|Arctic
+Who painted the Mona Lisa?|Leonardo da Vinci|Michelangelo|Raphael|Van Gogh
+In which year did the Berlin Wall fall?|1989|1991|1985|1979
+What is the smallest country in the world?|Vatican City|Monaco|Malta|San Marino
+Which mountain range contains Mount Everest?|Himalayas|Andes|Alps|Rockies
+Which country are the Giza pyramids in?|Egypt|Mexico|Sudan|Peru
+Which river is traditionally listed as the longest?|Nile|Amazon|Yangtze|Mississippi`);
+  TV.push(...SCI, ...HIS);
+  const ALL = [...ANIME, ...TVS, ...MOV, ...SCI, ...HIS, ...TV];
+  const QX = { an: ANIME, tv: TVS, mv: MOV, pop: [...ANIME, ...TVS, ...MOV], mil: ALL };
+  Object.assign(QM, {
+    an: ['🍥', 'Anime Quiz', 'Naruto, One Piece, Ghibli and more', 330, 12, 10],
+    tv: ['📺', 'TV Shows', 'Series, characters and plot twists', 200, 12, 10],
+    mv: ['🎬', 'Movies', 'Blockbusters and classics', 20, 12, 10],
+    pop: ['🍿', 'Pop Culture Blitz', 'Anime + TV + movies, 7s each', 290, 7, 12],
+    mil: ['💰', 'Millionaire', '15 questions · 3 lifelines · safe havens at 5 and 10', 45, 0, 15]
+  });
+  const L = [10, 20, 30, 50, 100, 200, 400, 800, 1600, 3200, 6400, 12500, 25000, 50000, 100000];
+  function mil(el, rid) {
+    const pool = shuf(ALL).slice(0, 16).map(mkT);
+    let i = 0, lf = { f: 1, s: 1, a: 1 };
+    const safe = () => i >= 10 ? L[9] : i >= 5 ? L[4] : 0;
+    const end = (won, why) => {
+      busy = 0;
+      if (won > 0) { earn('Millionaire', won); questProgress('q_quiz', 1, 'add'); jingle(2); } else rec('Millionaire', 0, 0);
+      el.innerHTML = `<div class="qz-end"><div class="big">${won >= 100000 ? '👑' : won ? '💰' : '💥'}</div><h3>${why}</h3><div class="st3"><div><b>${i}/15</b>Answered</div><div><b>${won}</b>🪙 Winnings</div></div><div class="row"><button class="b" onclick="startQ('mil')">Play again</button></div></div>`;
+    };
+    const draw = () => {
+      if (rid !== roundId || !el.isConnected) return;
+      if (i >= 15) return end(L[14], 'MILLIONAIRE!');
+      const q = pool[i];
+      el.innerHTML = `<div class="qz-top"><div class="qz-dots">${L.map((_, j) => `<i class="${j < i ? 'd' : j === i ? 'c' : ''}"></i>`).join('')}</div><span class="chip">💰 ${L[i]} 🪙</span></div>
+      <div class="qz-q"><div><h3 class="qz-t"><span>Q${i + 1}.</span> ${escHTML(q.q)}</h3></div></div>
+      <div class="qz-o">${q.o.map((o, j) => `<button class="qb"><em>${'ABCD'[j]}</em>${escHTML(String(o))}</button>`).join('')}</div>
+      <div class="row"><button class="chip" id="mf" ${lf.f ? '' : 'disabled'}>✂️ 50/50</button><button class="chip" id="ms" ${lf.s ? '' : 'disabled'}>⏭ Swap</button><button class="chip" id="ma" ${lf.a ? '' : 'disabled'}>📊 Audience</button><button class="chip" id="mw">💼 Walk away (${i ? L[i - 1] : 0})</button></div><div id="qexp"></div>`;
+      const bt = [...el.querySelectorAll('.qb')];
+      bt.forEach((b, j) => b.onclick = () => {
+        bt.forEach(x => x.disabled = true); bt[q.a].classList.add('ok');
+        if (j === q.a) { i++; snd(600, .1, 'triangle', .12); trackTimeout(draw, 1000); }
+        else { b.classList.add('no'); snd(140, .3, 'sawtooth', .1); trackTimeout(() => end(safe(), `Wrong! It was ${q.o[q.a]}`), 1500); }
+      });
+      $('#mf').onclick = function () { lf.f = 0; this.disabled = true; shuf(bt.map((_, j) => j).filter(j => j !== q.a)).slice(0, 2).forEach(j => { bt[j].disabled = true; bt[j].style.opacity = .25; }); };
+      $('#ms').onclick = () => { lf.s = 0; pool[i] = pool[15]; draw(); };
+      $('#ma').onclick = function () {
+        lf.a = 0; this.disabled = true;
+        const c = 45 + Math.random() * 30 | 0, w = [Math.random(), Math.random(), Math.random()], t = w.reduce((a, b) => a + b), r = w.map(x => Math.round(x / t * (100 - c)));
+        let k = 0; const pc = q.o.map((_, j) => bt[j].disabled && bt[j].style.opacity ? 0 : (j === q.a ? c : r[k++])), tot = pc.reduce((x, y) => x + y, 0) || 1, pv = pc.map(x => Math.round(x / tot * 100)), mx = Math.max(...pv, 1);
+        $('#qexp').innerHTML = `<div class="qfact"><b>📊 Audience poll</b><div style="display:flex;align-items:flex-end;justify-content:space-around;gap:10px;height:130px;margin-top:10px">${pv.map((p, j) => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><small>${p}%</small><div style="width:100%;max-width:48px;height:${Math.max(3, p / mx * 85)}%;background:var(--ac);border-radius:6px 6px 0 0;opacity:${p ? 1 : .25};transition:height .6s"></div><b>${'ABCD'[j]}</b></div>`).join('')}</div></div>`;
+      };
+      $('#mw').onclick = () => end(i ? L[i - 1] : 0, 'You walked away');
+    };
+    draw();
+  }
+  const _sq = startQ;
+  startQ = function (m) {
+    if (!QX[m]) return _sq(m);
+    const rid = startRound(), v = $('#qv');
+    v.style.display = 'block'; v.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (m === 'mil') return mil(v, rid);
+    qz(v, shuf(QX[m]).slice(0, QM[m][5]).map(mkT), QM[m][1], QM[m][4], rid, m);
+  };
+})();
+
+/* ---- More flags ---- */
+'AF Afghanistan,AL Albania,AM Armenia,AO Angola,AZ Azerbaijan,BA Bosnia and Herzegovina,BD Bangladesh,BG Bulgaria,BH Bahrain,BO Bolivia,BY Belarus,CD DR Congo,CI Ivory Coast,CM Cameroon,CR Costa Rica,CU Cuba,CY Cyprus,CZ Czechia,DO Dominican Republic,EC Ecuador,EE Estonia,ET Ethiopia,FJ Fiji,GE Georgia,GH Ghana,GT Guatemala,HN Honduras,HR Croatia,HU Hungary,IL Israel,IQ Iraq,IR Iran,IS Iceland,JM Jamaica,JO Jordan,KH Cambodia,KW Kuwait,KZ Kazakhstan,LA Laos,LB Lebanon,LK Sri Lanka,LT Lithuania,LU Luxembourg,LV Latvia,LY Libya,MC Monaco,MD Moldova,ME Montenegro,MG Madagascar,MK North Macedonia,MM Myanmar,MN Mongolia,MT Malta,MU Mauritius,NP Nepal,OM Oman,PA Panama,PY Paraguay,QA Qatar,RO Romania,RS Serbia,RU Russia,RW Rwanda,SK Slovakia,SI Slovenia,SN Senegal,SV El Salvador,SY Syria,TN Tunisia,TW Taiwan,TZ Tanzania,UG Uganda,UY Uruguay,UZ Uzbekistan,VE Venezuela,YE Yemen,ZM Zambia,ZW Zimbabwe,BT Bhutan,BN Brunei,MV Maldives,JM Jamaica,HT Haiti,BS Bahamas,BB Barbados,NA Namibia,BW Botswana,MZ Mozambique,SD Sudan,SO Somalia,PS Palestine,KG Kyrgyzstan,TJ Tajikistan,TM Turkmenistan,LI Liechtenstein,SM San Marino,AD Andorra,VA Vatican City,PG Papua New Guinea,WS Samoa,TO Tonga'.split(',').forEach(s => { const c = s.slice(0, 2); if (!FL.some(f => f[0] === c)) FL.push([c, s.slice(3)]); });
+/* ---- Language switcher (English / العربية) ---- */
+(function(){
+  const AR = {Home:'الرئيسية',Casino:'الكازينو',Board:'الألعاب اللوحية',Skill:'المهارة',Aim:'التصويب',Quiz:'الاختبار',Heists:'السرقات',Laundry:'المغسلة',Style:'الأناقة',Connect:'الاتصال',Profile:'الملف الشخصي',Settings:'الإعدادات',Language:'اللغة',
+  Blackjack:'بلاك جاك',Slots:'ماكينات الحظ','Lucky Slots':'ماكينات الحظ',Roulette:'الروليت','Coin Flip':'رمي العملة',Plinko:'بلينكو',Keno:'كينو',Poker:'البوكر','Video Poker':'البوكر',Chess:'الشطرنج',Dama:'الضامة',Dominoes:'الدومينو',Pool:'البلياردو','Color Clash':'صراع الألوان',Tycoon:'الملياردير',Snake:'الثعبان',
+  Appearance:'المظهر',Sound:'الصوت',Data:'البيانات','Game stats':'إحصائيات الألعاب','Your wallet':'محفظتك','How it works':'كيف تعمل',Start:'ابدأ','Play again':'العب مجددًا','Play Again':'العب مجددًا',Reload:'إعادة التعبئة',Accept:'قبول',Decline:'رفض',Cancel:'إلغاء',BET:'الرهان',YOU:'أنت',DEALER:'الموزع',Opponent:'الخصم',OPPONENT:'الخصم',
+  'Flag Rush':'سباق الأعلام',Trivia:'معلومات عامة','Speed Blitz':'تحدي السرعة','Anime Quiz':'اختبار الأنمي','TV Shows':'المسلسلات',Movies:'الأفلام','Pop Culture Blitz':'ثقافة البوب','Millionaire':'من سيربح المليون','Quiz Duel':'مبارزة الأسئلة',
+  Reaction:'رد الفعل','Reaction Race':'سباق رد الفعل','Skill Check':'اختبار المهارة','Color Match':'مطابقة الألوان','Number Rush':'سباق الأرقام','Memory Pads':'لوحات الذاكرة','Dot Trainer':'مدرب النقاط','Dot Blitz':'نقاط سريعة','Shooter Range':'ميدان الرماية','Needle Stop':'أوقف المؤشر',
+  'Play with a friend':'العب مع صديق','Open rooms':'الغرف المفتوحة','Choose your game':'اختر لعبتك','Match settings':'إعدادات المباراة','Reset my progress':'إعادة ضبط تقدمي','Players in this room':'اللاعبون في الغرفة',
+  'Best streak this session':'أفضل سلسلة في هذه الجلسة','Correct':'صحيح','Answered':'أجبت','Won':'ربحت','Walk away':'انسحب','Swap':'استبدال','Audience':'الجمهور','Audience poll':'استطلاع الجمهور','Brilliant!':'رائع!','Solid run':'أداء جيد','Keep practising':'واصل التدرّب','MILLIONAIRE!':'مليونير!','You walked away':'لقد انسحبت','Game over':'انتهت اللعبة','Coins':'العملات','Dirty':'الأموال القذرة','Lock':'قفل'};
+  Object.assign(AR, {"HIT": "سحب", "STAND": "وقوف", "DOUBLE": "مضاعفة", "SPLIT": "تقسيم", "DEAL": "وزّع", "SPIN": "أدِر", "DROP": "أسقط", "CYCLE": "دورة", "Clear": "مسح", "DRAWN": "المسحوبة", "Draw 8": "اسحب 8", "Held": "محتجز", "Quick Pick": "اختيار سريع", "Paytable": "جدول الأرباح", "Heads": "صورة", "Tails": "كتابة", "Single number": "رقم واحد", "Dozens": "دزينات", "EVEN": "زوجي", "ODD": "فردي", "Bank": "البنك", "Press Deal": "اضغط وزّع", "Flush": "فلاش", "Four of a Kind": "أربعة متشابهة", "Full House": "فل هاوس", "Royal Flush": "رويال فلاش", "Straight": "تسلسل", "Straight Flush": "تسلسل فلاش", "Three of a Kind": "ثلاثة متشابهة", "Two Pair": "زوجان", "Jacks or Better": "الولد أو أعلى", "Free": "مجاني", "Play": "العب", "Gold": "ذهبي", "White": "أبيض", "Neon": "نيون", "Ocean": "محيط", "Sunset": "غروب", "Hey": "مرحبًا", "GG": "لعبة حلوة", "Status": "الحالة", "Gallery": "المعرض", "Earn": "اكسب", "Save": "حفظ", "Back": "رجوع", "Female": "أنثى", "Male": "ذكر", "Hair": "الشعر", "Hats": "القبعات", "Face": "الوجه", "Clothes": "الملابس", "Effects": "التأثيرات", "None": "بدون", "Win rate": "نسبة الفوز", "Heist": "سرقة", "Standard": "عادي", "Deep Clean": "تنظيف عميق", "IDLE": "خامل", "READY": "جاهز", "ON TABLE": "على الطاولة", "GEAR": "المعدات", "HOW MUCH": "كم المبلغ", "AMOLED": "أمولد", "Create room": "إنشاء غرفة", "Join room": "انضم إلى غرفة", "Not in a room": "لست في غرفة", "Looking for rooms…": "جارٍ البحث عن غرف…", "Auto: OFF": "تلقائي: إيقاف", "Welcome, tester!": "مرحبًا!", "WELCOME TO": "مرحبًا بك في", "Basic kit": "عدة أساسية", "Slow trace": "تتبع بطيء", "Longer circuits": "دوائر أطول", "Big bag, hot start": "غنيمة كبيرة وبداية ساخنة", "Ghost": "شبح", "Netrunner": "قرصان", "Blitz": "هجوم", "Rush": "اندفاع", "Pistol": "مسدس", "SMG": "رشاش", "Shotgun": "بندقية", "Start heist": "ابدأ السرقة", "Machine idle": "الآلة متوقفة", "Nothing to wash": "لا شيء للغسل", "Nothing played yet.": "لم تلعب شيئًا بعد.", "No dirty cash to wash.": "لا أموال قذرة للغسل.", "Spin history appears here": "سيظهر سجل اللفات هنا", "Free spin every hour": "لفة مجانية كل ساعة", "Wheel of Fortune": "عجلة الحظ", "Midnight Bodega": "البقالة الليلية", "Lucky Lofi music": "موسيقى لوكي لوفي", "Sound effects": "المؤثرات الصوتية", "Play now": "العب الآن", "Dress up": "غيّر مظهرك", "Machine upgrade": "ترقية الآلة", "Choose your status emoji": "اختر رمز حالتك", "PLINKO · 8 ROWS": "بلينكو · 8 صفوف", "VIDEO POKER · JACKS OR BETTER": "فيديو بوكر · الولد أو أعلى", "LUCKY 7s": "الحظ 7", "GRAND 777 JACKPOT": "الجائزة الكبرى 777", "Casino King Crown": "تاج ملك الكازينو", "Dealer Visor": "قبعة الموزع", "Gamer Snapback": "قبعة اللاعب", "Heist Beanie": "قبعة السرقة", "High Roller Fedora": "قبعة كبار اللاعبين", "Jackpot Top Hat": "قبعة الجاكبوت", "Pro Headset": "سماعة المحترفين", "Vault Crew Helmet": "خوذة طاقم الخزنة", "Lightning Reflex": "ردة فعل البرق", "Color Master": "سيد الألوان", "Combo King": "ملك الكومبو", "Sharpshooter": "القناص", "Speed Demon": "شيطان السرعة", "Range Ace": "بطل الميدان", "Quiz Scholar": "عالم الاختبارات", "Photographic Mind": "ذاكرة فوتوغرافية", "BLACKJACK PAYS 3 TO 2 · DEALER STANDS ON 17": "البلاك جاك يدفع 3 إلى 2 · الموزع يقف عند 17", "Install: browser menu, then Add to Home screen.": "التثبيت: قائمة المتصفح ثم إضافة إلى الشاشة الرئيسية.", "Tap the table to stack chips (bet size is set above).": "اضغط على الطاولة لوضع الرقائق (حجم الرهان محدد بالأعلى).", "Red, Black, Odd, Even, Low, High": "أحمر، أسود، فردي، زوجي، منخفض، مرتفع", "Pull jobs for dirty cash, then launder it in the Laundry.": "نفّذ عمليات للحصول على أموال قذرة ثم بيّضها في المغسلة.", "Risk them on blackjack, slots, roulette and more.": "خاطر بها في البلاك جاك والماكينات والروليت وغيرها.", "Skill & Aim games pay out clean coins.": "ألعاب المهارة والتصويب تدفع عملات نظيفة.", "Spend coins dressing your character in the Style tab.": "أنفق العملات على تجهيز شخصيتك في تبويب الأناقة.", "Skill & Arcade Quests": "مهام المهارة والأركيد", "Hey Player": "مرحبًا", "Match colour or symbol. Empty your hand first.": "طابق اللون أو الرمز. أفرغ يدك أولًا.", "Match either end of the chain. First to empty your hand wins.": "طابق أي طرف في السلسلة. أول من يفرغ يده يفوز.", "8-ball. Pot your group, then the 8. Fouls reset the cue ball.": "بلياردو 8. أدخل كراتك ثم الكرة 8. الأخطاء تعيد كرة اللعب.", "Captures are a must and go both ways. Kings fly.": "الأكل إجباري في الاتجاهين. الملوك تطير.", "You are white. Checkmate the dealer. Pawns promote to queens.": "أنت الأبيض. اعمل كش مات على الموزع. الجنود تترقى إلى وزراء.", "15 turns. Buy, collect rent, finish richer than the dealer.": "15 دورًا. اشترِ واجمع الإيجار وانتهِ أغنى من الموزع.", "Swipe or use arrows. Each apple pays 5 coins.": "اسحب أو استخدم الأسهم. كل تفاحة تدفع 5 عملات.", "Tap 1 to 9 in order. Each wrong tap adds half a second.": "اضغط من 1 إلى 9 بالترتيب. كل خطأ يضيف نصف ثانية.", "Repeat the growing pattern. It speeds up as you climb.": "كرر النمط المتزايد. يزداد سرعة كلما تقدمت."});
+  const RULES = [[/^Wrong! It was (.*)$/, (m, a) => 'خطأ! الإجابة كانت ' + (AR[a] || a)],[/^Time up\. /, () => 'انتهى الوقت. '],[/^(Common|Uncommon|Rare|Epic|Legendary) (\d+%)$/, (m, a, n) => AR[a] + ' ' + n],[/^(\d+)(st|nd|rd|th) (\d+)$/, (m, a, b, c) => a + ' ' + c],[/^MACHINE LV (\d+)/, (m, n) => 'مستوى الآلة ' + n],[/^Pays x([\d.]+)/, (m, n) => 'يدفع x' + n],[/^Free spin (\d+%)/, (m, n) => 'لفة مجانية ' + n],[/^(.*?) · (\d+) questions$/, (m, a, n) => (AR[a] || a) + ' · ' + n + ' سؤال'],[/^(\d+) questions$/, (m, n) => n + ' سؤال'],[/^Bet (\W*)(\d+)$/, (m, e, n) => 'الرهان ' + e + n],[/^Level (\d+)/, (m, n) => 'المستوى ' + n],[/^(\d+) hits$/, (m, n) => n + ' إصابات'],[/^Question (\d+)\/(\d+)/, (m, a, b) => 'السؤال ' + a + '/' + b],[/^Apples: (\d+)/, (m, n) => 'التفاح: ' + n],[/^Q(\d+)\.?$/, (m, n) => 'س' + n + '.']];
+  Object.assign(AR, {"Answer 20 Quiz questions correctly": "أجب عن 20 سؤالًا في الاختبار بشكل صحيح", "Clear Number Rush in under 6.5s": "أنهِ سباق الأرقام في أقل من 6.5 ثانية", "Eliminate 15 targets in Shooter Range": "أسقط 15 هدفًا في ميدان الرماية", "Hit 3 PERFECT stops in Skill Check": "حقق 3 توقفات مثالية في اختبار المهارة", "Hit a 12x combo in Dot Trainer": "حقق كومبو 12x في مدرب النقاط", "Reach Level 5 in Memory Pads": "اوصل إلى المستوى 5 في لوحات الذاكرة", "React under 260ms in Reaction": "استجب في أقل من 260ms في رد الفعل", "Score 12+ in a single Color Match round": "سجّل 12+ في جولة مطابقة ألوان واحدة", "Velvet Chips": "رقائق مخملية", "Yacht": "يخت", "Bodega": "البقالة", "English": "English", "Nothing played yet": "لم تلعب شيئًا بعد", "Common": "شائع", "Uncommon": "غير شائع", "Rare": "نادر", "Epic": "ملحمي", "Legendary": "أسطوري"});
+  Object.assign(AR, {"Which planet is the Red Planet?":"أي كوكب يُعرف بالكوكب الأحمر؟","Mars":"المريخ","Venus":"الزهرة","Jupiter":"المشتري","Mercury":"عطارد","What is the capital of Australia?":"ما عاصمة أستراليا؟","Canberra":"كانبرا","Sydney":"سيدني","Melbourne":"ملبورن","Perth":"بيرث","How many continents are there?":"كم عدد القارات؟","Who painted the Mona Lisa?":"من رسم الموناليزا؟","Leonardo da Vinci":"ليوناردو دا فينشي","Michelangelo":"مايكل أنجلو","Raphael":"رافائيل","Van Gogh":"فان غوخ","What is H2O?":"ما هو H2O؟","Water":"الماء","Salt":"الملح","Hydrogen":"الهيدروجين","Oxygen":"الأكسجين","What is the largest ocean?":"ما أكبر محيط؟","Pacific":"الهادئ","Atlantic":"الأطلسي","Indian":"الهندي","Arctic":"المتجمد الشمالي","How many players per team are on a soccer pitch?":"كم لاعبًا في كل فريق على ملعب كرة القدم؟","Which gas do plants absorb?":"أي غاز تمتصه النباتات؟","Carbon dioxide":"ثاني أكسيد الكربون","Nitrogen":"النيتروجين","Helium":"الهيليوم","What is the fastest land animal?":"ما أسرع حيوان بري؟","Cheetah":"الفهد الصياد","Lion":"الأسد","Horse":"الحصان","Leopard":"النمر","Who wrote Romeo and Juliet?":"من كتب روميو وجولييت؟","Shakespeare":"شكسبير","Dickens":"ديكنز","Austen":"أوستن","Homer":"هوميروس","What is the smallest prime number?":"ما أصغر عدد أولي؟","What is the hardest natural substance?":"ما أصلب مادة طبيعية؟","Diamond":"الألماس","Gold":"الذهب","Iron":"الحديد","Quartz":"الكوارتز","What is the capital of Japan?":"ما عاصمة اليابان؟","Tokyo":"طوكيو","Kyoto":"كيوتو","Osaka":"أوساكا","Seoul":"سيول","How many sides does a hexagon have?":"كم ضلعًا للسداسي؟","Which element has the symbol Au?":"أي عنصر رمزه Au؟","Silver":"الفضة","Argon":"الأرغون","Copper":"النحاس","What is the longest river in Africa?":"ما أطول نهر في أفريقيا؟","Nile":"النيل","Congo":"الكونغو","Niger":"النيجر","Zambezi":"زامبيزي","Which instrument has 88 keys?":"أي آلة لها 88 مفتاحًا؟","Piano":"البيانو","Guitar":"الغيتار","Violin":"الكمان","Flute":"الناي","At what Celsius temperature does water boil?":"عند أي درجة مئوية يغلي الماء؟","In which year did World War II end?":"في أي عام انتهت الحرب العالمية الثانية؟","What is the largest mammal?":"ما أكبر حيوان ثديي؟","Blue whale":"الحوت الأزرق","Elephant":"الفيل","Giraffe":"الزرافة","Hippo":"فرس النهر","Which planet is famous for its rings?":"أي كوكب مشهور بحلقاته؟","Saturn":"زحل","Earth":"الأرض","Which insect produces silk?":"أي حشرة تنتج الحرير؟","Silkworm":"دودة القز","Bee":"النحلة","Ant":"النملة","Fly":"الذبابة","How many days are in a leap year?":"كم يومًا في السنة الكبيسة؟","What is the speed of light approximately?":"ما سرعة الضوء تقريبًا؟","300,000 km/s":"300,000 كم/ث","30,000 km/s":"30,000 كم/ث","3,000 km/s":"3,000 كم/ث","3,000,000 km/s":"3,000,000 كم/ث","Which country is home to the Sahara Desert’s largest area?":"أي دولة تضم أكبر مساحة من الصحراء الكبرى؟","Algeria":"الجزائر","Egypt":"مصر","Libya":"ليبيا","Morocco":"المغرب","What is the chemical symbol for Iron?":"ما الرمز الكيميائي للحديد؟","How many bones are in an adult human body?":"كم عظمة في جسم الإنسان البالغ؟","Which planet is closest to the Sun?":"أي كوكب هو الأقرب إلى الشمس؟","What is the currency of Japan?":"ما عملة اليابان؟","Yen":"الين","Won":"الوون","Yuan":"اليوان","Baht":"الباخت","Which organ pumps blood through the body?":"أي عضو يضخ الدم في الجسم؟","Heart":"القلب","Liver":"الكبد","Lungs":"الرئتان","Kidney":"الكلى","Who is the main protagonist of Naruto?":"من هو بطل ناروتو الرئيسي؟","Naruto Uzumaki":"ناروتو أوزوماكي","Sasuke Uchiha":"ساسكي أوتشيها","Kakashi Hatake":"كاكاشي هاتاكي","Rock Lee":"روك لي","What is Luffy's dream in One Piece?":"ما حلم لوفي في ون بيس؟","Become Pirate King":"أن يصبح ملك القراصنة","Find the All Blue":"العثور على البحر الأزرق","Defeat Shanks":"هزيمة شانكس","Rule Wano":"حكم وانو","Which anime has the Survey Corps fighting Titans?":"أي أنمي يقاتل فيه فيلق الاستطلاع العمالقة؟","Attack on Titan":"هجوم العمالقة","Fire Force":"فرقة الإطفاء","Vinland Saga":"فينلاند ساغا","Seraph of the End":"سيرافيم النهاية","What is Goku's Saiyan birth name?":"ما اسم غوكو الأصلي عند السايان؟","Kakarot":"كاكاروت","Vegeta":"فيجيتا","Raditz":"راديتز","Bardock":"باردوك","Which notebook kills anyone whose name is written in it?":"أي دفتر يقتل من يُكتب اسمه فيه؟","Death Note":"ديث نوت","Gantz Book":"دفتر غانتز","Black Clover Grimoire":"كتاب بلاك كلوفر","Mirai Nikki":"ميراي نيكي","Who directed Spirited Away?":"من أخرج «سبيريتد أواي»؟","Hayao Miyazaki":"هاياو ميازاكي","Makoto Shinkai":"ماكوتو شينكاي","Satoshi Kon":"ساتوشي كون","Mamoru Hosoda":"مامورو هوسودا","What is Tanjiro's sister called in Demon Slayer?":"ما اسم أخت تانجيرو في قاتل الشياطين؟","Nezuko":"نيزوكو","Kanao":"كاناو","Shinobu":"شينوبو","Mitsuri":"ميتسوري","Which anime follows Edward and Alphonse Elric?":"أي أنمي يتتبع إدوارد وألفونس إلريك؟","Fullmetal Alchemist":"فول ميتال ألكيميست","Soul Eater":"سول إيتر","Bleach":"بليتش","D.Gray-man":"دي غراي مان","Which Pokémon is #25 in the Pokédex?":"أي بوكيمون رقمه 25 في البوكيديكس؟","Pikachu":"بيكاتشو","Pichu":"بيتشو","Raichu":"رايتشو","Jigglypuff":"جيغليباف","What is Izuku Midoriya's hero nickname in My Hero Academia?":"ما لقب إيزوكو ميدوريا في أكاديمية بطلي؟","Deku":"ديكو","Kacchan":"كاتشان","Icyhot":"آيسي هوت","Pinky":"بينكي","Which studio made Spirited Away?":"أي استوديو أنتج «سبيريتد أواي»؟","Studio Ghibli":"ستوديو غيبلي","Madhouse":"ماد هاوس","Bones":"بونز","Toei":"توي","Which cursed spirit lives inside Yuji Itadori?":"أي روح ملعونة تسكن يوجي إيتادوري؟","Sukuna":"سوكونا","Mahito":"ماهيتو","Geto":"غيتو","Toji":"توجي","What is the name of Light Yagami's Shinigami?":"ما اسم إله الموت المرافق للايت ياغامي؟","Ryuk":"ريوك","Rem":"ريم","Sidoh":"سيدو","Gelus":"غيليوس","How many push-ups, sit-ups and squats does Saitama do daily?":"كم مرة يؤدي سايتاما تمارين الضغط والبطن والقرفصاء يوميًا؟","What is the dog's name in Cowboy Bebop?":"ما اسم الكلب في كاوبوي بيبوب؟","Ein":"آين","Pochi":"بوتشي","Jiro":"جيرو","Shiro":"شيرو","Which sport is played in Haikyu!!?":"أي رياضة تُلعب في هايكيو؟","Volleyball":"الكرة الطائرة","Basketball":"كرة السلة","Tennis":"التنس","Badminton":"الريشة الطائرة","What is Sailor Moon's civilian name?":"ما الاسم المدني لسيلور مون؟","Usagi Tsukino":"أوساغي تسوكينو","Ami Mizuno":"آمي ميزونو","Rei Hino":"ري هينو","Makoto Kino":"ماكوتو كينو","What is Gon's father called in Hunter x Hunter?":"ما اسم والد غون في هانتر × هانتر؟","Ging Freecss":"جينغ فريكس","Kite":"كايت","Netero":"نيتيرو","Leorio":"ليوريو","What are the giant machines piloted by teens in Evangelion?":"ما الآلات العملاقة التي يقودها المراهقون في إيفانغيليون؟","Evangelion units":"وحدات إيفانغيليون","Gundams":"غاندام","Jaegers":"ياغر","Titans":"العمالقة","Which anime stars the Soul Reaper Ichigo Kurosaki?":"أي أنمي بطله شينيغامي إيتشيغو كوروساكي؟","Naruto":"ناروتو","Fairy Tail":"فيري تيل","Blue Exorcist":"بلو إكسورسيست","What is Walter White's alias in Breaking Bad?":"ما اسم والتر وايت المستعار في بريكنغ باد؟","Heisenberg":"هايزنبرغ","Scarface":"سكارفيس","The Chemist":"الكيميائي","Cap'n Cook":"الطباخ كابتن","Which show features the Iron Throne?":"أي مسلسل يظهر فيه العرش الحديدي؟","Game of Thrones":"لعبة العروش","Vikings":"الفايكنغ","The Witcher":"ذا ويتشر","Rings of Power":"خواتم القوة","What is the coffee shop in Friends?":"ما اسم المقهى في فريندز؟","Central Perk":"سنترال بيرك","Monk's Café":"مقهى مونك","MacLaren's":"ماكلارنز","Moe's":"مو","In which town is Stranger Things set?":"في أي بلدة تدور أحداث سترينجر ثينغز؟","Hawkins":"هوكنز","Derry":"ديري","Sunnydale":"صنيديل","Riverdale":"ريفرديل","In The Office (US), which paper company do they work for?":"في أي شركة ورق يعملون في «ذا أوفيس» الأمريكي؟","Dunder Mifflin":"داندر ميفلين","Sabre":"سيبر","Vance Refrigeration":"فانس للتبريد","Prestige Worldwide":"بريستيج وورلدوايد","What is the first game in Squid Game?":"ما أول لعبة في لعبة الحبار؟","Red Light, Green Light":"الضوء الأحمر، الضوء الأخضر","Tug of War":"شد الحبل","Marbles":"البلي","Honeycomb":"قرص العسل","What is Saul Goodman's real name?":"ما الاسم الحقيقي لسول غودمان؟","Jimmy McGill":"جيمي ماكغيل","Gus Fring":"غاس فرينغ","Mike Ehrmantraut":"مايك إهرمانتراوت","Lalo Salamanca":"لالو سالامانكا","In which city is Peaky Blinders set?":"في أي مدينة تدور أحداث بيكي بلايندرز؟","Birmingham":"برمنغهام","Liverpool":"ليفربول","London":"لندن","Manchester":"مانشستر","What do the thieves wear in Money Heist?":"ماذا يرتدي اللصوص في «سرقة المال»؟","Dalí masks":"أقنعة دالي","Guy Fawkes masks":"أقنعة غاي فوكس","Clown masks":"أقنعة المهرج","Balaclavas":"أقنعة التزلج","What are zombies commonly called in The Walking Dead?":"ماذا تُسمى الزومبي عادةً في ذا ووكينغ ديد؟","Walkers":"ووكرز","Biters":"بايترز","Roamers":"رومرز","Shamblers":"شامبلرز","What is Ross's pet monkey in Friends?":"ما اسم قرد روس في فريندز؟","Marcel":"مارسيل","Gunther":"غونتر","Bubbles":"بابلز","Abu":"أبو","What is the flight number in Lost?":"ما رقم الرحلة في مسلسل لوست؟","Which family does Wednesday belong to?":"إلى أي عائلة تنتمي ونزداي؟","Addams":"آدامز","Munster":"مانستر","Cullen":"كولن","Adams":"آدمز","How many seasons did Friends run?":"كم موسمًا استمر فريندز؟","Who is Jerry's neighbour in Seinfeld?":"من جار جيري في سينفيلد؟","Kramer":"كريمر","Newman":"نيومان","George":"جورج","Elaine":"إيلين","Which series follows the Pearson family?":"أي مسلسل يتتبع عائلة بيرسون؟","This Is Us":"هذا نحن","Parenthood":"باريثود","Modern Family":"مودرن فاميلي","Brothers & Sisters":"إخوة وأخوات","Which monarch is central to The Crown?":"أي ملكة محورية في ذا كراون؟","Elizabeth II":"إليزابيث الثانية","Victoria":"فيكتوريا","Elizabeth I":"إليزابيث الأولى","Mary I":"ماري الأولى","In The Simpsons, which town do they live in?":"في أي بلدة يعيش آل سمبسون؟","Springfield":"سبرينغفيلد","Shelbyville":"شيلبي فيل","Quahog":"كواهوغ","Langley Falls":"لانغلي فولز","In which show does Eleven have telekinesis?":"في أي مسلسل تمتلك إليفن التحريك الذهني؟","Stranger Things":"سترينجر ثينغز","Dark":"دارك","The OA":"ذا أو إيه","Black Mirror":"بلاك ميرور","What is Leslie's surname in Parks and Recreation?":"ما اسم عائلة ليزلي في باركس آند ريكرييشن؟","Knope":"نوب","Swanson":"سوانسون","Haverford":"هافرفورد","Perkins":"بيركنز","Which film has the line \"I'll be back\"?":"أي فيلم فيه عبارة «سأعود»؟","The Terminator":"ترميناتور","Predator":"المفترس","Commando":"كوماندو","Total Recall":"التذكر الكلي","Who directed Titanic (1997)?":"من أخرج تيتانيك (1997)؟","James Cameron":"جيمس كاميرون","Steven Spielberg":"ستيفن سبيلبرغ","Ridley Scott":"ريدلي سكوت","Christopher Nolan":"كريستوفر نولان","Who is Simba's father in The Lion King?":"من والد سيمبا في الأسد الملك؟","Mufasa":"موفاسا","Scar":"سكار","Rafiki":"رافيكي","Zazu":"زازو","Which pill does Neo take in The Matrix?":"أي حبة يتناولها نيو في ماتريكس؟","Red":"الحمراء","Blue":"الزرقاء","Green":"الخضراء","Yellow":"الصفراء","Who plays Jack Sparrow?":"من يؤدي دور جاك سبارو؟","Johnny Depp":"جوني ديب","Orlando Bloom":"أورلاندو بلوم","Geoffrey Rush":"جيفري رش","Brad Pitt":"براد بيت","What condition does Dory have in Finding Nemo?":"ما حالة دوري في البحث عن نيمو؟","Short-term memory loss":"فقدان الذاكرة قصيرة المدى","Blindness":"العمى","Deafness":"الصمم","Fear of water":"الخوف من الماء","Who directed Inception?":"من أخرج إنسبشن؟","Denis Villeneuve":"دوني فيلنوف","David Fincher":"ديفيد فينشر","Zack Snyder":"زاك سنايدر","What is the cowboy toy called in Toy Story?":"ما اسم لعبة الراعي في توي ستوري؟","Woody":"وودي","Buzz":"باز","Rex":"ريكس","Slinky":"سلينكي","Which South Korean film won Best Picture at the 2020 Oscars?":"أي فيلم كوري جنوبي فاز بأفضل فيلم في الأوسكار 2020؟","Parasite":"طفيلي","Burning":"حرق","Train to Busan":"قطار بوسان","Oldboy":"أولدبوي","Which platform does the Hogwarts Express leave from?":"من أي رصيف ينطلق قطار هوغورتس السريع؟","Who carries the One Ring to Mount Doom?":"من يحمل الخاتم الواحد إلى جبل الهلاك؟","Frodo Baggins":"فرودو باجينز","Gandalf":"غاندالف","Aragorn":"أراغورن","Legolas":"ليغولاس","What is the snowman called in Frozen?":"ما اسم رجل الثلج في فروزن؟","Olaf":"أولاف","Kristoff":"كريستوف","Sven":"سفين","Hans":"هانز","Which 1975 Spielberg film terrified beachgoers?":"أي فيلم لسبيلبرغ عام 1975 أرعب رواد الشاطئ؟","Jaws":"الفك المفترس","Orca":"أوركا","Piranha":"بيرانا","Deep Blue Sea":"ديب بلو سي","Which Pixar film stars a rat who cooks?":"أي فيلم بيكسار بطله فأر يطبخ؟","Ratatouille":"راتاتوي","Up":"أب","Coco":"كوكو","Flushed Away":"فلاشد أواي","Who plays Iron Man in the MCU?":"من يؤدي دور الرجل الحديدي في عالم مارفل السينمائي؟","Robert Downey Jr.":"روبرت داوني جونيور","Chris Evans":"كريس إيفانز","Chris Hemsworth":"كريس هيمسورث","Mark Ruffalo":"مارك رافالو","What car is the time machine in Back to the Future?":"ما سيارة آلة الزمن في العودة إلى المستقبل؟","DeLorean":"ديلوريان","Mustang":"موستانغ","Camaro":"كامارو","Corvette":"كورفيت","Which film features the ship the Black Pearl?":"أي فيلم فيه السفينة اللؤلؤة السوداء؟","Pirates of the Caribbean":"قراصنة الكاريبي","Hook":"هوك","Peter Pan":"بيتر بان","Treasure Island":"جزيرة الكنز","In Jurassic Park, where is the dinosaur DNA found?":"في جوراسيك بارك، من أين يُستخرج الحمض النووي للديناصورات؟","Mosquito in amber":"بعوضة في العنبر","Frozen tissue":"نسيج متجمد","Fossil bones":"عظام متحجرة","Bird eggs":"بيض الطيور","What is Peter Parker's aunt called?":"ما اسم عمة بيتر باركر؟","May":"ماي","Mary":"ماري","Martha":"مارثا","Marge":"مارج","Which movie features the line \"May the Force be with you\"?":"أي فيلم فيه عبارة «لتكن القوة معك»؟","Star Wars":"حرب النجوم","Star Trek":"ستار تريك","Dune":"كثيب","Avatar":"أفاتار","What is the chemical symbol for gold?":"ما الرمز الكيميائي للذهب؟","How many bones does an adult human have?":"كم عظمة في جسم الإنسان البالغ؟","What is the largest organ of the human body?":"ما أكبر عضو في جسم الإنسان؟","Skin":"الجلد","Steel":"الفولاذ","Granite":"الغرانيت","Who developed the theory of relativity?":"من طوّر نظرية النسبية؟","Albert Einstein":"ألبرت أينشتاين","Isaac Newton":"إسحاق نيوتن","Niels Bohr":"نيلز بور","Galileo":"غاليليو","Which part of the cell is its powerhouse?":"أي جزء من الخلية هو مصدر الطاقة فيها؟","Mitochondria":"الميتوكوندريا","Nucleus":"النواة","Ribosome":"الريبوسوم","Golgi body":"جسم غولجي","What is the speed of light, roughly?":"ما سرعة الضوء تقريبًا؟","150,000 km/s":"150,000 كم/ث","What is the most abundant gas in Earth's air?":"ما أكثر غاز وفرة في هواء الأرض؟","Nagoya":"ناغويا","Who was the first US president?":"من أول رئيس للولايات المتحدة؟","George Washington":"جورج واشنطن","Abraham Lincoln":"أبراهام لينكولن","John Adams":"جون آدامز","Thomas Jefferson":"توماس جيفرسون","Which is the largest ocean?":"ما أكبر محيط؟","In which year did the Berlin Wall fall?":"في أي عام سقط جدار برلين؟","What is the smallest country in the world?":"ما أصغر دولة في العالم؟","Vatican City":"الفاتيكان","Monaco":"موناكو","Malta":"مالطا","San Marino":"سان مارينو","Which mountain range contains Mount Everest?":"أي سلسلة جبال تضم جبل إيفرست؟","Himalayas":"الهيمالايا","Andes":"الأنديز","Alps":"الألب","Rockies":"الروكي","Which country are the Giza pyramids in?":"في أي دولة أهرامات الجيزة؟","Mexico":"المكسيك","Sudan":"السودان","Peru":"بيرو","Which river is traditionally listed as the longest?":"أي نهر يُذكر تقليديًا بأنه الأطول؟","Amazon":"الأمازون","Yangtze":"اليانغتسي","Mississippi":"المسيسيبي","France":"فرنسا","Japan":"اليابان","Brazil":"البرازيل","Canada":"كندا","Italy":"إيطاليا","Germany":"ألمانيا","Spain":"إسبانيا","India":"الهند","China":"الصين","Australia":"أستراليا","United Kingdom":"المملكة المتحدة","United States":"الولايات المتحدة","South Korea":"كوريا الجنوبية","South Africa":"جنوب أفريقيا","Argentina":"الأرجنتين","Sweden":"السويد","Norway":"النرويج","Turkey":"تركيا","Greece":"اليونان","Portugal":"البرتغال","Netherlands":"هولندا","Switzerland":"سويسرا","Kenya":"كينيا","Nigeria":"نيجيريا","Thailand":"تايلاند","Vietnam":"فيتنام","Poland":"بولندا","Ireland":"أيرلندا","New Zealand":"نيوزيلندا","Chile":"تشيلي","Saudi Arabia":"السعودية","United Arab Emirates":"الإمارات العربية المتحدة","Colombia":"كولومبيا","Ukraine":"أوكرانيا","Finland":"فنلندا","Denmark":"الدنمارك","Belgium":"بلجيكا","Austria":"النمسا","Indonesia":"إندونيسيا","Malaysia":"ماليزيا","Philippines":"الفلبين","Singapore":"سنغافورة","Pakistan":"باكستان","Afghanistan":"أفغانستان","Albania":"ألبانيا","Armenia":"أرمينيا","Angola":"أنغولا","Azerbaijan":"أذربيجان","Bosnia and Herzegovina":"البوسنة والهرسك","Bangladesh":"بنغلاديش","Bulgaria":"بلغاريا","Bahrain":"البحرين","Bolivia":"بوليفيا","Belarus":"بيلاروسيا","DR Congo":"الكونغو الديمقراطية","Ivory Coast":"ساحل العاج","Cameroon":"الكاميرون","Costa Rica":"كوستاريكا","Cuba":"كوبا","Cyprus":"قبرص","Czechia":"التشيك","Dominican Republic":"جمهورية الدومينيكان","Ecuador":"الإكوادور","Estonia":"إستونيا","Ethiopia":"إثيوبيا","Fiji":"فيجي","Georgia":"جورجيا","Ghana":"غانا","Guatemala":"غواتيمالا","Honduras":"هندوراس","Croatia":"كرواتيا","Hungary":"المجر","Israel":"إسرائيل","Iraq":"العراق","Iran":"إيران","Iceland":"آيسلندا","Jamaica":"جامايكا","Jordan":"الأردن","Cambodia":"كمبوديا","Kuwait":"الكويت","Kazakhstan":"كازاخستان","Laos":"لاوس","Lebanon":"لبنان","Sri Lanka":"سريلانكا","Lithuania":"ليتوانيا","Luxembourg":"لوكسمبورغ","Latvia":"لاتفيا","Moldova":"مولدوفا","Montenegro":"الجبل الأسود","Madagascar":"مدغشقر","North Macedonia":"مقدونيا الشمالية","Myanmar":"ميانمار","Mongolia":"منغوليا","Mauritius":"موريشيوس","Nepal":"نيبال","Oman":"عُمان","Panama":"بنما","Paraguay":"باراغواي","Qatar":"قطر","Romania":"رومانيا","Serbia":"صربيا","Russia":"روسيا","Rwanda":"رواندا","Slovakia":"سلوفاكيا","Slovenia":"سلوفينيا","Senegal":"السنغال","El Salvador":"السلفادور","Syria":"سوريا","Tunisia":"تونس","Taiwan":"تايوان","Tanzania":"تنزانيا","Uganda":"أوغندا","Uruguay":"الأوروغواي","Uzbekistan":"أوزبكستان","Venezuela":"فنزويلا","Yemen":"اليمن","Zambia":"زامبيا","Zimbabwe":"زيمبابوي","Bhutan":"بوتان","Brunei":"بروناي","Maldives":"المالديف","Haiti":"هايتي","Bahamas":"الباهاما","Barbados":"بربادوس","Namibia":"ناميبيا","Botswana":"بوتسوانا","Mozambique":"موزمبيق","Somalia":"الصومال","Palestine":"فلسطين","Kyrgyzstan":"قيرغيزستان","Tajikistan":"طاجيكستان","Turkmenistan":"تركمانستان","Liechtenstein":"ليختنشتاين","Andorra":"أندورا","Papua New Guinea":"بابوا غينيا الجديدة","Samoa":"ساموا","Tonga":"تونغا","Which country is this?":"أي دولة هذا العلم؟"});
+  Object.assign(AR, {Winnings:'الأرباح'});
+  const orig = new Map(); let lang = 'en';
+  const core = t => { const m = /^([^A-Za-z\u0600-\u06FF]*)(.*?)([^A-Za-z\u0600-\u06FF!?]*)$/s.exec(t); return m; };
+  const tr = n => {
+    if (lang !== 'ar' || n.nodeType !== 3 || orig.has(n)) return;
+    const v = n.nodeValue; if (!v || !v.trim()) return;
+    const m = core(v.trim()); if (!m) return;
+    const k = m[2].trim();
+    let mode = 0, a = AR[v.trim()];
+    if (a) mode = 1; else a = AR[k];
+    if (!a && AR[(k + m[3]).trim()]) { a = AR[(k + m[3]).trim()]; mode = 2; }
+    if (!a) a = AR[k.replace(/[.…]+$/, '')];
+    if (!a) for (const [re, f] of RULES) { const t = [v.trim(), k].find(x => re.test(x)); if (t) { a = t.replace(re, f); mode = t === v.trim() ? 1 : 0; break; } }
+    if (a) { orig.set(n, v); n.nodeValue = v.replace(v.trim(), mode === 1 ? a : mode === 2 ? m[1] + a : m[1] + a + m[3]); return; }
+    if (trT && k.length >= 14 && /[A-Za-z]{3,} [A-Za-z]{2,}/.test(k)) {
+      if (cache[k]) { orig.set(n, v); n.nodeValue = v.replace(v.trim(), m[1] + cache[k] + m[3]); return; }
+      trT.translate(k).then(r => { cache[k] = r; if (lang === 'ar' && n.isConnected && n.nodeValue === v && !orig.has(n)) { orig.set(n, v); n.nodeValue = v.replace(v.trim(), m[1] + r + m[3]); } }).catch(() => {});
+    }
+  };
+  let trT = null; const cache = {};
+  const initTr = () => { if (trT || !self.Translator) return; Translator.create({ sourceLanguage: 'en', targetLanguage: 'ar' }).then(t => { trT = t; walk(document.body); }).catch(() => {}); };
+  const walk = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) tr(n); };
+  new MutationObserver(ms => { if (lang !== 'ar') return; ms.forEach(m => { m.addedNodes.forEach(n => n.nodeType === 3 ? tr(n) : n.nodeType === 1 && walk(n)); if (m.type === 'characterData' && !orig.has(m.target)) tr(m.target); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  const st = document.createElement('style');
+  st.textContent = '[dir=rtl] *{letter-spacing:0!important}[dir=rtl] #gv,[dir=rtl] .cz-table,[dir=rtl] .cz-bet,[dir=rtl] .tiles,[dir=rtl] #bgx,[dir=rtl] #mpArena,[dir=rtl] #arena,[dir=rtl] #arena3,[dir=rtl] #sk,[dir=rtl] #sa2,[dir=rtl] #rk,[dir=rtl] .dpad,[dir=rtl] .felt,[dir=rtl] .bjt,[dir=rtl] .rl-table,[dir=rtl] canvas,[dir=rtl] #hv,[dir=rtl] .hx-gear{direction:ltr}';
+  document.head.appendChild(st);
+  window.setLang = function (l) {
+    lang = l === 'ar' ? 'ar' : 'en';
+    try { localStorage.setItem('lv_lang', lang); } catch (e) {}
+    document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    if (lang === 'ar') { initTr(); walk(document.body); } else { orig.forEach((v, n) => { if (n.isConnected) n.nodeValue = v; }); orig.clear(); }
+    document.querySelectorAll('.lang-b').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  };
+  const _ts = tSettings;
+  tSettings = function () {
+    _ts();
+    $('#main').insertAdjacentHTML('afterbegin', `<div class="card set"><h3>🌐 Language</h3><div class="row"><button class="chip lang-b ${lang === 'en' ? 'on' : ''}" data-l="en" onclick="setLang('en')">English</button><button class="chip lang-b ${lang === 'ar' ? 'on' : ''}" data-l="ar" onclick="setLang('ar')">العربية</button></div></div>`);
+  };
+  try { if (localStorage.getItem('lv_lang') === 'ar') setLang('ar'); } catch (e) {}
+})();
 </script>
 </body>
 </html>
