@@ -31,8 +31,8 @@
 html,body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif;transition:background .2s,color .2s}
 body{padding:0 12px 88px;max-width:560px;margin:auto}
 
-header{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--bd2)}
-header .bal{margin-left:auto;font-weight:700;text-align:right;line-height:1.25;font-size:13px}
+header{flex-wrap:wrap;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--bd2)}
+header .bal{margin-left:auto;display:flex;gap:6px;flex:none}
 .snd-btn{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:6px 9px;font-size:15px;cursor:pointer;line-height:1}
 .snd-btn:active{transform:scale(.94)}
 select,input{background:var(--inp);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px;font:inherit}
@@ -196,7 +196,7 @@ nav::-webkit-scrollbar{display:none}
 nav button{flex:1 0 auto;min-width:56px;background:none;border:0;color:#888;font:11px system-ui;padding:5px 7px;border-radius:10px;cursor:pointer;transition:color .15s,background .15s}
 nav button.on{color:var(--ac);background:var(--card);box-shadow:0 0 12px var(--ac2)}
 nav b{display:block;font-size:19px;margin-bottom:1px}
-#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--ac);color:#000;font-weight:700;padding:8px 14px;border-radius:20px;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px #0008}
+#toast{position:fixed;top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ac);color:#000;font-weight:700;padding:8px 14px;border-radius:20px;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px #0008}
 [data-t=white] #toast{color:#fff}
 
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -226,67 +226,105 @@ nav b{display:block;font-size:19px;margin-bottom:1px}
 .mp-gift-panel{background:var(--inp);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-top:8px}
 .mp-mode-note{font-size:12px;opacity:.78;text-align:center;margin:6px 0 0}
 
-/* ---------- ELABORATE INTERACTIVE HEISTS ---------- */
-.h-map{position:relative;border-radius:16px;padding:12px;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--ac2) 18%,var(--inp)),var(--inp) 75%);border:1px solid var(--bd);overflow:hidden;margin:8px 0}
-.h-grid-bg{position:absolute;inset:0;background-image:linear-gradient(to right,var(--gl) 1px,transparent 1px),linear-gradient(to bottom,var(--gl) 1px,transparent 1px);background-size:22px 22px;pointer-events:none;opacity:.55}
-.h-targets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0;position:relative;z-index:1}
-.h-tcard{position:relative;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:10px 8px;text-align:left;cursor:pointer;transition:transform .12s,border-color .15s,box-shadow .15s}
-.h-tcard:active{transform:scale(.97)}
-.h-tcard.on{border-color:var(--ac);box-shadow:0 0 16px color-mix(in srgb,var(--ac) 28%,transparent);background:color-mix(in srgb,var(--ac) 10%,var(--card))}
-.h-tcard .ht-top{display:flex;justify-content:space-between;align-items:center;font-size:22px;margin-bottom:4px}
-.h-tcard .ht-name{font-weight:800;font-size:13px;display:block}
-.h-tcard .ht-meta{font-size:11px;opacity:.75;display:block;margin-top:2px}
-.h-approach-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
-.h-app{border:1px solid var(--bd);background:var(--inp);color:var(--tx);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;cursor:pointer;transition:.15s}
-.h-app b{display:block;font-size:13px;margin-bottom:2px}
-.h-app.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,var(--card));color:var(--ac)}
-.h-blueprint{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:10px 8px;border-radius:12px;background:#0004;border:1px dashed var(--bd);margin:8px 0;overflow-x:auto}
-.h-node{flex:1;min-width:54px;text-align:center;font-size:10px;opacity:.65;position:relative}
-.h-node span{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:var(--card);border:2px solid var(--bd);font-size:15px;margin-bottom:3px;transition:.2s}
-.h-node.done{opacity:1}
-.h-node.done span{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--card))}
-.h-node.cur{opacity:1;font-weight:800;color:var(--ac)}
-.h-node.cur span{border-color:var(--ac);box-shadow:0 0 12px var(--ac);transform:scale(1.12)}
-.h-node.fail span{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 25%,var(--card))}
-.h-hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0}
-.h-stat{background:var(--inp);border:1px solid var(--bd2);border-radius:10px;padding:6px 4px;text-align:center;font-size:11px}
-.h-stat b{display:block;font-size:14px;color:var(--ac)}
-.h-trace-bar{height:8px;border-radius:99px;background:var(--bd2);overflow:hidden;margin:6px 0}
-.h-trace-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#ffd24a,var(--bad));transition:width .2s}
-/* Heist Mini-Game 1: Circuit Hacker */
-.h-circuit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:250px;margin:10px auto}
-.h-node-btn{aspect-ratio:1;border-radius:14px;border:2px solid var(--bd);background:var(--inp);color:var(--tx);font:900 18px monospace;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.12s}
-.h-node-btn.lit{border-color:#00e5ff;background:color-mix(in srgb,#00e5ff 28%,var(--card));box-shadow:0 0 16px #00e5ff;transform:scale(1.04)}
-.h-node-btn.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 24%,var(--card));color:var(--ok)}
-.h-node-btn.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 24%,var(--card))}
-/* Heist Mini-Game 2: Rotary Vault Dial */
-.h-dial-wrap{position:relative;width:190px;height:190px;margin:10px auto;touch-action:none;user-select:none}
-.h-dial{width:100%;height:100%;border-radius:50%;border:8px solid #555;background:radial-gradient(circle,#2a2a35,#111);box-shadow:inset 0 0 20px #000,0 6px 20px #0008;display:flex;align-items:center;justify-content:center;position:relative}
-.h-dial-ticks{position:absolute;inset:8px;border-radius:50%;border:2px dashed #ffffff33}
-.h-dial-num{font:900 32px monospace;color:var(--ac);text-shadow:0 0 12px color-mix(in srgb,var(--ac) 50%,transparent)}
-.h-pins{display:flex;gap:8px;justify-content:center;margin:8px 0}
-.h-pin{padding:4px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--inp);font:700 12px monospace}
-.h-pin.on{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
-/* Heist Mini-Game 3: Laser Grid Runner */
-.h-laser-box{position:relative;height:210px;border-radius:14px;background:linear-gradient(180deg,#090d16,#120714);border:2px solid var(--bd);overflow:hidden;margin:8px 0;touch-action:none}
-.h-laser{position:absolute;left:0;right:0;height:6px;background:linear-gradient(90deg,#ff2b6a,#ff4d6d,#ff2b6a);box-shadow:0 0 12px #ff4d6d;transition:opacity .15s}
-.h-laser.off{opacity:.12;box-shadow:none}
-.h-runner{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:28px;transition:bottom .12s}
-.h-goal-line{position:absolute;top:0;left:0;right:0;height:26px;background:color-mix(in srgb,var(--ok) 22%,transparent);border-bottom:2px dashed var(--ok);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--ok)}
-/* Heist Mini-Game 4: Loot Bag Packer */
-.h-vault-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
-.h-loot-item{border:1px solid var(--bd);background:var(--inp);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;transition:.12s;user-select:none}
-.h-loot-item:active{transform:scale(.94)}
-.h-loot-item.taken{opacity:.28;pointer-events:none}
-.h-loot-item.trap{border-color:color-mix(in srgb,var(--bad) 50%,var(--bd))}
-.h-loot-item b{display:block;font-size:22px}
-.h-loot-item span{display:block;font-size:10px;font-weight:700;color:var(--ac)}
-/* Heist Mini-Game 5: Getaway Lane Dodge */
-.h-road{position:relative;height:220px;border-radius:14px;background:#14161d;border:2px solid var(--bd);overflow:hidden;margin:8px 0;display:grid;grid-template-columns:repeat(3,1fr)}
-.h-lane{border-right:1px dashed #ffffff22;position:relative}
-.h-lane:last-child{border-right:0}
-.h-car{position:absolute;bottom:14px;font-size:32px;transition:left .12s ease-out;transform:translateX(-50%);z-index:2}
-.h-obs{position:absolute;font-size:28px;transform:translateX(-50%);z-index:1}
+/* ---------- HEISTS (casino-table style, matches Keno) ---------- */
+.cz-table #hv{background:none;border:0;box-shadow:none;margin:0;padding:0}
+.hx{display:flex;flex-direction:column;gap:12px}
+.hx-pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hx-tier{font:inherit;color:var(--tx);cursor:pointer;text-align:center;border:1px solid var(--bd2);background:var(--bg);border-radius:12px;padding:8px 2px;transition:.2s}
+.hx-tier small{display:block;font-size:11px;font-weight:700;opacity:.8}
+.hx-tier b{display:block;font-size:15px;color:var(--ac);margin:3px 0}
+.hx-tier i{display:block;font-style:normal;font-size:10px;opacity:.65;line-height:1.25;padding:0 4px}
+.hx-tier.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--bg));box-shadow:0 0 14px color-mix(in srgb,var(--ac) 40%,transparent);transform:scale(1.03)}
+.hx-tier:active{transform:scale(.97)}
+.hx-route{display:flex;align-items:center;justify-content:center;gap:4px}
+.hx-stop{width:38px;height:38px;border-radius:50%;border:2px dashed var(--bd);display:grid;place-items:center;font-size:18px;font-weight:800;flex:none;transition:.2s}
+.hx-stop.cur{border:2px solid #fff6;background:linear-gradient(135deg,var(--ac),var(--ac2));transform:scale(1.12);box-shadow:0 0 14px var(--ac)}
+.hx-stop.done{border:2px solid var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--bg))}
+.hx-stop.fail{border:2px solid var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,var(--bg))}
+.hx-ln{flex:0 0 8px;height:2px;background:var(--bd);opacity:.6}
+.hx-note{margin:-4px 0 0;text-align:center;font-size:11px;opacity:.6}
+.hx-go{border:0;border-radius:40px;padding:13px 34px;font:900 17px system-ui;letter-spacing:.06em;color:#fff;background:linear-gradient(#ff4d6d,#b3122e);box-shadow:0 5px 0 #6d0a1c,0 8px 18px #ff2b4a55;cursor:pointer}
+.hx-go:active{transform:translateY(3px);box-shadow:0 2px 0 #6d0a1c}
+.hx-go.alt{color:#000;background:linear-gradient(#ffe066,#e0a800);box-shadow:0 5px 0 #8a6500,0 8px 18px #ffd24a55}
+.hx-go.alt:active{box-shadow:0 2px 0 #8a6500}
+.hx-meter{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:12px;font-weight:800}
+.hx-bar{height:8px;border-radius:99px;background:var(--bd2);overflow:hidden}
+.hx-bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s,background .3s}
+.hx-bar i.mid{background:#ffd24a}.hx-bar i.hi{background:var(--bad)}
+.hx-stage{background:var(--bg);border:1px solid var(--bd2);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:10px;min-height:150px;justify-content:center}
+.hx-intro{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:4px 0}
+.hx-bigic{font-size:40px;line-height:1.1}
+.hx-intro b{font-size:16px}
+.hx-intro small{font-size:12px;opacity:.7;margin-bottom:8px;max-width:250px}
+.hx-flash{text-align:center;font-weight:800;margin:14px 0;font-size:16px}
+.hx-flash.win{color:var(--ok)}.hx-flash.lose{color:var(--bad)}
+.hx-say{text-align:center;font-weight:700;font-size:13px;min-height:18px;margin:0}
+.hx-stage .row{margin:0}
+
+/* gear strip (same shape as the casino bet strip) */
+.hx-gear{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--gl);border-radius:18px;padding:8px 12px;margin:10px 0;transition:opacity .2s}
+.hx-gear>small{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.2em;font-size:10px;opacity:.55;font-weight:700}
+.hx-gin{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:center}
+.hx-chips{display:flex;gap:12px;justify-content:center}
+.hx-gw{display:flex;flex-direction:column;align-items:center;gap:3px}
+.hx-gw small{font-size:10px;font-weight:700;opacity:.7}
+.hx-gw small.poor{color:var(--bad);opacity:1}
+.hx-gc{position:relative;width:54px;height:54px;border-radius:50%;border:0;font-size:22px;cursor:pointer;color:#fff;background:radial-gradient(circle,var(--cc) 52%,#fff 53% 57%,var(--cc) 58% 72%,#fff 73% 77%,var(--cc) 78%);box-shadow:0 4px 10px var(--sh),inset 0 -3px 0 #0004;transition:transform .15s,box-shadow .15s}
+.hx-gc.on{transform:translateY(-4px) scale(1.08);box-shadow:0 8px 16px var(--sh),0 0 14px var(--ac)}
+.hx-cap{margin:0;font-size:12px;text-align:center;opacity:.85;min-height:30px;line-height:1.25}
+.hx-gear.lock,#hxtiles.lock{pointer-events:none;opacity:.45}
+
+/* phase 1: circuit pad */
+.hx-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:10px;border-radius:16px;background:radial-gradient(circle at 50% 0,#1d1d3a,#07070f);border:1px solid var(--gl);width:100%;max-width:240px;margin:0 auto}
+.hx-key{aspect-ratio:1;border-radius:50%;border:2px solid #ffffff22;color:#e8e8f4;font:800 20px system-ui;cursor:pointer;background:radial-gradient(circle at 35% 30%,#3b3b63,#15152b 70%);transition:transform .12s,box-shadow .2s,background .2s}
+.hx-key:active{transform:scale(.92)}
+.hx-key.lit{border-color:var(--ac2);color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ac2) 60%,#fff),var(--ac2) 60%);box-shadow:0 0 16px var(--ac2);transform:scale(1.08)}
+.hx-key.ok{border-color:#fff;color:#000;background:radial-gradient(circle at 35% 30%,#fff,var(--ok) 55%);box-shadow:0 0 18px var(--ok)}
+.hx-key.bad{border-color:var(--bad);color:#fff;background:radial-gradient(circle at 35% 30%,#ff9aae,var(--bad) 60%)}
+
+/* phase 2: safe dial */
+.hx-pins{display:flex;gap:8px;justify-content:center}
+.hx-pin{min-width:38px;height:38px;padding:0 6px;border-radius:50%;border:2px dashed var(--bd);display:grid;place-items:center;font:800 13px system-ui;transition:.15s}
+.hx-pin.on{border:2px solid var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.hx-dial-wrap{position:relative;width:176px;height:176px;margin:4px auto;touch-action:none;user-select:none}
+.hx-dial-wrap::before{content:"";position:absolute;top:-6px;left:50%;margin-left:-7px;border:7px solid transparent;border-top:12px solid var(--ac);z-index:2}
+.hx-dial{position:relative;width:100%;height:100%;border-radius:50%;border:6px solid #6b6b78;background:radial-gradient(circle at 35% 30%,#3d3d55,#10101f 70%);box-shadow:inset 0 0 20px #000,0 6px 20px #0008;transition:border-color .12s}
+.hx-ticks{position:absolute;inset:4px;border-radius:50%;background:repeating-conic-gradient(#ffffff66 0 1.2deg,transparent 1.2deg 10deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67%);mask:radial-gradient(circle,transparent 66%,#000 67%)}
+.hx-dnum{position:absolute;inset:0;display:grid;place-items:center;font:900 34px system-ui;color:var(--ac)}
+
+/* phase 3: lasers */
+.hx-lasers{position:relative;height:210px;border-radius:14px;overflow:hidden;touch-action:none;background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/100% 30px,linear-gradient(180deg,#090d16,#120714);border:1px solid var(--gl)}
+.hx-beam{position:absolute;left:0;right:0;height:5px;border-radius:3px;background:linear-gradient(90deg,#ff2b6a,#ff4d6d,#ff2b6a);box-shadow:0 0 12px #ff4d6d;transition:opacity .15s}
+.hx-beam.off{opacity:.1;box-shadow:none}
+.hx-runner{position:absolute;left:50%;transform:translateX(-50%);font-size:28px;transition:bottom .12s}
+.hx-goal{position:absolute;top:0;left:0;right:0;height:26px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent);border-bottom:2px dashed var(--ok)}
+
+/* phase 4: loot */
+.hx-loot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;border-radius:16px;background:radial-gradient(circle at 50% 0,#1d1d3a,#07070f);border:1px solid var(--gl)}
+.hx-loot{font:inherit;border:2px solid #ffffff22;border-radius:14px;background:radial-gradient(circle at 35% 30%,#3b3b63,#15152b 70%);color:#e8e8f4;padding:8px 2px;text-align:center;cursor:pointer;transition:transform .12s,opacity .2s}
+.hx-loot:active{transform:scale(.93)}
+.hx-loot b{display:block;font-size:24px;line-height:1.15}
+.hx-loot span{display:block;font-weight:800;font-size:13px;color:var(--ok)}
+.hx-loot small{display:block;font-size:10px;opacity:.65}
+.hx-loot.trap{border-color:color-mix(in srgb,var(--bad) 65%,transparent)}
+.hx-loot.trap span{color:var(--bad)}
+.hx-loot.taken{opacity:.22;pointer-events:none;transform:scale(.92)}
+
+/* phase 5: getaway */
+.hx-road{position:relative;height:220px;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);background:#14161d;border:1px solid var(--gl);touch-action:manipulation}
+.hx-lane{border-right:2px dashed #ffffff22}
+.hx-lane:nth-child(3){border-right:0}
+.hx-car{position:absolute;bottom:14px;font-size:32px;transition:left .12s ease-out;transform:translateX(-50%);z-index:2}
+.hx-obs{position:absolute;font-size:28px;transform:translateX(-50%);z-index:1}
+.hx-steer{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hx-steer .b{font-size:20px;padding:12px}
+
+.hx-pivot{display:flex;flex-direction:column;gap:10px;text-align:center}
+.hx-pivot>b{font-size:16px}
+.hx-pivot>small{font-size:12px;opacity:.75}
+.hx-pivot .hx-pay{grid-template-columns:1fr 1fr}
+.hx-pivot .hx-tier{padding:12px 6px}
+@media (prefers-reduced-motion:reduce){.hx-stop,.hx-tier,.hx-gc,.hx-key,.hx-loot{transition:none}}
 
 .home-hero{display:flex;gap:10px;align-items:center;background:radial-gradient(120% 120% at 100% 0,color-mix(in srgb,var(--ac2) 28%,var(--card)),var(--card));overflow:hidden}
 .home-hero small{letter-spacing:.2em;opacity:.6;font-size:10px}.home-hero h2{margin:2px 0 6px;font-size:30px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -324,6 +362,8 @@ nav b{display:block;font-size:19px;margin-bottom:1px}
 .cz-bet .row{margin:0}
 .tiles.cz{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:8px;padding:2px 2px 8px;scrollbar-width:none}
 .tiles.cz::-webkit-scrollbar{display:none}
+.lb-row{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:6px 0;border:1px solid var(--bd2);border-radius:12px;background:var(--bg)}.lb-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb-row .b,.lb-row .chip{padding:7px 10px;font-size:13px;flex:none}
+.tiles.cz .tl:first-child{margin-left:auto}.tiles.cz .tl:last-child{margin-right:auto}
 .tiles.cz .tl{flex:0 0 78px;scroll-snap-align:center;padding:10px 2px 8px;background:linear-gradient(160deg,hsl(var(--h) 60% 22%),hsl(var(--h) 60% 9%))}
 .tiles.cz .tl b{font-size:26px;margin-bottom:2px}
 .tiles.cz .tl.on{transform:translateY(-2px);background:linear-gradient(160deg,hsl(var(--h) 75% 36%),hsl(var(--h) 65% 14%))}
@@ -504,7 +544,7 @@ header .hname{flex:1;min-width:0;font-weight:800;font-size:14px;white-space:nowr
 .pf-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bd2);font-size:13px}.pf-row:last-child{border:0}
 
 /* ===== v3: audio, casino, room ===== */
-#aud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);left:12px;right:12px;max-width:340px;margin-left:auto;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:6px 14px 12px;box-shadow:0 12px 30px var(--sh);z-index:20;display:none}#aud.open{display:block;animation:dl .15s}
+#aud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 118px);left:12px;right:12px;max-width:340px;margin-left:auto;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:6px 14px 12px;box-shadow:0 12px 30px var(--sh);z-index:20;display:none}#aud.open{display:block;animation:dl .15s}
 .aud-t{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;background:none;border:0;border-bottom:1px solid var(--bd2);color:var(--tx);font:600 14px system-ui;cursor:pointer}.aud-t span{flex:1;text-align:left}
 .aud-v{display:flex;align-items:center;gap:8px;margin-top:12px}.aud-v input{flex:1;padding:0;accent-color:var(--ac)}
 .hh-txt{flex:1 1 150px}.hh-char{flex:none}.home-hero{flex-wrap:wrap;justify-content:center}
@@ -545,14 +585,50 @@ header .hname{flex:1;min-width:0;font-weight:800;font-size:14px;white-space:nowr
 /* suits centered under the title */
 .home-hero .logo{display:inline-flex;align-items:stretch}
 .home-hero .lg-suits{text-align:center;letter-spacing:.5em;padding-left:.5em}
+
+.skins{flex-wrap:wrap}.cpk{position:relative;overflow:hidden;display:grid;place-items:center;padding:0}.cpk.on{border-color:var(--ac);box-shadow:0 0 10px var(--ac)}.cpk-sw{width:12px;height:12px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;font:900 10px/1 system-ui;color:#fff;pointer-events:none}.cpk input{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);opacity:0;cursor:pointer;border:0;padding:0}
+.pf-status{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 14px;border-radius:999px;background:var(--inp);border:1px solid var(--bd);font-size:12px;font-weight:700;cursor:pointer}
+.pf-status span{font-size:20px;line-height:1}
+#hname{display:block}
+
+.np{flex:0 0 100%;min-width:0;max-width:100%;order:5}.np-in{min-width:0}
+.np-in{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:18px;background:linear-gradient(120deg,color-mix(in srgb,var(--ac2) 24%,var(--card)),var(--card) 70%);border:1px solid var(--gl);box-shadow:0 4px 14px var(--sh);animation:dl .2s}
+.np-b{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:13px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;flex:none;transition:transform .1s}
+.np-b:active{transform:scale(.9)}
+.np-b.play{width:38px;height:38px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#000;font-size:15px;box-shadow:0 0 12px color-mix(in srgb,var(--ac) 50%,transparent)}
+[data-t=white] .np-b.play{color:#fff}
+.np-x{width:26px;height:26px;font-size:11px;opacity:.7}
+.np-t{flex:1;min-width:0}.np-t b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.np-t small{display:block;font-size:9px;opacity:.65;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-eq{display:flex;gap:2px;align-items:flex-end;height:20px;flex:none}.np-eq i{width:3px;height:4px;background:var(--ac);border-radius:2px}
+.np-eq.on i{animation:npb .8s ease-in-out infinite}.np-eq.on i:nth-child(2){animation-delay:.15s}.np-eq.on i:nth-child(3){animation-delay:.3s}.np-eq.on i:nth-child(4){animation-delay:.45s}
+@keyframes npb{0%,100%{height:4px}50%{height:20px}}
+
+.wal{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;border:1px solid var(--bd);background:var(--card);white-space:nowrap}
+.wal i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.wal.c{border-color:#ffd24a66;background:linear-gradient(120deg,#ffd24a22,var(--card))}.wal.c i{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc400 55%,#b8860b);box-shadow:0 0 8px #ffd24a66}
+.wal.d{border-color:color-mix(in srgb,var(--bad) 45%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--bad) 14%,transparent),var(--card))}.wal.d b{color:var(--bad)}.wal.d i{background:color-mix(in srgb,var(--bad) 22%,var(--card))}
+.wal.up{animation:walup .6s}.wal.down{animation:waldn .5s}
+@keyframes walup{30%{transform:scale(1.12);box-shadow:0 0 14px var(--ok)}}
+@keyframes waldn{30%{transform:scale(.94)}}
+header .hname{min-width:0}
+
+.mus-btn.wal{padding:3px 12px 3px 3px;gap:8px;cursor:pointer;color:var(--tx);font:inherit;font-weight:800;font-size:13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 16%,transparent),var(--card));box-shadow:none}
+.mus-btn.wal i{background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 0 8px color-mix(in srgb,var(--ac) 50%,transparent)}
+.mus-btn.wal.on{box-shadow:0 0 12px color-mix(in srgb,var(--ac) 45%,transparent)}
+.mus-btn.wal:active{transform:scale(.96)}
+.meq{display:flex;gap:2px;align-items:flex-end;height:16px;width:14px}.meq span{width:3px;height:4px;border-radius:2px;background:var(--ac)}
+.mus-btn.on .meq span{animation:meqb .8s ease-in-out infinite}.mus-btn.on .meq span:nth-child(2){animation-delay:.2s}.mus-btn.on .meq span:nth-child(3){animation-delay:.4s}
+@keyframes meqb{0%,100%{height:4px}50%{height:16px}}
+.cl-lab{display:block;margin:10px 0 2px;font:800 10px system-ui;letter-spacing:.18em;opacity:.65}
 </style>
 </head>
 <body>
 <header>
   <span id="hav" class="av"></span>
   <span id="hname" class="hname"></span>
-  <button id="musBtn" class="mus-btn" onclick="audPanel()" title="Audio" aria-label="Audio settings"><span class="eq"><i></i><i></i><i></i></span><span id="musIc">🔊</span></button>
-  <div class="bal"><span id="bc"></span><br><span id="bd" style="color:var(--bad)"></span></div>
+  <button id="musBtn" class="wal m mus-btn" onclick="npToggle()" title="Show music player" aria-label="Show music player" style="display:none"><i id="musIc">🎵</i><span class="meq"><span></span><span></span><span></span></span></button>
+  <div class="bal"><div class="wal c" id="wc"><i>🪙</i><b id="bc"></b></div><div class="wal d" id="wd"><i>💵</i><b id="bd"></b></div></div>
+<div id="np" class="np"></div>
 </header>
 <div id="aud"></div>
 <main id="main"></main>
@@ -687,9 +763,16 @@ const QUEST_DEFS = [
 
 /* ---------- LUCKY LOFI (procedural casino chill beat) ---------- */
 const LF = { on: false, armed: false, timer: 0, step: 0, next: 0, bus: null, crk: null, nb: null };
-const LF_SD = 60 / 72 / 4;
-const LF_CH = [[50, 57, 60, 64, 65], [53, 59, 64, 69], [52, 55, 59, 62, 66], [52, 55, 61, 64]];
-const LF_BASS = [38, 43, 48, 45], LF_PENT = [62, 65, 67, 69, 72, 74, 77];
+const LF_TRACKS = [
+  { n: 'Velvet Chips', a: 'Lucky Lofi', bpm: 72, ch: [[50, 57, 60, 64, 65], [53, 59, 64, 69], [52, 55, 59, 62, 66], [52, 55, 61, 64]], bass: [38, 43, 48, 45], pent: [62, 65, 67, 69, 72, 74, 77] },
+  { n: 'Midnight Dealer', a: 'Lucky Lofi', bpm: 64, ch: [[45, 57, 60, 64, 67], [41, 57, 60, 65, 69], [48, 55, 60, 64, 67], [43, 55, 59, 62, 66]], bass: [33, 29, 36, 31], pent: [64, 67, 69, 72, 76, 79, 81] },
+  { n: 'Neon High Roller', a: 'Lucky Lofi', bpm: 84, ch: [[48, 55, 59, 64, 67], [45, 55, 60, 64, 69], [41, 57, 60, 64, 67], [43, 55, 59, 62, 67]], bass: [36, 33, 29, 31], pent: [67, 69, 72, 74, 76, 79, 81] }
+];
+let LF_SD = 60 / 72 / 4, LF_CH = LF_TRACKS[0].ch, LF_BASS = LF_TRACKS[0].bass, LF_PENT = LF_TRACKS[0].pent;
+function lfLoad(i) {
+  const t = LF_TRACKS[((i % LF_TRACKS.length) + LF_TRACKS.length) % LF_TRACKS.length];
+  LF_SD = 60 / t.bpm / 4; LF_CH = t.ch; LF_BASS = t.bass; LF_PENT = t.pent;
+}
 const mf = m => 440 * Math.pow(2, (m - 69) / 12);
 function lfNote(f, t, d, v, type = 'sine') {
   const o = AC.createOscillator(), g = AC.createGain();
@@ -762,7 +845,34 @@ function lfStop() {
 function lfSync() {
   const b = $('#musBtn'); if (!b) return;
   b.classList.toggle('on', LF.on);
-  $('#musIc').textContent = S.muted ? '🔇' : '🔊';
+  b.style.display = S.npHide ? '' : 'none';
+  npRender();
+}
+const npTrack = () => LF_TRACKS[((S.track | 0) % LF_TRACKS.length + LF_TRACKS.length) % LF_TRACKS.length];
+function npRender() {
+  const e = $('#np'); if (!e) return;
+  if (S.npHide) { e.innerHTML = ''; return; }
+  const t = npTrack(), on = LF.on;
+  e.innerHTML = `<div class="np-in"><div class="np-eq ${on ? 'on' : ''}"><i></i><i></i><i></i><i></i></div>
+    <div class="np-t"><b>${escHTML(t.n)}</b><small>${on ? '▶ NOW PLAYING' : '⏸ PAUSED'} · ${escHTML(t.a)} · ${t.bpm} BPM</small></div>
+    <button class="np-b" onclick="npSkip(-1)" aria-label="Previous track">⏮</button>
+    <button class="np-b play" onclick="toggleMusic()" aria-label="${on ? 'Pause' : 'Play'} music">${on ? '⏸' : '▶'}</button>
+    <button class="np-b" onclick="npSkip(1)" aria-label="Next track">⏭</button>
+    <button class="np-b" id="npSnd" onclick="audPanel()" aria-label="Sound settings">${S.muted ? '🔇' : '🔊'}</button>
+    <button class="np-b np-x" onclick="npToggle()" aria-label="Hide player">✕</button></div>`;
+}
+function npToggle() {
+  S.npHide = !S.npHide;
+  const a = $('#aud'); if (a) a.classList.remove('open');
+  save(); lfSync();
+}
+function npSkip(d) {
+  S.track = (((S.track | 0) + d) % LF_TRACKS.length + LF_TRACKS.length) % LF_TRACKS.length;
+  lfLoad(S.track);
+  LF.armed = true; S.music = true;
+  if (LF.on && AC) { LF.step = 0; LF.next = AC.currentTime + .12; } else lfStart();
+  save(); refresh();
+  toast('🎵 ' + npTrack().n);
 }
 function lfApply() {
   const want = S.music;
@@ -772,7 +882,7 @@ function lfApply() {
 function toggleMusic() {
   LF.armed = true;
   if (LF.on) { S.music = false; lfStop(); toast('🎵 Music paused'); }
-  else { S.music = true; lfStart(); toast('🎵 Lucky Lofi — chill casino beats'); }
+  else { S.music = true; lfStart(); toast('🎵 ' + npTrack().n); }
   save(); refresh();
 }
 document.addEventListener('pointerdown', () => { LF.armed = true; if (S && S.music) lfApply(); }, { once: true, passive: true });
@@ -787,17 +897,17 @@ function setVol(v) {
   if (LF.bus && AC) { try { LF.bus.gain.setTargetAtTime(.0001 + .5 * S.vol, AC.currentTime, .05); } catch (e) {} }
   clearTimeout(setVol.t); setVol.t = setTimeout(save, 300);
 }
-document.addEventListener('pointerdown', e => { const a = $('#aud'); if (a && a.classList.contains('open') && !a.contains(e.target) && !e.target.closest('#musBtn')) a.classList.remove('open'); }, true);
+document.addEventListener('pointerdown', e => { const a = $('#aud'); if (a && a.classList.contains('open') && !a.contains(e.target) && !e.target.closest('#musBtn,#npSnd')) a.classList.remove('open'); }, true);
 
 /* ---------- LOGO ---------- */
 const logo = (sz = 32) => `<div class="logo" style="font-size:${sz}px"><div class="lg-row"><span class="lg-i d">🎲</span>${[...'Lucky Gamba'].map((c, i) => c === ' ' ? '<i class="lg-s"></i>' : `<span class="lg-l ${i % 2 ? 'lg-r' : 'lg-k'}" style="--i:${i}">${c}</span>`).join('')}<span class="lg-i c">🃏</span></div><div class="lg-suits"><b class="lg-k" style="--k:0">♠</b><b class="lg-r" style="--k:1">♥</b><b class="lg-r" style="--k:2">♦</b><b class="lg-k" style="--k:3">♣</b></div></div>`;
 
 /* ---------- WELCOME / NEW PLAYER SETUP ---------- */
-let su = { n: '', bt: 'm', sk: 0, hc: 0 };
+let su = { n: '', bt: 'm', sk: 0, hc: 0, hcx: '' };
 function openSetup() {
   if ($('#setup')) return;
   const p = P();
-  su = { n: S.c === 'Player' ? '' : S.c, bt: ['m', 'f', 'j'].includes(p.bt) ? p.bt : 'j', sk: p.sk || 0, hc: p.hc || 0 };
+  su = { n: S.c === 'Player' ? '' : S.c, bt: ['m', 'f'].includes(p.bt) ? p.bt : 'm', sk: p.sk || 0, hc: p.hc || 0, hcx: p.hcx || '' };
   const d = document.createElement('div');
   d.id = 'setup';
   d.innerHTML = `<div class="su-card">
@@ -807,21 +917,20 @@ function openSetup() {
     <input id="sun" maxlength="14" autocomplete="off" placeholder="Choose a username" value="${escHTML(su.n)}" oninput="su.n=this.value;$('#suerr').textContent=''">
     <div id="suerr" class="su-err"></div>
     <div class="row" id="sumodel"></div>
-    <div class="skins" id="suskin"></div>
-    <div class="skins" id="suhair"></div>
+    <small class="cl-lab">🧑 SKIN COLOUR</small><div class="skins" id="suskin"></div>
+    <small class="cl-lab">💇 HAIR COLOUR</small><div class="skins" id="suhair"></div>
     <button class="b" style="width:100%" onclick="suGo()">🎰 Enter Lucky Gamba</button></div>`;
   document.body.appendChild(d);
   suDraw();
 }
 function suDraw() {
-  const pv = { bt: su.bt, sk: su.sk, hc: su.hc, eq: {} };
+  const pv = { bt: su.bt, sk: su.sk, hc: su.hc, hcx: su.hcx, eq: {} };
   $('#suprev').innerHTML = charSVG(pv, 114);
   $('#sumodel').innerHTML = `
-    <button class="chip ${su.bt === 'j' ? 'on' : ''}" onclick="su.bt='j';suDraw()">⭐ Joestar</button>
-    <button class="chip ${su.bt === 'm' ? 'on' : ''}" onclick="su.bt='m';suDraw()">🧑 Shonen</button>
-    <button class="chip ${su.bt === 'f' ? 'on' : ''}" onclick="su.bt='f';suDraw()">👩 Heroine</button>`;
+    <button class="chip ${su.bt === 'm' ? 'on' : ''}" onclick="su.bt='m';suDraw()">🧑 Male</button>
+    <button class="chip ${su.bt === 'f' ? 'on' : ''}" onclick="su.bt='f';suDraw()">👩 Female</button>`;
   $('#suskin').innerHTML = SKINS.map((c, i) => `<button aria-label="Skin ${i + 1}" class="sk ${su.sk === i ? 'on' : ''}" style="background:${c}" onclick="su.sk=${i};suDraw()"></button>`).join('');
-  $('#suhair').innerHTML = HAIRC.map((c, i) => `<button aria-label="Hair color ${i + 1}" class="sk ${su.hc === i ? 'on' : ''}" style="background:${c}" onclick="su.hc=${i};suDraw()"></button>`).join('');
+  $('#suhair').innerHTML = HAIRC.map((c, i) => `<button aria-label="Hair color ${i + 1}" class="sk ${su.hc === i ? 'on' : ''}" style="background:${c}" onclick="su.hc=${i};su.hcx='';suDraw()"></button>`).join('') + hairPicker(su.hcx || HAIRC[su.hc], !!su.hcx, 'suHex');
 }
 function suGo() {
   const n = String(su.n || '').trim().replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 14);
@@ -832,7 +941,7 @@ function suGo() {
     if (S.p[n]) return err('That name is already taken');
     S.p[n] = S.p[old]; delete S.p[old]; S.c = n;
   }
-  Object.assign(S.p[S.c], { bt: su.bt, sk: su.sk, hc: su.hc });
+  Object.assign(S.p[S.c], { bt: su.bt, sk: su.sk, hc: su.hc, hcx: HEX.test(su.hcx || '') ? su.hcx : '' });
   S.setup = true; save();
   const d = $('#setup'); if (d) d.remove();
   refresh(); go('home'); fx.tada(); toast('Welcome, ' + n + '!');
@@ -841,318 +950,215 @@ function suGo() {
 /* ---------- ANIME & JOJO COSMETICS ---------- */
 const SKINS = ['#ffe0c4', '#f4be91', '#d69765', '#9c623e', '#613c24'];
 const BODY_S = (c, extra = '') => `<path d="M26 150 Q27 98 60 96 Q93 98 94 150Z" fill="${c}"/>${extra}`;
-const ITEMS = [
-  // ===== HAIR STYLES (JoJo & Famous Anime) =====
-  {
-    id: 'jotaro_hair', s: 'hair', n: 'Jotaro Wild Locks', p: 0,
-    b: '<path d="M26 58 L22 76 L32 72 L30 84 L40 76 L80 76 L90 84 L88 72 L98 76 L94 58Z" fill="@HC"/>',
-    f: '<path d="M29 56 Q32 30 60 30 Q88 30 91 56 Q80 42 66 44 L60 52 L54 44 Q40 42 29 56Z" fill="@HC"/>'
-  },
-  {
-    id: 'goku_hair', s: 'hair', n: 'Saiyan Spikes', p: 250,
-    b: '<path d="M30 56 L12 42 L28 36 L16 18 L40 24 L52 6 L62 22 L76 6 L84 24 L104 18 L92 36 L108 42 L90 56Z" fill="@HC"/>',
-    f: '<path d="M32 54 Q44 40 54 52 L60 42 L66 52 Q76 40 88 54 Q82 34 60 34 Q38 34 32 54Z" fill="@HC"/>'
-  },
-  {
-    id: 'giorno_hair', s: 'hair', n: 'Giorno 3-Rolls', p: 450,
-    b: '<path d="M26 60 Q24 88 34 94 L42 78 L78 78 L86 94 Q96 88 94 60Z" fill="@HC"/>',
-    f: '<path d="M29 56 Q30 34 60 34 Q90 34 91 56 Q78 44 60 44 Q42 44 29 56Z" fill="@HC"/><circle cx="43" cy="34" r="8.5" fill="@HC" stroke="#0004" stroke-width="1.5"/><circle cx="43" cy="34" r="3.5" fill="#1a120b"/><circle cx="60" cy="31" r="9" fill="@HC" stroke="#0004" stroke-width="1.5"/><circle cx="60" cy="31" r="3.8" fill="#1a120b"/><circle cx="77" cy="34" r="8.5" fill="@HC" stroke="#0004" stroke-width="1.5"/><circle cx="77" cy="34" r="3.5" fill="#1a120b"/>'
-  },
-  {
-    id: 'josuke_hair', s: 'hair', n: 'Josuke Pompadour', p: 400,
-    b: '<path d="M30 58 L28 74 L36 72 L84 72 L92 74 L90 58Z" fill="@HC"/>',
-    f: '<path d="M32 54 Q30 22 60 12 Q90 22 88 54 Q76 38 60 38 Q44 38 32 54Z" fill="@HC"/><path d="M44 22 Q60 16 76 22" stroke="#ffffff33" stroke-width="2" fill="none" stroke-linecap="round"/>'
-  },
-  {
-    id: 'dio_hair', s: 'hair', n: 'DIO Flared Mane', p: 500,
-    b: '<path d="M24 58 L14 68 L26 74 L18 86 L34 86 L86 86 L102 86 L94 74 L106 68 L96 58Z" fill="@HC"/>',
-    f: '<path d="M28 56 L22 36 L36 42 L42 24 L54 38 L60 22 L66 38 L78 24 L84 42 L98 36 L92 56 Q76 42 60 44 Q44 42 28 56Z" fill="@HC"/>'
-  },
-  {
-    id: 'gojo_hair', s: 'hair', n: 'Six-Eyes Spikes', p: 550,
-    b: '<path d="M28 54 L20 34 L34 38 L38 18 L52 30 L60 12 L68 30 L82 18 L86 38 L100 34 L92 54Z" fill="@HC"/>',
-    f: '<path d="M30 56 L36 42 L44 52 L52 38 L60 50 L68 38 L76 52 L84 42 L90 56 Q82 32 60 32 Q38 32 30 56Z" fill="@HC"/>'
-  },
-  {
-    id: 'naruto_hair', s: 'hair', n: 'Shinobi Spikes', p: 300,
-    b: '',
-    f: '<path d="M28 56 L20 40 L34 42 L34 24 L48 36 L56 18 L64 36 L74 20 L80 38 L96 34 L90 56 L80 46 L72 55 L60 45 L48 55 L40 46Z" fill="@HC"/>'
-  },
-  {
-    id: 'levi_hair', s: 'hair', n: 'Ackerman Undercut', p: 320,
-    b: '<path d="M31 56 L31 70 L38 66 L82 66 L89 70 L89 56Z" fill="@HC"/>',
-    f: '<path d="M29 54 Q30 30 60 30 Q90 30 91 54 L84 48 L76 56 L68 46 L60 56 L52 46 L44 56 L36 48Z" fill="@HC"/>'
-  },
-  {
-    id: 'jolyne_hair', s: 'hair', n: 'Jolyne Space Buns', p: 480,
-    b: '<circle cx="34" cy="28" r="11" fill="@HC"/><circle cx="86" cy="28" r="11" fill="@HC"/><path d="M26 56 L22 96 L34 90 L38 68 L82 68 L86 90 L98 96 L94 56Z" fill="@HC"/>',
-    f: '<path d="M30 56 Q32 32 60 32 Q88 32 90 56 Q76 42 60 44 Q44 42 30 56Z" fill="@HC"/><circle cx="34" cy="28" r="5" fill="#00ffa3"/><circle cx="86" cy="28" r="5" fill="#00ffa3"/>'
-  },
-  {
-    id: 'sailor_hair', s: 'hair', n: 'Odango Twin Tails', p: 420,
-    b: '<circle cx="32" cy="32" r="9" fill="@HC"/><circle cx="88" cy="32" r="9" fill="@HC"/><path d="M24 38 Q10 74 20 124 Q30 96 32 56Z M96 38 Q110 74 100 124 Q90 96 88 56Z" fill="@HC"/>',
-    f: '<path d="M30 56 Q32 32 60 32 Q88 32 90 56 L78 46 L68 54 L60 44 L52 54 L42 46Z" fill="@HC"/><circle cx="32" cy="32" r="4" fill="#ff4d6d"/><circle cx="88" cy="32" r="4" fill="#ff4d6d"/>'
-  },
+const ITEMS = [];
+/* ---------- PIP: CHIBI STICKER CHARACTER ----------
+   Style rules so every cosmetic mixes cleanly: one ink outline (#2b1b3d),
+   flat fill, one cel-shadow overlay, one highlight overlay. Hair uses @HC, skin @SK. */
+const INK = '#2b1b3d';
+const pa = (d, f, w = 2.4) => `<path d="${d}" fill="${f}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const ci = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${INK}" stroke-width="2"/>`;
+const ln = (d, c = INK, w = 2) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const sh = (d, o = .22) => `<path d="${d}" fill="#1a0b3a" opacity="${o}"/>`;
+const hl = d => `<path d="${d}" fill="#fff" opacity=".38"/>`;
+const sp = (x, y, r, f = '#fff') => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="${f}"/>`;
+const CAP = 'M25 62Q24 28 60 26Q96 28 95 62Q86 50 78 46Q70 54 60 44Q50 54 42 46Q34 50 25 62Z';
+const ARM_L = 'M41 108Q27 118 30 138Q37 141 43 135Z', ARM_R = 'M79 108Q93 118 90 138Q83 141 77 135Z';
+const TORSO = 'M40 150Q38 106 60 103Q82 106 80 150Z';
+const TOP = (c, fx = '', c2 = c) => pa(ARM_L, c2) + pa(ARM_R, c2) + pa(TORSO, c) + sh('M67 104Q80 108 80 150L69 150Q73 122 67 104Z') + hl('M45 112Q47 108 52 106Q48 114 47 126Z') + ci(33, 139, 4.5, '@SK') + ci(87, 139, 4.5, '@SK') + fx;
+const C = (id, s, n, p, o) => Object.assign({ id, s, n, p, c: 1 }, o);
 
-  // ===== HATS (JoJo Iconic & Anime Headgear) =====
-  {
-    id: 'jotaro_hat', s: 'hat', n: "Jotaro's Cap", p: 350,
-    svg: '<path d="M30 50 Q32 25 60 25 Q88 25 90 50Z" fill="#14161f"/><path d="M74 28 L92 31 L88 49 L70 49 Z" fill="#2c3040"/><rect x="28" y="45" width="64" height="6" rx="2" fill="#14161f"/><path d="M34 49 L98 51 L94 56 L34 53 Z" fill="#090a0f"/><rect x="33" y="43" width="54" height="3.5" fill="#ffd24a"/><circle cx="48" cy="38" r="4.5" fill="#ffd24a"/><path d="M62 35 L68 35 L66 42 L60 42 Z" fill="#ffd24a"/>'
-  },
-  {
-    id: 'diego_hat', s: 'hat', n: "Diego's Jockey Hat", p: 550,
-    svg: '<path d="M30 48 Q32 22 60 22 Q88 22 90 48Z" fill="#2bb8ff" stroke="#1677b3" stroke-width="1.5"/><path d="M30 47 L96 49 L92 54 L30 51Z" fill="#1677b3"/><rect x="31" y="41" width="58" height="5" fill="#ffd24a"/><g font-weight="900" font-size="8.5" text-anchor="middle" fill="#111"><rect x="37" y="31" width="10" height="10" rx="1.5" fill="#ffd24a"/><text x="42" y="39">D</text><rect x="49" y="31" width="10" height="10" rx="1.5" fill="#ffd24a"/><text x="54" y="39">I</text><rect x="61" y="31" width="10" height="10" rx="1.5" fill="#ffd24a"/><text x="66" y="39">O</text></g>'
-  },
-  {
-    id: 'gyro_hat', s: 'hat', n: "Gyro's Zeppeli Hat", p: 650,
-    svg: '<ellipse cx="60" cy="48" rx="46" ry="8" fill="#4a3525" stroke="#2b1d12" stroke-width="1.5"/><path d="M37 47 Q39 20 60 20 Q81 20 83 47Z" fill="#5c4330"/><rect x="37" y="40" width="46" height="5" fill="#2b1d12"/><polygon points="44,33 48,28 52,33 48,38" fill="#00ffa3" stroke="#111" stroke-width="1"/><polygon points="56,33 60,28 64,33 60,38" fill="#00ffa3" stroke="#111" stroke-width="1"/><polygon points="68,33 72,28 76,33 72,38" fill="#00ffa3" stroke="#111" stroke-width="1"/>'
-  },
-  {
-    id: 'luffy_hat', s: 'hat', n: 'Straw Hat', p: 400,
-    svg: '<ellipse cx="60" cy="48" rx="45" ry="8" fill="#f4c44e" stroke="#b88414" stroke-width="1.5"/><path d="M38 47 Q40 24 60 24 Q80 24 82 47Z" fill="#f7cf63"/><rect x="38" y="40" width="44" height="5.5" fill="#d92638"/>'
-  },
-  {
-    id: 'akatsuki_hat', s: 'hat', n: 'Rogue Kasa Hat', p: 750,
-    svg: '<path d="M16 49 L60 20 L104 49 Z" fill="#e5d7b8" stroke="#8c7a53" stroke-width="1.5"/><path d="M22 49 L98 49" stroke="#d92638" stroke-width="2.5"/><path d="M45 31 L45 48 M60 22 L60 48 M75 31 L75 48" stroke="#b8a57d" stroke-width="1"/><path d="M77 48 L79 56" stroke="#fff" stroke-width="2"/>'
-  },
-  {
-    id: 'leaf_band', s: 'hat', n: 'Leaf Headband', p: 220,
-    svg: '<rect x="30" y="42" width="60" height="8" rx="2" fill="#1e293b"/><rect x="44" y="41" width="32" height="10" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1"/><path d="M56 46 Q60 42 63 46 Q60 49 57 46 L65 44" fill="none" stroke="#1e293b" stroke-width="1.4"/><path d="M89 45 L105 40 M89 48 L106 54" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>'
-  },
-  {
-    id: 'speedwagon_hat', s: 'hat', n: 'Bladed Bowler', p: 500,
-    svg: '<ellipse cx="60" cy="48" rx="40" ry="7" fill="#1f2937"/><path d="M38 47 Q38 22 60 22 Q82 22 82 47Z" fill="#2d3748"/><rect x="38" y="40" width="44" height="5" fill="#991b1b"/><path d="M20 48 L27 45 L27 51 Z M100 48 L93 45 L93 51 Z" fill="#e2e8f0"/>'
-  },
-  {
-    id: 'dio_headband', s: 'hat', n: 'Vampire Heart Band', p: 450,
-    svg: '<rect x="30" y="42" width="60" height="7" rx="2" fill="#ffd24a" stroke="#92400e" stroke-width="1"/><path d="M60 51 C53 45 53 38 60 42 C67 38 67 45 60 51 Z" fill="#00ffa3" stroke="#111" stroke-width="1.2"/>'
-  },
-
-  // ===== FACE (Grills, Visors, Anime Marks) =====
-  {
-    id: 'gyro_grill', s: 'face', n: 'Gyro "GO! GO!" Grill', p: 500,
-    svg: '<rect x="48" y="74" width="24" height="8" rx="3" fill="#ffd24a" stroke="#78350f" stroke-width="1.3"/><path d="M53 74 V82 M58 74 V82 M62 74 V82 M67 74 V82 M48 78 H72" stroke="#78350f" stroke-width="1"/><text x="60" y="72" font-size="6.5" font-weight="900" text-anchor="middle" fill="#00ffa3" stroke="#000" stroke-width=".4">GO! GO!</text>'
-  },
-  {
-    id: 'diamond_grill', s: 'face', n: 'Iced VVS Grillz', p: 850,
-    svg: '<rect x="48" y="74" width="24" height="8" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/><path d="M53 74 V82 M58 74 V82 M62 74 V82 M67 74 V82 M48 78 H72" stroke="#0284c7" stroke-width="1"/><circle cx="55" cy="76" r="1.2" fill="#fff"/><circle cx="65" cy="79" r="1.2" fill="#fff"/>'
-  },
-  {
-    id: 'gojo_blindfold', s: 'face', n: 'Limitless Blindfold', p: 380,
-    svg: '<rect x="30" y="54" width="60" height="15" rx="3" fill="#09090b"/><path d="M32 58 Q60 56 88 58" stroke="#27272a" stroke-width="1.5" fill="none"/>'
-  },
-  {
-    id: 'kamina_shades', s: 'face', n: 'Gurren Pointy Shades', p: 420,
-    svg: '<polygon points="24,52 58,60 54,70 34,66" fill="#ff2b4a" stroke="#fff" stroke-width="1.2"/><polygon points="96,52 62,60 66,70 86,66" fill="#ff2b4a" stroke="#fff" stroke-width="1.2"/><rect x="56" y="61" width="8" height="3" fill="#ff2b4a"/>'
-  },
-  {
-    id: 'scouter', s: 'face', n: 'Power Scouter', p: 460,
-    svg: '<rect x="63" y="55" width="22" height="14" rx="3" fill="#00ffa366" stroke="#00ffa3" stroke-width="2"/><rect x="85" y="56" width="6" height="12" rx="2" fill="#e2e8f0"/><line x1="66" y1="62" x2="81" y2="62" stroke="#00ffa3" stroke-width="1"/>'
-  },
-  {
-    id: 'sharingan', s: 'face', n: 'Crimson Mangekyo Eyes', p: 700,
-    svg: '<circle cx="50" cy="63" r="4.3" fill="#ef4444" stroke="#111" stroke-width="1"/><circle cx="50" cy="63" r="1.6" fill="#111"/><circle cx="70" cy="63" r="4.3" fill="#ef4444" stroke="#111" stroke-width="1"/><circle cx="70" cy="63" r="1.6" fill="#111"/>'
-  },
-  {
-    id: 'joestar_shadow', s: 'face', n: 'Menacing Brow Shadow', p: 300,
-    svg: '<path d="M32 52 Q60 58 88 52 L85 65 Q60 59 35 65 Z" fill="#00000099"/><circle cx="50" cy="63" r="2.2" fill="#00ffa3"/><circle cx="70" cy="63" r="2.2" fill="#00ffa3"/>'
-  },
-  {
-    id: 'hollow_mask', s: 'face', n: 'Hollow Half-Mask', p: 780,
-    svg: '<path d="M60 40 Q88 42 88 68 Q84 88 60 90 Z" fill="#f8fafc" stroke="#111" stroke-width="1.5"/><ellipse cx="72" cy="62" rx="6" ry="3.5" fill="#111"/><circle cx="72" cy="62" r="1.8" fill="#ffd24a"/><path d="M64 46 L76 52 M63 75 L82 72 M63 81 L79 79" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>'
-  },
-
-  // ===== OUTFITS / CLOTHES (JoJo & Anime Iconic) =====
-  {
-    id: 'jotaro_coat', s: 'top', n: 'Jotaro Gakuran Coat', p: 0,
-    svg: BODY_S('#12141d', '<path d="M53 98 L53 150 M67 98 L67 150" stroke="#ffd24a" stroke-width="2.5"/><path d="M46 100 L60 112 L74 100" fill="none" stroke="#ffd24a" stroke-width="3"/><path d="M68 103 Q77 109 82 102" fill="none" stroke="#ffd24a" stroke-width="3.5" stroke-dasharray="3,2"/><rect x="44" y="138" width="32" height="6" fill="#00ffa3"/><rect x="44" y="144" width="32" height="5" fill="#ff2bd6"/>')
-  },
-  {
-    id: 'dio_jacket', s: 'top', n: "DIO's Shadow Outfit", p: 750,
-    svg: BODY_S('#ffd24a', '<path d="M46 98 L60 132 L74 98 Z" fill="#111"/><path d="M60 118 C54 112 54 105 60 109 C66 105 66 112 60 118 Z" fill="#00ffa3"/><rect x="34" y="138" width="52" height="7" fill="#00ffa3"/><circle cx="60" cy="141.5" r="5" fill="#ffd24a" stroke="#111" stroke-width="1.5"/>')
-  },
-  {
-    id: 'giorno_suit', s: 'top', n: 'Giorno Gang-Star Suit', p: 800,
-    svg: BODY_S('#ec4899', '<path d="M51 98 Q60 114 69 98 L66 120 Q60 126 54 120 Z" fill="#ffe0c4"/><circle cx="44" cy="116" r="4.5" fill="#2bb8ff" stroke="#ffd24a" stroke-width="1.5"/><circle cx="76" cy="116" r="4.5" fill="#2bb8ff" stroke="#ffd24a" stroke-width="1.5"/><path d="M48 98 L54 122 M72 98 L66 122" stroke="#ffd24a" stroke-width="2"/>')
-  },
-  {
-    id: 'gyro_tunic', s: 'top', n: "Gyro's Steel Ball Tunic", p: 700,
-    svg: BODY_S('#4c1d95', '<path d="M45 98 L60 118 L75 98" fill="none" stroke="#ffd24a" stroke-width="2.5"/><circle cx="44" cy="118" r="5" fill="#00ffa3" stroke="#111" stroke-width="1.2"/><circle cx="76" cy="118" r="5" fill="#00ffa3" stroke="#111" stroke-width="1.2"/><rect x="32" y="136" width="56" height="8" fill="#78350f"/><rect x="53" y="134" width="14" height="12" rx="2" fill="#ffd24a"/>')
-  },
-  {
-    id: 'goku_gi', s: 'top', n: 'Turtle Hermit Gi', p: 500,
-    svg: BODY_S('#f97316', '<path d="M44 98 L60 116 L76 98" fill="none" stroke="#1d4ed8" stroke-width="5"/><rect x="30" y="134" width="60" height="8" fill="#1d4ed8"/><circle cx="73" cy="116" r="6" fill="#fff"/><text x="73" y="119" font-size="7" font-weight="900" text-anchor="middle" fill="#111">亀</text>')
-  },
-  {
-    id: 'akatsuki_cloak', s: 'top', n: 'Red Cloud Cloak', p: 900,
-    svg: BODY_S('#0f0f12', '<path d="M40 94 L80 94 L76 106 L44 106 Z" fill="#18181b" stroke="#dc2626" stroke-width="2"/><line x1="60" y1="106" x2="60" y2="150" stroke="#dc2626" stroke-width="2"/><ellipse cx="43" cy="122" rx="7" ry="4" fill="#dc2626" stroke="#fff" stroke-width="1"/><ellipse cx="76" cy="136" rx="7" ry="4" fill="#dc2626" stroke="#fff" stroke-width="1"/>')
-  },
-  {
-    id: 'naruto_track', s: 'top', n: 'Hokage Tracksuit', p: 450,
-    svg: BODY_S('#fb923c', '<path d="M36 102 Q60 96 84 102 L88 118 L32 118 Z" fill="#111"/><line x1="60" y1="98" x2="60" y2="150" stroke="#fff" stroke-width="2.5"/><circle cx="44" cy="132" r="5" fill="none" stroke="#dc2626" stroke-width="2"/>')
-  },
-  {
-    id: 'scout_cloak', s: 'top', n: 'Survey Corps Cape', p: 650,
-    svg: BODY_S('#92400e', '<path d="M26 150 Q28 96 60 96 Q92 96 94 150 L74 150 L70 112 L50 112 L46 150 Z" fill="#15803d"/><rect x="50" y="112" width="20" height="24" fill="#f8fafc"/><path d="M54 116 L60 126 L66 116" fill="none" stroke="#1e293b" stroke-width="2"/>')
-  },
-  {
-    id: 'demon_haori', s: 'top', n: 'Slayer Checkered Haori', p: 600,
-    svg: BODY_S('#111', '<path d="M26 150 Q28 98 52 98 L52 150 Z" fill="#10b981"/><path d="M94 150 Q92 98 68 98 L68 150 Z" fill="#10b981"/><rect x="34" y="112" width="8" height="8" fill="#111"/><rect x="42" y="120" width="8" height="8" fill="#111"/><rect x="34" y="128" width="8" height="8" fill="#111"/><rect x="76" y="112" width="8" height="8" fill="#111"/><rect x="68" y="120" width="8" height="8" fill="#111"/><rect x="76" y="128" width="8" height="8" fill="#111"/>')
-  },
-  {
-    id: 'jujutsu_uniform', s: 'top', n: 'Jujutsu Sorcerer Coat', p: 550,
-    svg: BODY_S('#1e1b4b', '<path d="M45 96 L75 96 L72 108 L48 108 Z" fill="#1e1b4b" stroke="#312e81" stroke-width="1.5"/><circle cx="63" cy="103" r="3" fill="#ffd24a"/><circle cx="60" cy="122" r="2.5" fill="#ffd24a"/><circle cx="60" cy="136" r="2.5" fill="#ffd24a"/>')
-  },
-
-  // ===== BACK TAB (JOJO STANDS!) =====
-  {
-    id: 'stand_sp', s: 'back', n: 'Star Platinum', p: 1200,
-    svg: '<g opacity=".95"><circle cx="96" cy="56" r="24" fill="#8b5cf6" opacity=".25"/><path d="M78 135 Q78 86 98 84 Q118 86 118 135Z" fill="#7c3aed"/><path d="M84 88 L98 104 L112 88" fill="none" stroke="#ffd24a" stroke-width="3"/><rect x="86" y="116" width="24" height="5" fill="#ffd24a"/><circle cx="98" cy="60" r="16" fill="#a78bfa"/><path d="M80 60 L75 34 L86 44 L92 26 L98 42 L104 26 L110 44 L121 34 L116 60Z" fill="#1e1b4b"/><rect x="84" y="54" width="28" height="4" fill="#ffd24a"/><circle cx="93" cy="61" r="2" fill="#00ffa3"/><circle cx="103" cy="61" r="2" fill="#00ffa3"/><text x="72" y="32" font-size="8" font-weight="900" fill="#e879f9">ORA!</text></g>'
-  },
-  {
-    id: 'stand_tw', s: 'back', n: 'The World (ZA WARUDO)', p: 1500,
-    svg: '<g opacity=".95"><circle cx="96" cy="56" r="25" fill="#ffd24a" opacity=".28"/><path d="M78 135 Q78 86 98 84 Q118 86 118 135Z" fill="#eab308"/><path d="M85 90 L98 112 L111 90" fill="none" stroke="#16a34a" stroke-width="3.5"/><path d="M98 106 C94 102 94 97 98 100 C102 97 102 102 98 106 Z" fill="#16a34a"/><circle cx="98" cy="60" r="16" fill="#facc15"/><polygon points="84,66 84,36 98,46 112,36 112,66 106,54 90,54" fill="#ca8a04" stroke="#111" stroke-width="1"/><circle cx="93" cy="61" r="2.2" fill="#ef4444"/><circle cx="103" cy="61" r="2.2" fill="#ef4444"/><text x="68" y="30" font-size="8" font-weight="900" fill="#ffd24a">MUDA!</text></g>'
-  },
-  {
-    id: 'stand_ger', s: 'back', n: 'Gold Experience Requiem', p: 1800,
-    svg: '<g opacity=".95"><circle cx="96" cy="56" r="25" fill="#fbbf24" opacity=".25"/><path d="M78 135 Q78 86 98 84 Q118 86 118 135Z" fill="#fde047"/><circle cx="88" cy="96" r="4" fill="#ef4444"/><circle cx="108" cy="96" r="4" fill="#ef4444"/><circle cx="98" cy="60" r="16" fill="#fef08a"/><path d="M84 54 L88 32 L98 42 L108 32 L112 54 Z" fill="#eab308"/><circle cx="98" cy="48" r="3" fill="#22c55e"/><circle cx="93" cy="61" r="2.2" fill="#ef4444"/><circle cx="103" cy="61" r="2.2" fill="#ef4444"/></g>'
-  },
-  {
-    id: 'stand_cd', s: 'back', n: 'Crazy Diamond', p: 1300,
-    svg: '<g opacity=".95"><circle cx="96" cy="56" r="24" fill="#f472b6" opacity=".25"/><path d="M78 135 Q78 86 98 84 Q118 86 118 135Z" fill="#f472b6"/><path d="M84 86 L98 106 L112 86" fill="none" stroke="#38bdf8" stroke-width="3.5"/><circle cx="98" cy="60" r="16" fill="#f9a8d4"/><path d="M86 52 L98 30 L110 52 Z" fill="#38bdf8"/><path d="M98 54 C94 50 94 45 98 48 C102 45 102 50 98 54 Z" fill="#ffd24a"/><circle cx="93" cy="61" r="2" fill="#2563eb"/><circle cx="103" cy="61" r="2" fill="#2563eb"/><text x="68" y="30" font-size="8" font-weight="900" fill="#f472b6">DORA!</text></g>'
-  },
-  {
-    id: 'stand_kq', s: 'back', n: 'Killer Queen', p: 1600,
-    svg: '<g opacity=".95"><circle cx="96" cy="56" r="24" fill="#f9a8d4" opacity=".24"/><path d="M78 135 Q78 86 98 84 Q118 86 118 135Z" fill="#fbcfe8"/><rect x="86" y="114" width="24" height="6" fill="#111"/><circle cx="98" cy="117" r="4" fill="#ffd24a"/><circle cx="98" cy="60" r="16" fill="#fbcfe8"/><polygon points="84,48 84,30 93,43" fill="#fbcfe8"/><polygon points="112,48 112,30 103,43" fill="#fbcfe8"/><circle cx="93" cy="60" r="2.4" fill="#ffd24a"/><circle cx="103" cy="60" r="2.4" fill="#ffd24a"/></g>'
-  },
-  {
-    id: 'stand_kc', s: 'back', n: 'King Crimson', p: 1700,
-    svg: '<g opacity=".95"><circle cx="96" cy="56" r="24" fill="#ef4444" opacity=".25"/><path d="M78 135 Q78 86 98 84 Q118 86 118 135Z" fill="#dc2626"/><path d="M84 90 L112 110 M112 90 L84 110 M84 112 L112 132" stroke="#f8fafc" stroke-width="2.5"/><circle cx="98" cy="60" r="16" fill="#ef4444"/><circle cx="98" cy="45" r="5" fill="#f8fafc" stroke="#111" stroke-width="1"/><circle cx="93" cy="62" r="2.3" fill="#22c55e"/><circle cx="103" cy="62" r="2.3" fill="#22c55e"/></g>'
-  },
-  {
-    id: 'stand_wou', s: 'back', n: 'Wonder of U', p: 2400,
-    svg: '<g opacity=".96"><circle cx="96" cy="56" r="25" fill="#6366f1" opacity=".25"/><path d="M78 135 Q78 86 98 84 Q118 86 118 135Z" fill="#312e81"/><path d="M98 86 L92 135 L104 135 Z" fill="#f8fafc"/><path d="M94 90 L98 96 L102 90" fill="#dc2626"/><circle cx="98" cy="60" r="15" fill="#94a3b8"/><ellipse cx="98" cy="47" rx="22" ry="4" fill="#1e1b4b"/><rect x="88" y="33" width="20" height="14" rx="2" fill="#1e1b4b"/><rect x="88" y="42" width="20" height="3" fill="#dc2626"/><circle cx="93" cy="60" r="2.5" fill="#facc15"/><circle cx="103" cy="60" r="2.5" fill="#facc15"/></g>'
-  },
-
-  // ===== HELD ITEMS (Anime Weapons & Relics) =====
-  {
-    id: 'steel_ball', s: 'hold', n: "Gyro's Steel Ball", p: 450,
-    svg: '<g><circle cx="96" cy="128" r="11" fill="#10b981" stroke="#064e3b" stroke-width="1.5"/><circle cx="92" cy="124" r="2.5" fill="#a7f3d0"/><circle cx="100" cy="125" r="2.2" fill="#a7f3d0"/><circle cx="96" cy="133" r="2.5" fill="#a7f3d0"/><path d="M82 128 A14 14 0 0 1 96 114" fill="none" stroke="#00ffa3" stroke-width="2" stroke-linecap="round"/></g>'
-  },
-  {
-    id: 'stand_arrow', s: 'hold', n: 'Requiem Arrow', p: 950,
-    svg: '<g transform="rotate(-32 95 125)"><rect x="93" y="102" width="4" height="44" fill="#d97706"/><polygon points="95,86 86,105 95,101 104,105" fill="#ffd24a" stroke="#92400e" stroke-width="1"/><circle cx="95" cy="98" r="2.5" fill="#00ffa3"/></g>'
-  },
-  {
-    id: 'stone_mask', s: 'hold', n: 'Stone Mask', p: 800,
-    svg: '<g><ellipse cx="95" cy="126" rx="11" ry="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/><circle cx="91" cy="123" r="2" fill="#111"/><circle cx="99" cy="123" r="2" fill="#111"/><path d="M91 132 Q95 135 99 132" stroke="#111" stroke-width="1.5" fill="none"/><path d="M87 116 L95 120 L103 116" stroke="#dc2626" stroke-width="1.5" fill="none"/></g>'
-  },
-  {
-    id: 'dragon_ball', s: 'hold', n: '4-Star Dragon Ball', p: 650,
-    svg: '<g><circle cx="95" cy="128" r="11" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/><circle cx="91" cy="124" r="3" fill="#fed7aa" opacity=".7"/><text x="95" y="131" font-size="9" text-anchor="middle" fill="#dc2626">★</text></g>'
-  },
-  {
-    id: 'nichirin_blade', s: 'hold', n: 'Nichirin Katana', p: 750,
-    svg: '<g transform="rotate(-25 95 125)"><rect x="93" y="84" width="4" height="42" rx="1" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/><ellipse cx="95" cy="126" rx="7" ry="2.5" fill="#ffd24a"/><rect x="93" y="128" width="4" height="14" fill="#111"/></g>'
-  },
-  {
-    id: 'kunai', s: 'hold', n: 'Flying Raijin Kunai', p: 350,
-    svg: '<g transform="rotate(-35 95 126)"><polygon points="95,98 89,115 95,118 101,115" fill="#94a3b8" stroke="#334155" stroke-width="1"/><rect x="93.5" y="118" width="3" height="14" fill="#ef4444"/><circle cx="95" cy="135" r="3.5" fill="none" stroke="#94a3b8" stroke-width="2"/></g>'
-  },
-
-  // ===== AURAS (JoJo Menacing, Hamon, Super Saiyan, Domain) =====
-  {
-    id: 'menacing', s: 'aura', n: 'Menacing ゴゴゴゴ', p: 500,
-    svg: '<g fill="#c084fc" stroke="#2e1065" stroke-width="1" font-weight="900"><text x="4" y="42" font-size="18" transform="rotate(-12 10 40)">ゴ</text><text x="94" y="36" font-size="17" transform="rotate(10 98 34)">ゴ</text><text x="6" y="106" font-size="16" transform="rotate(-8 10 104)">ゴ</text><text x="92" y="114" font-size="19" transform="rotate(14 96 112)">ゴ</text></g>'
-  },
-  {
-    id: 'ssj_aura', s: 'aura', n: 'Super Saiyan Ki', p: 950,
-    svg: '<g><ellipse cx="60" cy="84" rx="48" ry="62" fill="#facc15" opacity=".2"/><path d="M18 148 L24 92 L14 76 L32 50 L28 24 L48 34 L60 8 L72 34 L92 24 L88 50 L106 76 L96 92 L102 148 Z" fill="none" stroke="#fde047" stroke-width="2.5" opacity=".8"/></g>'
-  },
-  {
-    id: 'hamon_aura', s: 'aura', n: 'Golden Hamon Overdrive', p: 750,
-    svg: '<g fill="none" stroke="#fbbf24" stroke-width="2.2"><polyline points="14,120 26,104 18,92 32,74"/><polyline points="106,120 94,104 102,92 88,74"/><ellipse cx="60" cy="144" rx="46" ry="7" stroke="#f59e0b"/></g>'
-  },
-  {
-    id: 'hollow_purple', s: 'aura', n: 'Hollow Purple Orbit', p: 1300,
-    svg: '<g><circle cx="18" cy="54" r="11" fill="#3b82f6" opacity=".75"/><circle cx="102" cy="54" r="11" fill="#ef4444" opacity=".75"/><circle cx="60" cy="18" r="13" fill="#a855f7" opacity=".85"/><circle cx="60" cy="18" r="7" fill="#f3e8ff"/></g>'
-  }
+const CHIBI_ITEMS = [
+  // ===== HAIR =====
+  C('pip_bob', 'hair', 'Soft Bob', 0, { b: pa('M24 60Q20 96 34 100L86 100Q100 96 96 60Q94 30 60 28Q26 30 24 60Z', '@HC'), f: pa(CAP, '@HC') + sh('M80 46Q90 52 95 62Q96 40 82 33Z') + hl('M40 34Q50 29 60 30Q48 33 42 40Z') }),
+  C('pip_buns', 'hair', 'Twin Cloud Buns', 380, { b: ci(30, 30, 11, '@HC') + ci(90, 30, 11, '@HC') + hl('M24 26Q28 20 34 22Q28 24 26 30Z'), f: pa(CAP, '@HC') + ci(40, 34, 3.6, '#ff5a7a') + ci(80, 34, 3.6, '#ff5a7a') + hl('M46 32Q56 28 64 30Q54 32 48 38Z') }),
+  C('pip_pony', 'hair', 'High Ponytail', 400, { b: pa('M72 30Q110 22 108 72Q106 102 90 112Q102 78 84 44Z', '@HC'), f: pa(CAP, '@HC') + ci(80, 32, 5, '#ffd24a') + hl('M40 34Q50 29 60 30Q48 33 42 40Z') }),
+  C('pip_spikes', 'hair', 'Hero Spikes', 0, { b: '', f: pa('M24 64L18 42L32 42L28 22L44 27L50 10L60 25L72 8L76 27L92 22L90 42L104 42L96 64Q84 48 70 46L60 56L50 46Q36 48 24 64Z', '@HC') + hl('M50 20L56 32L46 32Z') + sh('M76 36L92 24L90 46L96 64Q88 50 76 40Z') }),
+  C('pip_fluff', 'hair', 'Cloud Fluff', 520, { b: ci(30, 44, 15, '@HC') + ci(60, 26, 17, '@HC') + ci(90, 44, 15, '@HC') + ci(22, 66, 10, '@HC') + ci(98, 66, 10, '@HC'), f: pa('M26 62Q22 28 60 24Q98 28 94 62Q92 52 84 46Q78 54 72 46Q66 54 60 46Q54 54 48 46Q42 54 36 46Q28 52 26 62Z', '@HC') + hl('M36 42Q40 38 44 40Q40 42 38 46Z') }),
+  C('pip_long', 'hair', 'Moonlit Long', 600, { b: pa('M23 58Q14 110 30 134L48 120L72 120L90 134Q106 110 97 58Q92 28 60 27Q28 28 23 58Z', '@HC') + sh('M72 120L90 134Q106 110 97 58Q92 90 72 120Z', .18), f: pa('M24 62Q24 28 60 26Q96 28 96 62Q80 52 62 36Q44 50 24 62Z', '@HC') + hl('M32 44Q40 34 52 30Q42 38 36 50Z') }),
+  C('pip_mohawk', 'hair', 'Rebel Mohawk', 480, { b: '', f: `<path d="M26 60Q26 30 60 29Q94 30 94 60Q86 52 78 48Q70 56 60 48Q50 56 42 48Q34 52 26 60Z" fill="@HC" opacity=".4"/>` + pa('M50 38L46 12L56 24L60 4L66 24L76 12L72 38Z', '@HC') + ln('M30 52Q34 40 46 34', INK, 1.6) + hl('M54 14L58 26L52 26Z') }),
+  // ===== HATS =====
+  C('pip_beanie', 'hat', 'Pom Beanie', 250, { hc: 50, svg: pa('M26 52Q26 22 60 22Q94 22 94 52Q60 46 26 52Z', '#ff6b5a') + pa('M24 50Q60 44 96 50L96 58Q60 52 24 58Z', '#ffd24a') + ln('M40 26Q38 38 40 47M80 26Q82 38 80 47', '#fff', 2.2) + ci(60, 17, 7, '#fff') }),
+  C('pip_catears', 'hat', 'Cat Ear Band', 400, { svg: pa('M30 42L27 14L50 30Z', '#ff9ecb') + pa('M90 42L93 14L70 30Z', '#ff9ecb') + `<path d="M32 34L31 22L41 29Z M88 34L89 22L79 29Z" fill="#ffd9ec"/>` + pa('M28 44Q60 20 92 44', 'none', 3.2) }),
+  C('pip_witchhat', 'hat', 'Stargazer Hat', 600, { hc: 50, svg: pa('M38 42L56 4L64 4L84 42Z', '#5b3fd1') + sh('M64 4L84 42L70 42Z') + pa('M16 44Q60 32 104 44Q60 54 16 44Z', '#3d2a8f') + ln('M40 36Q60 40 82 34', '#ffd24a', 3.4) + sp(60, 22, 5, '#ffd24a') }),
+  C('pip_crown', 'hat', 'Tiny Crown', 900, { hx: [30, 90, 34], svg: pa('M36 36L34 14L46 24L60 8L74 24L86 14L84 36Z', '#ffd24a') + hl('M38 30L37 20L42 25Z') + ci(60, 24, 3, '#ff4d6d') + ci(45, 31, 2.2, '#5ae2ff') + ci(75, 31, 2.2, '#5ae2ff') }),
+  // ===== FACE =====
+  C('pip_specs', 'face', 'Round Specs', 300, { svg: ci(46, 69, 11, '#bfe9ff44') + ci(74, 69, 11, '#bfe9ff44') + ln('M57 67Q60 64 63 67', INK, 2.4) + hl('M38 64Q41 60 46 60Q41 63 40 68Z') }),
+  C('pip_whiskers', 'face', 'Cat Whiskers', 220, { svg: ln('M24 74L36 76M24 80L36 80M96 74L84 76M96 80L84 80', INK, 1.8) + `<path d="M57 76Q60 74 63 76Q60 79 57 76Z" fill="#ff7a9a"/>` }),
+  C('pip_heartshades', 'face', 'Heart Shades', 420, { svg: pa('M46 82Q32 72 35 64Q40 57 46 64Q52 57 57 64Q60 72 46 82Z', '#ff5a7a') + `<g transform="translate(28 0)">${pa('M46 82Q32 72 35 64Q40 57 46 64Q52 57 57 64Q60 72 46 82Z', '#ff5a7a')}</g>` + ln('M56 66Q60 63 64 66') + hl('M38 64Q41 61 44 63Q40 64 39 68Z') }),
+  // ===== CLOTHES =====
+  C('pip_hoodie', 'top', 'Cozy Hoodie', 0, { svg: TOP('#7ee8c7', pa('M46 106Q60 118 74 106Q70 101 60 101Q50 101 46 106Z', '#5fcfae', 2) + pa('M48 138Q60 132 72 138L74 150H46Z', '#5fcfae', 2) + ln('M56 112V124M64 112V124', '#fff', 2)) }),
+  C('pip_overalls', 'top', 'Denim Overalls', 350, { svg: TOP('#fff3d6', pa('M44 150Q44 124 48 118H72Q76 124 76 150Z', '#4a7bd8') + pa('M48 118L47 105H54L54 118Z', '#4a7bd8', 2) + pa('M72 118L73 105H66L66 118Z', '#4a7bd8', 2) + ci(50, 119, 1.8, '#ffd24a') + ci(70, 119, 1.8, '#ffd24a') + pa('M54 130H66V138H54Z', '#3a64b8', 1.8), '#fff3d6') }),
+  C('pip_yukata', 'top', 'Sakura Yukata', 500, { svg: TOP('#ff9ecb', ln('M50 105L60 123L70 105', '#fff', 3) + pa('M39 126H81V139H39Z', '#7a5cff') + sp(48, 114, 3, '#fff') + sp(72, 146, 3, '#fff') + sp(46, 146, 3, '#fff'), '#ff9ecb') }),
+  C('pip_astro', 'top', 'Astro Suit', 700, { svg: TOP('#f4f6ff', pa('M44 106Q60 114 76 106Q76 101 60 101Q44 101 44 106Z', '#5a6bd8') + pa('M52 112H68V126H52Z', '#ff5a7a', 2) + ci(56, 119, 2, '#ffd24a') + ci(64, 119, 2, '#5ae2ff') + ln('M30 132H44M90 132H76', '#5a6bd8', 3), '#f4f6ff') }),
+  C('pip_tang', 'top', 'Dragon Jacket', 800, { svg: TOP('#2a2f55', ln('M60 106V150', '#ffd24a', 3) + pa('M48 105Q60 114 72 105L70 101Q60 106 50 101Z', '#ffd24a', 2) + ci(49, 124, 4, '#ff4d6d') + ci(71, 124, 4, '#ff4d6d') + ln('M45 138Q49 134 53 138M67 138Q71 134 75 138', '#ffd24a', 2)) }),
+  C('pip_robe', 'top', 'Moon Witch Robe', 650, { svg: TOP('#5b3fd1', pa('M44 106Q60 114 76 106Q76 101 60 101Q44 101 44 106Z', '#3d2a8f') + ln('M40 134H80', '#ffd24a', 3) + `<path d="M62 112Q53 120 62 128Q58 120 62 112Z" fill="#ffd24a"/>` + sp(70, 120, 3, '#ffd24a') + pa('M29 132H44L43 139H31Z', '#ffd24a', 2), '#5b3fd1') }),
+  // ===== BACK =====
+  C('pip_wings', 'back', 'Angel Wings', 900, { svg: pa('M42 116Q8 96 6 62Q30 70 40 96Z', '#fff') + pa('M78 116Q112 96 114 62Q90 70 80 96Z', '#fff') + sh('M42 116Q16 100 10 74Q28 90 42 104Z', .14) + ln('M20 78Q28 92 36 100M100 78Q92 92 84 100', INK, 1.4) }),
+  C('pip_pack', 'back', 'Adventure Pack', 500, { svg: pa('M30 128Q24 100 40 94L80 94Q96 100 90 128Z', '#ff9f43') + pa('M36 96Q60 88 84 96L84 102Q60 94 36 102Z', '#5ae2ff') + ci(32, 118, 4, '#ffd24a') }),
+  C('pip_cape', 'back', 'Hero Cape', 700, { svg: pa('M40 106Q10 130 14 150H106Q110 130 80 106Z', '#ff4d6d') + sh('M80 106Q110 130 106 150H84Q96 130 80 106Z') + ln('M16 146Q60 138 104 146', '#ffd24a', 3) }),
+  // ===== HELD =====
+  C('pip_balloon', 'hold', 'Star Balloon', 300, { svg: ln('M87 139Q96 100 100 58', INK, 1.6) + pa('M100 22L104 34L117 34L106 42L111 55L100 47L89 55L94 42L83 34L96 34Z', '#ffd24a') + hl('M98 28L100 34L95 34Z') }),
+  C('pip_boba', 'hold', 'Boba Cup', 250, { svg: ln('M89 124L93 106', '#ff5a7a', 3.4) + pa('M80 124H98L95 148H83Z', '#f4d9b0') + pa('M79 121H99V126H79Z', '#fff', 2) + ci(87, 143, 1.6, INK) + ci(91, 141, 1.6, INK) + ci(88, 137, 1.6, INK) }),
+  C('pip_wand', 'hold', 'Star Wand', 600, { svg: ln('M88 146L102 100', '#8a5a2b', 3.6) + pa('M104 86L107 93L114 93L108 98L110 105L104 101L98 105L100 98L94 93L101 93Z', '#ffd24a', 2) }),
+  // ===== AURA =====
+  C('pip_sparkle', 'aura', 'Sparkle Bloom', 600, { svg: `<ellipse cx="60" cy="80" rx="54" ry="62" fill="#ffd24a" opacity=".14"/>` + sp(14, 40, 7, '#ffd24a') + sp(106, 52, 6, '#fff') + sp(20, 110, 5, '#fff') + sp(104, 118, 7, '#ffd24a') + sp(60, 8, 5, '#fff') }),
+  C('pip_petals', 'aura', 'Sakura Drift', 550, { svg: `<g fill="#ff9ecb" stroke="${INK}" stroke-width="1.2"><ellipse cx="14" cy="50" rx="5" ry="3" transform="rotate(30 14 50)"/><ellipse cx="108" cy="40" rx="5" ry="3" transform="rotate(-25 108 40)"/><ellipse cx="10" cy="100" rx="5" ry="3" transform="rotate(-20 10 100)"/><ellipse cx="110" cy="96" rx="5" ry="3" transform="rotate(40 110 96)"/><ellipse cx="96" cy="14" rx="4" ry="2.5" transform="rotate(15 96 14)"/></g>` })
 ];
+ITEMS.push(...CHIBI_ITEMS);
+/* ---------- ANIME-INSPIRED CHIBI COSMETICS (JoJo, Naruto, Gojo, DBZ, One Piece, Sailor Moon, Gurren, Demon Slayer-style) ---------- */
+const SPIRIT = c => pa('M60 10Q82 8 84 32Q92 36 98 58L110 106Q110 122 92 122L28 122Q10 122 10 106L22 58Q28 36 36 32Q38 8 60 10Z', c) + sh('M84 32Q92 36 98 58L110 106Q110 122 92 122L80 122Q96 90 84 32Z', .18) + ln('M46 28L54 31M74 28L66 31', INK, 2.2);
+const CLOUD = '<path d="M46 122Q44 116 50 117Q52 112 58 116Q62 114 62 119Q64 124 58 124H48Z" fill="#ff3b4e" stroke="#2b1b3d" stroke-width="1.6" stroke-linejoin="round"/>';
+const ANIME_ITEMS = [
+  // ===== HAIR =====
+  C('jo_pomp', 'hair', 'Delinquent Pompadour', 420, { b: pa('M28 60L26 82L38 74Z M92 60L94 82L82 74Z', '@HC'), f: pa('M26 62Q20 30 44 16Q68 2 90 22Q102 36 94 62Q86 48 76 44Q60 40 44 44Q34 48 26 62Z', '@HC') + hl('M44 20Q62 12 80 22Q62 18 48 30Z') + ln('M36 50Q42 44 50 45', INK, 1.4) }),
+  C('gio_rolls', 'hair', 'Golden Side Rolls', 520, { b: pa('M24 60Q22 92 36 98L46 82L74 82L84 98Q98 92 96 60Z', '@HC'), f: pa(CAP, '@HC') + ci(27, 52, 7, '@HC') + ci(25, 68, 6.5, '@HC') + ci(93, 52, 7, '@HC') + ci(95, 68, 6.5, '@HC') + hl('M44 32Q56 28 66 30Q54 32 46 38Z') }),
+  C('dio_mane', 'hair', 'Flared Vampire Mane', 560, { b: pa('M24 58L10 70L24 76L14 92L34 90L86 90L106 92L96 76L110 70L96 58Z', '@HC'), f: pa('M26 62L20 36L38 36L44 20L55 28L60 14L65 28L76 20L82 36L100 36L94 62Q80 48 60 48Q40 48 26 62Z', '@HC') + hl('M46 30L52 40L44 40Z') }),
+  C('nar_spike', 'hair', 'Shinobi Spikes', 380, { b: '', f: pa('M26 62L16 46L34 42L30 24L46 30L52 12L62 28L74 14L78 30L96 30L93 54Q84 50 74 52L60 46L46 52Q36 50 27 56Z', '@HC') + sh('M78 42L96 36L92 58Q86 48 78 42Z') }),
+  C('levi_cut', 'hair', 'Sharp Undercut', 360, { b: '', f: pa('M25 62Q24 30 60 28Q96 30 95 62L88 52L80 60L72 48L60 58L48 48L40 60L32 52Z', '@HC') + sh('M25 62Q24 44 34 36L36 54Z', .3) + hl('M46 34Q58 30 70 34Q58 34 48 40Z') }),
+  C('moon_tails', 'hair', 'Moon Twin Tails', 540, { b: ci(30, 28, 10, '@HC') + ci(90, 28, 10, '@HC') + pa('M24 38Q4 84 16 132Q28 98 32 56Z', '@HC') + pa('M96 38Q116 84 104 132Q92 98 88 56Z', '@HC'), f: pa(CAP, '@HC') + ci(30, 28, 3.6, '#ff4d6d') + ci(90, 28, 3.6, '#ff4d6d') + hl('M42 34Q54 29 66 31Q54 33 44 40Z') }),
+  // ===== HATS =====
+  C('jo_cap', 'hat', 'Captain Cap', 400, { hc: 50, svg: pa('M28 50Q30 22 60 22Q90 22 92 50Z', '#1b1d2e') + pa('M26 46Q60 40 94 46L94 54Q60 48 26 54Z', '#14162a') + ln('M30 52Q22 66 34 74', '#ffd24a', 2.6) + ci(60, 33, 4, '#ffd24a') + hl('M38 30Q46 24 56 24Q46 28 40 36Z') }),
+  C('luf_straw', 'hat', 'Rubber Pirate Straw Hat', 450, { hc: 50, svg: pa('M12 46Q60 28 108 46Q60 58 12 46Z', '#f4d27a') + pa('M34 44Q36 16 60 16Q84 16 86 44Q60 38 34 44Z', '#f4d27a') + pa('M34 42Q60 36 86 42L86 48Q60 42 34 48Z', '#e03a3a', 2) + ln('M20 46Q60 36 100 46', '#c99a3a', 1.2) + hl('M42 26Q50 18 60 18Q50 22 44 32Z') }),
+  C('nar_band', 'hat', 'Leaf Headband', 300, { svg: pa('M24 46Q60 36 96 46L96 56Q60 46 24 56Z', '#2b3a8f') + pa('M46 43H74V57H46Z', '#c9d1e0', 2) + ln('M54 51Q60 46 66 51Q60 55 56 51', INK, 1.6) + pa('M96 50L109 57L100 62Z', '#2b3a8f', 1.6) }),
+  // ===== FACE =====
+  C('gojo_blind', 'face', 'Blindfold of Infinity', 400, { svg: pa('M26 58Q60 52 94 58L94 80Q60 86 26 80Z', '#1b1d2e') + ln('M32 63Q60 58 88 63', '#fff', 1.4) }),
+  C('kam_shades', 'face', 'Flame Triangle Shades', 440, { svg: pa('M32 62H58L45 80Z', '#ff6b3a') + pa('M62 62H88L75 80Z', '#ff6b3a') + ln('M58 64H62', INK, 2.4) + hl('M36 64H46L38 67Z') }),
+  C('dbz_scouter', 'face', 'Power Scouter', 460, { svg: pa('M31 58H59V82H31Z', '#5eff9c66', 2.2) + ln('M59 66H80', INK, 3) + ci(86, 68, 5.5, '#e8c04a') + hl('M34 61H44L34 68Z') }),
+  // ===== CLOTHES =====
+  C('jo_coat', 'top', 'Captain Long Coat', 650, { svg: TOP('#1b1d2e', pa('M44 106Q60 116 76 106Q74 100 60 101Q46 100 44 106Z', '#14162a', 2) + ln('M60 110V150', '#ffd24a', 2.2) + ln('M52 108Q60 126 68 108', '#ffd24a', 2.5) + ci(44, 109, 2.5, '#ffd24a') + ci(76, 109, 2.5, '#ffd24a')) }),
+  C('gio_suit', 'top', 'Rose Gold Suit', 700, { svg: TOP('#ff8fc4', pa('M52 104L60 128L68 104Z', '#fff', 2) + ci(68, 113, 3.2, '#ff4d6d') + ci(68, 113, 1, INK) + ci(49, 130, 2.6, '#fff') + ci(71, 138, 2.6, '#fff') + ci(36, 124, 2.4, '#fff') + ci(84, 124, 2.4, '#fff')) }),
+  C('nar_jacket', 'top', 'Orange Ninja Jacket', 550, { svg: TOP('#ff8a1f', pa('M46 106Q60 116 74 106Q72 101 60 101Q48 101 46 106Z', '#2b3a8f', 2) + ln('M60 112V150', '#2b3a8f', 2.4) + pa('M43 128H56V138H43Z', '#2b3a8f', 1.8) + pa('M64 128H77V138H64Z', '#2b3a8f', 1.8)) }),
+  C('aka_cloak', 'top', 'Red Cloud Cloak', 800, { svg: TOP('#1a1a22', pa('M42 106Q60 118 78 106L76 98Q60 106 44 98Z', '#2c2c3a', 2) + CLOUD + `<g transform="translate(14 14)">${CLOUD}</g>`) }),
+  C('gaku_uni', 'top', 'Gakuran Uniform', 480, { svg: TOP('#272b4a', pa('M46 106Q60 114 74 106L72 100Q60 106 48 100Z', '#1c2038', 2) + ln('M54 103L60 107L66 103', '#fff', 2) + ci(60, 116, 1.8, '#ffd24a') + ci(60, 126, 1.8, '#ffd24a') + ci(60, 136, 1.8, '#ffd24a') + ci(60, 145, 1.8, '#ffd24a')) }),
+  // ===== BACK =====
+  // ===== HELD =====
+  C('steel_ball', 'hold', 'Spinning Steel Ball', 450, { svg: ci(94, 136, 9, '#c9d1e0') + ln('M88 132Q94 127 99 134Q94 143 88 138', INK, 1.5) + hl('M89 130Q92 128 95 129Q91 131 90 134Z') + ln('M78 126L82 130M80 120L85 124', '#fff', 1.6) }),
+  C('katana', 'hold', 'Breathing Blade', 750, { svg: pa('M92 146L108 84L111 86L96 148Z', '#e8f0ff', 1.8) + pa('M88 134L99 138L98 141L87 137Z', '#ffd24a', 1.5) + ln('M89 141L92 149', '#2c2c3a', 4) }),
+  // ===== AURA =====
+  C('aura_menace', 'aura', 'Menacing Aura', 500, { svg: [[4, 28, -10], [92, 40, 8], [3, 94, 6], [95, 104, -8]].map(([x, y, r]) => { const d = 'M0 4H13V20H0M15 -2L17 2M20 -3L22 1'; return `<g transform="translate(${x} ${y}) rotate(${r})"><path d="${d}" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#b05cff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>`; }).join('') }),
+  C('aura_flame', 'aura', 'Golden Warrior Flame', 950, { svg: '<path d="M12 120Q4 80 24 60Q20 40 38 24Q40 40 50 30Q56 10 60 2Q66 20 72 30Q82 40 82 24Q100 40 96 60Q116 80 108 120Z" fill="#ffd24a" opacity=".55"/><path d="M28 118Q22 86 38 70Q36 54 50 44Q54 56 60 40Q68 56 72 44Q86 56 82 70Q98 86 92 118Z" fill="#fff7b0" opacity=".5"/>' })
+];
+ITEMS.push(...ANIME_ITEMS);
+/* ---------- ORIGINAL STYLE PACK: hair, hats, face, clothes, stands, held items, auras ---------- */
+const STRANDS = (d, w = 1.5) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" opacity=".55"/>`;
+const STAND = (c, d, glow, extra = '', crest = '') => `<g transform="translate(0 -22)">` +
+  `<ellipse cx="60" cy="70" rx="58" ry="66" fill="${glow}" opacity=".16"/>` +
+  pa('M8 112L14 54Q16 36 40 34L80 34Q104 36 106 54L112 112Q112 126 96 126L24 126Q8 126 8 112Z', c) +
+  sh('M80 34Q104 36 106 54L112 112Q112 126 96 126L84 126Q98 90 80 34Z', .24) +
+  pa('M44 36Q40 8 60 6Q80 8 76 36Z', c) + sh('M68 8Q80 10 76 36L68 36Q72 18 68 8Z', .22) + crest +
+  pa('M47 20H73L71 28H49Z', '#10142a', 2) + `<path d="M50 22H70L69 25H51Z" fill="${glow}"/>` +
+  pa('M6 48Q4 32 22 32Q36 34 34 50Q28 58 14 56Z', d) + pa('M114 48Q116 32 98 32Q84 34 86 50Q92 58 106 56Z', d) +
+  hl('M12 40Q16 35 24 36Q16 38 14 46Z') +
+  ci(60, 66, 7, glow) + ln('M60 54V100M42 80H78', INK, 1.4) + extra +
+  ci(15, 108, 10, d) + ci(105, 108, 10, d) + ln('M10 104H20M100 104H110', INK, 1.6) + '</g>';
+const rays = (n, col) => [...Array(n)].map((_, i) => { const a = i * 360 / n; return `<path transform="rotate(${a} 60 6)" d="M57 -6L60 -16L63 -6Z" fill="${col}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`; }).join('');
+const NEW_ITEMS = [
+  // ===== HAIR (asian-style cuts, original designs) =====
+  C('ah_twoblock', 'hair', 'Two-Block Cut', 300, { b: '', f: pa('M25 62Q22 28 60 25Q98 28 95 62Q93 50 86 45Q74 41 60 42Q46 41 34 45Q27 50 25 62Z', '@HC') + sh('M25 62Q26 52 32 47L36 56Q30 56 25 62Z', .3) + sh('M95 62Q94 52 88 47L84 56Q90 56 95 62Z', .3) + STRANDS('M40 32Q48 28 56 30M50 36Q60 31 70 34M62 30Q76 28 86 36M34 42Q44 38 52 40M70 40Q80 38 88 42') + hl('M42 31Q52 26 64 28Q52 30 44 36Z') }),
+  C('ah_comma', 'hair', 'Comma Fringe', 340, { b: '', f: pa('M24 62Q22 28 60 25Q98 28 96 62Q91 47 82 43Q82 54 74 58Q70 46 62 44Q60 54 50 56Q46 46 38 45Q36 52 28 54Q25 58 24 62Z', '@HC') + sh('M82 43Q91 47 96 62Q97 38 84 32Z', .24) + STRANDS('M44 31Q52 28 60 30M64 29Q76 28 88 36M36 38Q42 34 46 38') + hl('M40 30Q50 26 62 28Q50 30 42 36Z') }),
+  C('ah_curtain', 'hair', 'Curtain Bangs', 360, { b: pa('M23 60Q20 86 29 96L40 82L34 60Z M97 60Q100 86 91 96L80 82L86 60Z', '@HC'), f: pa('M24 66Q20 28 60 25Q100 28 96 66Q93 52 80 46Q68 52 60 40Q52 52 40 46Q27 52 24 66Z', '@HC') + sh('M80 46Q93 52 96 66Q98 40 84 33Z', .24) + STRANDS('M60 28Q52 40 42 46M60 28Q68 40 78 46M44 34Q36 40 30 52M76 34Q84 40 90 52') + hl('M40 31Q50 26 62 28Q50 30 42 36Z') }),
+  C('ah_slick', 'hair', 'Slick Back', 380, { b: pa('M26 58Q22 76 30 84L38 70Z M94 58Q98 76 90 84L82 70Z', '@HC'), f: pa('M25 60Q22 28 60 24Q98 28 95 60Q91 44 82 37Q60 31 38 37Q29 44 25 60Z', '@HC') + sh('M82 37Q91 44 95 60Q96 36 84 30Z', .26) + STRANDS('M34 42Q50 30 68 30M32 50Q52 34 78 34M46 46Q64 36 86 40') + hl('M38 34Q52 27 70 29Q54 30 42 38Z') }),
+  C('ah_perm', 'hair', 'Soft Wavy Perm', 420, { b: pa('M23 58Q18 80 28 92Q32 86 34 78L36 60Z M97 58Q102 80 92 92Q88 86 86 78L84 60Z', '@HC'), f: pa('M24 62Q20 28 60 24Q100 28 96 62Q93 52 88 48Q84 56 78 50Q74 58 68 50Q62 58 56 50Q50 58 44 50Q38 58 32 50Q27 54 24 62Z', '@HC') + sh('M88 48Q93 52 96 62Q98 38 86 31Z', .24) + STRANDS('M36 36Q44 28 54 31Q62 26 72 30Q82 28 88 36') + hl('M38 32Q48 26 60 27Q48 30 40 38Z') }),
+  C('ah_topknot', 'hair', 'Samurai Top Knot', 450, { b: ci(60, 15, 10, '@HC') + hl('M54 11Q58 7 64 9Q58 10 56 16Z'), f: pa('M25 60Q22 30 60 26Q98 30 95 60Q91 46 82 40Q60 34 38 40Q29 46 25 60Z', '@HC') + pa('M52 26H68V32H52Z', '#e11d48', 1.8) + ln('M56 26V32M64 26V32', '#fff', 1.2) + sh('M82 40Q91 46 95 60Q96 38 84 32Z', .26) + STRANDS('M36 42Q50 34 52 30M84 42Q70 34 68 30') }),
+  C('ah_buzz', 'hair', 'Clean Buzz', 120, { b: '', f: `<path d="M26 60Q24 30 60 28Q96 30 94 60Q90 46 82 42Q60 36 38 42Q30 46 26 60Z" fill="@HC" opacity=".8"/>` + `<g fill="${INK}" opacity=".3">${[[40, 38], [48, 34], [56, 32], [64, 32], [72, 34], [80, 38], [34, 46], [86, 46], [60, 38], [46, 40], [74, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1"/>`).join('')}</g>` }),
+  C('ah_messy', 'hair', 'Messy Texture Crop', 340, { b: '', f: pa('M24 62L21 46L31 49L28 32L40 38L42 22L52 32L60 20L68 32L78 22L80 38L92 32L89 49L99 46L96 62Q92 52 84 46Q72 52 60 44Q48 52 36 46Q28 52 24 62Z', '@HC') + sh('M80 38L92 32L89 49L99 46L96 62Q92 52 84 46Z', .24) + STRANDS('M44 34L48 42M60 28L60 40M76 34L72 42') + hl('M46 30L52 28L50 36Z') }),
+  C('ah_layers', 'hair', 'Shoulder Layers', 520, { b: pa('M23 58Q14 100 26 132L40 118L46 124L60 116L74 124L80 118L94 132Q106 100 97 58Z', '@HC') + sh('M74 124L80 118L94 132Q106 100 97 58Q92 96 74 124Z', .2), f: pa('M24 62Q22 28 60 25Q98 28 96 62Q86 50 74 42Q62 50 60 44Q58 50 46 42Q34 50 24 62Z', '@HC') + STRANDS('M60 28Q50 38 36 48M60 28Q70 38 84 48M30 66Q28 92 32 112M90 66Q92 92 88 112') + hl('M38 32Q50 26 62 28Q50 30 42 38Z') }),
+  C('ah_braid', 'hair', 'Long Rear Braid', 480, { b: pa('M54 98Q60 104 66 98L68 112Q60 120 52 112Z', '@HC') + [0, 1, 2, 3, 4].map(i => pa(`M${52 + (i % 2) * 2} ${106 + i * 9}Q60 ${100 + i * 9} ${68 - (i % 2) * 2} ${106 + i * 9}Q60 ${118 + i * 9} ${52 + (i % 2) * 2} ${106 + i * 9}Z`, '@HC', 1.8)).join('') + ci(60, 152, 4, '#e11d48'), f: pa('M25 60Q22 28 60 24Q98 28 95 60Q91 44 82 38Q60 30 38 38Q29 44 25 60Z', '@HC') + sh('M82 38Q91 44 95 60Q96 36 84 30Z', .26) + STRANDS('M34 44Q50 32 66 30M44 46Q60 36 80 36') + hl('M38 33Q52 26 70 28Q54 30 42 38Z') }),
+  C('ah_flame', 'hair', 'Swept Flame Crest', 560, { b: '', f: pa('M24 62Q20 36 34 26Q30 14 46 8Q44 20 54 14Q56 4 64 0Q64 14 72 10Q80 6 88 12Q82 20 90 24Q100 34 96 62Q90 48 80 44Q62 38 40 44Q30 48 24 62Z', '@HC') + sh('M72 10Q80 6 88 12Q82 20 90 24Q100 34 96 62Q92 36 72 10Z', .26) + STRANDS('M46 36Q52 22 58 12M62 36Q70 22 78 14M36 44Q34 34 38 26') + hl('M48 12L52 20L44 20Z') }),
+  C('ah_spiral', 'hair', 'Spiral Curl Crown', 540, { b: '', f: pa('M25 62Q22 30 60 26Q98 30 95 62Q90 50 84 46Q60 40 36 46Q30 50 25 62Z', '@HC') + [[34, 38], [48, 30], [62, 28], [76, 30], [88, 38]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="@HC" stroke="${INK}" stroke-width="2"/><path d="M${x - 4} ${y}Q${x} ${y - 5} ${x + 4} ${y}Q${x} ${y + 3} ${x - 1} ${y}" fill="none" stroke="${INK}" stroke-width="1.3" opacity=".6"/>`).join('') + hl('M44 24Q52 20 60 22Q52 24 46 28Z') }),
+  // ===== HATS =====
+  C('ah_newsboy', 'hat', 'Newsboy Cap', 280, { hc: 44, svg: pa('M24 52Q24 22 60 20Q96 22 96 52Q60 44 24 52Z', '#6b4f3a') + sh('M72 22Q96 24 96 52Q84 46 72 46Z', .22) + ln('M60 20Q58 34 60 47M40 26Q40 38 42 48M80 26Q80 38 78 48', INK, 1.2) + ci(60, 19, 3, '#8a6b4f') + pa('M24 50Q60 42 96 50Q98 58 60 58Q22 58 24 50Z', '#4a3626') + hl('M34 28Q44 22 56 22Q44 26 38 34Z') }),
+  C('ah_fedora', 'hat', 'Noir Fedora', 450, { hc: 38, svg: pa('M28 44Q28 16 60 14Q92 16 92 44Z', '#2d2f3a') + sh('M74 16Q92 18 92 44L78 44Q80 26 74 16Z', .26) + ln('M50 18Q60 24 70 18', INK, 1.8) + pa('M28 40H92L92 47H28Z', '#b3122e', 1.8) + pa('M6 48Q60 38 114 48Q104 58 60 58Q16 58 6 48Z', '#23252f') + hl('M32 24Q42 17 54 17Q42 21 36 30Z') }),
+  C('ah_tophat', 'hat', 'Gentleman Top Hat', 650, { hc: 30, svg: pa('M34 40L36 4H84L86 40Z', '#17181f') + sh('M72 4H84L86 40H76Z', .3) + pa('M34 32H86V40H34Z', '#7a5cff', 1.8) + ci(60, 36, 3, '#ffd24a') + pa('M14 42Q60 34 106 42Q96 54 60 54Q24 54 14 42Z', '#17181f') + hl('M40 8H46L45 30H41Z') }),
+  C('ah_bandana', 'hat', 'Pirate Bandana', 200, { hc: 42, svg: pa('M24 52Q24 22 60 20Q96 22 96 52Q60 40 24 52Z', '#d9263d') + sh('M72 22Q96 24 96 52Q84 44 72 42Z', .22) + `<g fill="#fff" opacity=".85">${[[40, 32], [52, 28], [64, 28], [76, 32], [34, 42], [46, 38], [58, 36], [70, 38], [84, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7"/>`).join('')}</g>` + pa('M92 46L108 38L106 54L112 60L96 58Z', '#d9263d', 1.8) + ln('M24 50Q60 38 96 50', INK, 1.4) + hl('M34 30Q44 24 56 24Q44 28 38 36Z') }),
+  C('ah_phones', 'hat', 'Studio Headphones', 380, { svg: ln('M24 66Q22 18 60 18Q98 18 96 66', INK, 8) + ln('M24 66Q22 18 60 18Q98 18 96 66', '#7a5cff', 4.4) + pa('M14 56H28L28 80H14Q10 68 14 56Z', '#1b1d2e') + pa('M106 56H92L92 80H106Q110 68 106 56Z', '#1b1d2e') + ci(21, 68, 4, '#00ffa3') + ci(99, 68, 4, '#00ffa3') + hl('M34 24Q46 18 60 18Q46 22 38 30Z') }),
+  C('ah_hachi', 'hat', 'Hachimaki Band', 260, { svg: pa('M24 50Q60 38 96 50L96 60Q60 48 24 60Z', '#f4f4f8') + ci(60, 50, 5, '#e11d48') + ln('M24 54Q60 42 96 54', INK, 0) + pa('M96 52L112 62L108 70L98 62Z', '#f4f4f8', 1.8) + pa('M96 56L108 78L102 80L94 62Z', '#f4f4f8', 1.8) }),
+  // ===== FACE =====
+  C('ah_scar', 'face', 'Battle Scar', 150, { svg: ln('M36 52L52 82', '#c1121f', 2.4) + ln('M40 62L46 60M43 69L49 67M46 75L52 73', '#c1121f', 1.6) }),
+  C('ah_mask', 'face', 'Phantom Eye Mask', 260, { svg: pa('M28 62Q60 52 92 62Q96 76 78 76Q66 76 60 70Q54 76 42 76Q24 76 28 62Z', '#1b1d2e') + pa('M40 68Q46 64 52 70Q46 74 40 68Z M68 70Q74 64 80 68Q74 74 68 70Z', '#fff', 1.6) + hl('M32 60Q44 56 54 58Q40 60 34 66Z') }),
+  C('ah_surg', 'face', 'Street Face Mask', 200, { svg: pa('M36 74Q60 70 84 74L82 92Q60 100 38 92Z', '#eef2ff') + ln('M40 80H80M40 86H80', '#b8c2e8', 1.4) + ln('M36 76Q30 74 28 68M84 76Q90 74 92 68', INK, 1.6) }),
+  C('ah_star', 'face', 'Star Face Paint', 180, { svg: sp(36, 82, 6, '#ffd24a') + sp(84, 82, 6, '#ff5a7a') + ln('M33 82H39M36 79V85', INK, 0) }),
+  // ===== CLOTHES =====
+  C('ah_biker', 'top', 'Studded Biker Jacket', 600, { svg: TOP('#1b1d2e', pa('M44 106L60 126L76 106L72 100Q60 108 48 100Z', '#2a2d44', 2) + ln('M60 126V150', '#c9d1e0', 2.4) + [[44, 112], [76, 112], [44, 120], [76, 120], [50, 106], [70, 106]].map(([x, y]) => ci(x, y, 1.6, '#c9d1e0')).join('') + ln('M36 128H46M74 128H84', '#c9d1e0', 2) + pa('M52 104L60 118L68 104', 'none', 1.6)) }),
+  C('ah_bomber', 'top', 'Street Bomber', 450, { svg: TOP('#2f6f4f', pa('M44 106Q60 114 76 106Q72 101 60 101Q48 101 44 106Z', '#e11d48', 2) + pa('M40 144H80V150H40Z', '#e11d48', 1.8) + ln('M60 112V144', '#ffd24a', 2) + sp(48, 124, 4, '#ffd24a') + pa('M28 134H42L41 140H30Z', '#e11d48', 1.8), '#2f6f4f') }),
+  C('ah_trench', 'top', 'Noir Trench Coat', 700, { svg: TOP('#8b7355', pa('M42 104L60 124L78 104L74 99Q60 108 46 99Z', '#6e5a40', 2) + pa('M38 138H82V150H38Z', '#6e5a40', 1.6) + ln('M60 118V150', '#4a3b28', 1.8) + ci(54, 126, 2, '#ffd24a') + ci(54, 136, 2, '#ffd24a') + ci(66, 126, 2, '#ffd24a') + ci(66, 136, 2, '#ffd24a') + pa('M40 128H80', 'none', 0) + ln('M42 130H78', '#4a3b28', 3)) }),
+  C('ah_haori', 'top', 'Samurai Haori', 650, { svg: TOP('#1f2a52', pa('M42 104L52 150H44Z M78 104L68 150H76Z', '#f4f4f8', 1.8) + pa('M52 104L60 118L68 104L72 100Q60 108 48 100Z', '#f4f4f8', 2) + `<g fill="#f4f4f8" opacity=".9">${[[36, 124], [84, 124], [38, 140], [82, 140]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>` + pa('M52 124H68V132H52Z', '#7a5cff', 1.6)) }),
+  // ===== STANDS (original guardian spirits) =====
+  C('stand_cyan', 'back', 'Crystal Guardian Stand', 1200, { stand: 1, svg: STAND('#7ad7ff', '#4aa8e8', '#bff3ff', pa('M52 76L60 90L68 76L60 70Z', '#e6fbff', 1.6) + pa('M28 60L36 70L30 78L22 70Z M92 60L98 70L90 78L84 70Z', '#bff3ff', 1.6), rays(5, '#bff3ff')) }),
+  C('stand_gold', 'back', 'Sun Titan Stand', 1500, { stand: 1, svg: STAND('#ffd24a', '#e0a800', '#fff3b0', pa('M44 90H76L72 108H48Z', '#fff3b0', 1.6) + ln('M48 96H72M50 102H70', INK, 1.2), rays(7, '#ffe680')) }),
+  C('sp_shadow', 'back', 'Shadow Wraith Stand', 1450, { stand: 1, svg: STAND('#5a3fa8', '#3a2680', '#ff4d9a', pa('M12 120L20 140L30 126L40 146L50 128L60 150L70 128L80 146L90 126L100 140L108 120Z', '#3a2680', 2) + ci(60, 90, 5, '#ff4d9a'), pa('M52 4L60 -8L68 4Z', '#ff4d9a', 1.6)) }),
+  C('sp_rose', 'back', 'Rose Phantom Stand', 1600, { stand: 1, svg: STAND('#ff8fa8', '#d9486a', '#fff0f4', `<path d="M14 120Q30 96 22 74Q40 92 34 120M106 120Q90 96 98 74Q80 92 86 120" fill="none" stroke="#2f8f5a" stroke-width="3.4" stroke-linecap="round"/>` + [[26, 82], [96, 90], [30, 104], [92, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#ff3b6a" stroke="${INK}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="1.8" fill="#ffd0dc"/>`).join(''), pa('M54 6Q60 -6 66 6Z', '#ff3b6a', 1.6)) }),
+  C('sp_clock', 'back', 'Clockwork Sentinel Stand', 1800, { stand: 1, svg: STAND('#c58b4a', '#8a5a2b', '#ffe9b0', `<circle cx="60" cy="90" r="13" fill="#f4e7c4" stroke="${INK}" stroke-width="2"/><path d="M60 90V81M60 90L67 94" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="58" y="75" width="4" height="4" fill="${INK}" transform="rotate(${i * 45} 60 90)"/>`).join(''), rays(6, '#ffd24a')) }),
+  // ===== HELD ITEMS =====
+  C('ah_rose', 'hold', 'Single Rose', 280, { svg: ln('M90 146L98 108', '#2f8f5a', 3) + pa('M94 128Q86 124 84 130Q90 134 95 130Z', '#3fbf6f', 1.6) + `<circle cx="99" cy="102" r="8" fill="#e11d48" stroke="${INK}" stroke-width="2"/><path d="M95 102Q99 96 103 102Q99 106 96 104" fill="none" stroke="#ffb3c6" stroke-width="1.6"/>` }),
+  C('ah_cane', 'hold', 'Gold-Tip Cane', 420, { svg: ln('M92 148L96 96', '#1b1d2e', 4.2) + ln('M96 96Q98 84 106 86Q110 90 104 94', '#1b1d2e', 4.2) + ci(92, 148, 3.2, '#ffd24a') + ci(106, 90, 3.6, '#ffd24a') }),
+  C('ah_watch', 'hold', 'Gold Pocket Watch', 380, { svg: ln('M90 128Q84 112 78 106', '#ffd24a', 1.8) + ci(92, 138, 10, '#ffd24a') + ci(92, 138, 7.2, '#fff8dc') + ln('M92 138V132M92 138L97 141', INK, 1.8) + hl('M85 132Q88 129 92 129Q88 132 86 136Z') }),
+  C('ah_arrow', 'hold', 'Mystic Arrow', 520, { svg: ln('M90 148L106 98', '#8a5a2b', 3) + pa('M106 98L103 86L112 94Z', '#c9d1e0', 1.8) + pa('M90 148L84 144L90 140Z M90 148L96 150L94 142Z', '#e11d48', 1.6) + hl('M104 92L107 90L106 96Z') }),
+  // ===== AURAS =====
+  C('ah_rings', 'aura', 'Pulse Rings', 520, { svg: [0, 1, 2].map(i => `<ellipse cx="60" cy="82" rx="${46 + i * 9}" ry="${58 + i * 8}" fill="none" stroke="#7a5cff" stroke-width="${3 - i * .7}" opacity="${.7 - i * .2}" stroke-dasharray="${8 + i * 4} ${6 + i * 3}"/>`).join('') + sp(14, 46, 6, '#fff') + sp(106, 120, 6, '#7a5cff') }),
+  C('ah_petalburst', 'aura', 'Flower Burst', 640, { svg: [[14, 40], [104, 36], [8, 96], [110, 104], [60, 4], [18, 130], [102, 140]].map(([x, y], i) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(r => `<ellipse rx="3.4" ry="6" cy="-6" fill="${i % 2 ? '#ff9ecb' : '#ffd24a'}" stroke="${INK}" stroke-width="1" transform="rotate(${r})"/>`).join('')}<circle r="2.4" fill="#fff"/></g>`).join('') })
+];
+const NEW_IDS = new Set(NEW_ITEMS.map(i => i.id));
+for (let k = ITEMS.length - 1; k >= 0; k--) if (NEW_IDS.has(ITEMS[k].id)) ITEMS.splice(k, 1);
+ITEMS.push(...NEW_ITEMS);
+
+
+
+function charChibi(p, sz = 120, head = false, still = false) {
+  const eq = p.eq || {};
+  const g = s => {
+    const i = itemById(eq[s]);
+    return i && i.c ? i : (s === 'top' ? itemById('pip_hoodie') : s === 'hair' ? itemById(p.bt === 'f' ? 'pip_bob' : 'pip_spikes') : null);
+  };
+  const sv = s => { const i = g(s); return i ? i.svg || '' : ''; };
+  const hi = g('hair');
+  const hat = g('hat'), cut = hat && hat.hc, hx = hat && hat.hx;
+  const clipId = hx ? 'hcx' + hat.id : cut ? 'hcl' + cut : '';
+  const wrapH = x => (clipId && x) ? `<g clip-path="url(#${clipId})">${x}</g>` : x;
+  const hc = hairCol(p), skin = SKINS[p.sk || 0] || SKINS[0];
+  const eyes = [46, 74].map(x => `<ellipse cx="${x}" cy="69" rx="5.6" ry="7.4" fill="${INK}"/><ellipse cx="${x}" cy="72" rx="4" ry="3.6" fill="#6d4cff"/><circle cx="${x - 1.8}" cy="66" r="2.3" fill="#fff"/><circle cx="${x + 2}" cy="73" r="1.1" fill="#fff"/>`).join('');
+  const face = `<ellipse cx="60" cy="62" rx="35" ry="31" fill="@SK" stroke="${INK}" stroke-width="2.6"/>` +
+    sh('M32 72Q60 96 88 72Q86 90 60 93Q34 90 32 72Z', .16) +
+    `<ellipse cx="37" cy="79" rx="5" ry="3" fill="#ff6b8a" opacity=".38"/><ellipse cx="83" cy="79" rx="5" ry="3" fill="#ff6b8a" opacity=".38"/>` +
+    ln('M41 58Q46 55 51 57M69 57Q74 55 79 58', INK, p.bt === 'f' ? 1.4 : 2.6) + (p.bt === 'f' ? ln('M40 64L36 61M80 64L84 61', INK, 2) : '');
+  const out = `<svg class="cv${still ? ' still' : ''}" viewBox="${head ? '12 6 96 96' : (itemById(eq.back) && itemById(eq.back).stand ? '-14 -34 148 190' : '0 0 120 150')}" width="${sz}" height="${head ? sz : sz * 1.25}" role="img" aria-label="Pip, your character">${hx ? `<defs><clipPath id="${clipId}"><path clip-rule="evenodd" d="M0 0H120V150H0Z M${hx[0]} 0H${hx[1]}V${hx[2]}H${hx[0]}Z"/></clipPath></defs>` : cut ? `<defs><clipPath id="${clipId}"><rect x="0" y="${cut}" width="120" height="150"/></clipPath></defs>` : ''}
+    <g class="cv-aura">${sv('aura')}</g><g class="cv-back">${sv('back')}</g>
+    <g class="cv-body">${sv('top')}</g>
+    <g class="cv-head">${wrapH(hi ? hi.b : '')}${ci(26, 66, 5, '@SK')}${ci(94, 66, 5, '@SK')}${face}<g class="cv-eyes">${eyes}</g>${ln('M55 80Q57.5 83 60 80Q62.5 83 65 80', INK, 2)}${wrapH(hi ? hi.f : '')}${sv('face')}${sv('hat')}</g>
+    <g class="cv-hold">${sv('hold')}</g></svg>`;
+  return out.replace(/@HC/g, hc).replace(/@SK/g, skin);
+}
+
 const SLOTS = [['hair', '💇', 'Hair'], ['hat', '🎩', 'Hats'], ['face', '😬', 'Face'], ['top', '🧥', 'Clothes'], ['back', '👻', 'Stands'], ['hold', '⚔️', 'Held'], ['aura', 'ゴ', 'Auras']];
 const itemById = id => ITEMS.find(i => i.id === id);
-const HAIRC = ['#18181b', '#facc15', '#f8fafc', '#ea580c', '#7c3aed', '#ec4899', '#0284c7', '#dc2626'];
+const HAIRC = ['#18181b', '#facc15', '#f8fafc', '#ea580c', '#7c3aed', '#ec4899', '#0284c7', '#dc2626', '#6b4423', '#14b8a6', '#94a3b8', '#1e3a8a'];
+const HEX = /^#[0-9a-f]{6}$/i;
+function hairCol(p) { return (p && HEX.test(p.hcx || '')) ? p.hcx : (HAIRC[(p && p.hc) || 0] || HAIRC[0]); }
 const MBODY = 'M26 150 Q27 98 60 96 Q93 98 94 150Z';
 const FBODY = 'M30 150 Q39 126 37 108 Q42 96 60 96 Q78 96 83 108 Q81 126 90 150Z';
 const JBODY = 'M21 150 L25 103 L42 95 L78 95 L95 103 L99 150Z';
 
 function charSVG(p, sz = 120, head = false, still = false) {
-  const bt = ['m', 'f', 'j'].includes(p.bt) ? p.bt : 'j';
-  const isF = bt === 'f', isJ = bt === 'j';
-  const def = {
-    top: 'jotaro_coat',
-    hair: isF ? 'jolyne_hair' : (isJ ? 'jotaro_hair' : 'goku_hair')
-  };
-  const eq = Object.assign({}, def, p.eq || {});
-  const it = s => {
-    const i = itemById(eq[s]);
-    return i ? i : (def[s] ? itemById(def[s]) : null);
-  };
-  const g = s => { const i = it(s); return i ? i.svg || '' : ''; };
-  const hc = HAIRC[p.hc || 0] || HAIRC[0], hi = it('hair');
-  const skin = SKINS[p.sk || 0] || SKINS[0];
-  const bodyShape = isJ ? JBODY : (isF ? FBODY : MBODY);
-  const top = g('top').split(MBODY).join(bodyShape);
-
-  // Anime & JoJo expressive facial structure
-  const headPath = isJ
-    ? `<path d="M31 54 Q31 31 60 31 Q89 31 89 54 L86 76 L72 91 L48 91 L34 76 Z" fill="${skin}"/>`
-    : `<path d="M31 56 Q31 31 60 31 Q89 31 89 56 Q88 86 60 91 Q32 86 31 56 Z" fill="${skin}"/>`;
-
-  const jojoLines = isJ
-    ? `<path d="M41 69 L45 77 M79 69 L75 77 M46 54 L56 57 M74 54 L64 57 M53 84 L67 84" stroke="#00000044" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-       <path d="M40 53 L56 56" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
-       <path d="M80 53 L64 56" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>`
-    : `<path d="M41 54 Q49 51 56 54" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>
-       <path d="M64 54 Q71 51 79 54" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-
-  const eyes = isF
-    ? `<ellipse cx="49" cy="62" rx="4.2" ry="4.6" fill="#fff"/><circle cx="49.5" cy="62.2" r="2.8" fill="#1e1b4b"/><circle cx="48.5" cy="61" r="1" fill="#fff"/>
-       <ellipse cx="71" cy="62" rx="4.2" ry="4.6" fill="#fff"/><circle cx="70.5" cy="62.2" r="2.8" fill="#1e1b4b"/><circle cx="69.5" cy="61" r="1" fill="#fff"/>
-       <path d="M44 59 L40 56 M76 59 L80 56" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
-       <circle cx="41" cy="71" r="4" fill="#ff7a9a" opacity=".32"/><circle cx="79" cy="71" r="4" fill="#ff7a9a" opacity=".32"/>`
-    : `<ellipse cx="49" cy="62" rx="4" ry="3.4" fill="#fff"/><circle cx="49.5" cy="62" r="2.4" fill="#111"/><circle cx="48.5" cy="61" r=".9" fill="#fff"/>
-       <ellipse cx="71" cy="62" rx="4" ry="3.4" fill="#fff"/><circle cx="70.5" cy="62" r="2.4" fill="#111"/><circle cx="69.5" cy="61" r=".9" fill="#fff"/>`;
-
-  const mouth = isJ
-    ? `<path d="M51 77 L69 76" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>`
-    : `<path d="M51 76 Q60 83 69 76" stroke="${isF ? '#d6336c' : '#111'}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-
-  return `<svg class="cv${still ? ' still' : ''}" viewBox="${head ? '24 24 72 74' : '0 0 120 150'}" width="${sz}" height="${head ? sz : sz * 1.25}" role="img" aria-label="Your character">
-    <g class="cv-aura">${g('aura')}</g>
-    <g class="cv-back">${g('back')}</g>
-    <g class="cv-body">${top}<rect x="51" y="85" width="18" height="14" rx="4" fill="${skin}"/>${isJ ? '<path d="M55 88 L55 96 M65 88 L65 96" stroke="#00000033" stroke-width="1.4"/>' : ''}</g>
-    <g class="cv-head">${hi ? hi.b.split('@HC').join(hc) : ''}${headPath}${jojoLines}<g class="cv-eyes">${eyes}</g>${mouth}${hi ? hi.f.split('@HC').join(hc) : ''}${g('face')}${g('hat')}</g>
-    <g class="cv-hold">${g('hold')}</g>
-  </svg>`;
+  return charChibi(Object.assign({}, p, { bt: p.bt === 'f' ? 'f' : 'm' }), sz, head, still);
 }
 
 const cleanCos = v => {
   const own = {}, eq = {};
   if (v.own && typeof v.own === 'object') for (const k of Object.keys(v.own)) if (itemById(k)) own[k] = 1;
-  own.jotaro_coat = 1;
-  own.jotaro_hair = 1;
-  own.goku_hair = 1;
-  own.jolyne_hair = 1;
+  own.pip_spikes = 1;
+  own.pip_bob = 1;
+  own.pip_hoodie = 1;
   if (v.eq && typeof v.eq === 'object') {
     for (const [s, id] of Object.entries(v.eq)) {
       const i = itemById(id);
       if (i && i.s === s && own[id]) eq[s] = id;
     }
   }
-  const bt = ['m', 'f', 'j'].includes(v.bt) ? v.bt : 'j';
+  const bt = ['m', 'f'].includes(v.bt) ? v.bt : 'm';
   return {
     bt,
     hc: Math.min(HAIRC.length - 1, Math.max(0, Number(v.hc) | 0)),
+    hcx: HEX.test(v.hcx || '') ? v.hcx.toLowerCase() : '',
     wf: Math.min(Date.now(), Math.max(0, Number(v.wf) || 0)),
     own,
     eq,
@@ -1169,8 +1175,8 @@ const THEMES = [
   ['gold', 'Gold'],
   ['white', 'White']
 ];
-const AVATARS = ['😎', '🤠', '🦊', '👑', '🐺', '🎩', '🤖', '👻'];
-const mk = () => ({ clean: 500, dirty: 0, st: {}, wl: 0, em: '😎', av: null, job: null, qp: {}, qc: {}, sk: 0, own: { jotaro_coat: 1, jotaro_hair: 1, goku_hair: 1, jolyne_hair: 1 }, eq: {}, wf: 0, bt: 'j', hc: 0 });
+const AVATARS = ['😎', '🤠', '🦊', '👑', '🐺', '🎩', '🤖', '👻', '😀', '😂', '🥳', '😴', '🤔', '😡', '😭', '🥶', '🥵', '🤑', '😈', '💀', '🔥', '💯', '💎', '🍀', '🎰', '🎲', '🃏', '🕵️', '🧺', '🎯', '🏆', '🚀', '⚡', '🌙', '☀️', '🌸', '🍜', '🍣', '🧋', '🎧', '🎮', '🎵', '❤️', '💜', '🐱', '🐉', '🦈', '🦁', '🐸'];
+const mk = () => ({ clean: 500, dirty: 0, st: {}, wl: 0, em: '😎', av: null, job: null, qp: {}, qc: {}, sk: 0, own: { pip_bob: 1, pip_hoodie: 1, pip_spikes: 1 }, eq: {}, wf: 0, bt: 'm', hc: 0, hcx: '' });
 const freshState = () => ({ p: { Player: mk() }, c: 'Player', t: 'amoled', bet: 10, cg: 'blackjack', wmsg: '', muted: false, vol: .8, jp: 2500 });
 
 function normalizeState(raw) {
@@ -1225,6 +1231,8 @@ function normalizeState(raw) {
   Object.keys(base.p).forEach(k => { if (k !== base.c) delete base.p[k]; });
   base.setup = Boolean(raw.setup) || base.c !== 'Player';
   base.music = Boolean(raw.music);
+  base.npHide = Boolean(raw.npHide);
+  base.track = Number.isInteger(raw.track) ? Math.min(2, Math.max(0, raw.track)) : 0;
   base.t = THEMES.some(x => x[0] === raw.t) ? raw.t : 'amoled';
   base.bet = Number.isFinite(Number(raw.bet)) && Math.floor(Number(raw.bet)) >= 1 ? Math.floor(Number(raw.bet)) : 10;
   base.cg = ['blackjack', 'slots', 'roulette', 'coin', 'plinko', 'keno', 'poker'].includes(raw.cg) ? raw.cg : 'blackjack';
@@ -1238,6 +1246,7 @@ function normalizeState(raw) {
 let S = null;
 try { S = normalizeState(JSON.parse(localStorage.getItem('lv1'))); } catch (e) { S = freshState(); }
 const P = () => S.p[S.c];
+lfLoad(S.track | 0);
 const avh = p => charSVG(p, 100, true, true).replace('width="100" height="100"', 'width="100%" height="100%"');
 
 function save() { try { localStorage.setItem('lv1', JSON.stringify(S)); } catch (e) {} }
@@ -1248,15 +1257,29 @@ function toast(t) {
   clearTimeout(toast.t);
   toast.t = setTimeout(() => { e.style.opacity = 0; }, 1750);
 }
+const walLast = {};
+const walFmt = n => n >= 1e9 ? (n / 1e9).toFixed(1).replace('.0', '') + 'B' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.0', '') + 'M' : n >= 1e5 ? Math.round(n / 1e3) + 'K' : n.toLocaleString();
+function walSet(id, box, n) {
+  const b = $('#' + id), w = $('#' + box);
+  if (!b || !w) return;
+  b.textContent = walFmt(n);
+  w.title = n.toLocaleString();
+  const prev = walLast[id];
+  walLast[id] = n;
+  if (prev !== undefined && prev !== n) {
+    w.classList.remove('up', 'down'); void w.offsetWidth;
+    w.classList.add(n > prev ? 'up' : 'down');
+  }
+}
 function refresh() {
-  $('#bc').textContent = '🪙 ' + P().clean.toLocaleString();
-  $('#bd').textContent = '💵 ' + P().dirty.toLocaleString();
+  walSet('bc', 'wc', P().clean);
+  walSet('bd', 'wd', P().dirty);
   const hav = $('#hav');
   if (hav) hav.innerHTML = avh(P());
   const sb = $('#sndBtn');
   if (sb) sb.textContent = S.muted ? '🔇' : '🔊';
   const hn = $('#hname');
-  if (hn) hn.textContent = S.c;
+  if (hn) hn.textContent = S.c + (P().em ? ' ' + P().em : '');
   if (window.lfApply) lfApply();
   document.documentElement.dataset.t = S.t;
 }
@@ -1357,14 +1380,15 @@ const TABS = [
   ['quiz', '🧠', 'Quiz'],
   ['heist', '🕵️', 'Heists'],
   ['laundry', '🧺', 'Laundry'],
-  ['connect', '🌐', 'Connect'],
   ['style', '👗', 'Style'],
+  ['connect', '🌐', 'Connect'],
   ['profile', '👤', 'Profile'],
   ['settings', '⚙️', 'Settings']
 ];
 function go(t) {
   abortRound();
   tab = t;
+  if (t !== 'connect' && !hostWaiting()) lobbyClose();
   const nav = $('#nav');
   nav.innerHTML = TABS.map(x => `<button data-tab="${x[0]}" class="${x[0] === t ? 'on' : ''}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('');
   const activeNav = nav.querySelector(`button[data-tab="${t}"]`);
@@ -2986,26 +3010,27 @@ function qz(el, qs, tag, sec, rid, key) {
   next();
 }
 
-/* ---------- HEISTS TAB (Interactive Blueprints, 3 Approaches & 5 Tactile Mini-Games) ---------- */
+/* ---------- HEISTS TAB (casino-table layout: pick a target, approach and gear, then play each phase) ---------- */
 let hsel = 0, hgear = 'none', happroach = 'stealth';
 
+/* [icon, name, one-line tradeoff, loot multiplier] */
 const HAPPROACH = {
-  stealth: ['🕶️', 'Ghost', 'Slower trace · Precision locks & lasers'],
-  tech: ['💻', 'Netrunner', 'Bypasses alarms · Harder circuits & higher payout'],
-  loud: ['💥', 'Blitz', 'Fast & chaotic · Huge loot capacity, rapid police trace']
+  stealth: ['🕶️', 'Ghost', 'Slow trace', 1],
+  tech: ['💻', 'Netrunner', 'Longer circuits', 1.2],
+  loud: ['💥', 'Blitz', 'Big bag, hot start', 1.35]
 };
 
+/* [icon, name, coin cost, effect, chip color] */
 const HGEAR = {
-  none: ['🎒', 'Basic Kit', 0, 'Standard crew loadout'],
-  stethoscope: ['🩺', 'Vault Stethoscope', 75, 'Safe dial highlights sweet spot & shows codes'],
-  emp: ['🔋', 'EMP Emitter', 110, 'Disables 1 laser beam & slows trace +20%'],
-  armorcar: ['🏎️', 'Nitro Getaway', 140, 'Extra getaway armor & +35% loot bag bonus']
+  none: ['🎒', 'Basic kit', 0, 'No extras', '#475569'],
+  stethoscope: ['🩺', 'Stethoscope', 75, 'Shows the safe codes, wider sweet spot', '#2563eb'],
+  emp: ['🔋', 'EMP emitter', 110, 'One less laser, slower trace', '#16a34a'],
+  armorcar: ['🏎️', 'Nitro getaway', 140, 'Extra armor, +35% loot', '#9333ea']
 };
 
 const TG = [
   {
-    ic: '🏪', name: 'Midnight Bodega', stars: 1, base: 140, cap: 8,
-    desc: 'Quick corner-store register & backroom safe.',
+    ic: '🏪', name: 'Midnight Bodega', short: 'Bodega', h: 150, stars: 1, base: 140, cap: 8,
     steps: [
       ['🔌', 'Bypass Keypad', 'circuit'],
       ['🔐', 'Crack Floor Safe', 'dial'],
@@ -3014,8 +3039,7 @@ const TG = [
     ]
   },
   {
-    ic: '💍', name: 'VVS Diamond Gallery', stars: 2, base: 280, cap: 10,
-    desc: 'Laser-wired display cases & biometric vault.',
+    ic: '💍', name: 'VVS Diamond Gallery', short: 'Gallery', h: 200, stars: 2, base: 280, cap: 10,
     steps: [
       ['🔌', 'Spoof Cameras', 'circuit'],
       ['🚨', 'Laser Hallway', 'laser'],
@@ -3025,8 +3049,7 @@ const TG = [
     ]
   },
   {
-    ic: '🏛️', name: 'Pacific Reserve Bank', stars: 3, base: 520, cap: 12,
-    desc: 'Multi-tumbler titanium vault & SWAT response.',
+    ic: '🏛️', name: 'Pacific Reserve Bank', short: 'Bank', h: 40, stars: 3, base: 520, cap: 12,
     steps: [
       ['🔌', 'Grid Override', 'circuit'],
       ['🚨', 'Laser Corridor', 'laser'],
@@ -3036,8 +3059,7 @@ const TG = [
     ]
   },
   {
-    ic: '🛥️', name: 'Sovereign Mega-Yacht', stars: 4, base: 850, cap: 14,
-    desc: 'Offshore high-roller casino vault & speedboat getaway.',
+    ic: '🛥️', name: 'Sovereign Mega-Yacht', short: 'Yacht', h: 285, stars: 4, base: 850, cap: 14,
     steps: [
       ['🔌', 'Bridge Firewall', 'circuit'],
       ['🚨', 'Deck Laser Grid', 'laser'],
@@ -3048,56 +3070,89 @@ const TG = [
   }
 ];
 
-function tHeist() {
-  const tgt = TG[hsel] || TG[0];
-  const estLoot = Math.round(tgt.base * (happroach === 'loud' ? 1.35 : happroach === 'tech' ? 1.2 : 1.0) * (hgear === 'armorcar' ? 1.35 : 1));
-  $('#main').innerHTML = `
-    <div class="card">
-      <h3>🕵️ Tactical Heist Planner</h3>
-      <div class="h-map">
-        <div class="h-grid-bg"></div>
-        <div class="h-targets">
-          ${TG.map((t, i) => `
-            <button class="h-tcard ${hsel === i ? 'on' : ''}" onclick="hsel=${i};tHeist()">
-              <div class="ht-top"><span>${t.ic}</span><span style="font-size:11px">${'⭐'.repeat(t.stars)}</span></div>
-              <span class="ht-name">${escHTML(t.name)}</span>
-              <span class="ht-meta">Est. ~${t.base} 💵 · ${t.steps.length} phases</span>
-            </button>`).join('')}
-        </div>
-        <p style="font-size:12px;opacity:.85;margin:6px 0 4px;position:relative;z-index:1">${escHTML(tgt.desc)}</p>
-        <div class="h-blueprint">
-          ${tgt.steps.map((s, idx) => `<div class="h-node"><span>${s[0]}</span><div>${idx + 1}. ${escHTML(s[1])}</div></div>`).join('')}
-        </div>
-      </div>
+const HHINT = {
+  circuit: 'Watch the lights, then repeat the order.',
+  dial: 'Lock each pin when the dial glows green.',
+  laser: 'Cross each beam while it is switched off.',
+  bag: 'Grab the best loot before time runs out.',
+  drive: 'Dodge the roadblocks. Tap either side to steer.'
+};
 
-      <h3>🎭 Approach</h3>
-      <div class="h-approach-row">
-        ${Object.entries(HAPPROACH).map(([k, a]) => `
-          <button class="h-app ${happroach === k ? 'on' : ''}" onclick="happroach='${k}';tHeist()">
-            <b>${a[0]} ${a[1]}</b>
-            <span style="opacity:.8">${a[2]}</span>
-          </button>`).join('')}
-      </div>
+const hxMult = (a = happroach, g = hgear) => HAPPROACH[a][3] * (g === 'armorcar' ? 1.35 : 1);
+const hxPot = (t, a) => Math.round(t.base * hxMult(a));
 
-      <h3>🛠️ Specialist Gear</h3>
-      <div class="row">
-        ${Object.entries(HGEAR).map(([k, g]) => `
-          <button class="chip ${hgear === k ? 'on' : ''}" onclick="hgear='${k}';tHeist()">
-            ${g[0]} ${g[1]} ${g[2] ? `(${g[2]} 🪙)` : ''}
-          </button>`).join('')}
-      </div>
-      <p style="text-align:center;font-size:12px;opacity:.8;margin:2px 0 8px">${HGEAR[hgear][3]} · Target Pot: <b>~${estLoot} 💵</b></p>
-
-      <h3>👥 Crew Roster</h3>
-      <div class="row">
-        ${Object.keys(S.p).map(n => `<label class="chip"><input type="checkbox" class="cr" value="${escHTML(n)}" ${n === S.c ? 'checked' : ''}> ${escHTML(n)}</label>`).join('')}
-      </div>
-      <div class="row"><button class="b" onclick="heist()">🚀 EXECUTE HEIST</button></div>
-    </div>
-    <div class="card" id="hv" style="text-align:center;opacity:.85">Configure your target, approach, and specialist gear above to launch the operation.</div>`;
+function hxRoute(tgt, results, cur) {
+  return tgt.steps.map((s, j) => {
+    const r = results ? results[j] : '';
+    const st = r === 'ok' ? 'done' : r === 'fail' ? 'fail' : j === cur ? 'cur' : '';
+    const face = st === 'done' ? '✓' : st === 'fail' ? '✕' : s[0];
+    return (j ? '<i class="hx-ln"></i>' : '') + `<span class="hx-stop ${st}" title="${escHTML(s[1])}">${face}</span>`;
+  }).join('');
 }
 
-/* Mini-Game 1: Circuit Node Pattern Hacker */
+function hxPlanHTML() {
+  const t = TG[hsel] || TG[0];
+  return `
+    <div class="hx">
+      <div class="hx-pay">
+        ${Object.entries(HAPPROACH).map(([k, a]) => `
+          <button class="hx-tier ${happroach === k ? 'on' : ''}" onclick="hxSet('a','${k}')">
+            <small>${a[0]} ${a[1]}</small>
+            <b>~${hxPot(t, k)} 💵</b>
+            <i>${a[2]}</i>
+          </button>`).join('')}
+      </div>
+      <div class="hx-route">${hxRoute(t)}</div>
+      <p class="hx-note">${t.steps.length} phases</p>
+      <div class="row" style="margin:0"><button class="hx-go" onclick="heist()">Start heist</button></div>
+    </div>`;
+}
+
+function hxGearHTML() {
+  const g = HGEAR[hgear] || HGEAR.none, coins = P().clean;
+  return `
+    <small>GEAR</small>
+    <div class="hx-gin">
+      <div class="hx-chips">
+        ${Object.entries(HGEAR).map(([k, v]) => `
+          <div class="hx-gw">
+            <button class="hx-gc ${hgear === k ? 'on' : ''}" style="--cc:${v[4]}" onclick="hxSet('g','${k}')" aria-label="${escHTML(v[1])}">${v[0]}</button>
+            <small class="${v[2] > coins ? 'poor' : ''}">${v[2] ? '🪙 ' + v[2] : 'Free'}</small>
+          </div>`).join('')}
+      </div>
+      <p class="hx-cap"><b>${g[1]}</b> · ${g[3]}</p>
+    </div>`;
+}
+
+function hxSet(kind, k) {
+  if (busy) return;
+  if (kind === 'a') happroach = k; else hgear = k;
+  snd(520, .04, 'triangle', .08);
+  const v = $('#hv'), g = $('#hxg');
+  if (v) v.innerHTML = hxPlanHTML();
+  if (g) g.innerHTML = hxGearHTML();
+}
+
+function hxPick(i) {
+  abortRound();
+  hsel = i;
+  tHeist();
+}
+
+function tHeist() {
+  const t = TG[hsel] || TG[0];
+  $('#main').innerHTML = `
+    <div class="tiles cz" id="hxtiles">${TG.map((x, i) => `<button class="tl ${hsel === i ? 'on' : ''}" style="--h:${x.h}" onclick="hxPick(${i})"><b>${x.ic}</b>${x.short}</button>`).join('')}</div>
+    <div class="cz-table" style="--h:${t.h}">
+      <div class="cz-title"><span>${t.ic} ${escHTML(t.name)}</span><small>${'⭐'.repeat(t.stars)}</small></div>
+      <div class="card" id="hv">${hxPlanHTML()}</div>
+    </div>
+    <div class="hx-gear" id="hxg">${hxGearHTML()}</div>`;
+  const on = $('#hxtiles .tl.on');
+  if (on && on.scrollIntoView) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+
+/* Phase: circuit - watch the lights, repeat the order */
 function heistCircuit(el, df, rid) {
   return new Promise(async res => {
     let done = 0;
@@ -3112,11 +3167,9 @@ function heistCircuit(el, df, rid) {
     }
 
     el.innerHTML = `
-      <p class="res" id="hcMsg">Memorize the ${len}-node firewall circuit...</p>
-      <div class="h-circuit">
-        ${[...Array(9)].map((_, i) => `<button class="h-node-btn" data-i="${i}">0${i + 1}</button>`).join('')}
-      </div>`;
-    const btns = [...el.querySelectorAll('.h-node-btn')];
+      <p class="hx-say" id="hcMsg">Watch the lights…</p>
+      <div class="hx-pad">${[...Array(9)].map((_, i) => `<button class="hx-key" data-i="${i}">${i + 1}</button>`).join('')}</div>`;
+    const btns = [...el.querySelectorAll('.hx-key')];
 
     for (const idx of seq) {
       await zz(340);
@@ -3128,7 +3181,7 @@ function heistCircuit(el, df, rid) {
       btns[idx].classList.remove('lit');
     }
 
-    T('hcMsg', 'Tap the nodes in exact sequence!');
+    T('hcMsg', `Your turn · 0/${len}`);
     let step = 0;
     btns.forEach((b, idx) => {
       b.onclick = () => {
@@ -3138,7 +3191,7 @@ function heistCircuit(el, df, rid) {
           trackTimeout(() => b.classList.remove('ok'), 220);
           snd(520 + step * 70, .1, 'triangle', .15);
           step++;
-          T('hcMsg', `Node ${step}/${len} unlocked`);
+          T('hcMsg', `Your turn · ${step}/${len}`);
           if (step === len) finish(true);
         } else {
           b.classList.add('bad');
@@ -3150,7 +3203,7 @@ function heistCircuit(el, df, rid) {
   });
 }
 
-/* Mini-Game 2: Interactive Safe Dial Tumbler */
+/* Phase: safe dial - lock every pin on the sweet spot */
 function heistDial(el, df, rid) {
   return new Promise(res => {
     let done = 0;
@@ -3161,24 +3214,25 @@ function heistDial(el, df, rid) {
     const codes = [...Array(pinsNeeded)].map(() => 5 + (Math.random() * 90 | 0));
     let curPin = 0, val = 0, dir = 1, timeLeft = 14 + pinsNeeded * 3;
     const tol = hgear === 'stethoscope' ? 8 : (happroach === 'stealth' ? 6 : 4);
+    const two = n => String(n).padStart(2, '0');
 
     el.innerHTML = `
-      <p class="res" id="hdHud">Crack ${pinsNeeded} tumblers · ${timeLeft}s</p>
-      <div class="h-pins" id="hdPins">
-        ${codes.map((c, i) => `<span class="h-pin" id="hpin${i}">PIN ${i + 1}: ${hgear === 'stethoscope' ? String(c).padStart(2, '0') : '??'}</span>`).join('')}
+      <p class="hx-say" id="hdHud"></p>
+      <div class="hx-pins">
+        ${codes.map((c, i) => `<span class="hx-pin" id="hpin${i}">${hgear === 'stethoscope' ? two(c) : '?'}</span>`).join('')}
       </div>
-      <div class="h-dial-wrap">
-        <div class="h-dial" id="hdWheel">
-          <div class="h-dial-ticks"></div>
-          <div class="h-dial-num" id="hdNum">00</div>
-        </div>
+      <div class="hx-dial-wrap">
+        <div class="hx-dial" id="hdWheel"><div class="hx-ticks"></div></div>
+        <div class="hx-dnum" id="hdNum">00</div>
       </div>
       <div class="row">
-        <button class="chip" id="hdRev">🔄 Reverse</button>
-        <button class="b" id="hdCrack">🔓 Lock Pin</button>
+        <button class="chip" id="hdRev">Reverse</button>
+        <button class="b" id="hdCrack">Lock pin</button>
       </div>
-      <p style="text-align:center;font-size:11px;opacity:.75" id="hdHint">Watch the dial glow green &amp; click near the target!</p>`;
+      <p class="hx-say" id="hdHint" style="font-weight:600;opacity:.75"></p>`;
 
+    const hud = () => T('hdHud', `Pin ${Math.min(curPin + 1, pinsNeeded)} of ${pinsNeeded} · ${timeLeft}s`);
+    hud();
     const wheel = $('#hdWheel'), numEl = $('#hdNum');
     let lastTick = -1;
 
@@ -3199,12 +3253,11 @@ function heistDial(el, df, rid) {
           wheel.style.borderColor = '#ffd24a';
         } else {
           snd(320, .015, 'triangle', .03);
-          wheel.style.borderColor = '#555';
+          wheel.style.borderColor = '#6b6b78';
         }
       }
-      numEl.textContent = String(whole).padStart(2, '0');
+      numEl.textContent = two(whole);
       wheel.style.transform = `rotate(${val * 3.6}deg)`;
-      numEl.style.transform = `rotate(${-val * 3.6}deg)`;
       trackRAF(anim);
     };
     trackRAF(anim);
@@ -3222,30 +3275,27 @@ function heistDial(el, df, rid) {
       const dist = Math.min(Math.abs(whole - target), 100 - Math.abs(whole - target));
       if (dist <= tol) {
         const pinEl = $('#hpin' + curPin);
-        if (pinEl) {
-          pinEl.classList.add('on');
-          pinEl.textContent = `PIN ${curPin + 1}: ${String(target).padStart(2, '0')} ✓`;
-        }
+        if (pinEl) { pinEl.classList.add('on'); pinEl.textContent = two(target); }
         snd(880, .14, 'triangle', .18);
         curPin++;
         dir *= -1;
+        T('hdHint', '');
         if (curPin >= pinsNeeded) {
           clearInterval(iv);
           finish(true);
-        } else {
-          T('hdHint', `Pin ${curPin} set! Finding Pin ${curPin + 1}...`);
-        }
+        } else hud();
       } else {
         snd(130, .25, 'sawtooth', .16);
         timeLeft = Math.max(1, timeLeft - 2);
-        T('hdHint', `❌ Slip! Target was ${dist < 15 ? 'very close' : 'farther'} (-2s)`);
+        T('hdHint', (dist < 15 ? 'So close' : 'Off target') + ' · −2s');
+        hud();
       }
     };
 
     const iv = trackInterval(() => {
       if (done || rid !== roundId || !el.isConnected) { clearInterval(iv); return finish(false); }
       timeLeft--;
-      T('hdHud', `Crack ${pinsNeeded} tumblers · ${timeLeft}s`);
+      hud();
       if (timeLeft <= 0) {
         clearInterval(iv);
         finish(false);
@@ -3254,7 +3304,7 @@ function heistDial(el, df, rid) {
   });
 }
 
-/* Mini-Game 3: Laser Corridor Sneak */
+/* Phase: lasers - cross each beam while it is off */
 function heistLaser(el, df, rid) {
   return new Promise(res => {
     let done = 0;
@@ -3272,15 +3322,15 @@ function heistLaser(el, df, rid) {
     }));
 
     el.innerHTML = `
-      <p class="res" id="hlHud">Reach the green vault door! · ${timeLeft}s</p>
-      <div class="h-laser-box" id="hlBox">
-        <div class="h-goal-line">VAULT DOOR</div>
-        ${beams.map((_, i) => `<div class="h-laser" id="hlb${i}" style="top:${beams[i].y}%"></div>`).join('')}
-        <div class="h-runner" id="hlRun" style="bottom:8px">🥷</div>
+      <p class="hx-say" id="hlHud">${timeLeft}s</p>
+      <div class="hx-lasers" id="hlBox">
+        <div class="hx-goal">Vault door</div>
+        ${beams.map((_, i) => `<div class="hx-beam" id="hlb${i}" style="top:${beams[i].y}%"></div>`).join('')}
+        <div class="hx-runner" id="hlRun" style="bottom:8px">🥷</div>
       </div>
       <div class="row">
-        <button class="b" id="hlStep">⬆️ Dash Forward</button>
-        <button class="chip" id="hlBack">⬇️ Step Back</button>
+        <button class="b" id="hlStep">▲ Dash</button>
+        <button class="chip" id="hlBack">▼ Back</button>
       </div>`;
 
     const runner = $('#hlRun');
@@ -3321,7 +3371,7 @@ function heistLaser(el, df, rid) {
     const iv = trackInterval(() => {
       if (done || rid !== roundId || !el.isConnected) { clearInterval(iv); return finish(false); }
       timeLeft--;
-      T('hlHud', `Reach the green vault door! · ${timeLeft}s`);
+      T('hlHud', timeLeft + 's');
       if (timeLeft <= 0) {
         clearInterval(iv);
         finish(false);
@@ -3330,7 +3380,7 @@ function heistLaser(el, df, rid) {
   });
 }
 
-/* Mini-Game 4: Tactical Loot Bag Packer */
+/* Phase: loot - fill the bag, skip the dye packs */
 function heistBag(el, tgt, rid) {
   return new Promise(res => {
     let done = 0;
@@ -3345,12 +3395,12 @@ function heistBag(el, tgt, rid) {
     onAbort(finish);
 
     const pool = [
-      { ic: '💵', name: 'Cash Stack', val: Math.round(tgt.base * .18), wt: 1, trap: false },
-      { ic: '🪙', name: 'Gold Coins', val: Math.round(tgt.base * .26), wt: 2, trap: false },
-      { ic: '💎', name: 'Cut Diamond', val: Math.round(tgt.base * .42), wt: 2, trap: false },
-      { ic: '👑', name: 'Royal Relic', val: Math.round(tgt.base * .65), wt: 4, trap: false },
-      { ic: '🥇', name: 'Heavy Bullion', val: Math.round(tgt.base * .55), wt: 5, trap: false },
-      { ic: '🧨', name: 'Dye Pack!', val: -Math.round(tgt.base * .25), wt: 1, trap: true }
+      { ic: '💵', name: 'Cash stack', val: Math.round(tgt.base * .18), wt: 1, trap: false },
+      { ic: '🪙', name: 'Gold coins', val: Math.round(tgt.base * .26), wt: 2, trap: false },
+      { ic: '💎', name: 'Cut diamond', val: Math.round(tgt.base * .42), wt: 2, trap: false },
+      { ic: '👑', name: 'Royal relic', val: Math.round(tgt.base * .65), wt: 4, trap: false },
+      { ic: '🥇', name: 'Heavy bullion', val: Math.round(tgt.base * .55), wt: 5, trap: false },
+      { ic: '🧨', name: 'Dye pack', val: -Math.round(tgt.base * .25), wt: 1, trap: true }
     ];
     const items = [...Array(12)].map(() => {
       const r = Math.random();
@@ -3363,39 +3413,50 @@ function heistBag(el, tgt, rid) {
     });
 
     el.innerHTML = `
-      <p class="res" id="hbHud">Bag: 0/${maxCap} kg · Loot: 0 💵 · ${timeLeft}s</p>
-      <div class="h-vault-grid">
+      <p class="hx-say" id="hbHud"></p>
+      <div class="hx-bar"><i id="hbBar"></i></div>
+      <div class="hx-loot-grid">
         ${items.map((it, i) => `
-          <button class="h-loot-item ${it.trap ? 'trap' : ''}" data-i="${i}">
+          <button class="hx-loot ${it.trap ? 'trap' : ''}" data-i="${i}" aria-label="${escHTML(it.name)}">
             <b>${it.ic}</b>
-            <div>${escHTML(it.name)}</div>
-            <span>${it.trap ? 'TRAP!' : `+${it.val} 💵 · ${it.wt}kg`}</span>
+            <span>${it.trap ? '−' + Math.abs(it.val) : '+' + it.val}</span>
+            <small>${it.trap ? 'dye pack' : it.wt + ' kg'}</small>
           </button>`).join('')}
       </div>
-      <div class="row"><button class="b" id="hbDone">🎒 Zip Bag &amp; Move</button></div>`;
+      <div class="row"><button class="b" id="hbDone">Zip up &amp; go</button></div>`;
 
-    el.querySelectorAll('.h-loot-item').forEach(btn => {
+    const upd = () => {
+      T('hbHud', `Bag ${used}/${maxCap} kg · 💵 ${cash} · ${timeLeft}s`);
+      const bar = $('#hbBar');
+      if (bar) {
+        const f = used / maxCap;
+        bar.style.width = Math.round(f * 100) + '%';
+        bar.className = f >= .85 ? 'hi' : f >= .6 ? 'mid' : '';
+      }
+    };
+    upd();
+
+    el.querySelectorAll('.hx-loot').forEach(btn => {
       btn.onclick = () => {
         if (done || rid !== roundId) return;
-        const idx = +btn.dataset.i;
-        const it = items[idx];
+        const it = items[+btn.dataset.i];
         if (btn.classList.contains('taken')) return;
         if (!it.trap && used + it.wt > maxCap) {
           snd(150, .15, 'square', .12);
-          toast('Bag too full for ' + it.wt + 'kg!');
+          toast('Too heavy for the bag');
           return;
         }
         btn.classList.add('taken');
         if (it.trap) {
           cash = Math.max(0, cash + it.val);
           snd(120, .35, 'sawtooth', .18);
-          toast('💥 Dye pack exploded! Lost cash!');
+          toast('💥 Dye pack! Lost cash');
         } else {
           used += it.wt;
           cash += it.val;
           snd(700 + used * 45, .08, 'triangle', .14);
         }
-        T('hbHud', `Bag: ${used}/${maxCap} kg · Loot: ${cash} 💵 · ${timeLeft}s`);
+        upd();
       };
     });
 
@@ -3407,7 +3468,7 @@ function heistBag(el, tgt, rid) {
     const iv = trackInterval(() => {
       if (done || rid !== roundId || !el.isConnected) { clearInterval(iv); return finish(); }
       timeLeft--;
-      T('hbHud', `Bag: ${used}/${maxCap} kg · Loot: ${cash} 💵 · ${timeLeft}s`);
+      upd();
       if (timeLeft <= 0) {
         clearInterval(iv);
         finish();
@@ -3416,7 +3477,7 @@ function heistBag(el, tgt, rid) {
   });
 }
 
-/* Mini-Game 5: 3-Lane Getaway Pursuit */
+/* Phase: getaway - three lanes, dodge the roadblocks */
 function heistDrive(el, df, rid) {
   return new Promise(res => {
     let done = 0;
@@ -3431,18 +3492,25 @@ function heistDrive(el, df, rid) {
     const carIc = hgear === 'armorcar' ? '🏎️' : '🚗';
 
     el.innerHTML = `
-      <p class="res" id="hdrHud">Escape: 0% · Armor: ${'🛡️'.repeat(shields)}</p>
-      <div class="h-road" id="hdrRoad">
-        <div class="h-lane"></div><div class="h-lane"></div><div class="h-lane"></div>
-        <div class="h-car" id="hdrCar" style="left:50%">${carIc}</div>
+      <p class="hx-say" id="hdrHud"></p>
+      <div class="hx-bar"><i id="hdrBar"></i></div>
+      <div class="hx-road" id="hdrRoad">
+        <div class="hx-lane"></div><div class="hx-lane"></div><div class="hx-lane"></div>
+        <div class="hx-car" id="hdrCar" style="left:50%">${carIc}</div>
       </div>
-      <div class="row">
-        <button class="b" id="hdrLeft" style="flex:1">⬅️ Left</button>
-        <button class="b" id="hdrRight" style="flex:1">Right ➡️</button>
+      <div class="hx-steer">
+        <button class="b" id="hdrLeft" aria-label="Steer left">◀</button>
+        <button class="b" id="hdrRight" aria-label="Steer right">▶</button>
       </div>`;
 
     const road = $('#hdrRoad'), car = $('#hdrCar');
     const laneLeft = l => (l * 33.33 + 16.66) + '%';
+    const hud = () => {
+      const pct = Math.min(100, Math.round(dist));
+      T('hdrHud', `Escape ${pct}% · ${'🛡️'.repeat(Math.max(0, shields))}`);
+      const bar = $('#hdrBar'); if (bar) bar.style.width = pct + '%';
+    };
+    hud();
 
     const steer = d => {
       if (done || rid !== roundId) return;
@@ -3452,6 +3520,10 @@ function heistDrive(el, df, rid) {
     };
     $('#hdrLeft').onclick = () => steer(-1);
     $('#hdrRight').onclick = () => steer(1);
+    road.onpointerdown = e => {
+      const r = road.getBoundingClientRect();
+      steer(e.clientX < r.left + r.width / 2 ? -1 : 1);
+    };
 
     let tickCount = 0;
     const iv = trackInterval(() => {
@@ -3462,7 +3534,7 @@ function heistDrive(el, df, rid) {
       if (tickCount % Math.max(5, 9 - df) === 0) {
         const l = Math.random() * 3 | 0;
         const d = document.createElement('div');
-        d.className = 'h-obs';
+        d.className = 'hx-obs';
         d.textContent = ['🚓', '🚧'][Math.random() * 2 | 0];
         d.style.left = laneLeft(l);
         d.style.top = '-24px';
@@ -3492,7 +3564,7 @@ function heistDrive(el, df, rid) {
         return true;
       });
 
-      T('hdrHud', `Escape: ${Math.min(100, Math.round(dist))}% · Armor: ${'🛡️'.repeat(Math.max(0, shields))}`);
+      hud();
       if (dist >= goalDist) {
         clearInterval(iv);
         finish(true);
@@ -3501,7 +3573,7 @@ function heistDrive(el, df, rid) {
   });
 }
 
-/* Mid-Heist Tactical Pivot Choice */
+/* Before the last phase: bank the loot or push for more */
 function heistPivot(el, loot, trace, rid) {
   return new Promise(res => {
     let done = 0;
@@ -3509,13 +3581,12 @@ function heistPivot(el, loot, trace, rid) {
     onAbort(() => finish('safe'));
 
     el.innerHTML = `
-      <div style="text-align:center;padding:6px">
-        <div class="big">📡</div>
-        <h3>COMMS INTERCEPT — TACTICAL PIVOT</h3>
-        <p style="font-size:13px;opacity:.85">Police scanners are spiking (${trace}% trace). Current bag: <b>${loot} 💵</b>. How do you play the final stretch?</p>
-        <div class="row" style="margin-top:10px">
-          <button class="chip" id="hpSafe">🕶️ Play Safe (Standard Loot)</button>
-          <button class="b" id="hpGreed">🔥 Push Vault (+45% Loot, +20% Trace)</button>
+      <div class="hx-pivot">
+        <b>Last stretch</b>
+        <small>Bag 💵 ${loot} · Trace ${trace}%</small>
+        <div class="hx-pay">
+          <button class="hx-tier" id="hpSafe"><small>🕶️ Play safe</small><b>x1</b><i>Keep what you have</i></button>
+          <button class="hx-tier" id="hpGreed"><small>🔥 Push the vault</small><b>x1.45</b><i>+20% trace</i></button>
         </div>
       </div>`;
     $('#hpSafe').onclick = () => finish('safe');
@@ -3533,72 +3604,74 @@ async function heist() {
     refresh();
   }
   const rid = startRound();
-  const crew = [...document.querySelectorAll('.cr:checked')].map(x => x.value).filter(n => S.p[n]);
-  if (!crew.length) crew.push(S.c);
-
   const tgt = TG[hsel] || TG[0];
   const df = tgt.stars;
   const el = $('#hv');
+  const lockEls = ['#hxtiles', '#hxg'].map(s => $(s)).filter(Boolean);
+  lockEls.forEach(e => e.classList.add('lock'));
+
   let loot = 0;
   let trace = happroach === 'loud' ? 25 : 0;
-  let stepResults = tgt.steps.map(() => 'pending');
   let busted = false;
-
+  const results = tgt.steps.map(() => 'pending');
   const traceGainBase = Math.round((happroach === 'stealth' ? 24 : happroach === 'tech' ? 30 : 38) * (hgear === 'emp' ? 0.8 : 1));
 
-  const renderHud = (curIdx) => `
-    <div class="ft">${tgt.ic} ${escHTML(tgt.name.toUpperCase())} · ${HAPPROACH[happroach][0]} ${HAPPROACH[happroach][1].toUpperCase()}</div>
-    <div class="h-blueprint">
-      ${tgt.steps.map((s, j) => `
-        <div class="h-node ${stepResults[j] === 'ok' ? 'done' : stepResults[j] === 'fail' ? 'fail' : j === curIdx ? 'cur' : ''}">
-          <span>${s[0]}</span>
-          <div>${escHTML(s[1])}</div>
-        </div>`).join('')}
-    </div>
-    <div class="h-hud">
-      <div class="h-stat"><b>💵 ${loot}</b>Bagged Loot</div>
-      <div class="h-stat"><b style="color:${trace >= 70 ? 'var(--bad)' : 'var(--ac)'}">${trace}%</b>Police Trace</div>
-      <div class="h-stat"><b>${crew.length}</b>Crew Cut</div>
-    </div>
-    <div class="h-trace-bar"><i style="width:${Math.min(100, trace)}%"></i></div>`;
+  el.innerHTML = `
+    <div class="hx">
+      <div class="hx-route" id="hxRt"></div>
+      <div class="hx-meter"><span id="hxTr"></span><div class="hx-bar"><i id="hxBar"></i></div><span id="hxLoot"></span></div>
+      <div class="hx-stage" id="hs"></div>
+    </div>`;
+
+  const top = cur => {
+    const rt = $('#hxRt');
+    if (!rt) return;
+    rt.innerHTML = hxRoute(tgt, results, cur);
+    T('hxTr', `🚔 Trace ${trace}%`);
+    T('hxLoot', `💵 ${loot}`);
+    const b = $('#hxBar');
+    if (b) {
+      b.style.width = Math.min(100, trace) + '%';
+      b.className = trace >= 70 ? 'hi' : trace >= 40 ? 'mid' : '';
+    }
+  };
 
   try {
     for (let i = 0; i < tgt.steps.length && !busted; i++) {
       if (rid !== roundId || !el.isConnected) return;
+      const hs = $('#hs');
 
       if (i === tgt.steps.length - 1 && loot > 0) {
-        el.innerHTML = renderHud(i) + `<div id="hpiv"></div>`;
-        const choice = await heistPivot($('#hpiv'), loot, trace, rid);
+        top(i);
+        const choice = await heistPivot(hs, loot, trace, rid);
         if (rid !== roundId || !el.isConnected) return;
         if (choice === 'greed') {
           loot = Math.round(loot * 1.45);
           trace = Math.min(100, trace + 20);
-          toast('🔥 Greed activated! +45% Loot!');
           if (trace >= 100) {
             busted = true;
+            top(-1);
             break;
           }
         }
       }
 
       const [ic, nm, ty] = tgt.steps[i];
-      const operative = crew[i % crew.length];
-      el.innerHTML = renderHud(i) + `
-        <div id="rd" style="text-align:center;padding:8px 0">
-          <div class="av" style="width:54px;height:54px;font-size:28px;margin:auto">${avh(S.p[operative])}</div>
-          <h3 style="margin-top:6px">${ic} Phase ${i + 1}: ${escHTML(nm)}</h3>
-          <p style="font-size:13px;opacity:.85">Operative: <b>${escHTML(operative)}</b></p>
-          <button class="b" id="rdy">Engage Phase</button>
-        </div>
-        <div id="hs"></div>`;
+      top(i);
+      hs.innerHTML = `
+        <div class="hx-intro">
+          <div class="hx-bigic">${ic}</div>
+          <b>${escHTML(nm)}</b>
+          <small>${HHINT[ty]}</small>
+          <button class="hx-go alt" id="rdy">Go</button>
+        </div>`;
 
       await new Promise(r => {
         onAbort(r);
         $('#rdy').onclick = r;
       });
       if (rid !== roundId || !el.isConnected) return;
-      $('#rd').style.display = 'none';
-      const hs = $('#hs');
+      hs.innerHTML = '';
 
       let ok = false;
       if (ty === 'circuit') {
@@ -3609,8 +3682,7 @@ async function heist() {
         ok = await heistLaser(hs, df, rid);
       } else if (ty === 'bag') {
         const resBag = await heistBag(hs, tgt, rid);
-        const mult = (happroach === 'loud' ? 1.35 : happroach === 'tech' ? 1.2 : 1.0) * (hgear === 'armorcar' ? 1.35 : 1);
-        loot += Math.round(resBag.cash * mult);
+        loot += Math.round(resBag.cash * hxMult());
         ok = resBag.ok;
       } else if (ty === 'drive') {
         ok = await heistDrive(hs, df, rid);
@@ -3618,17 +3690,18 @@ async function heist() {
 
       if (rid !== roundId || !el.isConnected) return;
       if (ok) {
-        stepResults[i] = 'ok';
+        results[i] = 'ok';
         snd(820, .14, 'triangle', .16);
       } else {
-        stepResults[i] = 'fail';
+        results[i] = 'fail';
         trace = Math.min(100, trace + traceGainBase);
         snd(145, .32, 'sawtooth', .16);
         if (ty === 'drive') loot = Math.floor(loot * 0.45);
         if (trace >= 100) busted = true;
       }
 
-      hs.innerHTML = `<p class="res ${ok ? 'win' : 'lose'}">${ok ? '✅ Phase Cleared!' : `🚨 Tripped Alarm! Police Trace at ${trace}%`}</p>`;
+      top(-1);
+      hs.innerHTML = `<p class="hx-flash ${ok ? 'win' : 'lose'}">${ok ? 'Phase cleared' : 'Alarm tripped'}</p>`;
       await zz(850);
     }
   } finally {
@@ -3637,26 +3710,26 @@ async function heist() {
 
   if (rid !== roundId || !el.isConnected) return;
   if (busted) loot = 0;
-  const share = Math.floor(loot / crew.length);
-  crew.forEach(w => {
-    if (S.p[w]) {
-      S.p[w].dirty += share;
-      rec('Heist', share, loot > 0, w);
-    }
-  });
+  const who = S.c;
+  if (S.p[who]) {
+    S.p[who].dirty += loot;
+    rec('Heist', loot, loot > 0, who);
+  }
   refresh();
   loot ? jingle(5) : snd(130, .5, 'sawtooth', .18);
+  lockEls.forEach(e => e.classList.remove('lock'));
 
   el.innerHTML = `
-    <div style="text-align:center">
-      <div class="big">${busted ? '🚔' : loot ? '💰' : '💨'}</div>
-      <h3>${busted ? 'TRACE 100% — CREW BUSTED!' : loot ? 'HEIST ACCOMPLISHED!' : 'ESCAPED EMPTY-HANDED'}</h3>
-      <p class="res ${loot ? 'win' : 'lose'}">${loot ? `Total Haul: ${loot} 💵 (${share} 💵 per crew member)` : 'All loot was lost in the heat.'}</p>
-      <p style="font-size:12px;opacity:.8">Final Police Trace: ${trace}% · Approach: ${HAPPROACH[happroach][1]}</p>
-      <div class="row">
-        <button class="b" onclick="heist()">🔁 Replay Heist</button>
-        <button class="chip" onclick="tHeist()">🗺️ Change Plan</button>
-        ${loot ? `<button class="chip" onclick="go('laundry')">🧺 Launder Cash</button>` : ''}
+    <div class="hx">
+      <div class="kx-res ${loot ? 'win' : 'lose'}">
+        <div class="kx-ic">${busted ? '🚔' : loot ? '💰' : '💨'}</div>
+        <div class="kx-big">${loot ? '+' + loot + ' 💵' : busted ? 'Busted' : 'Empty-handed'}</div>
+        <div class="kx-t">${busted ? 'Trace hit 100%. The loot is gone.' : loot ? `Trace ${trace}% · added to your dirty cash` : 'You got out, but with nothing.'}</div>
+      </div>
+      <div class="row" style="margin:0"><button class="hx-go" onclick="heist()">Run it again</button></div>
+      <div class="row" style="margin:0">
+        <button class="chip" onclick="tHeist()">Change plan</button>
+        ${loot ? `<button class="chip" onclick="go('laundry')">Launder cash</button>` : ''}
       </div>
     </div>`;
 }
@@ -4288,6 +4361,8 @@ function clearRoomTimeout() {
 
 function closeRoom(preserveSavedPin = true) {
   abortRound();
+  lobbyBye();
+  lobbyReqs = {};
   clearRoomTimeout();
   closeSignaling(false);
   if (bcRoom) { try { bcRoom.close(); } catch (e) {} bcRoom = null; }
@@ -4536,12 +4611,14 @@ function renderHostRoomBox(statusText = '') {
   const box = $('#cbox');
   if (!box || !roomPin) return;
   box.innerHTML = `
-    <h3 style="font-size:14px;margin:4px 0">Players in this room</h3>${roomPlayers()}
+    <h3 style="font-size:14px;margin:4px 0">Players in this room</h3>${roomPlayers()}<div id="lobbyReqs"></div>
     <p style="text-align:center;font-size:13px;margin:8px 0 4px">Room code (tap to ${showCode ? 'hide' : 'reveal'})</p>
     <div class="room-code" onclick="toggleCode()">${showCode ? escHTML(roomPin) : '••••••'}</div>
     <div class="row"><button class="chip" onclick="toggleCode()">${showCode ? '🙈 Hide' : '👁 Show'}</button><button class="chip" onclick="copyPin()">📋 Copy</button></div>
     <p id="rstat" class="res" style="opacity:.85">${escHTML(statusText || 'Waiting for your friend...')}</p>
-    <div class="row"><button class="chip" onclick="resetSameRoom()">🔁 Reset room</button><button class="chip" onclick="mkRoom(true)">🎲 New code</button><button class="chip danger" onclick="disconnectRoom()">Close</button></div>`;
+    <div class="row"><button class="chip" onclick="resetSameRoom()">🔁 Reset room</button><button class="chip" onclick="mkRoom(true)">🎲 New code</button><button class="chip danger" onclick="disconnectRoom()">Close</button></div>
+    <div class="row"><button class="chip" onclick="lobbyTogglePublic()">${lobbyPublic ? '🌍 Listed in lobby' : '🔒 Hidden from lobby'}</button></div>`;
+  lobbyRefresh();
 }
 
 async function mkRoom(forceNewCode = false) {
@@ -5287,7 +5364,128 @@ function disconnectRoom() {
   tConnect();
 }
 
+/* ---------- ROOM LOBBY (browse open rooms, request to join, host accepts) ---------- */
+const LOBBY_TOPIC = 'luckyvault/v7/lobby';
+let lobbySocks = [], lobbyRooms = {}, lobbyReqs = {}, lobbyOutReq = null, lobbyWanted = false, lobbyTimer = null, lobbyPing = 0, lobbyPublic = true, lobbyOutTimer = null;
+const lobbyMyId = Math.random().toString(36).slice(2, 8), lobbySeen = new Set();
+const hostWaiting = () => roomRole === 'host' && !!roomPin && !isRoomTransportOpen();
+const lobbyLive = () => lobbySocks.some(e => e && e.ready);
+const okId = v => /^[a-z0-9]{4,12}$/.test(String(v || ''));
+
+function lobbyOpen() {
+  lobbyWanted = true;
+  if (!lobbyTimer) lobbyTimer = setInterval(lobbyTick, 3000);
+  SIG_CHANNELS.forEach((cfg, i) => {
+    if (cfg.kind !== 'mqtt' || lobbySocks[i]) return;
+    const e = lobbySocks[i] = { ws: null, ready: false };
+    const conn = () => {
+      if (!lobbyWanted || lobbySocks[i] !== e) return;
+      try {
+        const ws = new WebSocket(cfg.url, cfg.proto);
+        ws.binaryType = 'arraybuffer';
+        e.ws = ws;
+        ws.onopen = () => { try { ws.send(mqttConnectPacket('lvl_' + lobbyMyId + '_' + i, 30)); ws.send(mqttSubscribePacket(LOBBY_TOPIC)); e.ready = true; lobbyTick(); } catch (x) {} };
+        ws.onmessage = ev => { try { for (const pl of mqttParsePublishPayloads(ev.data)) lobbyRx(pl); } catch (x) {} };
+        ws.onclose = () => { e.ready = false; if (lobbyWanted && lobbySocks[i] === e) setTimeout(conn, 2500); };
+        ws.onerror = () => {};
+      } catch (x) { if (lobbyWanted) setTimeout(conn, 3000); }
+    };
+    conn();
+  });
+}
+function lobbyClose() {
+  lobbyWanted = false;
+  if (lobbyTimer) { clearInterval(lobbyTimer); lobbyTimer = null; }
+  lobbySocks.forEach(e => { if (e && e.ws) { try { e.ws.onclose = e.ws.onmessage = null; e.ws.close(); } catch (x) {} } });
+  lobbySocks = []; lobbyRooms = {}; lobbyOutReq = null;
+}
+function lobbyPub(o) {
+  const str = JSON.stringify(Object.assign({}, o, { from: lobbyMyId, id: Math.random().toString(36).slice(2, 10), v: 1 }));
+  lobbySocks.forEach(e => { if (e && e.ready && e.ws && e.ws.readyState === 1) { try { e.ws.send(mqttPublishPacket(LOBBY_TOPIC, str)); } catch (x) {} } });
+}
+function lobbyBye() { if (lobbyWanted) lobbyPub({ t: 'bye' }); }
+function lobbyTick() {
+  if (!lobbyWanted) return;
+  if (tab !== 'connect' && !hostWaiting()) return lobbyClose();
+  lobbyPing = (lobbyPing + 1) % 4;
+  if (!lobbyPing) lobbySocks.forEach(e => { if (e && e.ws && e.ws.readyState === 1) { try { e.ws.send(new Uint8Array([0xc0, 0])); } catch (x) {} } });
+  if (hostWaiting() && lobbyPublic) lobbyPub({ t: 'ad', host: S.c });
+  lobbyRefresh();
+}
+function lobbyRx(raw) {
+  let m;
+  try { m = JSON.parse(raw); } catch (x) { return; }
+  if (!m || m.v !== 1 || m.from === lobbyMyId || !okId(m.from)) return;
+  if (m.id) { if (lobbySeen.has(m.id)) return; lobbySeen.add(m.id); if (lobbySeen.size > 800) lobbySeen.delete(lobbySeen.values().next().value); }
+  if (m.t === 'ad') { lobbyRooms[m.from] = { lid: m.from, host: String(m.host || 'Player').slice(0, 20), last: Date.now() }; lobbyRefresh(); }
+  else if (m.t === 'bye') { delete lobbyRooms[m.from]; lobbyRefresh(); }
+  else if (m.t === 'req' && m.to === lobbyMyId && okId(m.rid) && hostWaiting()) {
+    lobbyReqs[m.rid] = { rid: m.rid, from: m.from, name: String(m.name || 'Player').slice(0, 20), ts: Date.now() };
+    toast('🙋 ' + lobbyReqs[m.rid].name + ' wants to join your room');
+    lobbyRefresh();
+  } else if (m.to === lobbyMyId && lobbyOutReq && m.rid === lobbyOutReq.rid) {
+    if (m.t === 'acc') {
+      const pin = String(m.pin || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      lobbyOutReq = null; clearTimeout(lobbyOutTimer);
+      toast('✅ Request accepted — joining…');
+      doJoin(pin); if (tab === 'connect') tConnect();
+    } else if (m.t === 'dec') {
+      lobbyOutReq = null; clearTimeout(lobbyOutTimer);
+      toast('❌ The host declined your request'); lobbyRefresh();
+    }
+  }
+}
+function lobbyRequest(lid) {
+  const r = lobbyRooms[lid];
+  if (!r || lobbyOutReq || !okId(lid)) return;
+  lobbyOutReq = { rid: Math.random().toString(36).slice(2, 10), lid, host: r.host };
+  lobbyPub({ t: 'req', to: lid, rid: lobbyOutReq.rid, name: S.c });
+  toast('📨 Request sent to ' + r.host);
+  clearTimeout(lobbyOutTimer);
+  lobbyOutTimer = setTimeout(() => { if (lobbyOutReq) { lobbyOutReq = null; toast('No answer from the host'); lobbyRefresh(); } }, 40000);
+  lobbyRefresh();
+}
+function lobbyAnswer(rid, ok) {
+  const q = lobbyReqs[rid];
+  delete lobbyReqs[rid];
+  if (!q) return lobbyRefresh();
+  if (ok && !hostWaiting()) { toast('Room is no longer open'); return lobbyRefresh(); }
+  lobbyPub(ok ? { t: 'acc', to: q.from, rid, pin: roomPin } : { t: 'dec', to: q.from, rid });
+  if (ok) Object.keys(lobbyReqs).forEach(k => { lobbyPub({ t: 'dec', to: lobbyReqs[k].from, rid: k }); delete lobbyReqs[k]; });
+  toast(ok ? '✅ Accepted ' + q.name : 'Declined ' + q.name);
+  lobbyRefresh();
+}
+function lobbyTogglePublic() {
+  lobbyPublic = !lobbyPublic;
+  if (!lobbyPublic) lobbyBye();
+  toast(lobbyPublic ? '🌍 Room is listed in the lobby' : '🔒 Room hidden from the lobby');
+  renderHostRoomBox((($('#rstat') || {}).textContent) || '');
+}
+function lobbyRefresh() {
+  const now = Date.now();
+  const L = $('#lobby');
+  if (L) {
+    const rooms = Object.values(lobbyRooms).filter(r => now - r.last < 13000);
+    L.innerHTML = `<h3 style="font-size:14px;margin:14px 0 6px">🌍 Open rooms</h3>` + (rooms.length
+      ? rooms.map(r => {
+        const asked = lobbyOutReq && lobbyOutReq.lid === r.lid;
+        return `<div class="lb-row"><span>🏠</span><b>${escHTML(r.host)}'s room</b>${asked ? '<button class="chip" disabled>⏳ Requested</button>' : `<button class="b" ${lobbyOutReq ? 'disabled' : ''} onclick="lobbyRequest('${r.lid}')">Request to join</button>`}</div>`;
+      }).join('')
+      : `<p class="res" style="opacity:.7;font-size:13px">${lobbyLive() ? 'No open rooms right now. Create one and it shows up here for everyone.' : 'Looking for rooms…'}</p>`);
+  }
+  const R = $('#lobbyReqs');
+  if (R) {
+    Object.values(lobbyReqs).forEach(q => { if (now - q.ts > 45000) delete lobbyReqs[q.rid]; });
+    R.innerHTML = Object.values(lobbyReqs).map(q => `<div class="lb-row"><span>🙋</span><b>${escHTML(q.name)} wants to join</b><button class="b" onclick="lobbyAnswer('${q.rid}',1)">Accept</button><button class="chip danger" onclick="lobbyAnswer('${q.rid}',0)">Decline</button></div>`).join('');
+  }
+}
+
 function tConnect() {
+  if (isRoomTransportOpen()) lobbyClose(); else lobbyOpen();
+  _tConnect();
+  lobbyRefresh();
+}
+function _tConnect() {
   const on = isRoomTransportOpen();
   const link = (dc && dc.readyState === 'open') ? 'P2P' : (roomRelayFallbackActive ? 'Online relay' : 'Room');
   const cats = [['casino', '🎰', 'Casino'], ['arcade', '🎮', 'Arcade'], ['quiz', '🧠', 'Quiz']];
@@ -5316,7 +5514,7 @@ function tConnect() {
     body = '<div id="cbox"></div>';
   } else {
     body = `<p style="margin:0 0 8px;font-size:13px;opacity:.85">Create a room and share its code, or join a friend's room. Works on the same Wi-Fi or online.</p>
-      <div class="row"><button class="b" onclick="mkRoom(false)">🏠 Create room</button><button class="chip" onclick="joinUI()">🔑 Join room</button></div><div id="cbox"></div>`;
+      <div class="row"><button class="b" onclick="mkRoom(false)">🏠 Create room</button><button class="chip" onclick="joinUI()">🔑 Join room</button></div><div id="cbox"></div><div id="lobby"></div>`;
   }
   $('#main').innerHTML = `<div class="card"><h3>🌐 Play with a friend</h3><p class="res">${on ? '🟢 Connected to ' + escHTML(peer || 'friend') + ' (' + link + ')' : roomPin ? '🟡 Room open' : '⚪ Not in a room'}</p>${body}</div>`;
   if (on) { renderMpStage(); cview(); }
@@ -5358,7 +5556,6 @@ function pname() {
 }
 function setAvatarEmoji(e) {
   P().em = e;
-  P().av = null;
   save();
   refresh();
   tProfile();
@@ -5371,15 +5568,17 @@ function tProfile() {
   $('#main').innerHTML = `
     <div class="card pf pf-top">
       <div class="pf-av"><div class="av">${avh(p)}</div><label class="pf-cam">📷<input type="file" accept="image/*" hidden onchange="pfile(this)"></label></div>
+      <div class="pf-status" onclick="const d=$('#stpick');if(d)d.open=!d.open">${p.em ? `<span>${p.em}</span> Status` : '＋ Set a status'}</div>
       <div class="pf-name"><input id="pn" value="${escHTML(S.c)}" maxlength="14" onkeydown="if(event.key==='Enter')pname()"><button class="b" style="padding:8px 14px" onclick="pname()">Save</button></div>
       <small>Level ${lv} · ${dq}/${QUEST_DEFS.length} quests done</small>
       <div class="pbar"><i style="width:${Math.round(f * 100)}%"></i></div>
     </div>
     <div class="st3"><div><b>${p.clean.toLocaleString()}</b>🪙 Coins</div><div><b>${p.dirty.toLocaleString()}</b>💵 Dirty</div><div><b>${n ? Math.round(w / n * 100) : 0}%</b>Win rate</div></div>
     <div class="card pf"><h3>Game stats</h3>${k.map(g => `<div class="pf-row"><span>${escHTML(g)}</span><span>${s[g].plays} plays · ${Math.round(s[g].wins / s[g].plays * 100)}% · <b style="color:var(--${s[g].net < 0 ? 'bad' : 'ok'})">${s[g].net}</b></span></div>`).join('') || '<small>Nothing played yet.</small>'}</div>
-    <details class="card pf"><summary style="cursor:pointer;font-weight:700">Pick an emoji avatar</summary><div class="row" id="avrow"></div></details>`;
+    <details class="card pf" id="stpick"><summary style="cursor:pointer;font-weight:700">Choose your status emoji</summary><div class="row" id="avrow"></div></details>`;
   const avrow = $('#avrow');
-  AVATARS.forEach(e => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = e; b.onclick = () => setAvatarEmoji(e); avrow.appendChild(b); });
+  const nb = document.createElement('button'); nb.className = 'chip'; nb.textContent = '✖ None'; nb.onclick = () => setAvatarEmoji(''); avrow.appendChild(nb);
+  AVATARS.forEach(e => { const b = document.createElement('button'); b.className = 'chip' + (p.em === e ? ' on' : ''); b.textContent = e; b.onclick = () => setAvatarEmoji(e); avrow.appendChild(b); });
 }
 
 /* ---------- SETTINGS & GYRO CHEAT MENU ---------- */
@@ -5580,9 +5779,9 @@ function tSettings() {
       <button class="tg-row" onclick="toggleMute();tSettings()"><span>🔊 Sound effects</span><i class="sw2 ${!S.muted ? 'on' : ''}"></i></button>
       <button class="tg-row" onclick="toggleMusic();tSettings()"><span>🎵 Lucky Lofi music</span><i class="sw2 ${S.music ? 'on' : ''}"></i></button>
     </div>
+    ${cheat}
     <div class="card set"><h3>Data</h3><div class="row"><button class="chip danger ${confirmResetFlag ? 'confirming' : ''}" onclick="resetCurrentPlayer()">${confirmResetFlag ? 'Tap again to erase everything' : 'Reset my progress'}</button></div>
-      <small style="opacity:.6">Install: browser menu, then Add to Home screen.</small></div>
-    ${cheat}`;
+      <small style="opacity:.6">Install: browser menu, then Add to Home screen.</small></div>`;
 }
 
 /* ---------- PWA MANIFEST & BOOT ---------- */
@@ -5677,7 +5876,7 @@ function tHome() {
         <small>WELCOME TO</small>
         ${logo(26)}
         <p>Hey <b>${escHTML(S.c)}</b> — your vault is open. Earn with skill, gamble smart, rob the big targets and look good doing it.</p>
-        <div class="row" style="justify-content:flex-start"><button class="b" onclick="go('casino')">🎰 Play now</button><button class="chip" onclick="go('style')">👗 Dress up</button></div>
+        <div class="row" style="justify-content:flex-start"><button class="b" onclick="go('casino')">🎰 Play now</button><button class="chip" onclick="go('style')">👗 Dress up</button><button class="chip" onclick="go('connect')">🌐 Connect</button></div>
       </div>
       <div class="hh-char" onclick="go('style')">${charSVG(p, 150)}</div>
     </div>
@@ -5698,46 +5897,65 @@ function tHome() {
   _wfInit();
 }
 function tStyle() {
-  const p = P(), eq = p.eq || {}, bt = ['m', 'f', 'j'].includes(p.bt) ? p.bt : 'j';
-  const defTop = 'jotaro_coat';
-  const defHair = bt === 'f' ? 'jolyne_hair' : (bt === 'j' ? 'jotaro_hair' : 'goku_hair');
+  const p = P(), eq = p.eq || {}, bt = ['m', 'f'].includes(p.bt) ? p.bt : 'm';
+  const defTop = 'pip_hoodie';
+  const defHair = bt === 'f' ? 'pip_bob' : 'pip_spikes';
   const list = ITEMS.filter(i => i.s === styleSlot);
   $('#main').innerHTML = `
     <div class="card style-stage"><div class="stage-fig">${charSVG(p, 155)}</div>
       <div class="row">
-        <button class="chip ${bt === 'j' ? 'on' : ''}" onclick="setModel('j')">⭐ Joestar</button>
-        <button class="chip ${bt === 'm' ? 'on' : ''}" onclick="setModel('m')">🧑 Shonen</button>
-        <button class="chip ${bt === 'f' ? 'on' : ''}" onclick="setModel('f')">👩 Heroine</button>
+        <button class="chip ${bt === 'm' ? 'on' : ''}" onclick="setModel('m')">🧑 Male</button>
+        <button class="chip ${bt === 'f' ? 'on' : ''}" onclick="setModel('f')">👩 Female</button>
       </div>
+      <small class="cl-lab">🧑 SKIN COLOUR</small>
       <div class="skins">${SKINS.map((c, i) => `<button aria-label="Skin ${i + 1}" class="sk ${(p.sk || 0) === i ? 'on' : ''}" style="background:${c}" onclick="setSkin(${i})"></button>`).join('')}</div>
+      <small class="cl-lab">💇 HAIR COLOUR</small>
+      <div class="skins" aria-label="Hair colour">${HAIRC.map((c, i) => `<button aria-label="Hair color ${i + 1}" class="sk ${!p.hcx && (p.hc || 0) === i ? 'on' : ''}" style="background:${c}" onclick="setHairC(${i})"></button>`).join('')}${hairPicker(hairCol(p), !!p.hcx, 'setHairX')}</div>
       <small style="opacity:.7">🪙 ${p.clean.toLocaleString()} to spend</small></div>
     <div class="row slots">${SLOTS.map(s => `<button class="chip ${styleSlot === s[0] ? 'on' : ''}" onclick="styleSlot='${s[0]}';tStyle()">${s[1]} ${s[2]}</button>`).join('')}</div>
-    ${styleSlot === 'hair' ? `<div class="skins" style="margin:0 0 10px">${HAIRC.map((c, i) => `<button aria-label="Hair color ${i + 1}" class="sk ${(p.hc || 0) === i ? 'on' : ''}" style="background:${c}" onclick="setHairC(${i})"></button>`).join('')}</div>` : ''}
     <div class="shop">${list.map(i => {
       const own = p.own && p.own[i.id];
-      const worn = (eq[i.s] || (i.s === 'top' ? defTop : i.s === 'hair' ? defHair : '')) === i.id;
-      const pv = charSVG({ sk: p.sk, bt, hc: p.hc, eq: Object.assign({}, eq, { [i.s]: i.id }) }, 68, false, true);
+      const ev = eq[i.s], ei = ev && itemById(ev);
+      const worn = (ei ? ev : (i.s === 'top' ? defTop : i.s === 'hair' ? defHair : '')) === i.id;
+      const pv = charSVG({ sk: p.sk, bt, hc: p.hc, hcx: p.hcx, eq: Object.assign({}, eq, { [i.s]: i.id }) }, 68, false, true);
       return `<div class="si-card ${worn ? 'worn' : ''}">${pv}<b>${escHTML(i.n)}</b>
         ${worn ? (i.p ? `<button class="chip" onclick="wear('${i.id}',0)">Take off</button>` : `<button class="chip" disabled>Wearing</button>`) : own ? `<button class="b" onclick="wear('${i.id}',1)">Wear</button>` : `<button class="b" onclick="buyItem('${i.id}')">🪙 ${i.p.toLocaleString()}</button>`}</div>`;
     }).join('')}</div>`;
 }
 function setModel(b) {
   const p = P();
-  p.bt = ['m', 'f', 'j'].includes(b) ? b : 'j';
+  p.bt = ['m', 'f'].includes(b) ? b : 'm';
   p.own = p.own || {};
-  p.own.jotaro_coat = 1;
-  p.own.jotaro_hair = 1;
-  p.own.goku_hair = 1;
-  p.own.jolyne_hair = 1;
+  p.own.pip_spikes = 1;
+  p.own.pip_bob = 1;
+  p.own.pip_hoodie = 1;
   save(); refresh(); tStyle();
 }
-function setHairC(i) { P().hc = i; save(); tStyle(); }
+function setHairC(i) { P().hc = i; P().hcx = ''; save(); tStyle(); }
+function hairPicker(cur, on, fn) {
+  const ok = HEX.test(cur);
+  return `<label class="sk cpk ${on ? 'on' : ''}" title="Custom colour" style="background:conic-gradient(#ff3b3b,#ffd23b,#3bff6b,#3bf0ff,#4b3bff,#ff3bd9,#ff3b3b)"><span class="cpk-sw" style="background:${ok ? cur : '#18181b'}">${on ? '' : '+'}</span><input type="color" value="${ok ? cur : '#18181b'}" aria-label="Custom hair colour" oninput="${fn}(this.value,0)" onchange="${fn}(this.value,1)"></label>`;
+}
+function setHairX(v, commit) {
+  if (!HEX.test(v)) return;
+  const p = P(); p.hcx = v.toLowerCase();
+  const f = $('.stage-fig'); if (f) f.innerHTML = charSVG(p, 155);
+  const sw = $('.cpk-sw'); if (sw) sw.style.background = v;
+  if (commit) { save(); refresh(); tStyle(); }
+}
+function suHex(v, commit) {
+  if (!HEX.test(v)) return;
+  su.hcx = v.toLowerCase();
+  $('#suprev').innerHTML = charSVG({ bt: su.bt, sk: su.sk, hc: su.hc, hcx: su.hcx, eq: {} }, 114);
+  const sw = $('#suhair .cpk-sw'); if (sw) sw.style.background = v;
+  if (commit) suDraw();
+}
 function _wfInit() { wfBtn(); wfHistR(); trackInterval(wfBtn, 1000); }
 function setSkin(i) { P().sk = i; save(); tStyle(); }
 function wear(id, on) {
   const i = itemById(id), p = P();
   p.eq = p.eq || {};
-  if (on) p.eq[i.s] = id; else if (i.s === 'top') p.eq.top = 'jotaro_coat'; else delete p.eq[i.s];
+  if (on) p.eq[i.s] = id; else if (i.s === 'top') p.eq.top = 'pip_hoodie'; else delete p.eq[i.s];
   save(); tStyle();
 }
 function buyItem(id) {
