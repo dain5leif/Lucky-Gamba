@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
+<script>try{var z=parseInt(localStorage.getItem("lg_zoom"),10);if(z>=60&&z<=200&&z!==100)document.documentElement.style.zoom=z/100}catch(e){}</script>
 <style>
 :root{
   --bg:#000;--card:#101014;--ac:#00ffa3;--ac2:#7a5cff;--tx:#f2f2f5;--ok:#00ffa3;--bad:#ff4d6d;
@@ -18,6 +19,9 @@
 [data-t=ocean]{--bg:#00060d;--card:#08141f;--ac:#2bb8ff;--ac2:#00ffd5;--inp:#08141f}
 [data-t=sunset]{--bg:#0a0300;--card:#1c0c06;--ac:#ff7a1a;--ac2:#ff2b6a;--inp:#1c0c06}
 [data-t=gold]{--bg:#000;--card:#14110a;--ac:#ffd24a;--ac2:#ff9f1a;--inp:#14110a}
+[data-t=crimson]{--bg:#050001;--card:#13040a;--ac:#e11d2e;--ac2:#ff6b7d;--inp:#13040a;--bd:#5a0f1a;--bd2:#2a070d;--ok:#ff6b7d;--gl:#e11d2e22;--nav:#0a0002e6;--sh:#b3001b55}
+[data-t=crimson] .b,[data-t=crimson] .tl,[data-t=crimson] .bc.on,[data-t=crimson] #toast,[data-t=crimson] .np-b.play,[data-t=crimson] .cheat-badge,[data-t=crimson] .pf-cam{color:#fff}
+[data-t=crimson] .card{box-shadow:0 0 14px #b3001b40}
 [data-t=white]{
   --bg:#f4f5f8;--card:#ffffff;--ac:#00a86b;--ac2:#5a38fd;--tx:#11131a;--ok:#00995e;--bad:#e11d48;
   --bd:#d1d5db;--bd2:#e5e7eb;--gl:#00000010;--nav:#ffffffeb;--sh:#00000014;--inp:#f9fafb;
@@ -540,6 +544,17 @@ header .hname{flex:1;min-width:0;font-weight:800;font-size:14px;white-space:nowr
 .bj-btn.hit{background:linear-gradient(#22c55e,#15803d)}.bj-btn.std{background:linear-gradient(#ef4444,#b91c1c)}.bj-btn.dbl{background:linear-gradient(#3b82f6,#1d4ed8)}.bj-btn.spl{background:linear-gradient(#a855f7,#7e22ce)}
 .bj-deal{width:100%;margin-top:12px;border:0;border-radius:40px;padding:15px;font:900 18px system-ui;letter-spacing:.1em;color:#000;background:linear-gradient(#ffe066,#e0a800);box-shadow:0 5px 0 #8a6500,0 8px 18px #ffd24a55;cursor:pointer}
 .bj-deal small{font-size:13px;opacity:.7;margin-left:6px}.bj-deal:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6500}
+.bj-ctl.bj-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.bj-row .bj-btn{font-size:10px;letter-spacing:0;line-height:1.2}
+.stage-top{position:sticky;z-index:4;padding:6px}.si-card[data-id]{cursor:pointer}.si-card.trying{outline:3px dashed var(--ac);outline-offset:-3px}
+.cl-now{margin:10px auto 0;text-align:center;font-weight:900;padding:8px;border-radius:30px;background:#0006;color:#fff}.cl-now.me{background:#ffd24a;color:#000}
+.cl-need{text-align:center;color:#fff}.cl-need small{display:block;font:800 9px system-ui;letter-spacing:.15em}.cl-need b{display:block;padding:6px 18px;border-radius:20px;margin:4px 0;border:2px solid #fff}.cl-need strong{font-size:22px}
+.cl-log{text-align:center;font-size:12px;opacity:.85;margin:6px 0}.cl-hand .uc{width:54px;height:78px}.uc i{position:absolute;bottom:3px;left:0;right:0;font:800 8px system-ui;font-style:normal}.uc.big{width:76px;height:108px;font-size:34px;opacity:1}
+.uc.ok{box-shadow:0 0 0 3px #ffd24a,0 0 14px #ffd24a;transform:translateY(-7px)}.cl-hand .uc.no{opacity:.35}.cl-ctl .bj-btn{font-size:12px!important}
+.tyb{position:relative;direction:ltr;grid-template-rows:repeat(6,66px)!important}.tyb div i{font-style:normal;font-size:16px}.tyb div small{font-weight:800;color:#ffd24a}.tyb .o0{background:#1e4f9c}.tyb .o1{background:#8f1f38}.tyb .here{box-shadow:0 0 10px 2px #ffd24a}
+.ty-tk{position:absolute;width:32px;height:32px;margin:-22px 0 0 -2px;z-index:4;pointer-events:none;font-size:24px;filter:drop-shadow(0 3px 3px #000)}.ty-tk.mine{margin-left:-28px}.ty-tk>span{display:block;animation:tyidle 1.4s ease-in-out infinite}.ty-tk.walk>span{animation:tyrun .19s linear infinite}
+@keyframes tyidle{50%{transform:translateY(-4px)}}@keyframes tyrun{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.ty-die{display:block;font-size:46px;line-height:1;animation:tyroll .6s}@keyframes tyroll{from{transform:rotate(-360deg) scale(.3)}}
+.rl-table .rl-bet{grid-column:1/-1;grid-row:6;min-width:0;margin:8px 0 0}.rl-bar .rl-spin{max-width:130px;padding:9px;font-size:14px}.rl-bar{margin:4px 0}
 /* laundromat */
 .lm-machine{border-radius:24px;padding:12px;margin:10px 0;background:linear-gradient(160deg,#e9ecf3,#aab1c2 60%,#8b93a8);color:#111;border:2px solid #fff6;box-shadow:0 10px 26px var(--sh),inset 0 2px 0 #fff9}
 .lm-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -675,6 +690,15 @@ header .hname{min-width:0}
 .mp-pred.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 18%,var(--card));box-shadow:0 0 0 1px var(--ac) inset}
 .mp-pred small{display:block;font-size:10px;opacity:.65;font-weight:500;margin-top:3px}
 .mp-pred-note{font-size:12px;opacity:.72;text-align:center;margin:8px 0}
+.rl-betsel{display:contents}
+.rl-table .rl-sep{display:block;height:2px;margin:6px 4px 4px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffffff44 15%,#ffffff44 85%,transparent)}
+.rl-table .rt.w.rl-bp,.rl-table .rt.w.rl-bcus{height:44px;min-height:0;cursor:pointer;color:#fff;background:#063a20;border-color:#ffffff14;box-shadow:inset 0 2px 6px #0007}
+.rl-table .rt.w.rl-bp.on{background:#07502b}
+.rl-table .rt.w.rl-bp.on{border-color:#ffd24a;box-shadow:0 0 0 1px #ffd24a inset,0 0 12px #ffd24a66}
+.rl-table .rl-bcus{display:flex;align-items:center;justify-content:center;padding:0 8px;cursor:text}
+.rl-table .rl-bcus:focus-within{border-color:#ffd24a;box-shadow:0 0 0 1px #ffd24a inset}
+.rl-table .rl-bcus input{width:100%;background:transparent;border:0;outline:0;color:#fff;font:800 15px system-ui;text-align:center;padding:0;margin:0}
+.rl-table .rl-bcus input::placeholder{color:#fff8}
 /* roulette: horizontal casino table */
 .rl-wheel{width:min(100%,340px)}
 .rl-table{grid-template-columns:1.15fr repeat(12,minmax(0,1fr));grid-template-rows:repeat(3,48px) 36px 36px;grid-auto-rows:auto;gap:2px;padding:6px;margin:10px 0;border-width:4px;border-radius:14px}
@@ -771,6 +795,156 @@ header .hname{min-width:0}
 .pl-ctl{display:grid;grid-template-columns:1fr 3fr 1fr;gap:8px;margin-top:8px}.pl-ctl .bj-deal{margin:0;padding:12px}.pl-ctl .bj-btn{font-size:16px}
 .dom{width:40px;background:none;border:0;padding:0}.dom svg{display:block;width:100%}
 .ppow{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:700}.ppow input{flex:1;min-width:0;height:32px}.ppow .rl-spin{flex:0 0 96px;padding:11px}
+
+/* ---------- DESKTOP / PC LAYOUT ---------- */
+@media (hover:hover) and (pointer:fine){
+  button,.tl,.rt,.chip,.b,.tg-row,.sw-b{cursor:pointer}
+  .b:hover:not(:disabled),.chip:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+  .tl:hover{transform:translateY(-2px);box-shadow:0 6px 16px var(--sh)}
+  .card:hover{border-color:color-mix(in srgb,var(--ac) 35%,var(--gl))}
+  .rt:hover{filter:brightness(1.25)}
+  *{scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
+  ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:10px}::-webkit-scrollbar-track{background:transparent}
+  nav button:hover{color:var(--tx);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+}
+@media (min-width:900px){
+  body{max-width:none;margin:0;padding:0 clamp(20px,3vw,48px) 32px 236px;font-size:16px}
+  header,main#main,#aud{width:100%;max-width:880px;margin-left:auto;margin-right:auto}
+  header{padding:14px 0;margin-bottom:6px}
+  main#main{padding-bottom:24px}
+  nav{left:0;right:auto;top:0;bottom:0;width:216px;flex-direction:column;overflow-x:hidden;overflow-y:auto;gap:4px;padding:18px 12px;border-top:0;border-right:1px solid var(--bd2);background:var(--card);backdrop-filter:none}
+  nav::before{content:"🎰 Lucky Gamba";display:block;font:900 19px system-ui;padding:4px 10px 16px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav button{flex:0 0 auto;display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:600 15px system-ui;padding:11px 14px;border-radius:12px;color:var(--tx);opacity:.72}
+  nav button b{display:inline-block;margin:0;font-size:22px;width:28px;text-align:center}
+  nav button.on{opacity:1;color:var(--ac);box-shadow:inset 3px 0 0 var(--ac),0 0 14px color-mix(in srgb,var(--ac2) 45%,transparent)}
+  #toast{bottom:28px;left:calc(50% + 108px)}
+  #aud{position:fixed;top:78px;right:32px;left:auto;margin:0;width:340px}
+  .tiles.cz{flex-wrap:wrap;justify-content:center;overflow:visible;scroll-snap-type:none}
+  .tiles.cz .tl:first-child,.tiles.cz .tl:last-child{margin:0}
+  .tiles.cz .tl{flex:0 0 96px}
+  .tiles{grid-template-columns:repeat(6,1fr)}
+  .card{padding:18px;border-radius:18px}
+}
+@media (min-width:1400px){
+  header,main#main,#aud{max-width:1000px}
+}
+@media (min-width:900px) and (max-height:700px){
+  nav button{padding:8px 12px}nav::before{padding-bottom:8px}
+}
+[dir=rtl] .zm-row{direction:ltr}
+@media (min-width:900px){
+  [dir=rtl] body{padding:0 236px 32px clamp(20px,3vw,48px)}
+  [dir=rtl] nav{left:auto;right:0;border-right:0;border-left:1px solid var(--bd2)}
+  [dir=rtl] nav button{text-align:right}
+}
+/* zoom control */
+.zm-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0}
+.zm-btn{width:46px;height:46px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:800 24px system-ui;cursor:pointer;line-height:1}
+.zm-btn:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}.zm-btn:active{transform:scale(.94)}.zm-btn:disabled{opacity:.35;cursor:not-allowed}
+.zm-val{min-width:84px;text-align:center;font:800 22px system-ui;color:var(--ac)}
+/* ---------- PERFORMANCE ---------- */
+.si-card{content-visibility:auto;contain-intrinsic-size:auto 150px;contain:layout style}
+.stage-fig svg,.stage-fig{filter:none!important}
+.stage-top{transform:translateZ(0)}
+nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.scrolling .cv,body.scrolling .cv *,body.scrolling .hh-char{animation-play-state:paused!important}
+.tab-hidden *,.tab-hidden *::before,.tab-hidden *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.cv *{animation:none!important}}
+
+/* ---------- EMOTES ---------- */
+.cv.emo .em-root{transform-origin:60px 100px}
+.home-hero .cv.emo,.stage-fig .cv.emo{overflow:visible}
+.cv .mx{transform-box:fill-box;transform-origin:center}
+.cv .mx-up{animation:mxUp 2.4s ease-out infinite}
+.cv .mx-down{animation:mxDown 2.2s linear infinite}
+.cv .mx-ring{animation:mxRing 1.2s ease-out infinite}
+.cv .mx-flick{animation:mxFlick 1.1s linear infinite}
+.cv .mx-pulse{animation:mxPulse 1s ease-in-out infinite}
+.cv .mx-sway{animation:mxSway 3s ease-in-out infinite}
+.cv .mx-swing{animation:mxSwing 1.6s ease-in-out infinite}
+.cv .mx-pop{animation:mxPop 1.4s ease-out infinite}
+.cv .mx-blink{animation:mxBlink .5s ease-in-out infinite}
+.cv .mx-col{animation:mxCol 2.4s linear infinite}
+.cv .mx-flame{transform-origin:50% 100%;animation:mxFlame .5s ease-in-out infinite}
+.cv .mx-spin{animation:mxSpin 9s linear infinite}
+.cv .mx-coin{animation:mxCoin .5s ease-in-out infinite}
+.cv .mx-whoosh{animation:mxWhoosh 2.6s linear infinite}
+.cv .mx-dust{animation:mxDust 2.6s linear infinite}
+.cv .mx-fshadow{animation:mxFShadow 2.6s linear infinite}
+.cv .mx-smoke{animation:mxSmoke 3.4s ease-out infinite}
+.cv .mx-shuri{animation:mxShuri 3.4s ease-out infinite}
+.cv .mx-glass{animation:mxGlass 3.6s ease-out infinite}
+.cv .mx-dtxt{animation:mxDText 3.6s ease-out infinite}
+.cv .mx-gl1{animation:mxGl1 3.6s ease-out infinite}
+.cv .mx-gl2{animation:mxGl2 3.6s ease-out infinite}
+@keyframes mxUp{0%{opacity:0;transform:translate(0,0) scale(.3)}15%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(var(--mdx,0px),calc(var(--mh,60px)*-1)) scale(1.1)}}
+@keyframes mxDown{0%{opacity:0;transform:translate(0,-8px) rotate(0)}8%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translate(var(--mdx,0px),150px) rotate(var(--mr,0deg))}}
+@keyframes mxRing{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes mxFlick{0%,100%{opacity:0}6%{opacity:1}12%{opacity:.15}18%{opacity:1}30%{opacity:0}}
+@keyframes mxPulse{50%{transform:scale(1.18)}}
+@keyframes mxSway{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes mxSwing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes mxPop{0%,100%{opacity:0;transform:scale(0) rotate(-10deg)}8%{opacity:1;transform:scale(1.3) rotate(-8deg)}16%{transform:scale(1) rotate(-6deg)}62%{opacity:1}80%{opacity:0;transform:scale(1) rotate(-6deg)}}
+@keyframes mxBlink{0%,100%{opacity:.05}50%{opacity:.45}}
+@keyframes mxCol{0%,100%{fill:#a855f7}33%{fill:#22d3ee}66%{fill:#f472b6}}
+@keyframes mxFlame{0%,100%{transform:scale(1,1)}50%{transform:scale(1.1,1.35)}}
+@keyframes mxSpin{to{transform:rotate(360deg)}}
+@keyframes mxCoin{50%{transform:scaleX(.12)}}
+@keyframes mxWhoosh{0%,14%{opacity:0}26%{opacity:1}52%{opacity:0}100%{opacity:0}}
+@keyframes mxDust{0%,56%{opacity:0;transform:scale(.2)}60%{opacity:.95;transform:scale(.6)}84%{opacity:0;transform:translate(var(--mdx,0px),-8px) scale(1.6)}100%{opacity:0}}
+@keyframes mxFShadow{0%,12%{transform:scale(1);opacity:1}36%{transform:scale(.5);opacity:.4}58%,100%{transform:scale(1);opacity:1}}
+@keyframes mxSmoke{0%,26%{opacity:0;transform:scale(.2)}34%{opacity:1;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}66%{opacity:0;transform:scale(1.7)}100%{opacity:0}}
+@keyframes mxShuri{0%,32%{opacity:0;transform:translate(0,0) rotate(0)}38%{opacity:1}58%{opacity:0;transform:translate(var(--mdx,0px),var(--mdy,0px)) rotate(540deg)}100%{opacity:0}}
+@keyframes mxGlass{0%,6%{opacity:0;transform:translateY(-70px) rotate(-8deg)}8%{opacity:1}16%{transform:translateY(4px) rotate(2deg)}20%{transform:translateY(-3px)}24%,84%{opacity:1;transform:translateY(0) rotate(0)}94%,100%{opacity:0;transform:translateY(-44px) rotate(5deg)}}
+@keyframes mxDText{0%,20%{opacity:0;transform:scale(.4)}26%{opacity:1;transform:scale(1.15)}30%,82%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1)}}
+@keyframes mxGl1{0%,22%{opacity:0;transform:scale(.2)}26%{opacity:1;transform:scale(1.2)}34%{opacity:0;transform:scale(.4)}100%{opacity:0}}
+@keyframes mxGl2{0%,50%{opacity:0;transform:scale(.2)}54%{opacity:1;transform:scale(1.2)}62%{opacity:0;transform:scale(.4)}100%{opacity:0}}
+
+/* character motion per emote */
+svg.cv.em_dance .em-root{transform-origin:60px 150px;animation:emDance 1.2s ease-in-out infinite}
+svg.cv.em_dance .cv-head{transform-origin:60px 100px;animation:emDanceHead .6s ease-in-out infinite}
+svg.cv.em_metal .em-root{transform-origin:60px 150px;animation:emMetalBody .5s ease-in-out infinite}
+svg.cv.em_metal .cv-head{transform-origin:60px 100px;animation:emBang .5s ease-in-out infinite}
+svg.cv.em_lol .em-root{transform-origin:60px 150px;animation:emLaugh .3s ease-in-out infinite}
+svg.cv.em_rage .em-root{transform-origin:60px 150px;animation:emRage .09s linear infinite}
+svg.cv.em_rage .cv-body{transform-origin:60px 150px;animation:emRagePulse .5s ease-in-out infinite}
+svg.cv.em_flip .em-root{transform-origin:60px 95px;animation:emFlip 2.6s linear infinite}
+svg.cv.em_deal .em-root{transform-origin:60px 150px;animation:emSway 3.6s ease-in-out infinite}
+svg.cv.em_power .em-root{transform-origin:60px 150px;animation:emPowerShake .12s linear infinite}
+svg.cv.em_power .cv-body{transform-origin:60px 150px;animation:emPowerBody 1s ease-in-out infinite}
+svg.cv.em_love .em-root{transform-origin:60px 150px;animation:emBeat 1.1s ease-in-out infinite}
+svg.cv.em_ninja .em-root{transform-origin:60px 100px;animation:emNinja 3.4s ease-in-out infinite}
+svg.cv.em_jack .em-root{transform-origin:60px 150px;animation:emJump 1.6s ease-in-out infinite}
+svg.cv.em_lol .cv-head,svg.cv.em_rage .cv-head,svg.cv.em_love .cv-head,svg.cv.em_deal .cv-head,svg.cv.em_jack .cv-head{animation:none}
+@keyframes emDance{0%,100%{transform:translate(-6px,0) rotate(-5deg)}25%,75%{transform:translate(0,-6px) rotate(0)}50%{transform:translate(6px,0) rotate(5deg)}}
+@keyframes emDanceHead{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-2px)}}
+@keyframes emBang{0%,100%{transform:translateY(-3px) rotate(-3deg)}45%{transform:translateY(11px) scaleY(.95) rotate(3deg)}}
+@keyframes emMetalBody{0%,100%{transform:translateY(0)}45%{transform:translateY(3px) scaleY(.98)}}
+@keyframes emLaugh{0%,100%{transform:translate(-1.5px,1px) rotate(-1.5deg)}50%{transform:translate(1.5px,-2px) rotate(1.5deg)}}
+@keyframes emRage{0%{transform:translate(-2px,1px)}25%{transform:translate(2px,-1.5px)}50%{transform:translate(-1.5px,-1px)}75%{transform:translate(2px,1.5px)}100%{transform:translate(-2px,1px)}}
+@keyframes emRagePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes emFlip{0%,8%{transform:none}14%{transform:translateY(4px) scale(1.06,.9)}25%{transform:translateY(-30px) rotate(-90deg) scale(.9)}36%{transform:translateY(-40px) rotate(-180deg) scale(.85)}47%{transform:translateY(-30px) rotate(-270deg) scale(.9)}58%{transform:translateY(0) rotate(-360deg)}62%{transform:translateY(3px) rotate(-360deg) scale(1.1,.88)}70%,100%{transform:none}}
+@keyframes emSway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes emPowerShake{0%{transform:translate(-1px,0)}50%{transform:translate(1px,-1px)}100%{transform:translate(-1px,0)}}
+@keyframes emPowerBody{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes emBeat{0%,70%,100%{transform:scale(1)}14%{transform:scale(1.07)}28%{transform:scale(1)}42%{transform:scale(1.1)}}
+@keyframes emNinja{0%,26%{opacity:1;transform:none}32%{opacity:.7;transform:scale(1.06) rotate(8deg)}40%{opacity:0;transform:scale(.15) rotate(200deg)}58%{opacity:0;transform:scale(.15) rotate(-200deg)}66%{opacity:1;transform:scale(1.15) rotate(-6deg)}74%,100%{opacity:1;transform:none}}
+@keyframes emJump{0%,25%,50%,75%,100%{transform:translateY(0) scale(1.06,.92) rotate(-3deg)}12.5%,37.5%,62.5%,87.5%{transform:translateY(-13px) scale(.97,1.05) rotate(0)}25%{transform:translateY(0) scale(1.06,.92) rotate(3deg)}75%{transform:translateY(0) scale(1.06,.92) rotate(3deg)}}
+.emote-hint{display:block;text-align:center;opacity:.75;font-size:11px;letter-spacing:.04em;margin:2px 0 8px}
+.wip-banner{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 8px;padding:9px 12px;border:1.5px dashed #facc15;border-radius:12px;background:rgba(250,204,21,.12);color:#facc15;font-weight:900;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;box-shadow:0 0 14px rgba(250,204,21,.18)}
+.wip-banner span{font-size:16px}
+.dain-credit{display:flex;justify-content:center;margin:12px 0 22px}
+.dain-credit .dc{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;position:relative;display:inline-flex;align-items:center;gap:9px;padding:10px 20px;border-radius:999px;font-weight:900;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:linear-gradient(110deg,#050505 0%,#050505 30%,#b3001b 50%,#050505 70%,#050505 100%);background-size:250% 100%;border:1.5px solid #e11d2e;animation:dcSweep 3.2s linear infinite,dcGlow 1.8s ease-in-out infinite;overflow:hidden}
+.dain-credit .dc small{opacity:.8;font-size:10px;letter-spacing:.22em;font-weight:700;color:#ff6b78}
+.dain-credit .dc b{font-size:14px;letter-spacing:.16em;background:linear-gradient(90deg,#ff2a3d,#fff 45%,#ff2a3d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:dcText 2.4s linear infinite,dcGlitch 4s steps(1) infinite;text-shadow:none;filter:drop-shadow(0 0 6px rgba(255,30,50,.65))}
+.dain-credit .dc i{font-style:normal;display:inline-block;animation:dcBlade 2.4s ease-in-out infinite}
+@keyframes dcSweep{to{background-position:-250% 0}}
+@keyframes dcGlow{0%,100%{box-shadow:0 0 8px rgba(225,29,46,.45),inset 0 0 8px rgba(0,0,0,.8)}50%{box-shadow:0 0 22px rgba(255,30,50,.9),inset 0 0 12px rgba(120,0,15,.7)}}
+@keyframes dcText{to{background-position:-200% 0}}
+@keyframes dcGlitch{0%,92%,100%{transform:none}93%{transform:translate(-2px,0) skewX(-8deg)}95%{transform:translate(2px,1px) skewX(6deg)}97%{transform:none}}
+@keyframes dcBlade{0%,100%{transform:rotate(-14deg) scale(1)}50%{transform:rotate(14deg) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.dain-credit .dc,.dain-credit .dc b,.dain-credit .dc i{animation:none!important}}
+.dain-credit .dc:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -1142,6 +1316,57 @@ C('hat', 'a_visor', 'Dealer Visor', 280, pa('M27 46Q60 34 93 46L93 52Q60 41 27 5
 C('hat', 'a_headset', 'Pro Headset', 420, ln('M22 66C16 8 104 8 98 66', INK, 9) + ln('M22 66C16 8 104 8 98 66', '#30d5ff', 5) + pa('M15 54H29V80H15Q9 67 15 54Z', '#1b1d2e') + pa('M105 54H91V80H105Q111 67 105 54Z', '#1b1d2e') + ln('M20 78Q26 94 45 86') + ci(46, 86, 3.5, '#ff4d6d'));
 C('hat', 'a_crown', 'Casino King Crown', 1500, pa('M38 34L34 8L49 20L60 4L71 20L86 8L82 34Q60 27 38 34Z', '#ffd24a') + ci(60, 21, 4, '#e11d48') + ci(46, 27, 2.5, '#30d5ff') + ci(74, 27, 2.5, '#30d5ff'));
 
+/* ---- more hats (sized to the chibi head: crown of head y≈23, hairline y≈46) ---- */
+(() => {
+  const MIR = x => x + `<g transform="matrix(-1 0 0 1 120 0)">${x}</g>`;
+  /* cowboy */
+  C('hat', 'a_cowboy', 'Wild West Cowboy', 450, { hc: 46,
+    svg: pa('M4 40Q16 55 60 52Q104 55 116 40Q102 47 88 46H32Q18 47 4 40Z', '#b97a3f') +
+      pa('M30 47C27 22 36 12 49 16Q60 24 71 16C84 12 93 22 90 47Q60 53 30 47Z', '#9a6330') +
+      pa('M29 39Q60 46 91 39L90 47Q60 53 30 47Z', '#3b2417', 1.6) + pa('M55 42H65V49H55Z', '#ffd24a', 1.4) +
+      hl('M40 24Q45 18 50 20Q45 26 44 34Z') });
+  /* wizard */
+  C('hat', 'a_wizard', 'Arcane Wizard Hat', 650, { hc: 46,
+    svg: pa('M26 48C38 31 50 14 68 3C64 18 80 34 94 48Q60 41 26 48Z', '#5b3fd1') +
+      pa('M10 52Q60 37 110 52Q60 64 10 52Z', '#4a2fb0') + ln('M30 44Q60 38 90 44', '#ffd24a', 3.2) +
+      sp(57, 30, 5, '#ffd24a') + sp(74, 38, 3.5) + sp(54, 17, 3) + hl('M44 36Q50 24 58 14Q52 28 50 38Z') });
+  /* pirate */
+  C('hat', 'a_pirate', 'Pirate Tricorn', 600, { hc: 46,
+    svg: pa('M10 50Q12 22 40 18Q60 8 80 18Q108 22 110 50Q60 40 10 50Z', '#17181f') +
+      ln('M10 50Q60 40 110 50', '#ffd24a', 2.6) + ci(60, 29, 6.5, '#f8fafc') +
+      `<circle cx="57.8" cy="28.5" r="1.5" fill="${INK}"/><circle cx="62.2" cy="28.5" r="1.5" fill="${INK}"/>` +
+      ln('M52 38L68 43M68 38L52 43', '#f8fafc', 2.4) });
+  /* chef */
+  C('hat', 'a_chef', 'Head Chef Toque', 350, { hc: 46,
+    svg: [[40, 25, 13], [60, 17, 15], [80, 25, 13]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 1.6}" fill="${INK}"/>`).join('') +
+      `<rect x="30.4" y="24" width="59.2" height="26" rx="2" fill="${INK}"/>` +
+      [[40, 25, 13], [60, 17, 15], [80, 25, 13]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('') +
+      '<rect x="32" y="25" width="56" height="23" fill="#fff"/>' + ln('M44 30V45M60 32V45M76 30V45', '#d5dbe8', 1.6) +
+      pa('M30 44Q60 38 90 44V52Q60 46 30 52Z', '#e5e7eb', 2) });
+  /* cat ears (on top of hair) */
+  C('hat', 'a_catears', 'Neko Ears', 280, { hc: 33,
+    svg: MIR(pa('M25 44L24 14L48 31Z', '#1f2937') + pa('M29 38L28.5 21L42 31Z', '#ff8fab', 1)) + ln('M23 50Q60 18 97 50', INK, 8) + ln('M23 50Q60 18 97 50', '#ff4d9d', 4.6) });
+  /* bunny ears */
+  C('hat', 'a_bunny', 'Bunny Band', 320, { hc: 33,
+    svg: MIR(pa('M38 34C28 12 33 2 42 5C50 9 51 24 49 36Z', '#f8fafc') + pa('M40 28C35 16 37 10 41 12C45 15 45 22 44 30Z', '#ffb3c7', 0)) + ln('M23 50Q60 18 97 50', INK, 8) + ln('M23 50Q60 18 97 50', '#ff6fa5', 4.6) });
+  /* beret */
+  C('hat', 'a_beret', 'Artist Beret', 300, { hc: 46,
+    svg: pa('M22 46C12 26 38 10 66 13C94 17 104 36 92 47Q58 38 22 46Z', '#c1121f') + pa('M60 13Q64 5 70 12Z', '#8f0d17', 1.6) +
+      hl('M36 24Q46 15 60 16Q46 22 40 32Z') + ln('M24 45Q58 37 92 46', '#8f0d17', 1.6) });
+  /* halo */
+  C('hat', 'a_halo', 'Golden Halo', 800,
+    `<ellipse cx="60" cy="11" rx="25" ry="6.5" fill="none" stroke="${INK}" stroke-width="8"/><ellipse cx="60" cy="11" rx="25" ry="6.5" fill="none" stroke="#ffd24a" stroke-width="4.6"/>` +
+    '<path d="M40 9Q52 4 66 5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7" stroke-linecap="round"/>' + sp(88, 12, 5, '#fff'));
+  /* viking */
+  C('hat', 'a_viking', 'Viking Helm', 750, { hc: 46,
+    svg: MIR(pa('M26 40C8 42 4 24 9 8C13 22 22 26 30 29Z', '#f1ede4')) + DOMEHAT('#9aa4b8') +
+      pa('M22 44Q60 36 98 44L98 52Q60 44 22 52Z', '#6b7280') +
+      [34, 60, 86].map(x => `<circle cx="${x}" cy="46" r="2" fill="#e5e7eb" stroke="${INK}" stroke-width="1"/>`).join('') });
+  /* party */
+  C('hat', 'a_party', 'Party Cone', 250, { hc: 38,
+    svg: pa('M27 47L62 2L93 47Q60 53 27 47Z', '#ec4899') + ln('M37 37L84 37M45 26L77 26M54 15L69 15', '#fde047', 3.2) + ci(62, 3, 4.5, '#fde047') + sp(46, 42, 3.5) });
+})();
+
 /* face */
 C('face', 'f_domino', 'Bandit Mask', 250, pa('M25 62Q42 54 60 63Q78 54 95 62Q96 82 76 80Q66 78 60 72Q54 78 44 80Q24 82 25 62Z', '#17181f') + `<g fill="#fff"><ellipse cx="46" cy="69" rx="7" ry="6"/><ellipse cx="74" cy="69" rx="7" ry="6"/></g>` + ci(46, 69, 3.5, INK) + ci(74, 69, 3.5, INK));
 C('face', 'f_bandana', 'Outlaw Bandana', 220, pa('M27 76Q60 70 93 76Q86 92 60 106Q34 92 27 76Z', '#b3122f') + sp(46, 83, 4) + sp(62, 92, 4) + sp(76, 82, 4));
@@ -1168,9 +1393,6 @@ TOP('t_royal', 'Royal Flush Jacket', 1200, '#3b1d6e', SHIRT + ln('M46 107L58 138
 const BILL = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})">${pa('M-9-5H9V5H-9Z', '#59d98a', 1.4)}${tx(0, 3, 8, '$', INK)}</g>`;
 C('back', 'b_duffel', 'Loot Duffel', 500, BILL(92, 92, 25) + BILL(104, 100, 50) + pa('M14 108Q18 94 40 96L96 100Q114 104 108 134Q60 148 18 134Q8 122 14 108Z', '#3f4a3a') + ln('M22 110H104', '#c9d1e0', 2.5));
 C('back', 'b_sacks', 'Cash Sacks', 650, [22, 98].map(x => pa(`M${x - 8} 94L${x - 4} 102C${x - 24} 116 ${x - 22} 142 ${x} 142C${x + 22} 142 ${x + 24} 116 ${x + 4} 102L${x + 8} 94Z`, '#c9a46a') + tx(x, 130, 20, '$', INK)).join(''));
-C('back', 'b_cards', 'Card Fan', 800, [-70, -46, -24, 24, 46, 70].map((a, i) => `<g transform="rotate(${a} 60 126)">${pa('M49 42H71V76H49Z', '#fff', 2)}${tx(60, 58, 14, '♠♥♦♣♠♥'[i], i % 2 ? '#d9263d' : INK)}</g>`).join(''));
-C('back', 'b_vault', 'Open Vault', 1400, ci(60, 90, 54, '#8d96a8') + ci(60, 90, 43, '#c9d1e0') + [0, 45, 90, 135].map(a => `<path transform="rotate(${a} 60 90)" d="M20 90H100" stroke="#5d6576" stroke-width="5"/>`).join('') + ci(60, 90, 16, '#ffd24a'));
-C('back', 'b_wings', 'Neon Glitch Wings', 1800, [['M44 112L4 70L24 78L10 46L48 98Z', '#30d5ff'], ['M76 112L116 70L96 78L110 46L72 98Z', '#ff3bd9']].map(a => pa(...a)).join(''));
 
 /* held (right hand is at 87,139) */
 const CHIP = (y, c) => `<ellipse cx="96" cy="${y}" rx="13" ry="5" fill="${c}" stroke="${INK}" stroke-width="2"/>` + ln(`M87 ${y}h4M101 ${y}h4`, '#fff', 2.5);
@@ -1183,10 +1405,7 @@ C('hold', 'd_diamond', 'Stolen Diamond', 1600, pa('M82 116L90 106H104L112 116L97
 
 /* effects */
 C('aura', 'e_rain', 'Money Rain', 700, [[14, 24, -25], [104, 18, 20], [8, 74, 15], [110, 68, -18], [16, 122, -10], [106, 118, 24]].map(a => BILL(...a)).join(''));
-C('aura', 'e_suits', 'Suit Orbit', 600, ['♠', '♥', '♦', '♣', '♠', '♥'].map((s, i) => tx([14, 106, 8, 112, 22, 98][i], [34, 30, 82, 86, 130, 134][i], 18, s, i % 3 ? '#ff4d6d' : '#c9a6ff')).join(''));
 C('aura', 'e_laser', 'Laser Tripwires', 850, ln('M0 30L120 66M0 104L120 46M0 132L120 96', '#ff2b4f55', 7) + ln('M0 30L120 66M0 104L120 46M0 132L120 96', '#ff5a72', 2));
-C('aura', 'e_pixel', 'Level Up Pixels', 750, `<g fill="#3bffb0">${[[10, 40], [18, 90], [104, 36], [108, 100], [28, 12], [90, 10]].map(([x, y]) => `<path d="M${x} ${y}h4v4h4v4h-4v4h-4v-4h-4v-4h4z"/>`).join('')}</g>`);
-C('aura', 'e_jackpot', 'Jackpot Lights', 1100, `<ellipse cx="60" cy="80" rx="55" ry="68" fill="#ffd24a" opacity=".13"/>` + [...Array(16)].map((_, i) => ci(Math.round(60 + 55 * Math.cos(i * Math.PI / 8)), Math.round(78 + 68 * Math.sin(i * Math.PI / 8)), 4, i % 2 ? '#ff4d6d' : '#ffd24a')).join(''));
 
 function charChibi(p, sz = 120, head = false, still = false) {
   const eq = p.eq || {};
@@ -1200,20 +1419,233 @@ function charChibi(p, sz = 120, head = false, still = false) {
   const clipId = hx ? 'hcx' + hat.id : cut ? 'hcl' + cut : '';
   const wrapH = x => (clipId && x) ? `<g clip-path="url(#${clipId})">${x}</g>` : x;
   const hc = hairCol(p), skin = SKINS[p.sk || 0] || SKINS[0];
-  const eyes = [46, 74].map(x => `<ellipse cx="${x}" cy="69" rx="5.6" ry="7.4" fill="${INK}"/><ellipse cx="${x}" cy="72" rx="4" ry="3.6" fill="#6d4cff"/><circle cx="${x - 1.8}" cy="66" r="2.3" fill="#fff"/><circle cx="${x + 2}" cy="73" r="1.1" fill="#fff"/>`).join('');
+  const ex = exOf(p.ex), eyes = EY[ex[2]];
   const face = `<ellipse cx="60" cy="62" rx="35" ry="31" fill="@SK" stroke="${INK}" stroke-width="2.6"/>` +
     sh('M32 72Q60 96 88 72Q86 90 60 93Q34 90 32 72Z', .16) +
-    `<ellipse cx="37" cy="79" rx="5" ry="3" fill="#ff6b8a" opacity=".38"/><ellipse cx="83" cy="79" rx="5" ry="3" fill="#ff6b8a" opacity=".38"/>` +
-    ln('M41 58Q46 55 51 57M69 57Q74 55 79 58', INK, p.bt === 'f' ? 1.4 : 2.6) + (p.bt === 'f' ? ln('M40 64L36 61M80 64L84 61', INK, 2) : '');
-  const out = `<svg class="cv${still ? ' still' : ''}" viewBox="${head ? '12 6 96 96' : (itemById(eq.back) && itemById(eq.back).stand ? '-14 -34 148 190' : '0 0 120 150')}" width="${sz}" height="${head ? sz : sz * 1.25}" role="img" aria-label="Pip, your character">${hx ? `<defs><clipPath id="${clipId}"><path clip-rule="evenodd" d="M0 0H120V150H0Z M${hx[0]} 0H${hx[1]}V${hx[2]}H${hx[0]}Z"/></clipPath></defs>` : cut ? `<defs><clipPath id="${clipId}"><rect x="0" y="${cut}" width="120" height="150"/></clipPath></defs>` : ''}
-    <g class="cv-aura">${sv('aura')}</g><g class="cv-back">${sv('back')}</g>
-    <g class="cv-body">${sv('top')}</g>
-    <g class="cv-head">${wrapH(hi ? hi.b : '')}${ci(26, 66, 5, '@SK')}${ci(94, 66, 5, '@SK')}${face}<g class="cv-eyes">${eyes}</g>${ln('M55 80Q57.5 83 60 80Q62.5 83 65 80', INK, 2)}${wrapH(hi ? hi.f : '')}${sv('face')}${sv('hat')}</g>
-    <g class="cv-hold">${sv('hold')}</g></svg>`;
+    (p.nb ? '' : `<ellipse cx="37" cy="79" rx="5" ry="3" fill="#ff6b8a" opacity=".38"/><ellipse cx="83" cy="79" rx="5" ry="3" fill="#ff6b8a" opacity=".38"/>`) +
+    ln(BR[ex[3]], INK, p.bt === 'f' ? 1.4 : 2.6) + (p.bt === 'f' && ex[2] === 'open' ? ln('M40 64L36 61M80 64L84 61', INK, 2) : '');
+  const emI = !head && itemById(eq.emote), emOn = !!(emI && emI.s === 'emote' && (!still || p.emp));
+  const out = `<svg class="cv${still ? ' still' : ''}${emOn ? ' emo ' + emI.id : ''}" viewBox="${head ? '12 6 96 96' : (itemById(eq.back) && itemById(eq.back).stand ? '-14 -34 148 190' : '0 0 120 150')}" width="${sz}" height="${head ? sz : sz * 1.25}" role="img" aria-label="Pip, your character">${hx ? `<defs><clipPath id="${clipId}"><path clip-rule="evenodd" d="M0 0H120V150H0Z M${hx[0]} 0H${hx[1]}V${hx[2]}H${hx[0]}Z"/></clipPath></defs>` : cut ? `<defs><clipPath id="${clipId}"><rect x="0" y="${cut}" width="120" height="150"/></clipPath></defs>` : ''}
+    ${emOn ? emI.eb : ''}<g class="em-root"><g class="cv-aura">${sv('aura')}</g><g class="cv-back">${sv('back')}</g>
+    <g class="cv-head">${wrapH(hi ? hi.b : '')}</g><g class="cv-body">${sv('top')}</g>
+    <g class="cv-head">${ci(26, 66, 5, '@SK')}${ci(94, 66, 5, '@SK')}${face}<g class="cv-eyes">${eyes}</g>${(g('face') && g('face').mv) ? `<g transform=\"translate(0 ${g('face').mv})\">${ex[4]}</g>` : ex[4]}${wrapH(hi ? hi.f : '')}${sv('face')}${sv('hat')}</g>
+    <g class="cv-hold">${sv('hold')}</g></g>${emOn ? emI.ef : ''}</svg>`;
   return out.replace(/@HC/g, hc).replace(/@SK/g, skin);
 }
 
-const SLOTS = [['hair', '💇', 'Hair'], ['hat', '🎩', 'Hats'], ['face', '😬', 'Face'], ['top', '🧥', 'Clothes'], ['back', '🎒', 'Back'], ['hold', '🎲', 'Held'], ['aura', '✨', 'Effects']];
+/* casino print shirt */
+const SH_CHIP=(x,y,c,r=6)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.55}" fill="${c}" stroke="${INK}" stroke-width=".8"/><ellipse cx="${x}" cy="${y}" rx="${r*.75}" ry="${r*.38}" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="2.2 2"/>`;
+const STACK=(x,y,c,n)=>[...Array(n)].map((_,i)=>SH_CHIP(x,y-i*3.2,c)).join('');
+const DIE=(x,y,c,d,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-4.5" y="-4.5" width="9" height="9" rx="1.8" fill="${c}" stroke="${INK}" stroke-width=".9"/>${[[-2,-2],[0,0],[2,2]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r=".9" fill="${d}"/>`).join('')}</g>`;
+const PCARD=(x,y,a,t,c)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-4" y="-6" width="8" height="12" rx="1" fill="#fff" stroke="${INK}" stroke-width=".8"/>${tx(0,3,8,t,c)}</g>`;
+TOP('t_casino','Casino Print Shirt',900,'#f4c81c',
+  SH_CHIP(35,126,'#15803d',5)+SH_CHIP(85,126,'#c1121f',5)+SH_CHIP(35,131,'#111',4)+SH_CHIP(85,131,'#1d4ed8',4)+
+  STACK(47,134,'#15803d',5)+STACK(73,138,'#1e3a8a',7)+SH_CHIP(75,121,'#c1121f',4.5)+DIE(72,113.5,'#fff',INK,-12)+
+  PCARD(46,142,-22,'♥','#c1121f')+PCARD(53,143,8,'♠','#111')+SH_CHIP(61,138,'#eab308')+SH_CHIP(70,144,'#111')+DIE(61,145,'#c1121f','#fff',18)+DIE(77,144,'#fff',INK,22)+
+  pa('M51 104L60 112L55 115L49 108Z','#ffdf4d',1.2)+pa('M69 104L60 112L65 115L71 108Z','#ffdf4d',1.2)+ln('M60 112V149',INK,1)+[117,126].map(y=>`<circle cx="60" cy="${y}" r="1.3" fill="${INK}"/>`).join(''));
+
+/* ---------- EXPRESSIONS ---------- */
+const exEye=x=>`<ellipse cx="${x}" cy="69" rx="5.6" ry="7.4" fill="${INK}"/><ellipse cx="${x}" cy="72" rx="4" ry="3.6" fill="#6d4cff"/><circle cx="${x-1.8}" cy="66" r="2.3" fill="#fff"/><circle cx="${x+2}" cy="73" r="1.1" fill="#fff"/>`;
+const EY={open:exEye(46)+exEye(74),
+  joy:ln('M40 71Q46 62 52 71M68 71Q74 62 80 71',INK,3),
+  shut:ln('M40 68Q46 73 52 68M68 68Q74 73 80 68',INK,3),
+  wink:exEye(46)+ln('M68 71Q74 63 80 71',INK,3),
+  love:tx(46,76,19,'♥','#e11d48')+tx(74,76,19,'♥','#e11d48')};
+const BR={n:'M41 58Q46 55 51 57M69 57Q74 55 79 58',mad:'M40 55L52 61M80 55L68 61',sad:'M40 60L51 55M80 60L69 55',up:'M41 54Q46 50 51 53M69 53Q74 50 79 54',smirk:'M41 59L51 58M69 55Q74 51 80 55'};
+const open_=d=>pa(d,'#7f1d3a',1.6);
+const EX=[
+ ['def','Default','open','n',ln('M55 80Q57.5 83 60 80Q62.5 83 65 80',INK,2)],
+ ['smile','Smile','open','n',ln('M52 79Q60 87 68 79',INK,2.4)],
+ ['grin','Grinning','open','up',open_('M49 78H71Q68 90 60 90Q52 90 49 78Z')+'<path d="M51 79H69L67 82H53Z" fill="#fff"/>'],
+ ['happy','Happy','joy','up',open_('M51 79Q60 81 69 79Q66 90 60 90Q54 90 51 79Z')],
+ ['smirk','Smirk','open','smirk',ln('M52 83Q62 86 69 77',INK,2.4)],
+ ['sad','Sad','open','sad',ln('M52 85Q60 78 68 85',INK,2.4)],
+ ['angry','Angry','open','mad',ln('M52 85Q60 79 68 85',INK,3)],
+ ['cry','Crying','shut','sad',open_('M53 86Q60 75 67 86Z')+'<path d="M43 73Q38 84 43 86Q48 84 43 73ZM77 73Q72 84 77 86Q82 84 77 73Z" fill="#38bdf8"/>'],
+ ['wow','Surprised','open','up',`<ellipse cx="60" cy="84" rx="4.5" ry="6" fill="#7f1d3a" stroke="${INK}" stroke-width="1.6"/>`],
+ ['wink','Wink','wink','n',ln('M52 79Q60 87 68 79',INK,2.4)],
+ ['tongue','Cheeky','wink','up',pa('M55 82Q55 92 60 92Q65 92 65 82Z','#fb7185',1.6)+ln('M50 80Q60 86 70 80',INK,2.4)],
+ ['love','In Love','love','up',open_('M52 80Q60 82 68 80Q65 89 60 89Q55 89 52 80Z')],
+ ['sleep','Sleepy','shut','n',`<ellipse cx="60" cy="83" rx="3" ry="3.5" fill="#7f1d3a"/>`+tx(94,40,12,'z','#60a5fa')+tx(102,30,9,'z','#60a5fa')],
+ ['nervous','Nervous','open','sad',ln('M50 83L54 80L58 83L62 80L66 83L70 80',INK,2)+'<path d="M86 48Q81 59 86 61Q91 59 86 48Z" fill="#38bdf8"/>']
+];
+const exOf=id=>EX.find(e=>e[0]===id)||EX[0];
+function setExpr(id){P().ex=exOf(id)[0];save();refresh();tStyle();}
+function toggleBlush(){P().nb=P().nb?0:1;save();refresh();tStyle();}
+
+const AN=(a,v,d,b=0)=>`<animate attributeName="${a}" values="${v}" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/>`;
+const MV=(v,d,b=0,t='translate')=>`<animateTransform attributeName="transform" type="${t}" values="${v}" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/>`;
+C('aura','e_fire','Inferno',900,[6,20,34,86,100,114].map((x,i)=>`<g transform="translate(${x} 150)"><g>${MV('1 1;1 1.45;1 .85;1 1',.7,i*.13,'scale')}<path d="M-13 0Q-14-22 -2-34Q-4-48 6-62Q4-40 12-28Q18-14 12 0Z" fill="#ff5a1f"/><path d="M-6 0Q-7-12 1-24Q2-12 7-10Q9-4 6 0Z" fill="#ffd23f"/></g></g>`).join('')+[14,30,92,108].map((x,i)=>`<circle cx="${x}" r="2" fill="#ffb020">${AN('cy','130;20',1.8,i*.45)}${AN('opacity','1;0',1.8,i*.45)}</circle>`).join(''));
+C('aura','e_storm','Thunder Strike',1000,`<ellipse cx="60" cy="80" rx="54" ry="66" fill="#38bdf8" opacity=".14">${AN('opacity','.08;.3;.08;.22;.08',1.3)}</ellipse>`+['M20 6L6 52H18L4 100','M102 14L114 58H102L116 112','M36 2L26 26H36L28 46'].map((d,i)=>`<g>${AN('opacity','0;1;0;1;0;0',1.4,i*.47)}${ln(d,'#38bdf8',6)}${ln(d,'#fff',2)}</g>`).join(''));
+C('aura','e_orbit','Neon Orbit',800,[['#22d3ee',-24,3],['#f472b6',24,4],['#a3e635',90,5]].map(([c,a,d])=>`<g transform="rotate(${a} 60 82)"><ellipse cx="60" cy="82" rx="${a===90?68:58}" ry="20" fill="none" stroke="${c}" stroke-width="2.4" opacity=".85"/><circle r="4.5" fill="#fff" stroke="${c}" stroke-width="2.5"><animateMotion dur="${d}s" repeatCount="indefinite" path="M${a===90?-8:2} 82a${a===90?68:58} 20 0 1 0 ${a===90?136:116} 0a${a===90?68:58} 20 0 1 0 -${a===90?136:116} 0"/></circle></g>`).join(''));
+C('aura','e_snow','Blizzard',650,[8,20,34,88,100,113,14,106].map((x,i)=>`<g>${MV('0 -10;6 75;-4 160',3+i%3,i*.6)}${tx(x,0,9+i%3*3,'❄','#bae6fd')}</g>`).join(''));
+C('aura','e_dice','Dice Storm',950,[[14,32],[106,46],[10,96],[108,112],[28,12],[92,14]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g>${MV('0;360',2.5+i%3,i*.3,'rotate')}<rect x="-8" y="-8" width="16" height="16" rx="3.5" fill="${i%2?'#fff':'#e11d48'}" stroke="${INK}" stroke-width="1.5"/>${[-4,0,4].map(q=>`<circle cx="${q}" cy="${q}" r="1.6" fill="${i%2?INK:'#fff'}"/>`).join('')}</g></g>`).join(''));
+C('aura','e_portal','Void Portal',1200,`<g transform="translate(60 80)">${[[62,'#7c3aed',5],[51,'#c026d3',3.5],[40,'#22d3ee',2.5]].map(([r,c,d],i)=>`<g>${MV(i%2?'360;0':'0;360',d,0,'rotate')}<circle r="${r}" fill="#7c3aed" fill-opacity=".1" stroke="${c}" stroke-width="5" stroke-dasharray="${r*1.4} ${r*.7}" stroke-linecap="round"/></g>`).join('')}</g>`);
+
+const PAIR=x=>x+`<g transform="matrix(-1 0 0 1 120 0)">${x}</g>`;
+C('back','b_angel','Angel Wings',1200,PAIR(pa('M46 112C30 76 8 68 -2 72Q4 82 12 85Q0 88 2 98Q10 100 18 99Q8 106 12 115Q20 115 28 112Q22 122 28 129Q40 126 48 122Z','#fff')+ln('M12 85Q28 90 40 106M18 99Q30 101 42 112','#bfd7ff',2)));
+C('back','b_demon','Demon Wings',1300,PAIR(pa('M46 110L24 70L-2 66Q10 84 2 108Q12 100 20 108Q18 120 14 132Q26 120 34 126Q38 122 48 124Z','#7f1d1d')+ln('M46 110L24 70L2 108M24 70L20 108M24 70L34 126','#f87171',2)));
+C('back','b_jet','Jetpack',1100,PAIR(`<g transform="translate(22 138)"><path d="M-8 0Q-6 16 0 24Q6 16 8 0Z" fill="#ff7a1f">${AN('d','M-8 0Q-6 16 0 24Q6 16 8 0Z;M-8 0Q-6 10 0 14Q6 10 8 0Z;M-8 0Q-6 16 0 24Q6 16 8 0Z',.3)}</path><path d="M-4 0Q-2 8 0 12Q2 8 4 0Z" fill="#ffe066"/></g>`+pa('M10 100Q10 86 22 82Q34 86 34 100V132H10Z','#9aa4b8')+pa('M12 132H32L35 139H9Z','#475067')+ln('M10 108H34','#ef4444',5)));
+C('back','b_katana','Crossed Katanas',950,PAIR(ln('M24 62L104 146','#2b1b3d',8)+ln('M24 62L104 146','#e5e7eb',4)+ln('M10 47L24 62','#2b1b3d',9)+ln('M10 47L24 62','#dc2626',5)+ln('M18 68L31 56','#ffd24a',5)));
+C('back','b_fly','Neon Butterfly Wings',1500,PAIR(`<g>${MV('0 46 112;9 46 112;0 46 112',1.6,0,'rotate')}${pa('M46 110C30 62 -6 52 0 84C2 106 24 112 46 114Z','#a855f7')}${pa('M46 118C20 114 4 128 12 142C24 156 42 138 48 124Z','#22d3ee')}${ci(16,82,6,'#f0abfc')}${ci(22,134,4,'#fff')}</g>`));
+C('back','b_cape','Royal Cape',1000,pa('M42 100Q60 94 78 100L110 148Q85 140 60 149Q35 140 10 148Z','#b91c1c')+ln('M14 145Q36 137 60 145Q84 137 106 145','#ffd24a',4)+PAIR(pa('M40 108L28 92L32 112Z','#ffd24a')));
+C('back','b_wheel','Spinning Roulette',1600,`<g transform="translate(60 92)"><g>${MV('0;360',9,0,'rotate')}${ci(0,0,56,'#5a3a1a')}${[...Array(12)].map((_,i)=>`<path transform="rotate(${i*30})" d="M0 0L-13 -48.5A50 50 0 0 1 13 -48.5Z" fill="${i?i%2?'#c1121f':'#111':'#15803d'}" stroke="#ffd24a" stroke-width="1"/>`).join('')}</g></g>`);
+
+/* ---------- COSMETIC ANIMATIONS ---------- */
+(() => {
+  const move = (x, v, d, b = 0, t = 'translate') => `<g>${MV(v, d, b, t)}${x}</g>`;
+  const around = (x, cx, cy, v, d, t) => `<g transform="translate(${cx} ${cy})">${move(`<g transform="translate(${-cx} ${-cy})">${x}</g>`, v, d, 0, t)}</g>`;
+  const float = (x, n, h = 2.5) => move(x, `0 0;0 -${h};0 0`, 2 + n % 3 * .3, n % 5 * .2);
+  const glint = (pts, n, f = '#fff') => pts.map(([x, y, r], k) => `<g opacity="0">${AN('opacity', '0;1;0;0', 2.2, (n + k * 3) % 7 * .3)}${sp(x, y, r, f)}</g>`).join('');
+  const flap = x => around(x, 60, 110, '1 1;.82 1.05;1 1', 1.3, 'scale');
+  const special = {
+    b_angel: x => float(flap(x), 1, 3) + glint([[10, 80, 5], [108, 92, 4]], 1),
+    b_demon: x => float(flap(x), 2, 3) + glint([[4, 70, 4], [116, 70, 4]], 2, '#f87171'),
+    b_fly: x => float(flap(x), 3, 4) + glint([[14, 64, 5], [108, 140, 4]], 3, '#f0abfc'),
+    b_cape: x => around(x, 60, 98, '0;5;0;-5;0', 2.4, 'skewX'),
+    b_jet: x => float(x, 0, 4),
+    b_katana: x => float(x, 4, 3) + glint([[18, 55, 8], [102, 55, 8], [96, 138, 6]], 4),
+    b_wheel: x => x + glint([[8, 50, 6], [112, 60, 5], [104, 136, 5]], 5, '#ffd24a'),
+    b_duffel: x => float(x, 1, 3) + glint([[108, 90, 5], [16, 100, 4]], 1, '#ffd24a'),
+    b_sacks: x => around(x, 60, 148, '1 1;1.04 .95;1 1', 1.1, 'scale') + glint([[10, 100, 6], [112, 104, 5]], 2, '#ffd24a'),
+    e_rain: () => [[14, 24, -25], [104, 18, 20], [8, 74, 15], [110, 68, -18], [16, 122, -10], [106, 118, 24]].map((a, i) => move(BILL(a[0], 0, a[2]), '0 -20;0 170', 2.6 + i % 3 * .5, i * .55)).join(''),
+    e_laser: x => `<g>${AN('opacity', '1;.35;1;.7;1', .9)}${move(x, '0 -7;0 7;0 -7', 2.4)}</g>`,
+    t_casino: x => x + glint([[47, 116, 4], [73, 116, 4], [62, 138, 5], [44, 144, 3]], 0)
+  };
+  ITEMS.forEach((i, n) => {
+    if (special[i.id]) { i.svg = special[i.id](i.svg || ''); return; }
+    if (i.s === 'hair') {
+      const sway = x => x && around(x, 60, 45, '0;1.8;0;-1.8;0', 3, 'rotate');
+      i.b = sway(i.b);
+      i.f = sway(i.f) + glint([[46, 40, 4], [76, 46, 3]], n);
+    } else if (!i.svg || i.s === 'aura') return;
+    else if (i.s === 'hat') i.svg = float(i.svg, n, 1.8) + glint([[44, 30, 4], [80, 38, 3]], n);
+    else if (i.s === 'face') i.svg = move(i.svg, '0 0;0 -.9;0 0', 1.8) + glint([[46, 65, 4.5], [76, 72, 3]], n);
+    else if (i.s === 'top') i.svg += glint([[50, 118, 4], [71, 130, 3.5], [58, 143, 3]], n);
+    else if (i.s === 'hold') i.svg = float(i.svg, n, 4) + glint([[30, 122, 4], [92, 122, 4]], n, '#ffd24a');
+    else if (i.s === 'back') i.svg = float(i.svg, n, 3);
+  });
+  EX.forEach(e => {
+    const shake = ['angry', 'nervous', 'cry', 'sad'].includes(e[0]);
+    e[4] = move(e[4], shake ? '0 0;.8 0;-.8 0;0 0' : '0 0;0 1.2;0 0', shake ? .35 : 1.6);
+  });
+})();
+
+
+/* ---------- EMOTES (animated, play on the character model) ---------- */
+(() => {
+  const tt = (x, y, s, t, f = '#fff', k = INK) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="900" text-anchor="middle" fill="${f}" stroke="${k}" stroke-width="${k === 'none' ? 0 : Math.max(2, s / 5)}" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+  const mx = (cls, inner, o = {}) => {
+    const st = [];
+    if (o.t) st.push(`animation-duration:${o.t}s`);
+    if (o.d) st.push(`animation-delay:-${o.d}s`);
+    if (o.dx !== undefined) st.push(`--mdx:${o.dx}px`);
+    if (o.dy !== undefined) st.push(`--mdy:${o.dy}px`);
+    if (o.h !== undefined) st.push(`--mh:${o.h}px`);
+    if (o.r !== undefined) st.push(`--mr:${o.r}deg`);
+    if (o.o) st.push(`transform-origin:${o.o};transform-box:view-box`);
+    const g = `<g class="mx ${cls}"${st.length ? ` style="${st.join(';')}"` : ''}>${inner}</g>`;
+    return o.x !== undefined ? `<g transform="translate(${o.x} ${o.y})">${g}</g>` : g;
+  };
+  const heart = (c, s = 1) => `<path transform="scale(${s})" d="M0 7C-13 -2 -10 -13 -4.5 -13Q0 -13 0 -8Q0 -13 4.5 -13C10 -13 13 -2 0 7Z" fill="${c}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
+  const bolt = (d, c = '#fde047') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const EM = (id, n, p, b, f) => ITEMS.push({ id, s: 'emote', n, p, c: 1, eb: b || '', ef: f || '' });
+  const eyeCover = '<ellipse cx="46" cy="69" rx="9" ry="10" fill="@SK"/><ellipse cx="74" cy="69" rx="9" ry="10" fill="@SK"/>';
+  const drop = '<path d="M0 -5Q-4 1 0 4Q4 1 0 -5Z" fill="#38bdf8" stroke="#0369a1" stroke-width=".8"/>';
+  const coin = '<ellipse rx="6" ry="6" fill="#fbbf24" stroke="' + INK + '" stroke-width="1.6"/><ellipse rx="3.6" ry="3.6" fill="none" stroke="#b45309" stroke-width="1"/><path d="M-3 -3Q-1 -5 1 -4" fill="none" stroke="#fff" stroke-width="1" opacity=".8"/>';
+
+  /* 1. Disco Fever */
+  const disco = `<line x1="104" y1="0" x2="104" y2="10" stroke="${INK}" stroke-width="1.6"/>` +
+    mx('mx-swing', `<circle cx="104" cy="19" r="9.5" fill="#cbd5e1" stroke="${INK}" stroke-width="2"/><path d="M94.5 19H113.5M104 9.5V28.5M97 12Q104 19 97 26M111 12Q104 19 111 26" fill="none" stroke="#64748b" stroke-width=".9"/>` + sp(100, 15, 4), { o: '104px 0px', t: 1.2 });
+  const notes = [[14, 104, '♪', '#22d3ee', -4, 2.6, 0], [106, 112, '♫', '#f472b6', 6, 2.8, .9], [22, 70, '♬', '#fde047', -8, 3, 1.7], [100, 70, '♪', '#a3e635', 8, 2.4, .4], [60, 30, '♫', '#c084fc', 0, 3.2, 2.1]]
+    .map(([x, y, g, c, dx, t, d]) => mx('mx-up', tt(0, 0, 17, g, c), { x, y, dx, h: 80, t, d })).join('');
+  EM('em_dance', 'Disco Fever', 150,
+    mx('mx-sway', '<path class="mx-col" d="M104 14L36 150H88Z" opacity=".22"/>', { o: '104px 14px', t: 3.4 }) +
+    mx('mx-sway', '<path class="mx-col" d="M16 6L44 150H104Z" opacity=".16"/>', { o: '16px 6px', t: 2.8, d: 1.2 }) +
+    mx('mx-pulse', '<circle class="mx-col" cx="60" cy="88" r="56" opacity=".13"/>', { t: .6 }),
+    disco + notes);
+
+  /* 2. Headbanger */
+  EM('em_metal', 'Headbanger', 300,
+    mx('mx-pulse', '<ellipse cx="60" cy="84" rx="56" ry="72" fill="#ef4444" opacity=".16"/>', { t: .5 }),
+    mx('mx-flick', bolt('M20 4L6 36L19 42L4 80'), { t: 1.1 }) + mx('mx-flick', bolt('M100 8L114 40L101 46L116 84'), { t: 1.1, d: .5 }) +
+    mx('mx-pulse', tt(0, 0, 24, '🤘', '#fff', 'none'), { x: 100, y: 46, t: .5 }) +
+    [[-30, 30, 1.1, 0], [-14, 40, .9, .3], [14, 40, 1.2, .6], [30, 30, .95, .15], [0, 46, 1.3, .45]]
+      .map(([dx, h, t, d]) => mx('mx-up', '<circle r="2.2" fill="#fb923c"/>', { x: 60 + dx / 3, y: 26, dx, h, t, d })).join(''));
+
+  /* 3. Cracking Up */
+  EM('em_lol', 'Cracking Up', 400, '',
+    eyeCover + ln('M38 71Q46 60 54 71M66 71Q74 60 82 71', INK, 3.2) +
+    '<path d="M46 77Q60 82 74 77Q72 97 60 97Q48 97 46 77Z" fill="#7f1d3a" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M48 78Q60 82 72 78L71 82Q60 85 49 82Z" fill="#fff"/><path d="M52 92Q60 85 68 92Q64 97 60 97Q56 97 52 92Z" fill="#fb7185"/>' +
+    mx('mx-up', drop, { x: 36, y: 74, dx: -24, h: -16, t: .9 }) + mx('mx-up', drop, { x: 84, y: 74, dx: 24, h: -16, t: .9, d: .3 }) +
+    mx('mx-up', drop, { x: 36, y: 74, dx: -14, h: -24, t: 1.1, d: .6 }) + mx('mx-up', drop, { x: 84, y: 74, dx: 14, h: -24, t: 1.1, d: .9 }) +
+    mx('mx-pop', tt(0, 0, 15, 'HA!', '#fde047'), { x: 100, y: 34, t: 1.2 }) + mx('mx-pop', tt(0, 0, 13, 'HA!', '#fde047'), { x: 20, y: 30, t: 1.2, d: .6 }));
+
+  /* 4. Rage Quit */
+  EM('em_rage', 'Rage Quit', 500,
+    mx('mx-blink', '<ellipse cx="60" cy="84" rx="58" ry="72" fill="#ef4444"/>', { t: .6 }),
+    mx('mx-blink', '<ellipse cx="60" cy="62" rx="35" ry="31" fill="#ef4444"/>', { t: .5 }) +
+    ln('M35 48L55 60M85 48L65 60', INK, 4.2) +
+    '<path d="M47 87Q60 77 73 87Q60 94 47 87Z" fill="#fff" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/><path d="M54 82V90M60 80.5V92M66 82V90" stroke="' + INK + '" stroke-width="1.2"/>' +
+    mx('mx-up', '<circle r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>', { x: 22, y: 58, dx: -10, h: 46, t: .9 }) +
+    mx('mx-up', '<circle r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>', { x: 98, y: 58, dx: 10, h: 46, t: .9, d: .45 }) +
+    mx('mx-up', '<circle r="4" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>', { x: 18, y: 64, dx: -14, h: 36, t: 1.1, d: .2 }) +
+    mx('mx-up', '<circle r="4" fill="#fff" stroke="#cbd5e1" stroke-width="1"/>', { x: 102, y: 64, dx: 14, h: 36, t: 1.1, d: .75 }) +
+    mx('mx-pulse', tt(0, 0, 22, '💢', '#fff', 'none'), { x: 94, y: 38, t: .4 }) +
+    mx('mx-pop', tt(0, 0, 13, '#$%!', '#ef4444'), { x: 26, y: 28, t: 1 }));
+
+  /* 5. Backflip */
+  EM('em_flip', 'Backflip', 800,
+    mx('mx-fshadow', '<ellipse cx="60" cy="149" rx="36" ry="6" fill="#000" opacity=".28"/>'),
+    mx('mx-whoosh', ln('M10 128Q0 70 60 20', '#fff', 3) + ln('M110 128Q120 70 60 20', '#fff', 3) + ln('M20 136Q12 84 60 34', '#fde047', 2) + sp(60, 8, 7, '#fde047') + sp(26, 20, 5) + sp(96, 22, 5)) +
+    mx('mx-dust', '<circle r="8" fill="#e5e7eb" stroke="' + INK + '" stroke-width="1.4"/>', { x: 22, y: 144, dx: -10 }) +
+    mx('mx-dust', '<circle r="8" fill="#e5e7eb" stroke="' + INK + '" stroke-width="1.4"/>', { x: 98, y: 144, dx: 10 }) +
+    mx('mx-dust', '<circle r="5" fill="#f3f4f6" stroke="' + INK + '" stroke-width="1.2"/>', { x: 34, y: 147, dx: -6 }) +
+    mx('mx-dust', '<circle r="5" fill="#f3f4f6" stroke="' + INK + '" stroke-width="1.2"/>', { x: 86, y: 147, dx: 6 }));
+
+  /* 6. Deal With It */
+  EM('em_deal', 'Deal With It', 900, '',
+    mx('mx-glass', '<rect x="30" y="61" width="28" height="15" rx="3" fill="#0b0b12"/><rect x="62" y="61" width="28" height="15" rx="3" fill="#0b0b12"/><rect x="56" y="62" width="8" height="4" fill="#0b0b12"/><path d="M30 63L23 60M90 63L97 60" stroke="#0b0b12" stroke-width="3" stroke-linecap="round"/><path d="M33 64H41L35 73Z M65 64H73L67 73Z" fill="#fff" opacity=".28"/>') +
+    mx('mx-gl1', sp(37, 66, 7), { }) + mx('mx-gl2', sp(70, 66, 7), { }) +
+    mx('mx-dtxt', tt(0, 0, 10, 'DEAL WITH IT', '#fff'), { x: 60, y: 14 }));
+
+  /* 7. Power Surge */
+  const flame = (x, i) => mx('mx-flame', '<g transform="scale(.6)"><path d="M-13 0Q-14-22 -2-34Q-4-48 6-62Q4-40 12-28Q18-14 12 0Z" fill="#fbbf24"/><path d="M-6 0Q-7-12 1-24Q2-12 7-10Q9-4 6 0Z" fill="#fff7c2"/></g>', { x, y: 150, t: .5 + (i % 3) * .08, d: i * .13 });
+  EM('em_power', 'Power Surge', 1200,
+    mx('mx-pulse', '<ellipse cx="60" cy="80" rx="54" ry="74" fill="#fde047" opacity=".28"/>', { t: .7 }) + [6, 20, 34, 86, 100, 114].map(flame).join(''),
+    mx('mx-ring', '<ellipse cx="60" cy="146" rx="24" ry="6" fill="none" stroke="#fde047" stroke-width="3"/>') + mx('mx-ring', '<ellipse cx="60" cy="146" rx="24" ry="6" fill="none" stroke="#fff" stroke-width="2"/>', { d: .6 }) +
+    mx('mx-flick', bolt('M18 22L26 40L16 48L28 68'), { t: .7 }) + mx('mx-flick', bolt('M102 26L94 44L104 52L92 72'), { t: .7, d: .35 }) +
+    [[14, 1.3, 0], [30, 1.6, .5], [48, 1.4, .9], [72, 1.7, .3], [90, 1.5, .7], [106, 1.8, 1.1]]
+      .map(([x, t, d]) => mx('mx-up', '<circle r="2.3" fill="#fde047"/>', { x, y: 140, dx: (x - 60) / 4, h: 100, t, d })).join(''));
+
+  /* 8. Love Bomb */
+  const hearts = [[16, 100, '#ff5c93', .8, -8, 2.6, 0], [32, 86, '#ff2d6f', 1, 6, 3, .8], [88, 92, '#ff8fb8', .9, -6, 2.8, 1.5], [104, 104, '#ff2d6f', .75, 8, 3.2, .3], [60, 30, '#ffd1e1', .7, -4, 3.4, 2], [76, 40, '#ff5c93', .6, 10, 2.6, 1.1]]
+    .map(([x, y, c, s, dx, t, d]) => mx('mx-up', heart(c, s), { x, y, dx, h: 70, t, d })).join('');
+  EM('em_love', 'Love Bomb', 500,
+    mx('mx-pulse', `<g transform="translate(60 90) scale(4.2)">${heart('#ff4d8d', 1).replace(`stroke="${INK}" stroke-width="1.5"`, 'stroke="none"').replace('/>', ' opacity=".16"/>')}</g>`, { t: 1.1 }),
+    '<ellipse cx="34" cy="80" rx="7" ry="4" fill="#ff5c93" opacity=".55"/><ellipse cx="86" cy="80" rx="7" ry="4" fill="#ff5c93" opacity=".55"/>' + eyeCover +
+    mx('mx-pulse', `<g transform="translate(46 74)">${heart('#ff2d6f', .65)}</g>`, { t: .55 }) + mx('mx-pulse', `<g transform="translate(74 74)">${heart('#ff2d6f', .65)}</g>`, { t: .55 }) +
+    hearts);
+
+  /* 9. Ninja Vanish */
+  const puffs = [[60, 96, 26, '#e5e7eb'], [36, 106, 18, '#d1d5db'], [84, 106, 18, '#d1d5db'], [46, 70, 16, '#c7d2fe'], [74, 72, 16, '#e5e7eb'], [60, 58, 20, '#ddd6fe']]
+    .map(([x, y, r, c]) => mx('mx-smoke', `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="1.6"/>`)).join('');
+  const star = '<path d="M0 -8L2.2 -2.2L8 0L2.2 2.2L0 8L-2.2 2.2L-8 0L-2.2 -2.2Z" fill="#cbd5e1" stroke="' + INK + '" stroke-width="1.2" stroke-linejoin="round"/><circle r="1.6" fill="' + INK + '"/>';
+  EM('em_ninja', 'Ninja Vanish', 700, '',
+    puffs + [[-52, -34], [54, -38], [-50, 44], [52, 48]].map(([dx, dy]) => mx('mx-shuri', star, { x: 60, y: 90, dx, dy })).join(''));
+
+  /* 10. Jackpot Dance */
+  const rays = [...Array(12)].map((_, i) => `<path transform="rotate(${i * 30} 60 80)" d="M60 80L52 22L68 22Z" fill="#fde047" opacity=".17"/>`).join('');
+  const coins = [[10, 1.9, 0, -4, 40], [26, 2.4, .6, 6, -90], [42, 2.1, 1.1, -6, 120], [58, 2.6, .3, 4, -60], [76, 2.2, 1.5, -5, 80], [92, 2.5, .9, 6, -120], [108, 2, 1.8, -4, 70], [18, 2.3, 1.3, 5, 50], [100, 2.7, .2, -6, -40]]
+    .map(([x, t, d, dx, r]) => mx('mx-down', mx('mx-coin', coin, { t: .5 + (x % 3) * .1 }), { x, y: 0, dx, r, t, d })).join('');
+  EM('em_jack', 'Jackpot Dance', 1500,
+    mx('mx-spin', rays, { o: '60px 80px' }) + mx('mx-pulse', '<ellipse cx="60" cy="82" rx="50" ry="64" fill="#fbbf24" opacity=".13"/>', { t: .8 }),
+    eyeCover + mx('mx-pulse', tt(46, 76, 15, '$', '#22c55e'), { t: .5 }) + mx('mx-pulse', tt(74, 76, 15, '$', '#22c55e'), { t: .5 }) +
+    coins + mx('mx-pulse', tt(0, 0, 15, '777', '#fde047', '#b91c1c'), { x: 60, y: 15, t: .5 }));
+})();
+
+const SLOTS = [['hair', '💇', 'Hair'], ['hat', '🎩', 'Hats'], ['face', '😬', 'Face'], ['top', '🧥', 'Clothes'], ['back', '🎒', 'Back'], ['hold', '🎲', 'Held'], ['aura', '✨', 'Effects'], ['emote', '🕺', 'Emotes']];
 const itemById = id => ITEMS.find(i => i.id === id);
 const HAIRC = ['#18181b', '#facc15', '#f8fafc', '#ea580c', '#7c3aed', '#ec4899', '#0284c7', '#dc2626', '#6b4423', '#14b8a6', '#94a3b8', '#1e3a8a'];
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -1243,6 +1675,8 @@ const cleanCos = v => {
     bt,
     hc: Math.min(HAIRC.length - 1, Math.max(0, Number(v.hc) | 0)),
     hcx: HEX.test(v.hcx || '') ? v.hcx.toLowerCase() : '',
+    ex: exOf(v.ex)[0],
+    nb: v.nb ? 1 : 0,
     wf: Math.min(Date.now(), Math.max(0, Number(v.wf) || 0)),
     own,
     eq,
@@ -1257,10 +1691,11 @@ const THEMES = [
   ['ocean', 'Ocean'],
   ['sunset', 'Sunset'],
   ['gold', 'Gold'],
+  ['crimson', 'Crimson'],
   ['white', 'White']
 ];
 const AVATARS = ['😎', '🤠', '🦊', '👑', '🐺', '🎩', '🤖', '👻', '😀', '😂', '🥳', '😴', '🤔', '😡', '😭', '🥶', '🥵', '🤑', '😈', '💀', '🔥', '💯', '💎', '🍀', '🎰', '🎲', '🃏', '🕵️', '🧺', '🎯', '🏆', '🚀', '⚡', '🌙', '☀️', '🌸', '🍜', '🍣', '🧋', '🎧', '🎮', '🎵', '❤️', '💜', '🐱', '🐉', '🦈', '🦁', '🐸'];
-const mk = () => ({ clean: 500, dirty: 0, st: {}, wl: 0, em: '😎', av: null, job: null, qp: {}, qc: {}, sk: 0, own: { h_bob: 1, t_hoodie: 1, h_crop: 1 }, eq: {}, wf: 0, bt: 'm', hc: 0, hcx: '' });
+const mk = () => ({ clean: 500, dirty: 0, laundered: 0, st: {}, wl: 0, em: '😎', av: null, job: null, qp: {}, qc: {}, sk: 0, own: { h_bob: 1, t_hoodie: 1, h_crop: 1 }, eq: {}, wf: 0, bt: 'm', hc: 0, hcx: '' });
 const freshState = () => ({ p: { Player: mk() }, c: 'Player', t: 'amoled', bet: 10, cg: 'blackjack', wmsg: '', muted: false, vol: .8, jp: 2500 });
 
 function normalizeState(raw) {
@@ -1299,6 +1734,7 @@ function normalizeState(raw) {
       ...mk(),
       clean: money(value.clean),
       dirty: money(value.dirty),
+      laundered: money(value.laundered),
       wl: Math.min(8, money(value.wl)),
       em: typeof value.em === 'string' && value.em.length <= 8 ? value.em : '😎',
       av: typeof value.av === 'string' && value.av.startsWith('data:image/') ? value.av : null,
@@ -1329,6 +1765,7 @@ function normalizeState(raw) {
 
 let S = null;
 try { S = normalizeState(JSON.parse(localStorage.getItem('lv1'))); } catch (e) { S = freshState(); }
+S.npHide = true; /* music player always starts minimized (🎵 button in the header) */
 const P = () => S.p[S.c];
 lfLoad(S.track | 0);
 const avh = p => charSVG(p, 100, true, true).replace('width="100" height="100"', 'width="100%" height="100%"');
@@ -1686,25 +2123,31 @@ let cc;
 const CCOL = ['#c1121f', '#1667d9', '#12924f', '#d99a00'];
 const ccard = () => Math.random() < .08 ? { c: -1, v: rnd(['★', '+4']) } : { c: Math.random() * 4 | 0, v: rnd(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '⊘', '+2']) };
 const cok = k => k.c < 0 || k.c === cc.col || k.v === cc.top.v;
-const cbtn = (k, a = '') => `<button class="uc" style="background:${k.c < 0 ? '#222' : CCOL[k.c]}" ${a}>${k.v}</button>`;
+const CNAME = ['RED', 'BLUE', 'GREEN', 'YELLOW'];
+const clFace = k => k.v === '⊘' ? '⊘<i>SKIP</i>' : k.v === '★' ? '★<i>WILD</i>' : k.v[0] === '+' ? k.v + '<i>DRAW</i>' : k.v;
+const cbtn = (k, a = '', cls = '') => `<button class="uc ${cls}" style="background:${k.c < 0 ? 'conic-gradient(#c1121f 25%,#1667d9 0 50%,#12924f 0 75%,#d99a00 0)' : CCOL[k.c]}" ${a}>${clFace(k)}</button>`;
 const deal = n => [...Array(n)].map(ccard);
 BF.clash = () => { const top = { c: Math.random() * 4 | 0, v: '5' }; cc = { me: deal(7), ai: deal(7), top, col: top.c, pick: -1, turn: 0, res: null }; cdraw(); };
 function cdraw() {
-  const ok = c => cok(c) && !cc.turn && !bgOver;
+  const mine = !cc.turn && !bgOver, can = cc.me.some(cok), pick = cc.pick >= 0 && mine;
+  const msg = bgOver ? 'Game over' : !mine ? 'Opponent is playing…' : pick ? 'Pick the next colour' : can ? 'Your turn: tap a glowing card' : 'No match: draw a card';
   bx(`<div class="bdt"><div class="pl-hud">${hp(opn(), cc.ai.length + ' cards', cc.turn && !bgOver)}${hp('YOU', cc.me.length + ' cards', !cc.turn && !bgOver)}</div>
-  <div class="cl-mid"><button class="uc back" disabled>?</button>${cbtn(cc.top)}<b class="cl-col" style="background:${CCOL[cc.col]}"></b></div>
-  <div class="hand cl-hand">${cc.me.map((k, i) => cbtn(k, `onclick="cplay(${i})" style="background:${k.c < 0 ? '#222' : CCOL[k.c]};opacity:${ok(k) ? 1 : .4};transform:${cc.pick === i ? 'translateY(-10px)' : 'none'}"`)).join('')}</div>${banHtml(cc.res)}</div>
-  <div class="bj-ctl cl-ctl">${cc.pick >= 0 ? CCOL.map((c, i) => `<button aria-label="colour ${i + 1}" class="bj-btn" style="background:${c}" onclick="cgo(${i})">●</button>`).join('') : `<button class="bj-btn hit" style="grid-column:1/-1" ${cc.turn || bgOver ? 'disabled' : ''} onclick="cpull()">DRAW A CARD</button>`}</div>`);
+  <div class="cl-now ${mine ? 'me' : ''}">${msg}</div>
+  <div class="cl-mid">${cbtn(cc.top, 'disabled', 'big')}<div class="cl-need"><small>MATCH</small><b style="background:${CCOL[cc.col]}">${CNAME[cc.col]}</b><small>OR SAME SYMBOL</small><strong>${cc.top.v}</strong></div></div>
+  <p class="cl-log">${cc.last || 'Empty your hand first to win'}</p>
+  <div class="hand cl-hand">${cc.me.map((k, i) => cbtn(k, `onclick="cplay(${i})"`, mine && cok(k) ? 'ok' : 'no')).join('')}</div>${banHtml(cc.res)}</div>
+  ${pick ? `<div class="bj-ctl cl-ctl">${CCOL.map((c, i) => `<button class="bj-btn" style="background:${c}" onclick="cgo(${i})">${CNAME[i]}</button>`).join('')}</div>` : mine && !can ? `<button class="bj-deal" onclick="cpull()">🂠 DRAW A CARD</button>` : ''}`);
 }
 function cput(hand, other, i, col) {
   const k = hand.splice(i, 1)[0]; cc.top = k; cc.col = k.c < 0 ? col : k.c;
   if (k.v[0] === '+') other.push(...deal(+k.v[1]));
   snd(600, .05, 'triangle', .1);
+  cc.last = `${hand === cc.me ? 'You' : 'Opponent'} played ${k.c < 0 ? CNAME[cc.col] + ' ' : CNAME[k.c] + ' '}${k.v}`;
   return k.v === '⊘' || k.v[0] === '+';
 }
 function cplay(i) { if (bgOver || cc.turn || !cok(cc.me[i])) return; cc.pick = i; if (cc.me[i].c < 0) return cdraw(); cgo(0); }
 function cgo(col) { if (mb) return mbcGo(col); const again = cput(cc.me, cc.ai, cc.pick, col); cc.pick = -1; if (!cc.me.length) { cc.res = { k: 'win', t: 'You cleared your hand' }; cdraw(); return bgEnd(2, 'You cleared your hand'); } if (!again) cc.turn = 1; cdraw(); if (cc.turn) trackTimeout(cai, 700); }
-function cpull() { if (bgOver || cc.turn) return; if (mb) { cc.me.push(ccard()); cc.turn = 1; mbSend({ k: 'd' }); return cdraw(); } cc.me.push(ccard()); cc.turn = 1; cdraw(); trackTimeout(cai, 700); }
+function cpull() { if (bgOver || cc.turn || cc.me.some(cok)) return; cc.last = 'You drew a card'; if (mb) { cc.me.push(ccard()); cc.turn = 1; mbSend({ k: 'd' }); return cdraw(); } cc.me.push(ccard()); cc.turn = 1; cdraw(); trackTimeout(cai, 700); }
 function cai() {
   const i = cc.ai.findIndex(cok);
   let again = false;
@@ -1720,11 +2163,30 @@ const tpos = i => i < 6 ? [1, i + 1] : i < 11 ? [i - 4, 6] : i < 16 ? [6, 16 - i
 BF.tycoon = () => { ty = { pos: [0, 0], cash: [1200, 1200], own: {}, turn: 0, buy: -1, log: 'Your roll', res: null }; tdraw(); };
 const worth = p => ty.cash[p] + Object.keys(ty.own).reduce((s, i) => s + (ty.own[i] === p ? TY[i][1] : 0), 0);
 const tdp = () => { const m = mb ? mb.me : 0, o = 1 - m, e = ['🔵', '🔴']; if (mb) ty.wait = mb.turn !== mb.me; return hp(e[o] + ' ' + opn(), '$' + ty.cash[o], ty.wait && !bgOver) + hp(e[m] + ' YOU', '$' + ty.cash[m], !ty.wait && !bgOver); };
+const TYI = ['🏁','🎲','🪙','❓','🎰','💸','🌃','🍀','❓','🔢','🛋️','🃏','🅰️','❓','🂫','💸','🔐','👑','❓','💎'];
+const tpct = i => { const [r, k] = tpos(i); return { left: (k - .5) / 6 * 100 + '%', top: (r - .5) / 6 * 100 + '%' }; };
+function twalk() {
+  const from = ty.shown || [0, 0]; ty.shown = [...ty.pos];
+  [0, 1].forEach(p => {
+    const el = $('#tk' + p), n = (ty.pos[p] - from[p] + 20) % 20;
+    if (!el || !n) return;
+    const k = [tpct(from[p])];
+    for (let j = 1; j <= n; j++) {
+      const a = tpct((from[p] + j - 1) % 20), b = tpct((from[p] + j) % 20);
+      k.push({ left: `calc((${a.left} + ${b.left}) / 2)`, top: `calc((${a.top} + ${b.top}) / 2 - 16px)` }, b);
+    }
+    el.animate(k, { duration: n * 190, easing: 'linear' }); el.classList.add('walk');
+    trackTimeout(() => el.classList.remove('walk'), n * 190);
+  });
+}
 function tdraw() {
+  const me = mb ? mb.me : 0;
   bx(`<div class="bdt"><div class="pl-hud">${tdp()}</div>
-  <div class="tyb">${TY.map(([n, c], i) => { const [r, k] = tpos(i), o = ty.own[i]; return `<div style="grid-row:${r};grid-column:${k};--c:hsl(${i * 37} 70% 52%)" class="${c ? 'tp' : ''} ${o === 0 ? 'o0' : o === 1 ? 'o1' : ''}"><b>${n}</b>${c ? '<small>' + c + '</small>' : ''}<em>${ty.pos[0] === i ? '🔵' : ''}${ty.pos[1] === i ? '🔴' : ''}</em></div>`; }).join('')}
-  <section><small>TURN ${Math.min(15, ty.turn + 1)} / 15</small><b>${ty.log}</b></section></div>${banHtml(ty.res)}</div>
-  ${bgOver ? '' : ty.buy >= 0 ? `<div class="bj-ctl dm-ctl"><button class="bj-btn hit" onclick="tbuy(1)">BUY $${TY[ty.buy][1]}</button><button class="bj-btn std" onclick="tbuy(0)">SKIP</button></div>` : `<button class="bj-deal" ${ty.wait ? 'disabled' : ''} onclick="troll()">🎲 ROLL</button>`}`);
+  <div class="tyb">${TY.map(([n, c], i) => { const [r, k] = tpos(i), o = ty.own[i]; return `<div style="grid-row:${r};grid-column:${k};--c:hsl(${i * 37} 70% 52%)" class="${c ? 'tp' : ''} ${o === undefined ? '' : o === me ? 'o0' : 'o1'} ${ty.pos[me] === i ? 'here' : ''}"><i>${TYI[i]}</i><b>${n === '?' ? 'Chance' : n}</b>${c ? `<small>$${c}</small>` : ''}</div>`; }).join('')}
+  <section><small>TURN ${Math.min(15, ty.turn + 1)} / 15</small>${ty.last ? `<span class="ty-die">${'⚀⚁⚂⚃⚄⚅'[ty.last.d - 1]}</span>` : ''}<b>${ty.log}</b><small>WORTH $${worth(me)} · $${worth(1 - me)}</small></section>
+  ${[0, 1].map(p => { const at = tpct((ty.shown || [0, 0])[p]); return `<span id="tk${p}" class="ty-tk ${p === me ? 'mine' : ''}" style="left:${tpct(ty.pos[p]).left};top:${tpct(ty.pos[p]).top}"><span>${p === me ? charSVG(P(), 30, true) : '🎩'}</span></span>`; }).join('')}</div>${banHtml(ty.res)}</div>
+  ${bgOver ? '' : ty.buy >= 0 ? `<p class="cl-log">${TY[ty.buy][0]}: rent $${Math.round(TY[ty.buy][1] * .35)} each visit</p><div class="bj-ctl dm-ctl"><button class="bj-btn hit" onclick="tbuy(1)">BUY $${TY[ty.buy][1]}</button><button class="bj-btn std" onclick="tbuy(0)">SKIP</button></div>` : `<button class="bj-deal" ${ty.wait ? 'disabled' : ''} onclick="troll()">🎲 ROLL</button>`}`);
+  twalk();
 }
 function tmove(p, d = 1 + (Math.random() * 6 | 0), cv = rnd([150, 100, 50, -50, -120])) {
   const to = (ty.pos[p] + d) % 20, [n, c] = TY[to], who = mb ? (p === mb.me ? 'You' : 'Opponent') : (p ? 'Dealer' : 'You'); ty.last = { d, cv };
@@ -1745,7 +2207,7 @@ function tbuy(y) { if (mb) return mbtBuy(y); if (y) { ty.own[ty.buy] = 0; ty.cas
 function tnext() {
   tdraw(); if (ty.cash[0] < 0) return tcheck();
   ty.wait = true;
-  trackTimeout(() => { const s = tmove(1); if (s >= 0 && ty.cash[1] - TY[s][1] > 100) { ty.own[s] = 1; ty.cash[1] -= TY[s][1]; ty.log += ', bought'; } ty.turn++; ty.wait = false; if (!tcheck()) tdraw(); }, 800);
+  trackTimeout(() => { const s = tmove(1); if (s >= 0 && ty.cash[1] - TY[s][1] > 100) { ty.own[s] = 1; ty.cash[1] -= TY[s][1]; ty.log += ', bought'; } ty.turn++; ty.wait = false; if (!tcheck()) tdraw(); }, 1500);
 }
 
 /* pool: 8-ball, you vs dealer */
@@ -1990,7 +2452,7 @@ function setBet(v, silent) {
   if (!Number.isFinite(num) || num < 1) return;
   S.bet = num;
   save();
-  document.querySelectorAll('.bc').forEach(btn => {
+  document.querySelectorAll('.bc,.rl-bp').forEach(btn => {
     btn.classList.toggle('on', Number(btn.dataset.b) === num);
   });
   const ci = $('#customBetIn');
@@ -2030,15 +2492,15 @@ function tCasino() {
     <div class="cz-bet"><small>BET</small><div class="row">${[10, 25, 100, 500].map(v => `<button class="bc ${S.bet === v ? 'on' : ''}" data-b="${v}" onclick="setBet(${v})">${v}</button>`).join('')}<input id="customBetIn" type="number" min="1" step="1" inputmode="numeric" aria-label="Custom bet amount" placeholder="Custom" value="${S.bet}" oninput="applyCustomBet(this.value,false)" onchange="applyCustomBet(this.value,true)" onkeydown="if(event.key==='Enter'){applyCustomBet(this.value,true);this.blur()}" style="width:82px;padding:6px 8px;font-size:13px;font-weight:700;text-align:center"></div></div>`;
   G[S.cg]($('#gv'));
   if (S.cg === 'roulette') {
-    /* order: wheel, betting table, payouts, chips, then the spin bar */
-    const top = $('#main .cz-table'), betBox = $('#main .cz-bet');
-    top.after($('#gv .rl-table'), $('#gv .sl-pt'));
-    betBox.classList.add('rl-bet');
-    const bottom = document.createElement('div');
-    bottom.className = 'cz-table rl-bottom';
-    bottom.style.setProperty('--h', gi * 50);
-    bottom.append($('#gv .rl-bar'), $('#gv #res'));
-    $('#main').append(bottom);
+    /* order: wheel, spin bar, betting table with the bet picker inside, payouts */
+    const top = $('#main .cz-table'), oldBet = $('#main .cz-bet'), tbl = $('#gv .rl-table');
+    oldBet.remove();
+    const betSel = document.createElement('div');
+    betSel.className = 'rl-betsel';
+    betSel.innerHTML = `<i class="rl-sep" style="grid-column:1/-1;grid-row:6"></i>${[10, 25, 100, 500].map((v, i) => `<button class="rt w rl-bp ${S.bet === v ? 'on' : ''}" data-b="${v}" style="grid-column:${2 + i * 2}/span 2;grid-row:7" onclick="setBet(${v})"><span>${v}</span></button>`).join('')}<label class="rt w rl-bcus" style="grid-column:10/span 4;grid-row:7"><input id="customBetIn" type="number" min="1" step="1" inputmode="numeric" aria-label="Custom bet amount" placeholder="Custom" value="${S.bet}" oninput="applyCustomBet(this.value,false)" onchange="applyCustomBet(this.value,true)" onkeydown="if(event.key==='Enter'){applyCustomBet(this.value,true);this.blur()}"></label>`;
+    top.append($('#gv .rl-bar'), $('#gv #res'));
+    top.after(tbl, $('#gv .sl-pt'));
+    tbl.append(betSel);
   }
   const on = $('.tiles.cz .tl.on');
   if (on && on.scrollIntoView) on.scrollIntoView({ inline: 'center', block: 'nearest' });
@@ -2094,8 +2556,8 @@ function bjUI() {
   } else {
     me = `<div class="bj-hands">${bj.hands.map((hd, idx) => `
       <div class="bj-hand ${live && !bj.dt && bj.cur === idx && bj.hands.length > 1 ? 'act' : ''}">
-        <div class="pcs">${hd.c.map((c, k) => bjCard(c, false, k * 2)).join('')}</div>
-        <div>${bjTot(hd.c)} <span class="bj-bet">🪙 ${hd.b}</span></div>
+        <div class="pcs">${hd.c.map((c, k) => bjCard(c, live && c.id === hd.down, k * 2)).join('')}</div>
+        <div>${bjTot(live ? hd.c.filter(c => c.id !== hd.down) : hd.c)} <span class="bj-bet">🪙 ${hd.b}</span></div>
         ${hd.res ? `<div class="bj-res">${hd.res}</div>` : ''}
       </div>`).join('')}</div>`;
     dl = `<div class="pcs">${bj.d.map((c, k) => bjCard(c, k === 1 && hid, k * 2 + 1)).join('')}</div><div>${bjTot(bj.d, hid)}</div>`;
@@ -2111,10 +2573,11 @@ function bjUI() {
   const cur = bj.hands[bj.cur], off = bj.dt ? 'disabled' : '';
   const canD = !bj.dt && cur.c.length === 2 && P().clean >= cur.b;
   const canS = !bj.dt && bj.hands.length === 1 && cur.c.length === 2 && bjPts(cur.c[0]) === bjPts(cur.c[1]) && P().clean >= cur.b;
-  b.innerHTML = `<div class="bj-ctl">
+  b.innerHTML = `<div class="bj-ctl bj-row">
     <button class="bj-btn hit" ${off} onclick="bjH()">HIT</button>
     <button class="bj-btn std" ${off} onclick="bjS()">STAND</button>
     <button class="bj-btn dbl" ${canD ? '' : 'disabled'} onclick="bjDouble()">DOUBLE</button>
+    <button class="bj-btn dbl" ${canD ? '' : 'disabled'} onclick="bjDoubleDown()">DOUBLE FACE DOWN</button>
     <button class="bj-btn spl" ${canS ? '' : 'disabled'} onclick="bjSplit()">SPLIT</button></div>`;
 }
 function bjD() {
@@ -2147,6 +2610,18 @@ function bjDouble() {
   hd.c.push(card());
   bjAdvance();
 }
+function bjDoubleDown() {
+  if (!bj || bj.over || bj.dt) return;
+  const hd = bj.hands[bj.cur];
+  if (hd.c.length !== 2 || P().clean < hd.b) return;
+  P().clean -= hd.b;
+  hd.b *= 2;
+  const hiddenCard = card();
+  hd.c.push(hiddenCard);
+  hd.down = hiddenCard.id;
+  refresh();
+  bjAdvance();
+}
 function bjSplit() {
   if (!bj || bj.over || bj.dt || bj.hands.length !== 1) return;
   const hd = bj.hands[0];
@@ -2161,7 +2636,7 @@ async function bjDealerTurn() {
   bj.dt = 1; bj.rev = 1; bjUI();
   await zz(650);
   if (bj !== me) return;
-  if (bj.hands.some(hd => val(hd.c) <= 21)) {
+  if (bj.hands.some(hd => hd.down || val(hd.c) <= 21)) {
     while (val(bj.d) < 17) {
       bj.d.push(card());
       bjUI();
@@ -2484,7 +2959,7 @@ G.roulette = el => {
     <div class="rl-bar"><div class="rl-tot"><small>ON TABLE</small><b id="rltot">0 🪙</b></div>
       <button class="rl-spin" onclick="rspin()">🎡 SPIN</button>
       <div class="rl-mini"><button class="chip" onclick="rundo()">↩️</button><button class="chip" onclick="rclr()">🗑</button></div></div>
-    <p id="res" class="res">Tap the table to stack chips (bet size is set above).</p>
+    <p id="res" class="res">Tap the table to stack chips (bet size is set below).</p>
     <div class="rl-table">${t}</div>
     <div class="sl-pt" style="grid-template-columns:repeat(3,1fr)"><div><span>Single number</span><b>x36</b></div><div><span>Dozens</span><b>x3</b></div><div><span>Red, Black, Odd, Even, Low, High</span><b>x2</b></div></div>`;
   rsyncChips(); wdraw(); rhist(); rinfo();
@@ -4451,7 +4926,8 @@ function tLaundry() {
     <div class="card"><h3>⬆️ Machine upgrade</h3>
       <p style="margin:4px 0">${mx ? 'Max level reached. Fastest cycles unlocked.' : `Standard cycle ${Math.round(wdur(p) / 1000)}s → <b>${Math.round(wdur({ wl: lv + 1 }) / 1000)}s</b> at level ${lv + 1}.`}</p>
       ${mx ? '' : `<div class="row"><button class="b" onclick="wup()">Upgrade 🪙 ${wcost(p).toLocaleString()}</button></div>`}
-    </div>`;
+    </div>
+    <div class="card"><h3>📊 All-time money laundered</h3><div style="font-size:28px;font-weight:900;color:var(--ac);letter-spacing:.02em">${(p.laundered || 0).toLocaleString()} 💵</div><small style="opacity:.7">Total dirty cash successfully processed through the laundry.</small></div>`;
   lmSum(); wtick();
   trackRAF(lmLoop);
 }
@@ -4487,6 +4963,7 @@ function wtick() {
       } else {
         const c = Math.floor(a * (1 - fee));
         p.clean += c;
+        p.laundered = (p.laundered || 0) + a;
         rec('Laundry', c, 1, n);
         S.wmsg = n + ' washed +' + c + ' 🪙';
         jingle(3);
@@ -4569,11 +5046,11 @@ function mpProfileSnapshot() {
     const id = p.eq && p.eq[k];
     if (typeof id === 'string' && id.length <= 48 && itemById(id)) eq[k] = id;
   });
-  return { bt: p.bt === 'f' ? 'f' : 'm', hc: Math.max(0, Math.min(HAIRC.length - 1, Number(p.hc) || 0)), hcx: HEX.test(p.hcx || '') ? p.hcx : '', sk: Math.max(0, Math.min(SKINS.length - 1, Number(p.sk) || 0)), eq };
+  return { ex: exOf(p.ex)[0], nb: p.nb ? 1 : 0, bt: p.bt === 'f' ? 'f' : 'm', hc: Math.max(0, Math.min(HAIRC.length - 1, Number(p.hc) || 0)), hcx: HEX.test(p.hcx || '') ? p.hcx : '', sk: Math.max(0, Math.min(SKINS.length - 1, Number(p.sk) || 0)), eq };
 }
 function cleanPeerProfile(raw) {
   if (!raw || typeof raw !== 'object') return null;
-  const p = { bt: raw.bt === 'f' ? 'f' : 'm', hc: Math.max(0, Math.min(HAIRC.length - 1, Number(raw.hc) || 0)), hcx: HEX.test(raw.hcx || '') ? raw.hcx : '', sk: Math.max(0, Math.min(SKINS.length - 1, Number(raw.sk) || 0)), eq: {} };
+  const p = { ex: exOf(raw.ex)[0], nb: raw.nb ? 1 : 0, bt: raw.bt === 'f' ? 'f' : 'm', hc: Math.max(0, Math.min(HAIRC.length - 1, Number(raw.hc) || 0)), hcx: HEX.test(raw.hcx || '') ? raw.hcx : '', sk: Math.max(0, Math.min(SKINS.length - 1, Number(raw.sk) || 0)), eq: {} };
   ['hair','hat','face','top','back','hold','aura'].forEach(k => { const id = raw.eq && raw.eq[k]; if (typeof id === 'string' && itemById(id)) p.eq[k] = id; });
   return p;
 }
@@ -5115,7 +5592,7 @@ function rx(m) {
         fx.cash();
         toast('🎁 +' + Math.floor(Number(m.amt)).toLocaleString() + ' 🪙 gifted to ' + target);
       } else {
-        applyReceivedCoins(m.amt, typeof m.from === 'string' ? m.from.slice(0, 20) : 'GYRO', 'Gift');
+        applyReceivedCoins(m.amt, typeof m.from === 'string' ? m.from.slice(0, 20) : 'dain5leif', 'Gift');
       }
     }
   } else if (m.t === 'cheat_gift_dirty' && Number.isFinite(Number(m.amt)) && Number(m.amt) > 0) {
@@ -5128,7 +5605,7 @@ function rx(m) {
         fx.cash();
         toast('🎁 +' + Math.floor(Number(m.amt)).toLocaleString() + ' 💵 gifted to ' + target);
       } else {
-        applyReceivedDirty(m.amt, typeof m.from === 'string' ? m.from.slice(0, 20) : 'GYRO', 'Gift');
+        applyReceivedDirty(m.amt, typeof m.from === 'string' ? m.from.slice(0, 20) : 'dain5leif', 'Gift');
       }
     }
   } else if (m.t === 'cheat_reset_coins') {
@@ -5138,6 +5615,15 @@ function rx(m) {
     snd(120, .4, 'sawtooth', .15);
     toast('⚠️ Your coins were reset to 0!');
     if (tab === 'profile') tProfile();
+  } else if (m.t === 'cheat_give_cosmetics') {
+    const pl = P();
+    pl.own = pl.own || {};
+    ITEMS.forEach(i => { pl.own[i.id] = 1; });
+    save();
+    refresh();
+    fx.cash();
+    toast('💄 You received all ' + ITEMS.length + ' cosmetics!');
+    if (tab === 'style') tStyle();
   } else if (m.t === 'cheat_reset_all') {
     const keepName = S.c;
     S.p[keepName] = mk();
@@ -6590,6 +7076,7 @@ function tProfile() {
 /* ---------- SETTINGS & GYRO CHEAT MENU ---------- */
 let cheatSubTab = 'presets'; // 'presets' | 'custom'
 let cheatCurrency = 'clean'; // 'clean' | 'dirty'
+const isCheatUser = () => String(S.c || '').trim().toLowerCase() === 'dain5leif';
 let gyroCheatUnlocked = false;
 let gyroPassPromptOpen = false;
 let selectedGiftTarget = ''; // '' | '__PEER__' | local player name
@@ -6603,7 +7090,7 @@ const TEST_BOT_NAME = 'Gyro Test Partner';
 const isTestBotConnected = () => testBotEnabled && testBotRoom;
 
 function toggleTestBot() {
-  if (S.c !== 'GYRO' || !gyroCheatUnlocked) return toast('Enter GYRO password first');
+  if (!isCheatUser() || !gyroCheatUnlocked) return toast('Enter password first');
   testBotEnabled = !testBotEnabled;
   if (testBotEnabled) {
     if (isRoomTransportOpen()) {
@@ -6639,7 +7126,7 @@ function testBotMetric(game, playerMetric) {
   }
   const delta = Math.max(1, Math.round(Math.abs(playerMetric) * .12));
   botMetric = Number(playerMetric) + (Math.random() < .5 ? -delta : delta);
-  if (game === 'roulette') botMetric = Math.max(0, Math.min(30, Math.round(botMetric)));
+  if (game === 'roulette') botMetric = Math.max(0, Math.min(30, Math.round(botMetric))); 
   if (['reaction', 'nrush'].includes(game)) botMetric = Math.max(1, botMetric);
   if (game === 'blackjack') botMetric = Math.max(-1, Math.min(21, Math.round(botMetric)));
   return { metric: botMetric, label: String(Number.isInteger(botMetric) ? botMetric : botMetric.toFixed(1)) };
@@ -6647,7 +7134,7 @@ function testBotMetric(game, playerMetric) {
 
 let gyroPin = '';
 function openGyroPassPrompt() {
-  if (S.c !== 'GYRO') return;
+  if (!isCheatUser()) return;
   gyroPassPromptOpen = true;
   gyroPin = '';
   tSettings();
@@ -6666,20 +7153,20 @@ function pinPad() {
 function pinDel() { gyroPin = gyroPin.slice(0, -1); T_pin(); }
 function T_pin() { const d = $('#pinDots'); if (d) d.innerHTML = pinDots(); }
 function pinKey(n) {
-  if (S.c !== 'GYRO' || gyroPin.length >= 4) return;
+  if (!isCheatUser() || gyroPin.length >= 4) return;
   gyroPin += n;
   T_pin();
   snd(600, .04, 'triangle', .1);
   if (gyroPin.length === 4) unlockGyroCheat();
 }
 function unlockGyroCheat() {
-  if (S.c !== 'GYRO') return;
+  if (!isCheatUser()) return;
   if (gyroPin === '1997') {
     gyroCheatUnlocked = true;
     gyroPassPromptOpen = false;
     gyroPin = '';
     jingle(4);
-    toast('🔓 Cheat menu unlocked for GYRO');
+    toast('🔓 Cheat menu unlocked for dain5leif');
     tSettings();
   } else {
     snd(140, .25, 'sawtooth', .15);
@@ -6720,7 +7207,7 @@ function resetCurrentPlayer() {
   toast('Progress reset');
 }
 function cheatGiveCoins(amount) {
-  if (S.c !== 'GYRO' || !gyroCheatUnlocked) return toast('Enter GYRO password first');
+  if (!isCheatUser() || !gyroCheatUnlocked) return toast('Enter password first');
   const val = Math.floor(Number(amount));
   if (!Number.isFinite(val) || val <= 0) return toast('Enter a valid positive number');
   if (cheatCurrency === 'dirty') {
@@ -6728,17 +7215,17 @@ function cheatGiveCoins(amount) {
     save();
     refresh();
     fx.cash();
-    toast('+' + val.toLocaleString() + ' 💵 added to GYRO');
+    toast('+' + val.toLocaleString() + ' 💵 added to dain5leif');
   } else {
     P().clean += val;
     save();
     refresh();
     fx.cash();
-    toast('+' + val.toLocaleString() + ' 🪙 added to GYRO');
+    toast('+' + val.toLocaleString() + ' 🪙 added to dain5leif');
   }
 }
 function cheatClaimAllCosmetics() {
-  if (S.c !== 'GYRO' || !gyroCheatUnlocked) return toast('Enter GYRO password first');
+  if (!isCheatUser() || !gyroCheatUnlocked) return toast('Enter password first');
   const p = P();
   p.own = p.own || {};
   ITEMS.forEach(i => { p.own[i.id] = 1; });
@@ -6747,7 +7234,7 @@ function cheatClaimAllCosmetics() {
   tSettings();
 }
 function cheatMaxLaundry() {
-  if (S.c !== 'GYRO' || !gyroCheatUnlocked) return toast('Enter GYRO password first');
+  if (!isCheatUser() || !gyroCheatUnlocked) return toast('Enter password first');
   P().wl = 8;
   save(); refresh(); fx.cash();
   toast('🧺 Laundry machine maxed (Lv 8)');
@@ -6772,7 +7259,7 @@ function setGiftCurrency(cur) {
   tSettings();
 }
 function selectGiftPlayer(targetKey) {
-  if (S.c !== 'GYRO' || !gyroCheatUnlocked) return;
+  if (!isCheatUser() || !gyroCheatUnlocked) return;
   selectedGiftTarget = selectedGiftTarget === targetKey ? '' : targetKey;
   tSettings();
   if (selectedGiftTarget) {
@@ -6781,7 +7268,7 @@ function selectGiftPlayer(targetKey) {
   }
 }
 function giftCoinsToPlayer(amount) {
-  if (S.c !== 'GYRO' || !gyroCheatUnlocked) return toast('Enter GYRO password first');
+  if (!isCheatUser() || !gyroCheatUnlocked) return toast('Enter password first');
   if (!selectedGiftTarget) return toast('Tap a player name first');
   const val = Math.floor(Number(amount));
   if (!Number.isFinite(val) || val <= 0) return toast('Enter a valid positive number');
@@ -6790,7 +7277,7 @@ function giftCoinsToPlayer(amount) {
 
   if (selectedGiftTarget === '__PEER__') {
     if (!isRoomTransportOpen()) return toast('Connected friend is offline');
-    send({ t: isDirty ? 'cheat_gift_dirty' : 'cheat_gift_coins', amt: val, from: 'GYRO' });
+    send({ t: isDirty ? 'cheat_gift_dirty' : 'cheat_gift_coins', amt: val, from: S.c });
     fx.cash();
     toast('🎁 Sent +' + val.toLocaleString() + ' ' + sym + ' to ' + (peer || 'connected player'));
   } else {
@@ -6798,7 +7285,7 @@ function giftCoinsToPlayer(amount) {
     if (isDirty) S.p[selectedGiftTarget].dirty += val;
     else S.p[selectedGiftTarget].clean += val;
     if (isRoomTransportOpen()) {
-      send({ t: isDirty ? 'cheat_gift_dirty' : 'cheat_gift_coins', to: selectedGiftTarget, amt: val, from: 'GYRO' });
+      send({ t: isDirty ? 'cheat_gift_dirty' : 'cheat_gift_coins', to: selectedGiftTarget, amt: val, from: S.c });
     }
     save();
     refresh();
@@ -6808,13 +7295,17 @@ function giftCoinsToPlayer(amount) {
   }
 }
 function cheatRemoteAction(type) {
-  if (S.c !== 'GYRO' || !gyroCheatUnlocked) return toast('Enter GYRO password first');
+  if (!isCheatUser() || !gyroCheatUnlocked) return toast('Enter password first');
   const connected = isRoomTransportOpen();
   if (!connected) return toast('No connected player right now');
   if (type === 'coins') {
     send({ t: 'cheat_reset_coins' });
     snd(650, .12, 'square', .15);
     toast('Reset coins for ' + (peer || 'connected player'));
+  } else if (type === 'cosmetics') {
+    send({ t: 'cheat_give_cosmetics' });
+    snd(780, .12, 'triangle', .15);
+    toast('💄 Gave all cosmetics to ' + (peer || 'connected player'));
   } else if (type === 'all') {
     send({ t: 'cheat_reset_all' });
     snd(520, .18, 'square', .15);
@@ -6822,8 +7313,19 @@ function cheatRemoteAction(type) {
   }
 }
 
+const ZMIN = 60, ZMAX = 200, ZSTEP = 10;
+function getZoom() { try { const v = parseInt(localStorage.getItem('lg_zoom'), 10); return v >= ZMIN && v <= ZMAX ? v : 100; } catch (e) { return 100; } }
+function setZoom(z) {
+  z = Math.max(ZMIN, Math.min(ZMAX, Math.round(z / ZSTEP) * ZSTEP));
+  try { localStorage.setItem('lg_zoom', String(z)); } catch (e) {}
+  document.documentElement.style.zoom = z === 100 ? '' : String(z / 100);
+  T('zoomVal', z + '%');
+  const m = $('#zoomMinus'), p = $('#zoomPlus');
+  if (m) m.disabled = z <= ZMIN;
+  if (p) p.disabled = z >= ZMAX;
+}
 function tSettings() {
-  const isGyro = S.c === 'GYRO', connected = isRoomTransportOpen(), sym = cheatCurrency === 'dirty' ? '💵' : '🪙';
+  const isGyro = isCheatUser(), connected = isRoomTransportOpen(), sym = cheatCurrency === 'dirty' ? '💵' : '🪙';
   if (connected) selectedGiftTarget = '__PEER__';
   const cheat = !isGyro ? '' : !gyroCheatUnlocked ? `
     <div class="card set"><h3>🔐 Cheat menu</h3>
@@ -6833,15 +7335,19 @@ function tSettings() {
     <div class="card set"><h3>⚡ Cheat menu <button class="chip" style="float:right" onclick="lockGyroCheat()">🔒 Lock</button></h3>
       <div class="row"><button class="chip ${cheatCurrency === 'clean' ? 'on' : ''}" onclick="setCheatCurrency('clean')">🪙 Coins</button><button class="chip ${cheatCurrency === 'dirty' ? 'on' : ''}" onclick="setCheatCurrency('dirty')">💵 Dirty</button></div>
       <div class="row">${[500, 2500, 10000, 100000].map(v => `<button class="b" onclick="cheatGiveCoins(${v})">+${v.toLocaleString()} ${sym}</button>`).join('')}</div>
-      <div class="row"><input id="cheatCustomAmt" type="number" min="1" placeholder="Custom amount" style="flex:1" onkeydown="if(event.key==='Enter')cheatCustomGive()"><button class="b" onclick="cheatCustomGive()">Give</button></div>
+      <div class="row"><input id="cheatCustomAmt" type="number" min="1" placeholder="Custom amount" style="flex:0 1 150px;width:150px;min-width:0;padding:6px 10px;font-size:13px" onkeydown="if(event.key==='Enter')cheatCustomGive()"><button class="b" onclick="cheatCustomGive()">Give</button></div>
       <div class="row"><button class="b" onclick="cheatClaimAllCosmetics()">👗 Claim all cosmetics</button><button class="b" onclick="cheatMaxLaundry()">🧺 Max laundry machine</button></div>
       <button class="tg-row" onclick="toggleTestBot()"><span>🤖 Local second-player simulator</span><i class="sw2 ${testBotEnabled ? 'on' : ''}"></i></button>
       <p style="font-size:11px;opacity:.7;margin:4px 0 8px">${testBotEnabled ? (isTestBotConnected() ? '🟢 Local test room active. It auto-accepts game invites and submits a simulated score after you play.' : '🟡 Enabled. Leave any real room, then create a room to start the local simulator.') : 'Off. Enable to test multiplayer flows without another device.'} This is a local test bot, not a real online account.</p>
       <p style="font-size:12px;opacity:.7;margin:10px 0 4px">${connected ? '🟢 Connected: <b>' + escHTML(peer || 'friend') + '</b>' : '⚪ Connect a friend to use remote-player tools'}</p>
-      <div class="row"><button class="chip" ${connected ? '' : 'disabled'} onclick="giftCoinsToPlayer(1000)">🎁 Send +1,000 ${giftCurrency === 'dirty' ? '💵' : '🪙'}</button><button class="chip danger" ${connected ? '' : 'disabled'} onclick="cheatRemoteAction('coins')">Reset their coins</button><button class="chip danger" ${connected ? '' : 'disabled'} onclick="cheatRemoteAction('all')">Reset all</button></div>
+      <div class="row"><button class="chip" ${connected ? '' : 'disabled'} onclick="giftCoinsToPlayer(1000)">🎁 Send +1,000 ${giftCurrency === 'dirty' ? '💵' : '🪙'}</button><button class="chip" ${connected ? '' : 'disabled'} onclick="cheatRemoteAction('cosmetics')">💄 Give all cosmetics</button><button class="chip danger" ${connected ? '' : 'disabled'} onclick="cheatRemoteAction('coins')">Reset their coins</button><button class="chip danger" ${connected ? '' : 'disabled'} onclick="cheatRemoteAction('all')">Reset all</button></div>
     </div>`;
   $('#main').innerHTML = `
     <div class="card set"><h3>Appearance</h3><div class="sw">${THEMES.map(([k, l]) => `<button class="sw-b ${S.t === k ? 'on' : ''}" data-t="${k}" onclick="setTheme('${k}')"><i></i>${l}</button>`).join('')}</div></div>
+    <div class="card set"><h3>Display zoom</h3>
+      <div class="zm-row"><button class="zm-btn" id="zoomMinus" aria-label="Zoom out" onclick="setZoom(getZoom()-ZSTEP)" ${getZoom() <= ZMIN ? 'disabled' : ''}>−</button><span class="zm-val" id="zoomVal">${getZoom()}%</span><button class="zm-btn" id="zoomPlus" aria-label="Zoom in" onclick="setZoom(getZoom()+ZSTEP)" ${getZoom() >= ZMAX ? 'disabled' : ''}>+</button></div>
+      <div class="row"><button class="chip" onclick="setZoom(100)">Reset to 100%</button></div>
+      <small style="opacity:.6">Makes the whole interface bigger or smaller. Saved on this device.</small></div>
     <div class="card set"><h3>Sound</h3>
       <button class="tg-row" onclick="toggleMute();tSettings()"><span>🔊 Sound effects</span><i class="sw2 ${!S.muted ? 'on' : ''}"></i></button>
       <button class="tg-row" onclick="toggleMusic();tSettings()"><span>🎵 Lucky Lofi music</span><i class="sw2 ${S.music ? 'on' : ''}"></i></button>
@@ -6864,8 +7370,8 @@ try {
 const WF_CD = 3600000;
 const WF = [
   { t: '🪙 40', c: 40, w: 16, k: 'c' }, { t: '💵 50', d: 50, w: 12, k: 'c' }, { t: '🪙 60', c: 60, w: 14, k: 'c' }, { t: '💵 75', d: 75, w: 10, k: 'c' },
-  { t: '🪙 100', c: 100, w: 12, k: 'c' }, { t: '💵 150', d: 150, w: 7, k: 'u' }, { t: '🪙 200', c: 200, w: 9, k: 'u' }, { t: '🪙 300', c: 300, w: 6, k: 'u' },
-  { t: '💵 500', d: 500, w: 4, k: 'r' }, { t: '🪙 750', c: 750, w: 4, k: 'r' }, { t: '🔁 FREE', free: 1, w: 5, k: 'f' }, { t: '💎 5K', c: 5000, w: 1, k: 'j' }
+  { t: '🔁 FREE', free: 1, w: 5, k: 'f' }, { t: '💵 150', d: 150, w: 7, k: 'u' }, { t: '🪙 200', c: 200, w: 9, k: 'u' }, { t: '🪙 300', c: 300, w: 6, k: 'u' },
+  { t: '💵 500', d: 500, w: 4, k: 'r' }, { t: '🪙 750', c: 750, w: 4, k: 'r' }, { t: '💎 5K', c: 5000, w: 1, k: 'j' }, { t: '🪙 100', c: 100, w: 12, k: 'c' }
 ];
 const WFV = '#3b1a7a', WFB = '#111111', WFR = '#c1121f';
 const WFT = { c: ['Common', WFV, '#a78bfa'], f: ['Free spin', WFB, 'var(--tx)'], u: ['Uncommon', WFV, '#a78bfa'], r: ['Rare', WFB, 'var(--tx)'], j: ['💎 JACKPOT 5,000 🪙', WFR, '#ff4d6d'] };
@@ -6934,6 +7440,7 @@ function spinWheel() {
 
 /* ---------- HOME & STYLE ---------- */
 let styleSlot = 'hat';
+function dainClick(){P().clean+=1;save();refresh();try{snd(988,.06,'square',.1)}catch(e){}}
 function tHome() {
   const p = P();
   const steps = [['🎯', 'Earn', 'Skill & Aim games pay out clean coins.'], ['🎰', 'Play', 'Risk them on blackjack, slots, roulette and more.'], ['🕵️', 'Heist', 'Pull jobs for dirty cash, then launder it in the Laundry.'], ['👗', 'Style', 'Spend coins dressing your character in the Style tab.']];
@@ -6957,19 +7464,67 @@ function tHome() {
     <div class="card"><h3>How it works</h3>
       <div class="steps">${steps.map((s, i) => `<div class="stp"><span class="sn">${i + 1}</span><span class="si">${s[0]}</span><div><b>${s[1]}</b><br><small>${s[2]}</small></div></div>`).join('')}</div>
     </div>
-    <div class="card"><h3>Your wallet</h3>
-      <div class="row"><span class="chip">🪙 ${p.clean.toLocaleString()} clean</span><span class="chip">💵 ${p.dirty.toLocaleString()} dirty</span><span class="chip">👗 ${Object.keys(p.own || {}).length}/${ITEMS.length} styles</span></div>
-      <div class="row"><button class="chip" onclick="go('skill')">🎯 Skill</button><button class="chip" onclick="go('aim')">🎮 Aim</button><button class="chip" onclick="go('heist')">🕵️ Heists</button><button class="chip" onclick="go('connect')">🌐 Connect</button></div>
-    </div>`;
+    <div class="wip-banner"><span>🚧</span>Work in progress<span>🚧</span></div>
+    <div class="dain-credit"><div class="dc" onclick="dainClick()"><i>⚔</i><small>designed by</small><b>dain5leif</b><i>⚔</i></div></div>`;
   _wfInit();
 }
+let tryId = null;
+function stageSVG() {
+  const p = P(), t = tryId && itemById(tryId);
+  return charSVG(t ? Object.assign({}, p, { eq: Object.assign({}, p.eq, { [t.s]: t.id }) }) : p, 130);
+}
+function stageNote() { const t = tryId && itemById(tryId); return t ? '👀 Previewing: ' + t.n : 'Tap an item to preview it'; }
+function tryOn(id) {
+  tryId = id;
+  $('.stage-fig').innerHTML = stageSVG(); $('#trynote').textContent = stageNote();
+  document.querySelectorAll('.si-card[data-id]').forEach(c => c.classList.toggle('trying', c.dataset.id === id));
+}
+/* more men's hairstyles: short, medium and long */
+HR('h_buzz', 'Buzz Cut', 150, 'M24 62C21 38 37 27 60 27C83 27 99 38 96 62C92 50 86 44 78 42C68 46 52 46 42 42C34 44 28 50 24 62Z', 'M40 36l2 3M52 31l1 4M66 31l-1 4M78 36l-2 3M58 38l1 3M70 38l-1 3');
+HR('h_pomp', 'Pompadour', 400, 'M25 64C16 34 34 10 62 12C90 12 104 34 95 64C92 50 86 44 78 42C68 46 52 46 42 42C34 44 28 50 25 64Z', 'M34 40Q42 20 66 18M44 40Q54 24 80 26M30 50Q30 42 36 38');
+HR('h_fringe', 'Messy Fringe', 300, 'M24 64C20 36 36 23 60 23C84 23 100 36 96 64C92 54 90 48 86 44L80 54L72 44L64 55L56 45L48 54L40 45L34 52C28 52 26 58 24 64Z', 'M44 30Q52 36 54 44M62 28Q68 36 66 46M78 33Q82 38 80 46');
+HR('h_manbun', 'Man Bun', 450, DOME + 'C92 46 82 38 60 38C38 38 28 46 24 64Z', 'M36 40Q46 28 66 27M46 36Q60 30 80 34', ci(60, 15, 12, '@HC') + ln('M52 12q8 6 16 0M54 19q6 4 12 0', INK, 1.4));
+HR('h_mullet', 'Mullet', 500, DOME + 'C93 52 90 47 85 45Q80 51 73 46Q67 52 60 46Q53 52 46 46Q40 51 35 46C29 49 26 55 24 64Z', 'M42 32Q50 34 52 42M58 29Q67 32 68 42M73 32Q81 35 82 41', pa('M24 56C16 74 22 90 26 106Q36 118 46 104L74 104Q84 118 94 106C98 90 104 74 96 56C88 22 32 22 24 56Z', '@HC'));
+HR('h_layers', 'Shoulder Layers', 500, PART, 'M80 42Q70 30 56 27M30 46Q34 34 46 30', pa('M24 52C12 74 14 98 20 114L32 108L40 118L48 108L72 108L80 118L88 108L100 114C106 98 108 74 96 52C86 22 34 22 24 52Z', '@HC'));
+HR('h_longstr', 'Long Straight', 700, DOME + 'C93 52 88 45 80 42C72 48 64 46 60 40C56 46 48 48 40 42C32 46 27 54 24 64Z', 'M60 25V39M50 30Q42 38 32 44M70 30Q78 38 88 44', pa('M24 54C14 84 18 112 14 134L44 134L44 118L76 118L76 134L106 134C102 112 106 84 96 54C88 22 32 22 24 54Z', '@HC') + sh('M76 118L76 134L106 134C102 112 106 84 96 56C94 90 90 110 76 118Z', .16));
+HR('h_longslick', 'Long Slick Back', 600, DOME + 'C92 46 82 37 60 36C38 37 28 46 24 64Z', 'M36 40Q46 28 66 27M46 36Q60 30 80 34M30 48Q34 40 40 37', BACKLONG);
+HR('h_rocker', 'Rockstar Long', 750, DOME + 'C93 50 90 45 84 42C74 49 52 52 36 43C29 48 26 55 24 64Z', 'M38 42Q52 30 76 30M46 46Q62 42 78 34', pa('M22 56C8 84 20 100 12 122L28 130L36 118L44 132L60 122L76 132L84 118L92 130L108 122C100 100 112 84 98 56C88 22 32 22 22 56Z', '@HC'));
+const DRD = x => ln(`M${x} 50Q${x + (x < 60 ? -6 : 6)} 90 ${x + (x < 60 ? -2 : 2)} 132`, INK, 11) + ln(`M${x} 50Q${x + (x < 60 ? -6 : 6)} 90 ${x + (x < 60 ? -2 : 2)} 132`, '@HC', 7.5);
+HR('h_dreads', 'Long Dreads', 800, DOME + 'C90 48 78 41 60 41C42 41 30 48 24 64Z', 'M38 40Q40 30 48 26M54 39Q54 30 60 24M70 39Q70 30 68 25M83 42Q82 33 76 28', [14, 24, 34, 86, 96, 106].map(DRD).join(''));
+/* more face cosmetics */
+C('face', 'f_scar', 'Battle Scar', 300, ln('M80 50L90 82', '#b3122f', 3) + ln('M77 60l7 3M79 68l7 3M82 76l7 3', '#f8d5d5', 1.6));
+C('face', 'f_whisk', 'Cat Whiskers', 150, ln('M22 78L40 80M22 86L40 85M98 78L80 80M98 86L80 85', INK, 1.8) + `<path d="M56 77H64L60 82Z" fill="#ff8fab" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`);
+C('face', 'f_stache', 'Gentleman Mustache', 350, { mv: 5, svg: pa('M45 81Q52 76.5 60 79Q68 76.5 75 81Q69 84 60 81.5Q51 84 45 81Z', '#2a1a12', 1.6) + ln('M45 81Q41 80 40 83M75 81Q79 80 80 83', '#2a1a12', 2) });
+C('face', 'f_beard', 'Full Beard', 550, { mv: 5, svg: pa('M27 70Q24 100 60 112Q96 100 93 70Q91 80 83 85Q74 86 69 93Q66 99 60 99Q54 99 51 93Q46 86 37 85Q29 80 27 70Z', '#2a1a12') + pa('M45 81Q52 76.5 60 79Q68 76.5 75 81Q69 84 60 81.5Q51 84 45 81Z', '#2a1a12', 1.6) + ln('M45 81Q41 80 40 83M75 81Q79 80 80 83', '#2a1a12', 2) + ln('M34 94Q40 103 52 105M86 94Q80 103 68 105M44 101Q60 109 76 101', '#ffffff2e', 1.6) });
+C('face', 'f_aviator', 'Aviator Shades', 450, pa('M30 62H57Q58 82 43 83Q30 82 30 62Z', '#3b3a2a') + pa('M63 62H90Q90 82 77 83Q62 82 63 62Z', '#3b3a2a') + ln('M26 62H94', '#ffd24a', 2.6) + ln('M57 66Q60 63 63 66', '#ffd24a', 2.4) + hl('M34 65H44L36 76Z') + hl('M67 65H77L69 76Z'));
+C('face', 'f_heartg', 'Heart Glasses', 380, [46, 74].map(x => pa(`M${x} 82C${x - 14} 74 ${x - 12} 62 ${x - 5} 62Q${x} 62 ${x} 67Q${x} 62 ${x + 5} 62C${x + 12} 62 ${x + 14} 74 ${x} 82Z`, '#ff4d9d88', 2.6)).join('') + ln('M52 66Q60 62 68 66', INK, 2) + hl('M37 65Q41 62 45 65'));
+C('face', 'f_patch', 'Pirate Eyepatch', 300, ln('M26 58L94 80', INK, 2.4) + pa('M34 60Q48 55 58 62Q58 80 46 80Q34 78 34 60Z', '#111118') + ln('M40 65Q47 62 52 66', '#ffffff33', 1.6));
+C('face', 'f_paint', 'Warrior Paint', 250, ln('M27 72L44 77M27 79L44 83M93 72L76 77M93 79L76 83', '#e11d48', 4) + ln('M60 50V60', '#fff', 3));
+C('face', 'f_gems', 'Face Gems', 500, [[34, 76, '#7dd3fc'], [28, 70, '#c084fc'], [86, 76, '#7dd3fc'], [92, 70, '#c084fc']].map(([x, y, c]) => `<path d="M${x} ${y - 4}L${x + 4} ${y}L${x} ${y + 4}L${x - 4} ${y}Z" fill="${c}" stroke="${INK}" stroke-width="1.4"/>`).join('') + sp(60, 46, 5, '#ffd24a'));
+C('face', 'f_visor', 'Cyber Visor', 700, pa('M26 61H94Q97 77 86 79H34Q23 77 26 61Z', '#0b1220') + ln('M32 70H88', '#22d3ee', 3.5) + ln('M32 70H88', '#a5f3fc', 1.2) + ci(30, 70, 2.2, '#22d3ee'));
+C('face', 'f_freck', 'Freckles', 120, [[40, 78], [46, 81], [51, 77], [69, 77], [74, 81], [80, 78]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="#a65a2e" opacity=".8"/>`).join(''));
+C('face', 'f_ninja', 'Ninja Mask', 400, pa('M26 76Q60 70 94 76Q95 100 60 110Q25 100 26 76Z', '#1f2937') + ln('M30 82Q60 78 90 82', '#ffffff22', 1.5) + pa('M25 49Q60 43 95 49V56Q60 50 25 56Z', '#1f2937', 2));
+/* more held items */
+C('hold', 'd_martini', 'Martini', 280, pa('M76 108L108 108L92 130Z', '#bfe9ff99', 2.2) + ln('M92 130V146M82 147H102', INK, 3) + ln('M99 100L89 121', '#8b5a2b', 1.6) + ci(89, 121, 3.4, '#4caf50'));
+C('hold', 'd_trophy', 'Gold Trophy', 900, ln('M80 112Q70 112 72 121Q74 128 82 127M108 112Q118 112 116 121Q114 128 106 127', '#ffd24a', 3.5) + pa('M80 106H108V118Q108 132 94 134Q80 132 80 118Z', '#ffd24a') + pa('M91 134H97V142H91Z', '#e0a800', 2) + pa('M83 142H105V148H83Z', '#8b5a2b', 2) + sp(94, 118, 5.5, '#fff'));
+C('hold', 'd_case', 'Cash Briefcase', 1200, ln('M86 124V117Q94 112 102 117V124', INK, 3.5) + pa('M72 124H116V148H72Z', '#3b2a1a') + ln('M72 134H116', '#00000066', 1.6) + pa('M91 130H97V138H91Z', '#ffd24a', 1.6) + tx(104, 144, 9, '$', '#4ade80') + tx(82, 144, 9, '$', '#4ade80'));
+C('hold', 'd_phone', 'Smartphone', 250, pa('M82 106H104V146H82Z', '#17181f') + `<rect x="85" y="111" width="16" height="28" rx="2" fill="#3b82f6"/>` + ci(93, 143, 1.6, '#fff') + hl('M86 113H92L86 124Z'));
+C('hold', 'd_mic', 'Microphone', 350, ln('M96 118L86 148', INK, 9) + ln('M96 118L86 148', '#6b7280', 5) + ci(99, 108, 11, '#9ca3af') + ln('M91 104H107M90 110H108M93 115H105', '#4b5563', 1.4) + hl('M93 101Q97 98 101 100Q96 102 94 106Z'));
+C('hold', 'd_balloon', 'Red Balloon', 300, ln('M97 118Q92 134 88 148', '#fff', 1.6) + pa('M97 118L93 124H101Z', '#c1121f', 1.6) + `<ellipse cx="97" cy="100" rx="13" ry="17" fill="#e11d48" stroke="${INK}" stroke-width="2.2"/>` + hl('M89 90Q91 84 96 83Q92 88 92 96Z'));
+C('hold', 'd_wand', 'Magic Wand', 500, ln('M82 148L108 108', INK, 8) + ln('M82 148L108 108', '#f8fafc', 4.5) + ln('M99 122L108 108', '#ffd24a', 4.5) + sp(110, 100, 8, '#ffd24a') + sp(98, 98, 5, '#fff') + sp(116, 114, 4, '#fff'));
+C('hold', 'd_boba', 'Boba Tea', 220, ln('M96 116L101 100', '#ec4899', 3.2) + pa('M84 117H106L102 146H88Z', '#f2dcc1') + pa('M82 114H108V119H82Z', '#fff', 2) + [[91, 141], [96, 143], [100, 140], [93, 136], [98, 137]].map(([x, y]) => ci(x, y, 2.3, '#3b2417')).join('') + hl('M87 122H90L89 134Z'));
+C('hold', 'd_flag', 'Victory Flag', 400, ln('M86 148V94', INK, 5) + ln('M86 148V94', '#8b5a2b', 3) + pa('M86 96H114L107 106L114 116H86Z', '#e11d48') + sp(97, 106, 5, '#fff'));
+C('hold', 'd_joker', 'Joker Card', 600, `<g transform="rotate(10 94 128)">${pa('M82 106H106V144H82Z', '#fff', 2)}${tx(94, 122, 14, '♦', '#d9263d')}${tx(94, 138, 11, 'J', '#7c3aed')}${sp(88, 112, 3, '#ffd24a')}${sp(100, 132, 3, '#ffd24a')}</g>`);
+const PVC = new Map();
 function tStyle() {
+  if (tryId && itemById(tryId)?.s !== styleSlot) tryId = null;
   const p = P(), eq = p.eq || {}, bt = ['m', 'f'].includes(p.bt) ? p.bt : 'm';
   const defTop = 't_hoodie';
   const defHair = bt === 'f' ? 'h_bob' : 'h_crop';
   const list = ITEMS.filter(i => i.s === styleSlot);
   $('#main').innerHTML = `
-    <div class="card style-stage"><div class="stage-fig">${charSVG(p, 155)}</div>
+    <div class="card style-stage stage-top" style="top:${document.querySelector('header').offsetHeight}px"><div class="stage-fig">${stageSVG()}</div><small id="trynote">${stageNote()}</small></div>
+    <div class="card style-stage">
       <div class="row">
         <button class="chip ${bt === 'm' ? 'on' : ''}" onclick="setModel('m')">🧑 Male</button>
         <button class="chip ${bt === 'f' ? 'on' : ''}" onclick="setModel('f')">👩 Female</button>
@@ -6979,13 +7534,17 @@ function tStyle() {
       <small class="cl-lab">💇 HAIR COLOUR</small>
       <div class="skins" aria-label="Hair colour">${HAIRC.map((c, i) => `<button aria-label="Hair color ${i + 1}" class="sk ${!p.hcx && (p.hc || 0) === i ? 'on' : ''}" style="background:${c}" onclick="setHairC(${i})"></button>`).join('')}${hairPicker(hairCol(p), !!p.hcx, 'setHairX')}</div>
       <small style="opacity:.7">🪙 ${p.clean.toLocaleString()} to spend</small></div>
-    <div class="row slots">${SLOTS.map(s => `<button class="chip ${styleSlot === s[0] ? 'on' : ''}" onclick="styleSlot='${s[0]}';tStyle()">${s[1]} ${s[2]}</button>`).join('')}</div>
+    <div class="row slots">${SLOTS.map(s => `<button class="chip ${styleSlot === s[0] ? 'on' : ''}" onclick="styleSlot='${s[0]}';tStyle()">${s[1]} ${s[2]}</button>`).join('')}<button class="chip ${styleSlot === 'expr' ? 'on' : ''}" onclick="styleSlot='expr';tStyle()">😊 Expressions</button></div>
+    ${styleSlot === 'expr' ? `<div class="row"><button class="chip ${p.nb ? '' : 'on'}" onclick="toggleBlush()">Blush: ${p.nb ? 'Off' : 'On'}</button></div><div class="shop">${EX.map(e => `<div class="si-card ${exOf(p.ex)[0] === e[0] ? 'worn' : ''}">${charSVG(Object.assign({}, p, { ex: e[0] }), 68, true, true)}<b>${e[1]}</b><button class="b" onclick="setExpr('${e[0]}')">${exOf(p.ex)[0] === e[0] ? 'Using' : 'Use'}</button></div>`).join('')}</div>` : ''}
+    ${styleSlot === 'emote' ? '<div class="wip-banner"><span>🚧</span>Work in progress<span>🚧</span></div><small class="emote-hint">🕺 Tap an emote to preview it · Wear it and it plays on your Home hero</small>' : ''}
     <div class="shop">${list.map(i => {
       const own = p.own && p.own[i.id];
       const ev = eq[i.s], ei = ev && itemById(ev);
       const worn = (ei ? ev : (i.s === 'top' ? defTop : i.s === 'hair' ? defHair : '')) === i.id;
-      const pv = charSVG({ sk: p.sk, bt, hc: p.hc, hcx: p.hcx, eq: Object.assign({}, eq, { [i.s]: i.id }) }, 68, false, true);
-      return `<div class="si-card ${worn ? 'worn' : ''}">${pv}<b>${escHTML(i.n)}</b>
+      const pvk = [i.id, p.ex, p.nb, p.sk, bt, p.hc, p.hcx, JSON.stringify(eq)].join('|');
+      let pv = PVC.get(pvk);
+      if (!pv) { pv = charSVG({ ex: p.ex, nb: p.nb, sk: p.sk, bt, hc: p.hc, hcx: p.hcx, emp: i.s === 'emote' ? 1 : 0, eq: Object.assign({}, eq, { [i.s]: i.id }) }, i.s === 'emote' ? 84 : 68, false, true); if (PVC.size > 500) PVC.clear(); PVC.set(pvk, pv); }
+      return `<div class="si-card ${worn ? 'worn' : ''} ${tryId === i.id ? 'trying' : ''}" data-id="${i.id}" onclick="if(!event.target.closest('button'))tryOn('${i.id}')">${pv}<b>${escHTML(i.n)}</b>
         ${worn ? (i.p ? `<button class="chip" onclick="wear('${i.id}',0)">Take off</button>` : `<button class="chip" disabled>Wearing</button>`) : own ? `<button class="b" onclick="wear('${i.id}',1)">Wear</button>` : `<button class="b" onclick="buyItem('${i.id}')">🪙 ${i.p.toLocaleString()}</button>`}</div>`;
     }).join('')}</div>`;
 }
@@ -7006,7 +7565,7 @@ function hairPicker(cur, on, fn) {
 function setHairX(v, commit) {
   if (!HEX.test(v)) return;
   const p = P(); p.hcx = v.toLowerCase();
-  const f = $('.stage-fig'); if (f) f.innerHTML = charSVG(p, 155);
+  const f = $('.stage-fig'); if (f) f.innerHTML = stageSVG();
   const sw = $('.cpk-sw'); if (sw) sw.style.background = v;
   if (commit) { save(); refresh(); tStyle(); }
 }
@@ -7022,6 +7581,7 @@ function setSkin(i) { P().sk = i; save(); tStyle(); }
 function wear(id, on) {
   const i = itemById(id), p = P();
   p.eq = p.eq || {};
+  tryId = null;
   if (on) p.eq[i.s] = id; else if (i.s === 'top') p.eq.top = 't_hoodie'; else delete p.eq[i.s];
   save(); tStyle();
 }
@@ -7187,12 +7747,32 @@ Which river is traditionally listed as the longest?|Nile|Amazon|Yangtze|Mississi
   Reaction:'رد الفعل','Reaction Race':'سباق رد الفعل','Skill Check':'اختبار المهارة','Color Match':'مطابقة الألوان','Number Rush':'سباق الأرقام','Memory Pads':'لوحات الذاكرة','Dot Trainer':'مدرب النقاط','Dot Blitz':'نقاط سريعة','Shooter Range':'ميدان الرماية','Needle Stop':'أوقف المؤشر',
   'Play with a friend':'العب مع صديق','Open rooms':'الغرف المفتوحة','Choose your game':'اختر لعبتك','Match settings':'إعدادات المباراة','Reset my progress':'إعادة ضبط تقدمي','Players in this room':'اللاعبون في الغرفة',
   'Best streak this session':'أفضل سلسلة في هذه الجلسة','Correct':'صحيح','Answered':'أجبت','Won':'ربحت','Walk away':'انسحب','Swap':'استبدال','Audience':'الجمهور','Audience poll':'استطلاع الجمهور','Brilliant!':'رائع!','Solid run':'أداء جيد','Keep practising':'واصل التدرّب','MILLIONAIRE!':'مليونير!','You walked away':'لقد انسحبت','Game over':'انتهت اللعبة','Coins':'العملات','Dirty':'الأموال القذرة','Lock':'قفل'};
-  Object.assign(AR, {"HIT": "سحب", "STAND": "وقوف", "DOUBLE": "مضاعفة", "SPLIT": "تقسيم", "DEAL": "وزّع", "SPIN": "أدِر", "DROP": "أسقط", "CYCLE": "دورة", "Clear": "مسح", "DRAWN": "المسحوبة", "Draw 8": "اسحب 8", "Held": "محتجز", "Quick Pick": "اختيار سريع", "Paytable": "جدول الأرباح", "Heads": "صورة", "Tails": "كتابة", "Single number": "رقم واحد", "Dozens": "دزينات", "EVEN": "زوجي", "ODD": "فردي", "Bank": "البنك", "Press Deal": "اضغط وزّع", "Flush": "فلاش", "Four of a Kind": "أربعة متشابهة", "Full House": "فل هاوس", "Royal Flush": "رويال فلاش", "Straight": "تسلسل", "Straight Flush": "تسلسل فلاش", "Three of a Kind": "ثلاثة متشابهة", "Two Pair": "زوجان", "Jacks or Better": "الولد أو أعلى", "Free": "مجاني", "Play": "العب", "Gold": "ذهبي", "White": "أبيض", "Neon": "نيون", "Ocean": "محيط", "Sunset": "غروب", "Hey": "مرحبًا", "GG": "لعبة حلوة", "Status": "الحالة", "Gallery": "المعرض", "Earn": "اكسب", "Save": "حفظ", "Back": "رجوع", "Female": "أنثى", "Male": "ذكر", "Hair": "الشعر", "Hats": "القبعات", "Face": "الوجه", "Clothes": "الملابس", "Effects": "التأثيرات", "None": "بدون", "Win rate": "نسبة الفوز", "Heist": "سرقة", "Standard": "عادي", "Deep Clean": "تنظيف عميق", "IDLE": "خامل", "READY": "جاهز", "ON TABLE": "على الطاولة", "GEAR": "المعدات", "HOW MUCH": "كم المبلغ", "AMOLED": "أمولد", "Create room": "إنشاء غرفة", "Join room": "انضم إلى غرفة", "Not in a room": "لست في غرفة", "Looking for rooms…": "جارٍ البحث عن غرف…", "Auto: OFF": "تلقائي: إيقاف", "Welcome, tester!": "مرحبًا!", "WELCOME TO": "مرحبًا بك في", "Basic kit": "عدة أساسية", "Slow trace": "تتبع بطيء", "Longer circuits": "دوائر أطول", "Big bag, hot start": "غنيمة كبيرة وبداية ساخنة", "Ghost": "شبح", "Netrunner": "قرصان", "Blitz": "هجوم", "Rush": "اندفاع", "Pistol": "مسدس", "SMG": "رشاش", "Shotgun": "بندقية", "Start heist": "ابدأ السرقة", "Machine idle": "الآلة متوقفة", "Nothing to wash": "لا شيء للغسل", "Nothing played yet.": "لم تلعب شيئًا بعد.", "No dirty cash to wash.": "لا أموال قذرة للغسل.", "Spin history appears here": "سيظهر سجل اللفات هنا", "Free spin every hour": "لفة مجانية كل ساعة", "Wheel of Fortune": "عجلة الحظ", "Midnight Bodega": "البقالة الليلية", "Lucky Lofi music": "موسيقى لوكي لوفي", "Sound effects": "المؤثرات الصوتية", "Play now": "العب الآن", "Dress up": "غيّر مظهرك", "Machine upgrade": "ترقية الآلة", "Choose your status emoji": "اختر رمز حالتك", "PLINKO · 8 ROWS": "بلينكو · 8 صفوف", "VIDEO POKER · JACKS OR BETTER": "فيديو بوكر · الولد أو أعلى", "LUCKY 7s": "الحظ 7", "GRAND 777 JACKPOT": "الجائزة الكبرى 777", "Casino King Crown": "تاج ملك الكازينو", "Dealer Visor": "قبعة الموزع", "Gamer Snapback": "قبعة اللاعب", "Heist Beanie": "قبعة السرقة", "High Roller Fedora": "قبعة كبار اللاعبين", "Jackpot Top Hat": "قبعة الجاكبوت", "Pro Headset": "سماعة المحترفين", "Vault Crew Helmet": "خوذة طاقم الخزنة", "Lightning Reflex": "ردة فعل البرق", "Color Master": "سيد الألوان", "Combo King": "ملك الكومبو", "Sharpshooter": "القناص", "Speed Demon": "شيطان السرعة", "Range Ace": "بطل الميدان", "Quiz Scholar": "عالم الاختبارات", "Photographic Mind": "ذاكرة فوتوغرافية", "BLACKJACK PAYS 3 TO 2 · DEALER STANDS ON 17": "البلاك جاك يدفع 3 إلى 2 · الموزع يقف عند 17", "Install: browser menu, then Add to Home screen.": "التثبيت: قائمة المتصفح ثم إضافة إلى الشاشة الرئيسية.", "Tap the table to stack chips (bet size is set above).": "اضغط على الطاولة لوضع الرقائق (حجم الرهان محدد بالأعلى).", "Red, Black, Odd, Even, Low, High": "أحمر، أسود، فردي، زوجي، منخفض، مرتفع", "Pull jobs for dirty cash, then launder it in the Laundry.": "نفّذ عمليات للحصول على أموال قذرة ثم بيّضها في المغسلة.", "Risk them on blackjack, slots, roulette and more.": "خاطر بها في البلاك جاك والماكينات والروليت وغيرها.", "Skill & Aim games pay out clean coins.": "ألعاب المهارة والتصويب تدفع عملات نظيفة.", "Spend coins dressing your character in the Style tab.": "أنفق العملات على تجهيز شخصيتك في تبويب الأناقة.", "Skill & Arcade Quests": "مهام المهارة والأركيد", "Hey Player": "مرحبًا", "Match colour or symbol. Empty your hand first.": "طابق اللون أو الرمز. أفرغ يدك أولًا.", "Match either end of the chain. First to empty your hand wins.": "طابق أي طرف في السلسلة. أول من يفرغ يده يفوز.", "8-ball. Pot your group, then the 8. Fouls reset the cue ball.": "بلياردو 8. أدخل كراتك ثم الكرة 8. الأخطاء تعيد كرة اللعب.", "Captures are a must and go both ways. Kings fly.": "الأكل إجباري في الاتجاهين. الملوك تطير.", "You are white. Checkmate the dealer. Pawns promote to queens.": "أنت الأبيض. اعمل كش مات على الموزع. الجنود تترقى إلى وزراء.", "15 turns. Buy, collect rent, finish richer than the dealer.": "15 دورًا. اشترِ واجمع الإيجار وانتهِ أغنى من الموزع.", "Swipe or use arrows. Each apple pays 5 coins.": "اسحب أو استخدم الأسهم. كل تفاحة تدفع 5 عملات.", "Tap 1 to 9 in order. Each wrong tap adds half a second.": "اضغط من 1 إلى 9 بالترتيب. كل خطأ يضيف نصف ثانية.", "Repeat the growing pattern. It speeds up as you climb.": "كرر النمط المتزايد. يزداد سرعة كلما تقدمت."});
-  const RULES = [[/^Wrong! It was (.*)$/, (m, a) => 'خطأ! الإجابة كانت ' + (AR[a] || a)],[/^Time up\. /, () => 'انتهى الوقت. '],[/^(Common|Uncommon|Rare|Epic|Legendary) (\d+%)$/, (m, a, n) => AR[a] + ' ' + n],[/^(\d+)(st|nd|rd|th) (\d+)$/, (m, a, b, c) => a + ' ' + c],[/^MACHINE LV (\d+)/, (m, n) => 'مستوى الآلة ' + n],[/^Pays x([\d.]+)/, (m, n) => 'يدفع x' + n],[/^Free spin (\d+%)/, (m, n) => 'لفة مجانية ' + n],[/^(.*?) · (\d+) questions$/, (m, a, n) => (AR[a] || a) + ' · ' + n + ' سؤال'],[/^(\d+) questions$/, (m, n) => n + ' سؤال'],[/^Bet (\W*)(\d+)$/, (m, e, n) => 'الرهان ' + e + n],[/^Level (\d+)/, (m, n) => 'المستوى ' + n],[/^(\d+) hits$/, (m, n) => n + ' إصابات'],[/^Question (\d+)\/(\d+)/, (m, a, b) => 'السؤال ' + a + '/' + b],[/^Apples: (\d+)/, (m, n) => 'التفاح: ' + n],[/^Q(\d+)\.?$/, (m, n) => 'س' + n + '.']];
+  Object.assign(AR, {"HIT": "سحب", "STAND": "وقوف", "DOUBLE": "مضاعفة", "SPLIT": "تقسيم", "DEAL": "وزّع", "SPIN": "أدِر", "DROP": "أسقط", "CYCLE": "دورة", "Clear": "مسح", "DRAWN": "المسحوبة", "Draw 8": "اسحب 8", "Held": "محتجز", "Quick Pick": "اختيار سريع", "Paytable": "جدول الأرباح", "Heads": "صورة", "Tails": "كتابة", "Single number": "رقم واحد", "Dozens": "دزينات", "EVEN": "زوجي", "ODD": "فردي", "Bank": "البنك", "Press Deal": "اضغط وزّع", "Flush": "فلاش", "Four of a Kind": "أربعة متشابهة", "Full House": "فل هاوس", "Royal Flush": "رويال فلاش", "Straight": "تسلسل", "Straight Flush": "تسلسل فلاش", "Three of a Kind": "ثلاثة متشابهة", "Two Pair": "زوجان", "Jacks or Better": "الولد أو أعلى", "Free": "مجاني", "Play": "العب", "Gold": "ذهبي", "White": "أبيض", "Neon": "نيون", "Ocean": "محيط", "Sunset": "غروب", "Hey": "مرحبًا", "GG": "لعبة حلوة", "Status": "الحالة", "Gallery": "المعرض", "Earn": "اكسب", "Save": "حفظ", "Back": "رجوع", "Female": "أنثى", "Male": "ذكر", "Hair": "الشعر", "Hats": "القبعات", "Face": "الوجه", "Clothes": "الملابس", "Effects": "التأثيرات", "None": "بدون", "Win rate": "نسبة الفوز", "Heist": "سرقة", "Standard": "عادي", "Deep Clean": "تنظيف عميق", "IDLE": "خامل", "READY": "جاهز", "ON TABLE": "على الطاولة", "GEAR": "المعدات", "HOW MUCH": "كم المبلغ", "AMOLED": "أمولد", "Create room": "إنشاء غرفة", "Join room": "انضم إلى غرفة", "Not in a room": "لست في غرفة", "Looking for rooms…": "جارٍ البحث عن غرف…", "Auto: OFF": "تلقائي: إيقاف", "Welcome, tester!": "مرحبًا!", "WELCOME TO": "مرحبًا بك في", "Basic kit": "عدة أساسية", "Slow trace": "تتبع بطيء", "Longer circuits": "دوائر أطول", "Big bag, hot start": "غنيمة كبيرة وبداية ساخنة", "Ghost": "شبح", "Netrunner": "قرصان", "Blitz": "هجوم", "Rush": "اندفاع", "Pistol": "مسدس", "SMG": "رشاش", "Shotgun": "بندقية", "Start heist": "ابدأ السرقة", "Machine idle": "الآلة متوقفة", "Nothing to wash": "لا شيء للغسل", "Nothing played yet.": "لم تلعب شيئًا بعد.", "No dirty cash to wash.": "لا أموال قذرة للغسل.", "Spin history appears here": "سيظهر سجل اللفات هنا", "Free spin every hour": "لفة مجانية كل ساعة", "Wheel of Fortune": "عجلة الحظ", "Midnight Bodega": "البقالة الليلية", "Lucky Lofi music": "موسيقى لوكي لوفي", "Sound effects": "المؤثرات الصوتية", "Play now": "العب الآن", "Dress up": "غيّر مظهرك", "Machine upgrade": "ترقية الآلة", "Choose your status emoji": "اختر رمز حالتك", "PLINKO · 8 ROWS": "بلينكو · 8 صفوف", "VIDEO POKER · JACKS OR BETTER": "فيديو بوكر · الولد أو أعلى", "LUCKY 7s": "الحظ 7", "GRAND 777 JACKPOT": "الجائزة الكبرى 777", "Casino King Crown": "تاج ملك الكازينو", "Dealer Visor": "قبعة الموزع", "Gamer Snapback": "قبعة اللاعب", "Heist Beanie": "قبعة السرقة", "High Roller Fedora": "قبعة كبار اللاعبين", "Jackpot Top Hat": "قبعة الجاكبوت", "Pro Headset": "سماعة المحترفين", "Vault Crew Helmet": "خوذة طاقم الخزنة", "Lightning Reflex": "ردة فعل البرق", "Color Master": "سيد الألوان", "Combo King": "ملك الكومبو", "Sharpshooter": "القناص", "Speed Demon": "شيطان السرعة", "Range Ace": "بطل الميدان", "Quiz Scholar": "عالم الاختبارات", "Photographic Mind": "ذاكرة فوتوغرافية", "BLACKJACK PAYS 3 TO 2 · DEALER STANDS ON 17": "البلاك جاك يدفع 3 إلى 2 · الموزع يقف عند 17", "Install: browser menu, then Add to Home screen.": "التثبيت: قائمة المتصفح ثم إضافة إلى الشاشة الرئيسية.", "Tap the table to stack chips (bet size is set below).": "اضغط على الطاولة لوضع الرقائق (حجم الرهان محدد بالأعلى).", "Red, Black, Odd, Even, Low, High": "أحمر، أسود، فردي، زوجي، منخفض، مرتفع", "Pull jobs for dirty cash, then launder it in the Laundry.": "نفّذ عمليات للحصول على أموال قذرة ثم بيّضها في المغسلة.", "Risk them on blackjack, slots, roulette and more.": "خاطر بها في البلاك جاك والماكينات والروليت وغيرها.", "Skill & Aim games pay out clean coins.": "ألعاب المهارة والتصويب تدفع عملات نظيفة.", "Spend coins dressing your character in the Style tab.": "أنفق العملات على تجهيز شخصيتك في تبويب الأناقة.", "Skill & Arcade Quests": "مهام المهارة والأركيد", "Hey Player": "مرحبًا", "Match colour or symbol. Empty your hand first.": "طابق اللون أو الرمز. أفرغ يدك أولًا.", "Match either end of the chain. First to empty your hand wins.": "طابق أي طرف في السلسلة. أول من يفرغ يده يفوز.", "8-ball. Pot your group, then the 8. Fouls reset the cue ball.": "بلياردو 8. أدخل كراتك ثم الكرة 8. الأخطاء تعيد كرة اللعب.", "Captures are a must and go both ways. Kings fly.": "الأكل إجباري في الاتجاهين. الملوك تطير.", "You are white. Checkmate the dealer. Pawns promote to queens.": "أنت الأبيض. اعمل كش مات على الموزع. الجنود تترقى إلى وزراء.", "15 turns. Buy, collect rent, finish richer than the dealer.": "15 دورًا. اشترِ واجمع الإيجار وانتهِ أغنى من الموزع.", "Swipe or use arrows. Each apple pays 5 coins.": "اسحب أو استخدم الأسهم. كل تفاحة تدفع 5 عملات.", "Tap 1 to 9 in order. Each wrong tap adds half a second.": "اضغط من 1 إلى 9 بالترتيب. كل خطأ يضيف نصف ثانية.", "Repeat the growing pattern. It speeds up as you climb.": "كرر النمط المتزايد. يزداد سرعة كلما تقدمت."});
+  const RULES = [[/^Wrong! It was (.*)$/, (m, a) => 'خطأ! الإجابة كانت ' + (AR[a] || a)],[/^Time up\. /, () => 'انتهى الوقت. '],[/^(Common|Uncommon|Rare|Epic|Legendary) (\d+%)$/, (m, a, n) => AR[a] + ' ' + n],[/^(\d+)(st|nd|rd|th) (\d+)$/, (m, a, b, c) => ({ 1: 'أول', 2: 'ثاني', 3: 'ثالث' }[a] || a) + ' ' + c],[/^MACHINE LV (\d+)/, (m, n) => 'مستوى الآلة ' + n],[/^Pays x([\d.]+)/, (m, n) => 'يدفع x' + n],[/^Free spin (\d+%)/, (m, n) => 'لفة مجانية ' + n],[/^(.*?) · (\d+) questions$/, (m, a, n) => (AR[a] || a) + ' · ' + n + ' سؤال'],[/^(\d+) questions$/, (m, n) => n + ' سؤال'],[/^Bet (\W*)(\d+)$/, (m, e, n) => 'الرهان ' + e + n],[/^Level (\d+)/, (m, n) => 'المستوى ' + n],[/^(\d+) hits$/, (m, n) => n + ' إصابات'],[/^Question (\d+)\/(\d+)/, (m, a, b) => 'السؤال ' + a + '/' + b],[/^Apples: (\d+)/, (m, n) => 'التفاح: ' + n],[/^Q(\d+)\.?$/, (m, n) => 'س' + n + '.']];
   Object.assign(AR, {"Answer 20 Quiz questions correctly": "أجب عن 20 سؤالًا في الاختبار بشكل صحيح", "Clear Number Rush in under 6.5s": "أنهِ سباق الأرقام في أقل من 6.5 ثانية", "Eliminate 15 targets in Shooter Range": "أسقط 15 هدفًا في ميدان الرماية", "Hit 3 PERFECT stops in Skill Check": "حقق 3 توقفات مثالية في اختبار المهارة", "Hit a 12x combo in Dot Trainer": "حقق كومبو 12x في مدرب النقاط", "Reach Level 5 in Memory Pads": "اوصل إلى المستوى 5 في لوحات الذاكرة", "React under 260ms in Reaction": "استجب في أقل من 260ms في رد الفعل", "Score 12+ in a single Color Match round": "سجّل 12+ في جولة مطابقة ألوان واحدة", "Velvet Chips": "رقائق مخملية", "Yacht": "يخت", "Bodega": "البقالة", "English": "English", "Nothing played yet": "لم تلعب شيئًا بعد", "Common": "شائع", "Uncommon": "غير شائع", "Rare": "نادر", "Epic": "ملحمي", "Legendary": "أسطوري"});
   Object.assign(AR, {"Which planet is the Red Planet?":"أي كوكب يُعرف بالكوكب الأحمر؟","Mars":"المريخ","Venus":"الزهرة","Jupiter":"المشتري","Mercury":"عطارد","What is the capital of Australia?":"ما عاصمة أستراليا؟","Canberra":"كانبرا","Sydney":"سيدني","Melbourne":"ملبورن","Perth":"بيرث","How many continents are there?":"كم عدد القارات؟","Who painted the Mona Lisa?":"من رسم الموناليزا؟","Leonardo da Vinci":"ليوناردو دا فينشي","Michelangelo":"مايكل أنجلو","Raphael":"رافائيل","Van Gogh":"فان غوخ","What is H2O?":"ما هو H2O؟","Water":"الماء","Salt":"الملح","Hydrogen":"الهيدروجين","Oxygen":"الأكسجين","What is the largest ocean?":"ما أكبر محيط؟","Pacific":"الهادئ","Atlantic":"الأطلسي","Indian":"الهندي","Arctic":"المتجمد الشمالي","How many players per team are on a soccer pitch?":"كم لاعبًا في كل فريق على ملعب كرة القدم؟","Which gas do plants absorb?":"أي غاز تمتصه النباتات؟","Carbon dioxide":"ثاني أكسيد الكربون","Nitrogen":"النيتروجين","Helium":"الهيليوم","What is the fastest land animal?":"ما أسرع حيوان بري؟","Cheetah":"الفهد الصياد","Lion":"الأسد","Horse":"الحصان","Leopard":"النمر","Who wrote Romeo and Juliet?":"من كتب روميو وجولييت؟","Shakespeare":"شكسبير","Dickens":"ديكنز","Austen":"أوستن","Homer":"هوميروس","What is the smallest prime number?":"ما أصغر عدد أولي؟","What is the hardest natural substance?":"ما أصلب مادة طبيعية؟","Diamond":"الألماس","Gold":"الذهب","Iron":"الحديد","Quartz":"الكوارتز","What is the capital of Japan?":"ما عاصمة اليابان؟","Tokyo":"طوكيو","Kyoto":"كيوتو","Osaka":"أوساكا","Seoul":"سيول","How many sides does a hexagon have?":"كم ضلعًا للسداسي؟","Which element has the symbol Au?":"أي عنصر رمزه Au؟","Silver":"الفضة","Argon":"الأرغون","Copper":"النحاس","What is the longest river in Africa?":"ما أطول نهر في أفريقيا؟","Nile":"النيل","Congo":"الكونغو","Niger":"النيجر","Zambezi":"زامبيزي","Which instrument has 88 keys?":"أي آلة لها 88 مفتاحًا؟","Piano":"البيانو","Guitar":"الغيتار","Violin":"الكمان","Flute":"الناي","At what Celsius temperature does water boil?":"عند أي درجة مئوية يغلي الماء؟","In which year did World War II end?":"في أي عام انتهت الحرب العالمية الثانية؟","What is the largest mammal?":"ما أكبر حيوان ثديي؟","Blue whale":"الحوت الأزرق","Elephant":"الفيل","Giraffe":"الزرافة","Hippo":"فرس النهر","Which planet is famous for its rings?":"أي كوكب مشهور بحلقاته؟","Saturn":"زحل","Earth":"الأرض","Which insect produces silk?":"أي حشرة تنتج الحرير؟","Silkworm":"دودة القز","Bee":"النحلة","Ant":"النملة","Fly":"الذبابة","How many days are in a leap year?":"كم يومًا في السنة الكبيسة؟","What is the speed of light approximately?":"ما سرعة الضوء تقريبًا؟","300,000 km/s":"300,000 كم/ث","30,000 km/s":"30,000 كم/ث","3,000 km/s":"3,000 كم/ث","3,000,000 km/s":"3,000,000 كم/ث","Which country is home to the Sahara Desert’s largest area?":"أي دولة تضم أكبر مساحة من الصحراء الكبرى؟","Algeria":"الجزائر","Egypt":"مصر","Libya":"ليبيا","Morocco":"المغرب","What is the chemical symbol for Iron?":"ما الرمز الكيميائي للحديد؟","How many bones are in an adult human body?":"كم عظمة في جسم الإنسان البالغ؟","Which planet is closest to the Sun?":"أي كوكب هو الأقرب إلى الشمس؟","What is the currency of Japan?":"ما عملة اليابان؟","Yen":"الين","Won":"الوون","Yuan":"اليوان","Baht":"الباخت","Which organ pumps blood through the body?":"أي عضو يضخ الدم في الجسم؟","Heart":"القلب","Liver":"الكبد","Lungs":"الرئتان","Kidney":"الكلى","Who is the main protagonist of Naruto?":"من هو بطل ناروتو الرئيسي؟","Naruto Uzumaki":"ناروتو أوزوماكي","Sasuke Uchiha":"ساسكي أوتشيها","Kakashi Hatake":"كاكاشي هاتاكي","Rock Lee":"روك لي","What is Luffy's dream in One Piece?":"ما حلم لوفي في ون بيس؟","Become Pirate King":"أن يصبح ملك القراصنة","Find the All Blue":"العثور على البحر الأزرق","Defeat Shanks":"هزيمة شانكس","Rule Wano":"حكم وانو","Which anime has the Survey Corps fighting Titans?":"أي أنمي يقاتل فيه فيلق الاستطلاع العمالقة؟","Attack on Titan":"هجوم العمالقة","Fire Force":"فرقة الإطفاء","Vinland Saga":"فينلاند ساغا","Seraph of the End":"سيرافيم النهاية","What is Goku's Saiyan birth name?":"ما اسم غوكو الأصلي عند السايان؟","Kakarot":"كاكاروت","Vegeta":"فيجيتا","Raditz":"راديتز","Bardock":"باردوك","Which notebook kills anyone whose name is written in it?":"أي دفتر يقتل من يُكتب اسمه فيه؟","Death Note":"ديث نوت","Gantz Book":"دفتر غانتز","Black Clover Grimoire":"كتاب بلاك كلوفر","Mirai Nikki":"ميراي نيكي","Who directed Spirited Away?":"من أخرج «سبيريتد أواي»؟","Hayao Miyazaki":"هاياو ميازاكي","Makoto Shinkai":"ماكوتو شينكاي","Satoshi Kon":"ساتوشي كون","Mamoru Hosoda":"مامورو هوسودا","What is Tanjiro's sister called in Demon Slayer?":"ما اسم أخت تانجيرو في قاتل الشياطين؟","Nezuko":"نيزوكو","Kanao":"كاناو","Shinobu":"شينوبو","Mitsuri":"ميتسوري","Which anime follows Edward and Alphonse Elric?":"أي أنمي يتتبع إدوارد وألفونس إلريك؟","Fullmetal Alchemist":"فول ميتال ألكيميست","Soul Eater":"سول إيتر","Bleach":"بليتش","D.Gray-man":"دي غراي مان","Which Pokémon is #25 in the Pokédex?":"أي بوكيمون رقمه 25 في البوكيديكس؟","Pikachu":"بيكاتشو","Pichu":"بيتشو","Raichu":"رايتشو","Jigglypuff":"جيغليباف","What is Izuku Midoriya's hero nickname in My Hero Academia?":"ما لقب إيزوكو ميدوريا في أكاديمية بطلي؟","Deku":"ديكو","Kacchan":"كاتشان","Icyhot":"آيسي هوت","Pinky":"بينكي","Which studio made Spirited Away?":"أي استوديو أنتج «سبيريتد أواي»؟","Studio Ghibli":"ستوديو غيبلي","Madhouse":"ماد هاوس","Bones":"بونز","Toei":"توي","Which cursed spirit lives inside Yuji Itadori?":"أي روح ملعونة تسكن يوجي إيتادوري؟","Sukuna":"سوكونا","Mahito":"ماهيتو","Geto":"غيتو","Toji":"توجي","What is the name of Light Yagami's Shinigami?":"ما اسم إله الموت المرافق للايت ياغامي؟","Ryuk":"ريوك","Rem":"ريم","Sidoh":"سيدو","Gelus":"غيليوس","How many push-ups, sit-ups and squats does Saitama do daily?":"كم مرة يؤدي سايتاما تمارين الضغط والبطن والقرفصاء يوميًا؟","What is the dog's name in Cowboy Bebop?":"ما اسم الكلب في كاوبوي بيبوب؟","Ein":"آين","Pochi":"بوتشي","Jiro":"جيرو","Shiro":"شيرو","Which sport is played in Haikyu!!?":"أي رياضة تُلعب في هايكيو؟","Volleyball":"الكرة الطائرة","Basketball":"كرة السلة","Tennis":"التنس","Badminton":"الريشة الطائرة","What is Sailor Moon's civilian name?":"ما الاسم المدني لسيلور مون؟","Usagi Tsukino":"أوساغي تسوكينو","Ami Mizuno":"آمي ميزونو","Rei Hino":"ري هينو","Makoto Kino":"ماكوتو كينو","What is Gon's father called in Hunter x Hunter?":"ما اسم والد غون في هانتر × هانتر؟","Ging Freecss":"جينغ فريكس","Kite":"كايت","Netero":"نيتيرو","Leorio":"ليوريو","What are the giant machines piloted by teens in Evangelion?":"ما الآلات العملاقة التي يقودها المراهقون في إيفانغيليون؟","Evangelion units":"وحدات إيفانغيليون","Gundams":"غاندام","Jaegers":"ياغر","Titans":"العمالقة","Which anime stars the Soul Reaper Ichigo Kurosaki?":"أي أنمي بطله شينيغامي إيتشيغو كوروساكي؟","Naruto":"ناروتو","Fairy Tail":"فيري تيل","Blue Exorcist":"بلو إكسورسيست","What is Walter White's alias in Breaking Bad?":"ما اسم والتر وايت المستعار في بريكنغ باد؟","Heisenberg":"هايزنبرغ","Scarface":"سكارفيس","The Chemist":"الكيميائي","Cap'n Cook":"الطباخ كابتن","Which show features the Iron Throne?":"أي مسلسل يظهر فيه العرش الحديدي؟","Game of Thrones":"لعبة العروش","Vikings":"الفايكنغ","The Witcher":"ذا ويتشر","Rings of Power":"خواتم القوة","What is the coffee shop in Friends?":"ما اسم المقهى في فريندز؟","Central Perk":"سنترال بيرك","Monk's Café":"مقهى مونك","MacLaren's":"ماكلارنز","Moe's":"مو","In which town is Stranger Things set?":"في أي بلدة تدور أحداث سترينجر ثينغز؟","Hawkins":"هوكنز","Derry":"ديري","Sunnydale":"صنيديل","Riverdale":"ريفرديل","In The Office (US), which paper company do they work for?":"في أي شركة ورق يعملون في «ذا أوفيس» الأمريكي؟","Dunder Mifflin":"داندر ميفلين","Sabre":"سيبر","Vance Refrigeration":"فانس للتبريد","Prestige Worldwide":"بريستيج وورلدوايد","What is the first game in Squid Game?":"ما أول لعبة في لعبة الحبار؟","Red Light, Green Light":"الضوء الأحمر، الضوء الأخضر","Tug of War":"شد الحبل","Marbles":"البلي","Honeycomb":"قرص العسل","What is Saul Goodman's real name?":"ما الاسم الحقيقي لسول غودمان؟","Jimmy McGill":"جيمي ماكغيل","Gus Fring":"غاس فرينغ","Mike Ehrmantraut":"مايك إهرمانتراوت","Lalo Salamanca":"لالو سالامانكا","In which city is Peaky Blinders set?":"في أي مدينة تدور أحداث بيكي بلايندرز؟","Birmingham":"برمنغهام","Liverpool":"ليفربول","London":"لندن","Manchester":"مانشستر","What do the thieves wear in Money Heist?":"ماذا يرتدي اللصوص في «سرقة المال»؟","Dalí masks":"أقنعة دالي","Guy Fawkes masks":"أقنعة غاي فوكس","Clown masks":"أقنعة المهرج","Balaclavas":"أقنعة التزلج","What are zombies commonly called in The Walking Dead?":"ماذا تُسمى الزومبي عادةً في ذا ووكينغ ديد؟","Walkers":"ووكرز","Biters":"بايترز","Roamers":"رومرز","Shamblers":"شامبلرز","What is Ross's pet monkey in Friends?":"ما اسم قرد روس في فريندز؟","Marcel":"مارسيل","Gunther":"غونتر","Bubbles":"بابلز","Abu":"أبو","What is the flight number in Lost?":"ما رقم الرحلة في مسلسل لوست؟","Which family does Wednesday belong to?":"إلى أي عائلة تنتمي ونزداي؟","Addams":"آدامز","Munster":"مانستر","Cullen":"كولن","Adams":"آدمز","How many seasons did Friends run?":"كم موسمًا استمر فريندز؟","Who is Jerry's neighbour in Seinfeld?":"من جار جيري في سينفيلد؟","Kramer":"كريمر","Newman":"نيومان","George":"جورج","Elaine":"إيلين","Which series follows the Pearson family?":"أي مسلسل يتتبع عائلة بيرسون؟","This Is Us":"هذا نحن","Parenthood":"باريثود","Modern Family":"مودرن فاميلي","Brothers & Sisters":"إخوة وأخوات","Which monarch is central to The Crown?":"أي ملكة محورية في ذا كراون؟","Elizabeth II":"إليزابيث الثانية","Victoria":"فيكتوريا","Elizabeth I":"إليزابيث الأولى","Mary I":"ماري الأولى","In The Simpsons, which town do they live in?":"في أي بلدة يعيش آل سمبسون؟","Springfield":"سبرينغفيلد","Shelbyville":"شيلبي فيل","Quahog":"كواهوغ","Langley Falls":"لانغلي فولز","In which show does Eleven have telekinesis?":"في أي مسلسل تمتلك إليفن التحريك الذهني؟","Stranger Things":"سترينجر ثينغز","Dark":"دارك","The OA":"ذا أو إيه","Black Mirror":"بلاك ميرور","What is Leslie's surname in Parks and Recreation?":"ما اسم عائلة ليزلي في باركس آند ريكرييشن؟","Knope":"نوب","Swanson":"سوانسون","Haverford":"هافرفورد","Perkins":"بيركنز","Which film has the line \"I'll be back\"?":"أي فيلم فيه عبارة «سأعود»؟","The Terminator":"ترميناتور","Predator":"المفترس","Commando":"كوماندو","Total Recall":"التذكر الكلي","Who directed Titanic (1997)?":"من أخرج تيتانيك (1997)؟","James Cameron":"جيمس كاميرون","Steven Spielberg":"ستيفن سبيلبرغ","Ridley Scott":"ريدلي سكوت","Christopher Nolan":"كريستوفر نولان","Who is Simba's father in The Lion King?":"من والد سيمبا في الأسد الملك؟","Mufasa":"موفاسا","Scar":"سكار","Rafiki":"رافيكي","Zazu":"زازو","Which pill does Neo take in The Matrix?":"أي حبة يتناولها نيو في ماتريكس؟","Red":"الحمراء","Blue":"الزرقاء","Green":"الخضراء","Yellow":"الصفراء","Who plays Jack Sparrow?":"من يؤدي دور جاك سبارو؟","Johnny Depp":"جوني ديب","Orlando Bloom":"أورلاندو بلوم","Geoffrey Rush":"جيفري رش","Brad Pitt":"براد بيت","What condition does Dory have in Finding Nemo?":"ما حالة دوري في البحث عن نيمو؟","Short-term memory loss":"فقدان الذاكرة قصيرة المدى","Blindness":"العمى","Deafness":"الصمم","Fear of water":"الخوف من الماء","Who directed Inception?":"من أخرج إنسبشن؟","Denis Villeneuve":"دوني فيلنوف","David Fincher":"ديفيد فينشر","Zack Snyder":"زاك سنايدر","What is the cowboy toy called in Toy Story?":"ما اسم لعبة الراعي في توي ستوري؟","Woody":"وودي","Buzz":"باز","Rex":"ريكس","Slinky":"سلينكي","Which South Korean film won Best Picture at the 2020 Oscars?":"أي فيلم كوري جنوبي فاز بأفضل فيلم في الأوسكار 2020؟","Parasite":"طفيلي","Burning":"حرق","Train to Busan":"قطار بوسان","Oldboy":"أولدبوي","Which platform does the Hogwarts Express leave from?":"من أي رصيف ينطلق قطار هوغورتس السريع؟","Who carries the One Ring to Mount Doom?":"من يحمل الخاتم الواحد إلى جبل الهلاك؟","Frodo Baggins":"فرودو باجينز","Gandalf":"غاندالف","Aragorn":"أراغورن","Legolas":"ليغولاس","What is the snowman called in Frozen?":"ما اسم رجل الثلج في فروزن؟","Olaf":"أولاف","Kristoff":"كريستوف","Sven":"سفين","Hans":"هانز","Which 1975 Spielberg film terrified beachgoers?":"أي فيلم لسبيلبرغ عام 1975 أرعب رواد الشاطئ؟","Jaws":"الفك المفترس","Orca":"أوركا","Piranha":"بيرانا","Deep Blue Sea":"ديب بلو سي","Which Pixar film stars a rat who cooks?":"أي فيلم بيكسار بطله فأر يطبخ؟","Ratatouille":"راتاتوي","Up":"أب","Coco":"كوكو","Flushed Away":"فلاشد أواي","Who plays Iron Man in the MCU?":"من يؤدي دور الرجل الحديدي في عالم مارفل السينمائي؟","Robert Downey Jr.":"روبرت داوني جونيور","Chris Evans":"كريس إيفانز","Chris Hemsworth":"كريس هيمسورث","Mark Ruffalo":"مارك رافالو","What car is the time machine in Back to the Future?":"ما سيارة آلة الزمن في العودة إلى المستقبل؟","DeLorean":"ديلوريان","Mustang":"موستانغ","Camaro":"كامارو","Corvette":"كورفيت","Which film features the ship the Black Pearl?":"أي فيلم فيه السفينة اللؤلؤة السوداء؟","Pirates of the Caribbean":"قراصنة الكاريبي","Hook":"هوك","Peter Pan":"بيتر بان","Treasure Island":"جزيرة الكنز","In Jurassic Park, where is the dinosaur DNA found?":"في جوراسيك بارك، من أين يُستخرج الحمض النووي للديناصورات؟","Mosquito in amber":"بعوضة في العنبر","Frozen tissue":"نسيج متجمد","Fossil bones":"عظام متحجرة","Bird eggs":"بيض الطيور","What is Peter Parker's aunt called?":"ما اسم عمة بيتر باركر؟","May":"ماي","Mary":"ماري","Martha":"مارثا","Marge":"مارج","Which movie features the line \"May the Force be with you\"?":"أي فيلم فيه عبارة «لتكن القوة معك»؟","Star Wars":"حرب النجوم","Star Trek":"ستار تريك","Dune":"كثيب","Avatar":"أفاتار","What is the chemical symbol for gold?":"ما الرمز الكيميائي للذهب؟","How many bones does an adult human have?":"كم عظمة في جسم الإنسان البالغ؟","What is the largest organ of the human body?":"ما أكبر عضو في جسم الإنسان؟","Skin":"الجلد","Steel":"الفولاذ","Granite":"الغرانيت","Who developed the theory of relativity?":"من طوّر نظرية النسبية؟","Albert Einstein":"ألبرت أينشتاين","Isaac Newton":"إسحاق نيوتن","Niels Bohr":"نيلز بور","Galileo":"غاليليو","Which part of the cell is its powerhouse?":"أي جزء من الخلية هو مصدر الطاقة فيها؟","Mitochondria":"الميتوكوندريا","Nucleus":"النواة","Ribosome":"الريبوسوم","Golgi body":"جسم غولجي","What is the speed of light, roughly?":"ما سرعة الضوء تقريبًا؟","150,000 km/s":"150,000 كم/ث","What is the most abundant gas in Earth's air?":"ما أكثر غاز وفرة في هواء الأرض؟","Nagoya":"ناغويا","Who was the first US president?":"من أول رئيس للولايات المتحدة؟","George Washington":"جورج واشنطن","Abraham Lincoln":"أبراهام لينكولن","John Adams":"جون آدامز","Thomas Jefferson":"توماس جيفرسون","Which is the largest ocean?":"ما أكبر محيط؟","In which year did the Berlin Wall fall?":"في أي عام سقط جدار برلين؟","What is the smallest country in the world?":"ما أصغر دولة في العالم؟","Vatican City":"الفاتيكان","Monaco":"موناكو","Malta":"مالطا","San Marino":"سان مارينو","Which mountain range contains Mount Everest?":"أي سلسلة جبال تضم جبل إيفرست؟","Himalayas":"الهيمالايا","Andes":"الأنديز","Alps":"الألب","Rockies":"الروكي","Which country are the Giza pyramids in?":"في أي دولة أهرامات الجيزة؟","Mexico":"المكسيك","Sudan":"السودان","Peru":"بيرو","Which river is traditionally listed as the longest?":"أي نهر يُذكر تقليديًا بأنه الأطول؟","Amazon":"الأمازون","Yangtze":"اليانغتسي","Mississippi":"المسيسيبي","France":"فرنسا","Japan":"اليابان","Brazil":"البرازيل","Canada":"كندا","Italy":"إيطاليا","Germany":"ألمانيا","Spain":"إسبانيا","India":"الهند","China":"الصين","Australia":"أستراليا","United Kingdom":"المملكة المتحدة","United States":"الولايات المتحدة","South Korea":"كوريا الجنوبية","South Africa":"جنوب أفريقيا","Argentina":"الأرجنتين","Sweden":"السويد","Norway":"النرويج","Turkey":"تركيا","Greece":"اليونان","Portugal":"البرتغال","Netherlands":"هولندا","Switzerland":"سويسرا","Kenya":"كينيا","Nigeria":"نيجيريا","Thailand":"تايلاند","Vietnam":"فيتنام","Poland":"بولندا","Ireland":"أيرلندا","New Zealand":"نيوزيلندا","Chile":"تشيلي","Saudi Arabia":"السعودية","United Arab Emirates":"الإمارات العربية المتحدة","Colombia":"كولومبيا","Ukraine":"أوكرانيا","Finland":"فنلندا","Denmark":"الدنمارك","Belgium":"بلجيكا","Austria":"النمسا","Indonesia":"إندونيسيا","Malaysia":"ماليزيا","Philippines":"الفلبين","Singapore":"سنغافورة","Pakistan":"باكستان","Afghanistan":"أفغانستان","Albania":"ألبانيا","Armenia":"أرمينيا","Angola":"أنغولا","Azerbaijan":"أذربيجان","Bosnia and Herzegovina":"البوسنة والهرسك","Bangladesh":"بنغلاديش","Bulgaria":"بلغاريا","Bahrain":"البحرين","Bolivia":"بوليفيا","Belarus":"بيلاروسيا","DR Congo":"الكونغو الديمقراطية","Ivory Coast":"ساحل العاج","Cameroon":"الكاميرون","Costa Rica":"كوستاريكا","Cuba":"كوبا","Cyprus":"قبرص","Czechia":"التشيك","Dominican Republic":"جمهورية الدومينيكان","Ecuador":"الإكوادور","Estonia":"إستونيا","Ethiopia":"إثيوبيا","Fiji":"فيجي","Georgia":"جورجيا","Ghana":"غانا","Guatemala":"غواتيمالا","Honduras":"هندوراس","Croatia":"كرواتيا","Hungary":"المجر","Israel":"إسرائيل","Iraq":"العراق","Iran":"إيران","Iceland":"آيسلندا","Jamaica":"جامايكا","Jordan":"الأردن","Cambodia":"كمبوديا","Kuwait":"الكويت","Kazakhstan":"كازاخستان","Laos":"لاوس","Lebanon":"لبنان","Sri Lanka":"سريلانكا","Lithuania":"ليتوانيا","Luxembourg":"لوكسمبورغ","Latvia":"لاتفيا","Moldova":"مولدوفا","Montenegro":"الجبل الأسود","Madagascar":"مدغشقر","North Macedonia":"مقدونيا الشمالية","Myanmar":"ميانمار","Mongolia":"منغوليا","Mauritius":"موريشيوس","Nepal":"نيبال","Oman":"عُمان","Panama":"بنما","Paraguay":"باراغواي","Qatar":"قطر","Romania":"رومانيا","Serbia":"صربيا","Russia":"روسيا","Rwanda":"رواندا","Slovakia":"سلوفاكيا","Slovenia":"سلوفينيا","Senegal":"السنغال","El Salvador":"السلفادور","Syria":"سوريا","Tunisia":"تونس","Taiwan":"تايوان","Tanzania":"تنزانيا","Uganda":"أوغندا","Uruguay":"الأوروغواي","Uzbekistan":"أوزبكستان","Venezuela":"فنزويلا","Yemen":"اليمن","Zambia":"زامبيا","Zimbabwe":"زيمبابوي","Bhutan":"بوتان","Brunei":"بروناي","Maldives":"المالديف","Haiti":"هايتي","Bahamas":"الباهاما","Barbados":"بربادوس","Namibia":"ناميبيا","Botswana":"بوتسوانا","Mozambique":"موزمبيق","Somalia":"الصومال","Palestine":"فلسطين","Kyrgyzstan":"قيرغيزستان","Tajikistan":"طاجيكستان","Turkmenistan":"تركمانستان","Liechtenstein":"ليختنشتاين","Andorra":"أندورا","Papua New Guinea":"بابوا غينيا الجديدة","Samoa":"ساموا","Tonga":"تونغا","Which country is this?":"أي دولة هذا العلم؟"});
   Object.assign(AR, {Winnings:'الأرباح'});
   Object.assign(AR, {'— your vault is open. Earn with skill, gamble smart, rob the big targets and look good doing it.':'— خزنتك مفتوحة. اكسب بمهارتك، قامر بذكاء، اسرق الأهداف الكبيرة وابدُ أنيقًا.'});
+  Object.assign(AR, {"PAUSED · Lucky Lofi · 72 BPM": "متوقف · موسيقى الحظ", "NOW PLAYING · Lucky Lofi · 72 BPM": "يعمل الآن · موسيقى الحظ", "FREE": "مجاني", "Create your anime fighter. You can restyle later in the Style tab.": "أنشئ مقاتلك. يمكنك تغيير مظهره لاحقًا في الأناقة.", "SKIN COLOUR": "لون البشرة", "HAIR COLOUR": "لون الشعر", "Enter Lucky Gamba": "ادخل Lucky Gamba", "Choose a username": "اختر اسم المستخدم", "PLAYER": "اللاعب", "Custom": "مخصص", "Play, win pays x2": "العب، الفوز يدفع الضعف", "Mixed general knowledge": "معلومات عامة متنوعة", "Name the flag": "سمِّ العلم", "Flags + trivia, 6s each": "أعلام ومعلومات، 6 ثوانٍ لكل سؤال", "Naruto, One Piece, Ghibli and more": "ناروتو وون بيس وجيبلي وغيرها", "Series, characters and plot twists": "مسلسلات وشخصيات ومفاجآت", "Blockbusters and classics": "أفلام ضخمة وكلاسيكية", "Anime + TV + movies, 7s each": "أنمي ومسلسلات وأفلام، 7 ثوانٍ لكل سؤال", "No extras": "بدون إضافات", "Dirty cash:": "المال القذر:", "All-time money laundered": "إجمالي المال المغسول", "Total dirty cash successfully processed through the laundry.": "كل المال القذر الذي تم غسله بنجاح.", "Tap an item to preview it": "اضغط على عنصر لمعاينته", "Expressions": "التعابير", "English": "الإنجليزية", "Textured Crop": "قصة قصيرة", "Wearing": "مرتدى", "Wear": "ارتدِ", "Soft Bob": "بوب ناعم", "Side Part": "فرق جانبي", "Curtain Cut": "قصة الستارة", "Slick Back": "شعر للخلف", "Curly Afro": "أفرو مجعد", "Long Waves": "تموجات طويلة", "High Ponytail": "ذيل حصان عالٍ", "Space Buns": "كعكتان", "Twin Braids": "ضفيرتان", "Loose Locs": "خصلات حرة", "Bandit Mask": "قناع اللص", "Outlaw Bandana": "وشاح الخارج عن القانون", "Poker Face Shades": "نظارة البوكر", "Deal With It Pixels": "نظارة البكسل", "Night Vision Goggles": "منظار ليلي", "Tycoon Monocle": "عدسة الثري", "Lucky Hoodie": "هودي الحظ", "Dealer Vest": "سترة الموزع", "Midnight Tuxedo": "بدلة منتصف الليل", "Stealth Rig": "عدة التسلل", "Busted Stripes": "خطوط السجن", "Esports Jersey": "قميص الرياضات الإلكترونية", "Gold Chain Tracksuit": "بدلة رياضية بسلسلة ذهبية", "Royal Flush Jacket": "سترة فلاش رويال", "Casino Print Shirt": "قميص الكازينو", "Loot Duffel": "حقيبة الغنائم", "Cash Sacks": "أكياس المال", "Angel Wings": "أجنحة الملاك", "Demon Wings": "أجنحة الشيطان", "Jetpack": "حقيبة نفاثة", "Crossed Katanas": "سيفا كاتانا", "Neon Butterfly Wings": "أجنحة فراشة نيون", "Royal Cape": "عباءة ملكية", "Spinning Roulette": "روليت دوارة", "Chip Stack": "كومة رقائق", "Pocket Aces": "زوج آسات", "Game Controller": "يد تحكم", "Lucky Dice": "نرد الحظ", "Trusty Crowbar": "العتلة الوفية", "Stolen Diamond": "الماسة المسروقة", "Money Rain": "مطر المال", "Laser Tripwires": "خيوط الليزر", "Inferno": "الجحيم", "Thunder Strike": "ضربة الرعد", "Neon Orbit": "مدار النيون", "Blizzard": "عاصفة ثلجية", "Dice Storm": "عاصفة النرد", "Void Portal": "بوابة الفراغ", "Blush: On": "احمرار الخدين: مفعّل", "Blush: Off": "احمرار الخدين: متوقف", "Default": "افتراضي", "Using": "مستخدم", "Use": "استخدم", "Smile": "ابتسامة", "Grinning": "ابتسامة عريضة", "Happy": "سعيد", "Smirk": "ابتسامة ماكرة", "Sad": "حزين", "Angry": "غاضب", "Crying": "يبكي", "Surprised": "متفاجئ", "Wink": "غمزة", "Cheeky": "مشاغب", "In Love": "عاشق", "Sleepy": "نعسان", "Nervous": "متوتر", "Tap cards to hold, then Draw": "اضغط الأوراق للاحتفاظ بها ثم اسحب", "Hint: 2 high cards (J/Q/K/A)": "تلميح: ورقتان عاليتان", "SHOW DEALER'S LAST MOVE": "أظهر آخر حركة للموزع", "Game on. Leaving now forfeits the bet.": "بدأت اللعبة. المغادرة تخسرك الرهان.", "Not enough coins - try Skill, Aim or Quiz": "عملاتك لا تكفي. جرّب المهارة أو التصويب أو الاختبار", "APPLES": "التفاح", "REWARD": "المكافأة", "STOP": "قف", "Three rounds. Tap the moment it turns green. Tapping early restarts the round.": "ثلاث جولات. اضغط لحظة ظهور الأخضر. الضغط المبكر يعيد الجولة.", "Wait for green...": "انتظر الأخضر...", "Tap the INK colour, not the word. 15 seconds, a wrong tap costs a point and a second.": "اضغط لون الحبر لا الكلمة. 15 ثانية، والخطأ يكلف نقطة وثانية.", "BLUE": "أزرق", "RED": "أحمر", "GREEN": "أخضر", "YELLOW": "أصفر", "Tap 1 to 9 in order": "اضغط من 1 إلى 9 بالترتيب", "Watch the lights, then repeat the order.": "راقب الأضواء ثم كرر الترتيب.", "Go": "انطلق", "Bypass Keypad": "تجاوز لوحة الأرقام", "VVS Diamond Gallery": "معرض الألماس", "Spoof Cameras": "خداع الكاميرات", "Pacific Reserve Bank": "بنك الاحتياطي", "Grid Override": "اختراق الشبكة", "Sovereign Mega-Yacht": "اليخت الملكي", "Bridge Firewall": "جدار حماية القيادة", "Stethoscope": "سماعة الخزنة", "Shows the safe codes, wider sweet spot": "تُظهر رموز الخزنة ونطاقًا أوسع", "EMP emitter": "مولّد نبضة كهرومغناطيسية", "One less laser, slower trace": "ليزر أقل وتتبع أبطأ", "Nitro getaway": "هروب بالنيترو", "Extra armor, +35% loot": "درع إضافي وغنيمة أكثر 35%", "Not enough coins for Nitro getaway": "عملاتك لا تكفي للهروب بالنيترو", "Room open": "الغرفة مفتوحة", "you · host": "أنت · المضيف", "Waiting…": "بانتظار…", "share the code": "شارك الرمز", "FRIEND": "الصديق", "OPPONENT PROFILE": "ملف الخصم", "Waiting for activity": "بانتظار النشاط", "Your friend": "صديقك", "Waiting for friend character…": "بانتظار شخصية صديقك…", "Your friend's mini-game results and coin rewards will appear here automatically.": "ستظهر هنا نتائج صديقك ومكافآته تلقائيًا.", "Room code (tap to reveal)": "رمز الغرفة (اضغط للإظهار)", "Room code (tap to hide)": "رمز الغرفة (اضغط للإخفاء)", "Show": "إظهار", "Hide": "إخفاء", "Copy": "نسخ", "Reset room": "إعادة ضبط الغرفة", "New code": "رمز جديد", "Close": "إغلاق", "Listed in lobby": "ظاهرة في الردهة", "Waiting for your friend...": "بانتظار صديقك...", "Set a status": "اختر حالة", "Status": "الحالة", "Velvet Chips": "رقائق مخملية", "AMOLED": "أسود", "Neon": "نيون", "Ocean": "محيط", "Sunset": "غروب", "Gold": "ذهبي", "White": "أبيض", "Sound effects": "المؤثرات الصوتية", "Lucky Lofi music": "موسيقى الحظ", "Install: browser menu, then Add to Home screen.": "للتثبيت: من قائمة المتصفح اختر الإضافة إلى الشاشة الرئيسية.", "Sound effects muted (music unaffected)": "المؤثرات مكتومة (الموسيقى تعمل)", "Tap again to erase everything": "اضغط مجددًا لمسح كل شيء", "Tap Reset again to confirm": "اضغط إعادة الضبط مجددًا للتأكيد", "Auto Spin OFF": "الدوران التلقائي متوقف", "Auto Spin ON": "الدوران التلقائي مفعّل", "Board games need a real opponent": "ألعاب اللوح تحتاج خصمًا حقيقيًا", "Choose 1–99 match points": "اختر من 1 إلى 99 نقطة", "Choose a coin stake first": "اختر الرهان أولًا", "Choose a whole coin amount (1–100,000,000)": "اختر عددًا صحيحًا من العملات", "Choose at least one prediction": "اختر توقعًا واحدًا على الأقل", "Choose up to 3 predictions": "اختر 3 توقعات كحد أقصى", "Connect to a room first": "اتصل بغرفة أولًا", "Connected friend is offline": "صديقك غير متصل", "Duel declined": "رُفض التحدي", "Enter password first": "أدخل كلمة مرور GYRO أولًا", "Enter a 5–7 character code": "أدخل رمزًا من 5 إلى 7 خانات", "Enter a valid bet amount": "أدخل رهانًا صحيحًا", "Enter a valid coin stake": "أدخل رهان عملات صحيحًا", "Enter a valid positive number": "أدخل رقمًا موجبًا صحيحًا", "Finish the active match first": "أنهِ المباراة الحالية أولًا", "Invite declined · stake refunded": "رُفضت الدعوة · أُعيد الرهان", "Local test partner disabled": "أُوقف شريك الاختبار", "Machine is busy": "الغسالة مشغولة", "Match cancelled by opponent · stake refunded": "ألغى الخصم المباراة · أُعيد الرهان", "Match cancelled · stake refunded": "أُلغيت المباراة · أُعيد الرهان", "Max 5 numbers": "5 أرقام كحد أقصى", "Name taken": "الاسم مستخدم", "No answer from the host": "لا رد من المضيف", "No connected player right now": "لا يوجد لاعب متصل", "No dirty cash": "لا يوجد مال قذر", "No hits": "لا إصابات", "Not enough coins": "لا توجد عملات كافية", "Not enough coins for this stake": "عملاتك لا تكفي لهذا الرهان", "Not enough coins to accept": "عملاتك لا تكفي للقبول", "Pick exactly 5 numbers": "اختر 5 أرقام بالضبط", "Player not found": "اللاعب غير موجود", "Progress reset": "أُعيد ضبط التقدم", "Reconnecting...": "إعادة الاتصال...", "Room code copied": "نُسخ رمز الغرفة", "Room is no longer open": "الغرفة لم تعد مفتوحة", "Room reset": "أُعيد ضبط الغرفة", "Tap a player name first": "اضغط على اسم لاعب أولًا", "Tap the table to place chips": "اضغط الطاولة لوضع الرقائق", "Test partner enabled; leave the real room to start a local test room": "فُعّل شريك الاختبار؛ غادر الغرفة لبدء غرفة محلية", "That game is unavailable": "اللعبة غير متاحة", "Too heavy for the bag": "ثقيل على الحقيبة", "You must capture": "يجب أن تأكل", "Your coins were reset to 0!": "صُفّرت عملاتك!", "Your entire profile was reset!": "أُعيد ضبط ملفك بالكامل!", "Request accepted — joining…": "قُبل الطلب — جارٍ الانضمام…", "Incorrect PIN": "رقم سري خاطئ", "The host declined your request": "رفض المضيف طلبك", "Music paused": "أُوقفت الموسيقى", "Dye pack! Lost cash": "انفجر الصبغ! ضاع المال", "Free spin! Spin again now": "دورة مجانية! أدِر مجددًا", "Sound ON": "الصوت مفعّل", "Cheat menu locked": "قائمة الغش مقفلة", "Cheat menu unlocked for dain5leif": "فُتحت قائمة الغش لـ GYRO", "Local test partner accepted the room": "قبل شريك الاختبار المحلي الغرفة", "Test partner accepted the room": "قبل شريك الاختبار الغرفة", "Laundry machine maxed (Lv 8)": "الغسالة بأقصى مستوى"});
+  RULES.push(...[[/^(\d+)s · ready$/,'$1ث · جاهز'],[/^(.*) · (\d+) سؤال$/,(m,a,n)=>(AR[a]||a)+' · '+n+' سؤال'],[/^(\d+)s · (\d+)% fee · (\d+)% raid$/,'$1ث · رسوم $2% · مداهمة $3%'],[/^Standard cycle (\d+)s →$/,'الدورة العادية $1ث →'],[/^at level (\d+)\.$/,'في المستوى $1.'],[/^Upgrade 🪙 ([\d,]+)$/,'ترقية 🪙 $1'],[/^(.*)to spend$/,'$1للإنفاق'],[/^(\d+)\/(\d+) quests done$/,'$1/$2 مهام منجزة'],[/^Bet 🪙 (\d+) · press DEAL$/,'الرهان 🪙 $1 · اضغط وزّع'],[/^pieces$/,'قطع'],[/^(\d+) phases$/,'$1 مراحل'],[/^You won 🪙 ([\d,]+) coins!$/,'ربحت 🪙 $1!'],[/^(.*)streak (\d+) · earned (\d+)$/,'$1سلسلة $2 · ربحت $3'],[/^Round (\d+)\/(\d+)$/,'الجولة $1/$2'],[/^Watch\.\.\. level (\d+)$/,'راقب... المستوى $1'],[/^(\d+)s · hits (\d+) · combo (\d+)$/,'$1ث · إصابات $2 · متتالية $3'],[/Trace (\d+)%/,'التتبع $1%'],[/^Waiting for friend in room (\w+)\.\.\.$/,'بانتظار صديقك في الغرفة $1...'],[/^Previewing: (.*)$/,(m,a)=>'معاينة: '+(AR[a]||a)],[/^(.*) unlocked!$/,(m,a)=>'فُتح: '+(AR[a]||a)]]);
+  Object.assign(AR, {DRAW:'اسحب',Custom:'مخصص','Choose a username':'اختر اسم المستخدم','15 questions · 3 lifelines · safe havens at 5 and 10 · 15 سؤال':'15 سؤالًا · 3 وسائل مساعدة · محطات أمان عند 5 و10'});
+  RULES.push(...[[/^Hint: (\d) high cards? \(J\/Q\/K\/A\)$/,'تلميح: أوراق عالية $1'],[/^Not enough coins for (.*)$/,(m,a)=>'عملاتك لا تكفي لـ '+(AR[a]||a)],[/JACKPOT ([\d,]+) 🪙/,'الجائزة الكبرى $1 🪙']]);
+  Object.assign(AR, {'DOUBLE FACE DOWN':'مضاعفة مقلوبة','NEXT SPIN':'الدورة التالية','Spinning':'جارٍ الدوران','Spinning…':'جارٍ الدوران…','Ready':'جاهز','Ready!':'جاهز!'});
+  Object.assign(AR, {'Opponent is playing…':'الخصم يلعب…','Pick the next colour':'اختر اللون التالي','Your turn: tap a glowing card':'دورك: اضغط ورقة مضيئة','No match: draw a card':'لا توجد ورقة مناسبة: اسحب','Game over':'انتهت اللعبة','MATCH':'طابق','OR SAME SYMBOL':'أو نفس الرمز','Empty your hand first to win':'تخلص من أوراقك أولًا لتفوز','You drew a card':'سحبت ورقة','DRAW A CARD':'اسحب ورقة','SKIP':'تخطَّ','WILD':'حر','Chance':'حظ'});
+  Object.assign(AR, {'Battle Scar':'ندبة المعركة','Cat Whiskers':'شوارب القطة','Gentleman Mustache':'شارب الجنتلمان','Full Beard':'لحية كاملة','Aviator Shades':'نظارة طيار','Heart Glasses':'نظارة قلوب','Pirate Eyepatch':'عصابة قرصان','Warrior Paint':'طلاء المحارب','Face Gems':'جواهر الوجه','Cyber Visor':'قناع سايبر',Freckles:'نمش','Ninja Mask':'قناع النينجا',Martini:'مارتيني','Gold Trophy':'كأس ذهبي','Cash Briefcase':'حقيبة النقود','Smartphone':'هاتف ذكي',Microphone:'ميكروفون','Red Balloon':'بالون أحمر','Magic Wand':'عصا سحرية','Boba Tea':'شاي بوبا','Victory Flag':'علم النصر','Joker Card':'ورقة الجوكر'});
+  Object.assign(AR, {'Buzz Cut':'حلاقة ناعمة',Pompadour:'بومبادور','Messy Fringe':'غرة فوضوية','Man Bun':'كعكة رجالية',Mullet:'قصة ميلت','Shoulder Layers':'طبقات للكتف','Long Straight':'طويل ناعم','Long Slick Back':'طويل للخلف','Rockstar Long':'طويل روكستار','Long Dreads':'دريدلوكس طويل'});
+  Object.assign(AR, {'Work in progress':'قيد التطوير','designed by':'تصميم',Emotes:'الإيماءات','Disco Fever':'حمى الديسكو',Headbanger:'هزّ الرأس','Cracking Up':'ضحك هستيري','Rage Quit':'نوبة غضب',Backflip:'قلبة خلفية','Deal With It':'تعايش مع الأمر','Power Surge':'اندفاع القوة','Love Bomb':'قنبلة حب','Ninja Vanish':'اختفاء النينجا','Jackpot Dance':'رقصة الجاكبوت','Tap an emote to preview it · Wear it and it plays on your Home hero':'اضغط على إيماءة لمعاينتها · البسها لتظهر في الصفحة الرئيسية'});
+  Object.assign(AR, {'Give all cosmetics':'أعطِ كل المظاهر',GO:'انطلق',Tax:'ضريبة',Rest:'استراحة','Dice Alley':'زقاق النرد','Chip St':'شارع الرقائق','Slot Row':'صف الماكينات','Neon Pier':'رصيف النيون','Lucky Lane':'ممر الحظ','Keno Court':'ساحة كينو','Poker Ave':'شارع البوكر','Ace Plaza':'ميدان الآس','Jack Blvd':'شارع الولد','Vault Sq':'ميدان الخزنة','Royal Way':'الطريق الملكي','High Roller':'كبار اللاعبين',ROLL:'ارمِ النرد','Your roll':'دورك للرمي',Dealer:'الموزع',Black:'أسود','Display zoom':'تكبير الواجهة','Reset to 100%':'إعادة إلى 100%','Makes the whole interface bigger or smaller. Saved on this device.':'يكبّر الواجهة كلها أو يصغّرها. يُحفظ على هذا الجهاز.','Cheat menu':'قائمة الغش',Password:'كلمة المرور',Give:'أعطِ','Custom amount':'مبلغ مخصص','Claim all cosmetics':'احصل على كل المظاهر','Max laundry machine':'رفع الغسالة للحد الأقصى','Local second-player simulator':'محاكي لاعب ثانٍ محلي','Send +1,000':'أرسل +1,000','Reset their coins':'صفّر عملاته','Reset all':'صفّر الكل','Appearance':'المظهر','Sound':'الصوت','Data':'البيانات'});
+  RULES.push(...[
+    [/^You received all (\d+) cosmetics!$/, (m, a) => 'استلمت كل المظاهر (' + a + ')!'],
+    [/^Gave all cosmetics to (.*)$/, (m, a) => 'أعطيت كل المظاهر إلى ' + a],
+    [/^TURN (\d+) \/ (\d+)$/, (m, a, b) => 'الدور ' + a + ' / ' + b],
+    [/^WORTH (.*)$/, (m, a) => 'الثروة ' + a],
+    [/^BUY (.*)$/, (m, a) => 'اشترِ ' + a],
+    [/^(.*): rent (\$\d+) each visit$/, (m, a, b) => (AR[a] || a) + ': إيجار ' + b + ' كل زيارة'],
+    [/^(You|Opponent|Dealer) rolled (\d): ([^,]+)((?:, .*)?)$/, (m, w, d, n, t) => ({ You: 'أنت', Opponent: 'الخصم', Dealer: 'الموزع' }[w]) + ' رمى ' + d + ': ' + (n === '?' ? 'حظ' : AR[n] || n) + t.replace(/, rent (\$\d+)/, '، إيجار $1').replace(/, ([+-]\$\d+)/, '، $1')],
+    [/^You (\$-?\d+), (?:dealer|opponent) (\$-?\d+)$/i, (m, a, b) => 'أنت ' + a + '، الخصم ' + b]
+  ]);
   const orig = new Map(); let lang = 'en';
   const core = t => { const m = /^([^A-Za-z\u0600-\u06FF]*)(.*?)([^A-Za-z\u0600-\u06FF!?]*)$/s.exec(t); return m; };
   const tr = n => {
@@ -7216,10 +7796,11 @@ Which river is traditionally listed as the longest?|Nile|Amazon|Yangtze|Mississi
   const walk = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) tr(n); };
   new MutationObserver(ms => { if (lang !== 'ar') return; ms.forEach(m => { m.addedNodes.forEach(n => n.nodeType === 3 ? tr(n) : n.nodeType === 1 && walk(n)); if (m.type === 'characterData' && !orig.has(m.target)) tr(m.target); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   const st = document.createElement('style');
-  st.textContent = '[dir=rtl] *{letter-spacing:0!important}[dir=rtl] #gv,[dir=rtl] .cz-table,[dir=rtl] .cz-bet,[dir=rtl] .tiles,[dir=rtl] #bgx,[dir=rtl] #mpArena,[dir=rtl] #arena,[dir=rtl] #arena3,[dir=rtl] #sk,[dir=rtl] #sa2,[dir=rtl] #rk,[dir=rtl] .dpad,[dir=rtl] .felt,[dir=rtl] .bjt,[dir=rtl] .rl-table,[dir=rtl] canvas,[dir=rtl] #hv,[dir=rtl] .hx-gear{direction:ltr}[dir=rtl] .home-hero .hh-char{right:auto;left:-4px}[dir=rtl] .home-hero .logo{direction:ltr;align-items:flex-end}[dir=rtl] .home-hero .lg-row{justify-content:flex-end}[dir=rtl] .home-hero .hh-txt{text-align:right}[dir=rtl] .home-hero .hh-txt p{unicode-bidi:plaintext}';
+  st.textContent = '[dir=rtl] *{letter-spacing:0!important}[dir=rtl] #gv,[dir=rtl] .cz-table,[dir=rtl] .cz-bet,[dir=rtl] .tiles,[dir=rtl] #bgx,[dir=rtl] #mpArena,[dir=rtl] #arena,[dir=rtl] #arena3,[dir=rtl] #sk,[dir=rtl] #sa2,[dir=rtl] #rk,[dir=rtl] .dpad,[dir=rtl] .felt,[dir=rtl] .bjt,[dir=rtl] .rl-table,[dir=rtl] .pin,[dir=rtl] canvas,[dir=rtl] #hv,[dir=rtl] .hx-gear{direction:ltr}[dir=rtl] .home-hero .hh-char{right:auto;left:-4px}[dir=rtl] .home-hero .logo{direction:ltr;align-items:flex-end}[dir=rtl] .home-hero .lg-row{justify-content:flex-end}[dir=rtl] .home-hero .hh-txt{text-align:right}[dir=rtl] .home-hero .hh-txt p{unicode-bidi:plaintext}';
   document.head.appendChild(st);
+  setInterval(() => { if (lang !== 'ar' && !window.__phd) return; window.__phd = 0; document.querySelectorAll('input[placeholder]').forEach(e => { e.dataset.ph ??= e.placeholder; const v = lang === 'ar' ? AR[e.dataset.ph] || e.dataset.ph : e.dataset.ph; if (e.placeholder !== v) e.placeholder = v; }); }, 500);
   window.setLang = function (l) {
-    lang = l === 'ar' ? 'ar' : 'en';
+    lang = l === 'ar' ? 'ar' : 'en'; window.__phd = 1;
     try { localStorage.setItem('lv_lang', lang); } catch (e) {}
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     if (lang === 'ar') { initTr(); walk(document.body); } else { orig.forEach((v, n) => { if (n.isConnected) n.nodeValue = v; }); orig.clear(); }
@@ -7232,6 +7813,11 @@ Which river is traditionally listed as the longest?|Nile|Amazon|Yangtze|Mississi
   };
   try { if (localStorage.getItem('lv_lang') === 'ar') setLang('ar'); } catch (e) {}
 })();
+</script>
+<script>
+(function(){var t,b=document.documentElement;
+addEventListener('scroll',function(){if(!document.body.classList.contains('scrolling'))document.body.classList.add('scrolling');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('scrolling')},160)},{passive:true,capture:true});
+document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-hidden',document.hidden)});})();
 </script>
 </body>
 </html>
