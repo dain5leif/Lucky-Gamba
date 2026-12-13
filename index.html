@@ -2160,7 +2160,14 @@ function cai() {
 let ty;
 const TY = [['GO', 0], ['Dice Alley', 80], ['Chip St', 100], ['?', 0], ['Slot Row', 140], ['Tax', 0], ['Neon Pier', 160], ['Lucky Lane', 180], ['?', 0], ['Keno Court', 200], ['Rest', 0], ['Poker Ave', 220], ['Ace Plaza', 240], ['?', 0], ['Jack Blvd', 280], ['Tax', 0], ['Vault Sq', 320], ['Royal Way', 350], ['?', 0], ['High Roller', 400]];
 const tpos = i => i < 6 ? [1, i + 1] : i < 11 ? [i - 4, 6] : i < 16 ? [6, 16 - i] : [21 - i, 1];
-BF.tycoon = () => { ty = { pos: [0, 0], cash: [1200, 1200], own: {}, turn: 0, buy: -1, log: 'Your roll', res: null }; tdraw(); };
+BF.tycoon = () => { ty = { pos: [0, 0], cash: [1200, 1200], own: {}, turn: 0, buy: -1, log: 'Your roll', history: [], res: null }; tdraw(); };
+const tyPlayerName = p => mb ? (p === mb.me ? 'YOU' : opn()) : (p ? 'DEALER' : 'YOU');
+const tyPlayerColor = p => p === 0 ? '#3994ff' : '#ff5364';
+function tyLog(p, message) {
+  ty.history = ty.history || [];
+  ty.history.push({ p, message });
+  if (ty.history.length > 60) ty.history.shift();
+}
 const worth = p => ty.cash[p] + Object.keys(ty.own).reduce((s, i) => s + (ty.own[i] === p ? TY[i][1] : 0), 0);
 const tdp = () => { const m = mb ? mb.me : 0, o = 1 - m, e = ['🔵', '🔴']; if (mb) ty.wait = mb.turn !== mb.me; return hp(e[o] + ' ' + opn(), '$' + ty.cash[o], ty.wait && !bgOver) + hp(e[m] + ' YOU', '$' + ty.cash[m], !ty.wait && !bgOver); };
 const TYI = ['🏁','🎲','🪙','❓','🎰','💸','🌃','🍀','❓','🔢','🛋️','🃏','🅰️','❓','🂫','💸','🔐','👑','❓','💎'];
@@ -2185,16 +2192,26 @@ function tdraw() {
   <div class="tyb">${TY.map(([n, c], i) => { const [r, k] = tpos(i), o = ty.own[i]; return `<div style="grid-row:${r};grid-column:${k};--c:hsl(${i * 37} 70% 52%)" class="${c ? 'tp' : ''} ${o === undefined ? '' : o === me ? 'o0' : 'o1'} ${ty.pos[me] === i ? 'here' : ''}"><i>${TYI[i]}</i><b>${n === '?' ? 'Chance' : n}</b>${c ? `<small>$${c}</small>` : ''}</div>`; }).join('')}
   <section><small>TURN ${Math.min(15, ty.turn + 1)} / 15</small>${ty.last ? `<span class="ty-die">${'⚀⚁⚂⚃⚄⚅'[ty.last.d - 1]}</span>` : ''}<b>${ty.log}</b><small>WORTH $${worth(me)} · $${worth(1 - me)}</small></section>
   ${[0, 1].map(p => { const at = tpct((ty.shown || [0, 0])[p]); return `<span id="tk${p}" class="ty-tk ${p === me ? 'mine' : ''}" style="left:${tpct(ty.pos[p]).left};top:${tpct(ty.pos[p]).top}"><span>${p === me ? charSVG(P(), 30, true) : '🎩'}</span></span>`; }).join('')}</div>${banHtml(ty.res)}</div>
-  ${bgOver ? '' : ty.buy >= 0 ? `<p class="cl-log">${TY[ty.buy][0]}: rent $${Math.round(TY[ty.buy][1] * .35)} each visit</p><div class="bj-ctl dm-ctl"><button class="bj-btn hit" onclick="tbuy(1)">BUY $${TY[ty.buy][1]}</button><button class="bj-btn std" onclick="tbuy(0)">SKIP</button></div>` : `<button class="bj-deal" ${ty.wait ? 'disabled' : ''} onclick="troll()">🎲 ROLL</button>`}`);
+  ${bgOver ? '' : ty.buy >= 0 ? `<p class="cl-log">${TY[ty.buy][0]}: rent $${Math.round(TY[ty.buy][1] * .35)} each visit</p><div class="bj-ctl dm-ctl"><button class="bj-btn hit" onclick="tbuy(1)">BUY $${TY[ty.buy][1]}</button><button class="bj-btn std" onclick="tbuy(0)">SKIP</button></div>` : `<button class="bj-deal" ${ty.wait ? 'disabled' : ''} onclick="troll()">🎲 ROLL</button>`}
+  <section class="ty-history" style="margin-top:14px;padding:12px;background:var(--panel,rgba(0,0,0,.22));border:1px solid var(--line,rgba(255,255,255,.12));border-radius:12px;text-align:left">
+    <b style="display:block;margin-bottom:8px">TURN LOG</b>
+    <div style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:6px">
+      ${(ty.history || []).slice().reverse().map(e => `<div style="font-size:12px;line-height:1.4"><b style="color:${tyPlayerColor(e.p)}">${escHTML(tyPlayerName(e.p))}</b> ${escHTML(e.message)}</div>`).join('') || '<small>Game events will appear here.</small>'}
+    </div>
+  </section>`);
   twalk();
 }
 function tmove(p, d = 1 + (Math.random() * 6 | 0), cv = rnd([150, 100, 50, -50, -120])) {
   const to = (ty.pos[p] + d) % 20, [n, c] = TY[to], who = mb ? (p === mb.me ? 'You' : 'Opponent') : (p ? 'Dealer' : 'You'); ty.last = { d, cv };
-  if (to < ty.pos[p]) ty.cash[p] += 200;
+  const passedGo = to < ty.pos[p];
+  if (passedGo) ty.cash[p] += 200;
   ty.pos[p] = to; ty.log = `${who} rolled ${d}: ${n}`;
-  if (n === 'Tax') ty.cash[p] -= 100;
-  if (n === '?') { const v = cv; ty.cash[p] += v; ty.log += v > 0 ? `, +$${v}` : `, -$${-v}`; }
-  if (c && ty.own[to] === 1 - p) { const rent = Math.round(c * .35); ty.cash[p] -= rent; ty.cash[1 - p] += rent; ty.log += `, rent $${rent}`; }
+  let event = `rolled ${d} and landed on ${n === '?' ? 'Chance' : n}`;
+  if (passedGo) event += ' and collected $200 for passing GO';
+  if (n === 'Tax') { ty.cash[p] -= 100; event += ', paid $100 tax'; }
+  if (n === '?') { const v = cv; ty.cash[p] += v; ty.log += v > 0 ? `, +$${v}` : `, -$${-v}`; event += v > 0 ? `, received $${v}` : `, lost $${-v}`; }
+  if (c && ty.own[to] === 1 - p) { const rent = Math.round(c * .35); ty.cash[p] -= rent; ty.cash[1 - p] += rent; ty.log += `, rent $${rent}`; event += `, paid $${rent} rent to ${tyPlayerName(1-p)}`; }
+  tyLog(p, event + ` (balance: $${ty.cash[p]})`);
   return c && ty.own[to] === undefined && ty.cash[p] >= c ? to : -1;
 }
 function tcheck() {
@@ -2203,11 +2220,11 @@ function tcheck() {
   ty.res = { k: win ? 'win' : 'lose', t: `You $${a}, dealer $${b}` }; bgEnd(win ? 2 : 0, ty.res.t); tdraw(); return true;
 }
 function troll() { if (mb) return mbtRoll(); if (bgOver || ty.wait) return; ty.buy = tmove(0); if (ty.buy < 0) tnext(); else tdraw(); }
-function tbuy(y) { if (mb) return mbtBuy(y); if (y) { ty.own[ty.buy] = 0; ty.cash[0] -= TY[ty.buy][1]; } ty.buy = -1; tnext(); }
+function tbuy(y) { if (mb) return mbtBuy(y); const tile = ty.buy; if (y) { ty.own[tile] = 0; ty.cash[0] -= TY[tile][1]; tyLog(0, `bought ${TY[tile][0]} for $${TY[tile][1]}`); } else tyLog(0, `skipped buying ${TY[tile][0]}`); ty.buy = -1; tnext(); }
 function tnext() {
   tdraw(); if (ty.cash[0] < 0) return tcheck();
   ty.wait = true;
-  trackTimeout(() => { const s = tmove(1); if (s >= 0 && ty.cash[1] - TY[s][1] > 100) { ty.own[s] = 1; ty.cash[1] -= TY[s][1]; ty.log += ', bought'; } ty.turn++; ty.wait = false; if (!tcheck()) tdraw(); }, 1500);
+  trackTimeout(() => { const s = tmove(1); if (s >= 0 && ty.cash[1] - TY[s][1] > 100) { ty.own[s] = 1; ty.cash[1] -= TY[s][1]; ty.log += ', bought'; tyLog(1, `bought ${TY[s][0]} for $${TY[s][1]}`); } else if (s >= 0) tyLog(1, `could not afford ${TY[s][0]}`); ty.turn++; ty.wait = false; if (!tcheck()) tdraw(); }, 1500);
 }
 
 /* pool: 8-ball, you vs dealer */
@@ -2656,7 +2673,10 @@ function bjE() {
     const p = val(hd.c);
     totalStake += hd.b;
     let m = 0, t = 'Dealer wins';
-    if (p > 21) t = 'Bust';
+    // A face-down double wins if the dealer busts, even if its hidden card
+    // makes the player's final total exceed 21.
+    if (hd.down && d > 21) { m = 2; t = 'You win'; }
+    else if (p > 21) t = 'Bust';
     else if (!isSplit && p === 21 && hd.c.length === 2 && !(d === 21 && bj.d.length === 2)) { m = 2.5; t = 'Blackjack!'; }
     else if (d > 21 || p > d) { m = 2; t = 'You win'; }
     else if (p === d) { m = 1; t = 'Push'; }
@@ -6473,15 +6493,15 @@ function mbcRecv(mv) {
 }
 /* tycoon: whoever rolls sends the dice and card, the other side replays it */
 function mbTy() {
-  ty = { pos: [0, 0], cash: [1200, 1200], own: {}, turn: 0, buy: -1, log: 'Host rolls first', res: null, pend: -1 };
+  ty = { pos: [0, 0], cash: [1200, 1200], own: {}, turn: 0, buy: -1, log: 'Host rolls first', history: [], res: null, pend: -1 };
   mb.draw = tdraw; mb.recv = mbtRecv; tdraw();
 }
 function mbtRoll() { if (bgOver || mb.turn !== mb.me || ty.buy >= 0) return; ty.buy = tmove(mb.me); mbSend({ k: 'r', d: ty.last.d, cv: ty.last.cv }); if (ty.buy < 0) mbtNext(); else tdraw(); }
-function mbtBuy(y) { if (ty.buy < 0) return; if (y) { ty.own[ty.buy] = mb.me; ty.cash[mb.me] -= TY[ty.buy][1]; } ty.buy = -1; mbSend({ k: 'b', y: y ? 1 : 0 }); mbtNext(); }
+function mbtBuy(y) { if (ty.buy < 0) return; const tile = ty.buy; if (y) { ty.own[tile] = mb.me; ty.cash[mb.me] -= TY[tile][1]; tyLog(mb.me, `bought ${TY[tile][0]} for $${TY[tile][1]}`); } else tyLog(mb.me, `skipped buying ${TY[tile][0]}`); ty.buy = -1; mbSend({ k: 'b', y: y ? 1 : 0 }); mbtNext(); }
 function mbtRecv(mv) {
   if (mb.done) return; const op = 1 - mb.me;
   if (mv.k === 'r' && mb.turn === op && ty.pend < 0 && Number.isInteger(mv.d) && mv.d >= 1 && mv.d <= 6) { const b = tmove(op, mv.d, [150, 100, 50, -50, -120].includes(mv.cv) ? mv.cv : 0); if (b >= 0) { ty.pend = b; tdraw(); } else mbtNext(); }
-  else if (mv.k === 'b' && ty.pend >= 0) { if (mv.y) { ty.own[ty.pend] = op; ty.cash[op] -= TY[ty.pend][1]; } ty.pend = -1; mbtNext(); }
+  else if (mv.k === 'b' && ty.pend >= 0) { const tile = ty.pend; if (mv.y) { ty.own[tile] = op; ty.cash[op] -= TY[tile][1]; tyLog(op, `bought ${TY[tile][0]} for $${TY[tile][1]}`); } else tyLog(op, `skipped buying ${TY[tile][0]}`); ty.pend = -1; mbtNext(); }
 }
 function mbtNext() {
   if (mb.turn === 1) ty.turn++;
@@ -7440,7 +7460,7 @@ function spinWheel() {
 
 /* ---------- HOME & STYLE ---------- */
 let styleSlot = 'hat';
-function dainClick(){P().clean+=1;save();refresh();try{snd(988,.06,'square',.1)}catch(e){}}
+function dainClick(){P().dirty+=1;save();refresh();try{snd(988,.06,'square',.1)}catch(e){}}
 function tHome() {
   const p = P();
   const steps = [['🎯', 'Earn', 'Skill & Aim games pay out clean coins.'], ['🎰', 'Play', 'Risk them on blackjack, slots, roulette and more.'], ['🕵️', 'Heist', 'Pull jobs for dirty cash, then launder it in the Laundry.'], ['👗', 'Style', 'Spend coins dressing your character in the Style tab.']];
