@@ -325,6 +325,11 @@ nav b{display:block;font-size:19px;margin-bottom:1px}
 .hx-lasers{position:relative;height:210px;border-radius:14px;overflow:hidden;touch-action:none;background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/100% 30px,linear-gradient(180deg,#090d16,#120714);border:1px solid var(--gl)}
 .hx-beam{position:absolute;left:0;right:0;height:5px;border-radius:3px;background:linear-gradient(90deg,#ff2b6a,#ff4d6d,#ff2b6a);box-shadow:0 0 12px #ff4d6d;transition:opacity .15s}
 .hx-beam.off{opacity:.1;box-shadow:none}
+.hx-beam.next{height:7px}
+.hx-beam.next.off{opacity:.55;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.hx-beam.warn{opacity:1;background:#ffd24a;box-shadow:0 0 12px #ffd24a}
+.hx-dash{min-width:180px;opacity:.45}
+.hx-dash.ready{opacity:1;outline:3px solid var(--ok)}
 .hx-runner{position:absolute;left:50%;transform:translateX(-50%);font-size:28px;transition:bottom .12s}
 .hx-goal{position:absolute;top:0;left:0;right:0;height:26px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent);border-bottom:2px dashed var(--ok)}
 
@@ -415,6 +420,7 @@ nav b{display:block;font-size:19px;margin-bottom:1px}
 .kx-board{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;padding:10px;border-radius:16px;background:radial-gradient(circle at 50% 0,#1d1d3a,#07070f);border:1px solid var(--gl)}
 .kx-n{aspect-ratio:1;border-radius:50%;border:2px solid #ffffff22;color:#e8e8f4;font:800 16px system-ui;cursor:pointer;background:radial-gradient(circle at 35% 30%,#3b3b63,#15152b 70%);transition:transform .12s,box-shadow .2s,background .2s}
 .kx-n:active{transform:scale(.92)}
+.nrx{max-width:380px;margin:0 auto}.nrx .kx-board{grid-template-columns:repeat(3,1fr);gap:12px;padding:14px}.nrx .kx-n{font-size:48px;font-weight:900;padding:0;line-height:1}.nrx .kx-tier b{font-size:26px}.nrx .kx-n:disabled{opacity:1}
 .kx-n.sel{border-color:#fff8;color:#000;background:radial-gradient(circle at 35% 30%,#fff9,var(--ac) 40%,var(--ac2));box-shadow:0 0 14px var(--ac)}
 .kx-n.drawn{border-color:var(--ac2);color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ac2) 60%,#fff),var(--ac2) 60%);box-shadow:0 0 10px var(--ac2)}
 .kx-n.hit{border-color:#fff;color:#000;background:radial-gradient(circle at 35% 30%,#fff,var(--ok) 55%);box-shadow:0 0 18px var(--ok);animation:kxpop .5s}
@@ -757,8 +763,8 @@ header .hname{min-width:0}
 .dm-ctl{grid-template-columns:repeat(2,1fr)}
 .pl-p b{display:block;color:#fff;font-size:14px}.pl-tray{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;min-height:14px}
 .plb{width:13px;height:13px;border-radius:50%;box-shadow:inset -2px -2px 3px #0006,0 1px 2px #000a}.plb.off{opacity:.2}
-.plt .bcv{max-width:330px;margin-top:2px}
-.pl-pow{display:flex;align-items:center;gap:10px;margin-top:10px;font:800 10px system-ui;letter-spacing:.2em}.pl-pow input{flex:1;height:30px;accent-color:#ffd24a}.pl-pow b{min-width:26px;font-size:14px;letter-spacing:0}
+.plt .bcv{display:block;max-width:330px;margin:2px auto 0}.plt{border-width:4px}.plt .dm-msg{margin:0}
+.pl-pow{display:flex;align-items:center;gap:10px;margin-top:10px;font:800 10px system-ui;letter-spacing:.2em}.pl-pow{margin-top:6px!important}.pl-pow input{flex:1;height:30px;accent-color:#ffd24a}.pl-pow b{min-width:26px;font-size:14px;letter-spacing:0}
 .pl-ctl{display:grid;grid-template-columns:1fr 3fr 1fr;gap:8px;margin-top:8px}.pl-ctl .bj-deal{margin:0;padding:12px}.pl-ctl .bj-btn{font-size:16px}
 .dom{width:40px;background:none;border:0;padding:0}.dom svg{display:block;width:100%}
 .ppow{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:700}.ppow input{flex:1;min-width:0;height:32px}.ppow .rl-spin{flex:0 0 96px;padding:11px}
@@ -2319,7 +2325,7 @@ const plc = n => PCOL[n > 8 ? n - 8 : n], plg = n => n === 8 ? '8' : n < 8 ? 'S'
 BF.pool = () => {
   bx(`<div class="plt"><div class="pl-hud"><div class="pl-p" id="pl0"></div><div class="pl-p" id="pl1"></div></div><p class="dm-msg" id="ptxt"></p>
   <canvas id="pcv" class="bcv" width="600" height="1080"></canvas><div id="pban"></div></div>
-  <div class="pl-pow"><span>POWER</span><input id="ppow" type="range" min="10" max="100" value="60" aria-label="Shot power"><b id="ppv">60</b></div>
+  <div class="pl-pow"><span>POWER</span><input id="ppow" type="range" min="10" max="100" value="50" aria-label="Shot power"><b id="ppv">50</b></div>
   <div class="pl-ctl"><button class="bj-btn dbl" id="paL" aria-label="Aim left">◀</button><button class="bj-deal" id="pgo">SHOOT</button><button class="bj-btn dbl" id="paR" aria-label="Aim right">▶</button></div>`);
   const cv = $('#pcv'), g = cv.getContext('2d'), R = 9;
   g.scale(2, 2);
@@ -2453,13 +2459,28 @@ BF.pool = () => {
   const nudge = (id, d) => { const el = $(id); el.onclick = () => { if (!moving && !turn && !bgOver) { ang += d; draw(); } }; };
   nudge('#paL', -.012); nudge('#paR', .012);
   if (mp) mb.recv = mv => {
-    if (mv.k === 's') { if (turn === 1 && !moving && !mb.done && Number.isFinite(mv.a) && Number.isFinite(mv.v)) { ang = mv.a; shoot(Math.max(0, Math.min(16, mv.v))); } }
+    if (mv.k === 's') { if (turn === 1 && !moving && !mb.done && Number.isFinite(mv.a) && Number.isFinite(mv.v)) { ang = mv.a; shoot(Math.max(0, Math.min(30, mv.v))); } }
     else if (mv.k === 'st') { mb.ps = mv; if (!moving && mb.pend) applyState(mv); }
     else if (mv.k === 'e') finish(!mv.win, mv.win ? 'Opponent sank the 8' : 'Opponent sank the 8 too early', true);
   };
   $('#ppow').oninput = () => { T('ppv', $('#ppow').value); if (!moving) draw(); };
-  $('#pgo').onclick = () => { if (!moving && !turn && !bgOver) shoot($('#ppow').value * .16); };
+  $('#pgo').onclick = () => { if (!moving && !turn && !bgOver) shoot($('#ppow').value * .3); };
   hud(); draw();
+  /* size the table so it and the SHOOT button fit on screen together */
+  const fit = () => {
+    const top = $('#bgx .plt'), go = $('#pgo'), bar = document.querySelector('nav');
+    if (!cv.isConnected || !top || !go || !cv.offsetWidth) return;
+    cv.style.width = '';
+    const c = cv.getBoundingClientRect(), z = c.width / cv.offsetWidth || 1, limit = innerHeight - (bar ? bar.getBoundingClientRect().height : 0) - 8;
+    const other = go.getBoundingClientRect().bottom - top.getBoundingClientRect().top - c.height;
+    const h = Math.max(260, Math.min(c.height, limit - other));
+    cv.style.width = h * 300 / 540 / z + 'px';
+    const over = go.getBoundingClientRect().bottom - limit;
+    if (over > 0) window.scrollBy(0, over);
+  };
+  trackTimeout(fit, 60);
+  trackTimeout(fit, 400);
+  addEventListener('resize', function onR() { if (!cv.isConnected) return removeEventListener('resize', onR); fit(); });
 };
 
 /* ---------- NAVIGATION ---------- */
@@ -3729,15 +3750,25 @@ function nrush() {
   const rid = startRound();
   let n = 1, pen = 0;
   const t0 = performance.now();
-  el.innerHTML = `<p class="res" id="nt">Tap 1 to 9 in order</p><div class="kg" style="grid-template-columns:repeat(3,1fr)">${shuf([1, 2, 3, 4, 5, 6, 7, 8, 9]).map(v => `<button class="kn" style="padding:22px 0;font-size:20px" data-v="${v}">${v}</button>`).join('')}</div>`;
-  el.querySelectorAll('.kn').forEach(b => {
+  el.innerHTML = `<div class="kx nrx">
+    <div class="kx-pay"><div class="kx-tier got"><small>NEXT</small><b id="nrn">1</b></div><div class="kx-tier"><small>TIME</small><b id="nrt">0.0s</b></div><div class="kx-tier"><small>MISSES</small><b id="nrm">0</b></div></div>
+    <p class="res" id="nt">Tap 1 to 9 in order</p>
+    <div class="kx-board">${shuf([1, 2, 3, 4, 5, 6, 7, 8, 9]).map(v => `<button class="kx-n" data-v="${v}">${v}</button>`).join('')}</div></div>`;
+  const clock = trackInterval(() => {
+    if (rid !== roundId || n > 9 || !el.isConnected) return clearInterval(clock);
+    T('nrt', ((performance.now() - t0) / 1000 + pen).toFixed(1) + 's');
+  }, 100);
+  el.querySelectorAll('.kx-n').forEach(b => {
     b.onclick = () => {
       if (rid !== roundId) return;
-      if (+b.dataset.v !== n) { snd(140, .15, 'square', .1); pen += .5; b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 300); return; }
+      if (+b.dataset.v !== n) { snd(140, .15, 'square', .1); pen += .5; T('nrm', Math.round(pen * 2)); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 300); return; }
       snd(500 + n * 60, .08, 'triangle', .15);
       b.classList.add('hit');
       b.disabled = true;
+      T('nrn', n < 9 ? n + 1 : '✓');
       if (n++ === 9) {
+        clearInterval(clock);
+        T('nrt', ((performance.now() - t0) / 1000 + pen).toFixed(1) + 's');
         busy = 0;
         const s = (performance.now() - t0) / 1000 + pen;
         const c = Math.max(10, Math.round(100 - s * 7));
@@ -4241,7 +4272,7 @@ function startQ(m) {
 function qz(el, qs, tag, sec, rid, key) {
   let i = 0, sc = 0, st = 0, best = 0, gain = 0, fifty = 1;
   const R = 26, C = 2 * Math.PI * R;
-  const next = () => {
+  const next = async () => {
     if (rid !== roundId || !el.isConnected) return;
     if (i >= qs.length) {
       busy = 0;
@@ -4249,7 +4280,10 @@ function qz(el, qs, tag, sec, rid, key) {
       el.innerHTML = `<div class="qz-end"><div class="big">${pc >= 80 ? '🏆' : pc >= 50 ? '🎯' : '📚'}</div><h3>${pc >= 80 ? 'Brilliant!' : pc >= 50 ? 'Solid run' : 'Keep practising'}</h3><div class="st3"><div><b>${sc}/${qs.length}</b>Correct</div><div><b>${best} 🔥</b>Best streak</div><div><b>${gain}</b>🪙 Earned</div></div><div class="row"><button class="b" onclick="startQ('${key}')">Play again</button></div></div>`;
       return;
     }
-    const q = qs[i], t0 = performance.now();
+    const rawQ = qs[i];
+    const q = window.__lgTranslateQuiz ? await window.__lgTranslateQuiz(rawQ) : rawQ;
+    if (rid !== roundId || !el.isConnected) return;
+    const t0 = performance.now();
     let dn = 0;
     el.innerHTML = `<div class="qz-top"><div class="qz-dots">${qs.map((_, j) => `<i class="${j < i ? 'd' : j === i ? 'c' : ''}"></i>`).join('')}</div><span class="chip">🔥 ${st} · x${1 + Math.min(4, st >> 1) * .25}</span></div>
     <div class="qz-q"><svg class="qz-ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="${R}" class="rb"/><circle cx="30" cy="30" r="${R}" class="rf" id="qrf" stroke-dasharray="${C}"/></svg><div>${q.big ? `<div class="qz-big">${q.big}</div>` : ''}<h3 class="qz-t">${escHTML(q.q)}</h3></div></div>
@@ -4354,7 +4388,7 @@ const TG = [
 const HHINT = {
   circuit: 'Watch the lights, then repeat the order.',
   dial: 'Lock each pin when the dial glows green.',
-  laser: 'Cross each beam while it is switched off.',
+  laser: 'Tap GO when the beam above you goes dark. Yellow means it is about to relight.',
   bag: 'Grab the best loot before time runs out.',
   drive: 'Dodge the roadblocks. Tap either side to steer.'
 };
@@ -4585,79 +4619,89 @@ function heistDial(el, df, rid) {
   });
 }
 
-/* Phase: lasers - cross each beam while it is off */
+/* Phase: lasers - you stand safely between beams; dash through the next one while it is off */
 function heistLaser(el, df, rid) {
   return new Promise(res => {
-    let done = 0;
+    let done = 0, over = false;
     const finish = ok => { if (!done) { done = 1; res(ok); } };
     onAbort(() => finish(false));
 
     const beamCount = Math.max(2, (2 + df) - (hgear === 'emp' ? 1 : 0));
-    let pos = 0;
-    let timeLeft = 12;
+    const gap = 34;
+    let spot = 0, lives = 2, timeLeft = 8 + beamCount * 2;
     const beams = [...Array(beamCount)].map((_, i) => ({
-      y: 22 + i * (58 / beamCount),
-      period: 1350 + (i % 3) * 350 - df * 70,
-      offset: i * 450,
-      active: true
+      period: 2100 - df * 100 + (i % 3) * 250,
+      open: happroach === 'stealth' ? 0.58 : 0.5,
+      offset: i * 530,
+      state: 'on'
     }));
+    const stateAt = (b, now) => {
+      const t = (now + b.offset) % b.period, openMs = b.period * b.open;
+      return t >= openMs ? 'on' : (openMs - t < 250 ? 'warn' : 'off');
+    };
 
     el.innerHTML = `
-      <p class="hx-say" id="hlHud">${timeLeft}s</p>
-      <div class="hx-lasers" id="hlBox">
+      <p class="hx-say" id="hlHud"></p>
+      <div class="hx-lasers" id="hlBox" style="height:${70 + beamCount * gap}px">
         <div class="hx-goal">Vault door</div>
-        ${beams.map((_, i) => `<div class="hx-beam" id="hlb${i}" style="top:${beams[i].y}%"></div>`).join('')}
-        <div class="hx-runner" id="hlRun" style="bottom:8px">🥷</div>
+        ${beams.map((_, i) => `<div class="hx-beam" id="hlb${i}" style="bottom:${37 + i * gap}px"></div>`).join('')}
+        <div class="hx-runner" id="hlRun" style="bottom:4px">🥷</div>
       </div>
-      <div class="row">
-        <button class="b" id="hlStep">▲ Dash</button>
-        <button class="chip" id="hlBack">▼ Back</button>
-      </div>`;
+      <div class="row"><button class="b hx-dash" id="hlStep">Wait…</button></div>
+      <p class="hx-say" id="hlHint" style="font-weight:600;opacity:.75">Tap when the glowing beam above you goes dark.</p>`;
 
-    const runner = $('#hlRun');
-    const stepSize = happroach === 'stealth' ? 22 : 26;
+    const runner = $('#hlRun'), btn = $('#hlStep');
+    const hud = () => T('hlHud', `Beam ${Math.min(spot + 1, beamCount)} of ${beamCount} · ${'❤️'.repeat(lives)} · ${timeLeft}s`);
+    const end = ok => {
+      over = true;
+      clearInterval(iv);
+      trackTimeout(() => finish(ok), 350);
+    };
 
     const tick = now => {
-      if (done || rid !== roundId || !el.isConnected) return;
+      if (done || over || rid !== roundId || !el.isConnected) return;
       beams.forEach((b, i) => {
-        const phase = ((now + b.offset) % b.period) / b.period;
-        b.active = phase < 0.54;
+        b.state = stateAt(b, now);
         const dom = $('#hlb' + i);
-        if (dom) dom.classList.toggle('off', !b.active);
-        const runnerTopPct = 92 - pos * 0.82;
-        if (b.active && Math.abs(runnerTopPct - b.y) < 5.2) {
-          snd(120, .35, 'sawtooth', .2);
-          clearInterval(iv);
-          finish(false);
-        }
+        if (!dom) return;
+        dom.classList.toggle('off', i < spot || b.state === 'off');
+        dom.classList.toggle('warn', i >= spot && b.state === 'warn');
+        dom.classList.toggle('next', i === spot);
       });
-      if (!done) trackRAF(tick);
-    };
-    trackRAF(tick);
-
-    const move = delta => {
-      if (done || rid !== roundId) return;
-      pos = Math.max(0, Math.min(100, pos + delta));
-      runner.style.bottom = (8 + pos * 1.65) + 'px';
-      snd(500 + pos * 4, .05, 'triangle', .1);
-      if (pos >= 100) {
-        clearInterval(iv);
-        finish(true);
+      const next = beams[spot];
+      if (next) {
+        btn.textContent = next.state === 'on' ? 'Wait…' : '▲ GO!';
+        btn.classList.toggle('ready', next.state !== 'on');
       }
+      trackRAF(tick);
     };
 
-    $('#hlStep').onclick = () => move(stepSize);
-    $('#hlBack').onclick = () => move(-15);
+    btn.onclick = () => {
+      if (done || over || rid !== roundId) return;
+      if (beams[spot].state === 'on') {
+        lives--;
+        snd(120, .35, 'sawtooth', .2);
+        T('hlHint', lives ? 'Zapped! That beam was still lit. One life left.' : 'Alarm! You hit a lit beam.');
+        hud();
+        if (!lives) end(false);
+        return;
+      }
+      spot++;
+      runner.style.bottom = (4 + spot * gap) + 'px';
+      snd(500 + spot * 80, .06, 'triangle', .12);
+      T('hlHint', spot < beamCount ? 'Clear! You are safe here.' : 'You made it!');
+      hud();
+      if (spot >= beamCount) end(true);
+    };
 
     const iv = trackInterval(() => {
-      if (done || rid !== roundId || !el.isConnected) { clearInterval(iv); return finish(false); }
+      if (done || over || rid !== roundId || !el.isConnected) { clearInterval(iv); return over ? 0 : finish(false); }
       timeLeft--;
-      T('hlHud', timeLeft + 's');
-      if (timeLeft <= 0) {
-        clearInterval(iv);
-        finish(false);
-      }
+      hud();
+      if (timeLeft <= 0) { T('hlHint', 'Out of time.'); end(false); }
     }, 1000);
+    hud();
+    trackRAF(tick);
   });
 }
 
@@ -6272,7 +6316,14 @@ Which club plays at the Santiago Bernabéu?|Real Madrid|Atlético Madrid|Barcelo
 Which country is Kylian Mbappé from?|France|Belgium|Cameroon|Senegal
 Which country does Harry Kane captain?|England|Scotland|Ireland|Wales
 How often is the men's World Cup held?|Every 4 years|Every 2 years|Every 3 years|Every 5 years
-What is awarded when a defender puts the ball over their own goal line?|Corner|Goal kick|Throw-in|Penalty`.split('\n'),`Who won the 2022 World Cup?|Argentina|France|Croatia|Morocco
+What is awarded when a defender puts the ball over their own goal line?|Corner|Goal kick|Throw-in|Penalty
+How many points is a draw worth in a league?|1|0|2|3
+Which colour card is a caution?|Yellow|Red|Green|Blue
+Which area lets the goalkeeper use their hands?|Penalty area|Centre circle|Technical area|Halfway line
+Where is the kick-off taken from?|Centre spot|Penalty spot|Corner flag|Goal line
+Which country is Luka Modrić from?|Croatia|Serbia|Slovenia|Bosnia
+Which player is nicknamed CR7?|Cristiano Ronaldo|Casemiro|Cesc Fàbregas|Carlos Tevez
+Which club is nicknamed the Red Devils?|Manchester United|Liverpool|Arsenal|Bayern Munich`.split('\n'),`Who won the 2022 World Cup?|Argentina|France|Croatia|Morocco
 Who won the 2018 World Cup?|France|Croatia|Belgium|England
 Who won the 2014 World Cup?|Germany|Argentina|Brazil|Netherlands
 Who won the 2010 World Cup?|Spain|Netherlands|Germany|Uruguay
@@ -6301,7 +6352,14 @@ Who won the 2006 World Cup?|Italy|France|Germany|Brazil
 Who won the 2002 World Cup?|Brazil|Germany|Turkey|South Korea
 Which country is Robert Lewandowski from?|Poland|Germany|Austria|Czechia
 Which club did Pelé spend most of his career at?|Santos|Flamengo|São Paulo|Palmeiras
-Which Dutch club is famous for its De Toekomst academy?|Ajax|PSV|Feyenoord|AZ`.split('\n'),`Who scored the winning goal in the 2010 World Cup final?|Andrés Iniesta|David Villa|Xavi|Fernando Torres
+Which Dutch club is famous for its De Toekomst academy?|Ajax|PSV|Feyenoord|AZ
+Who won the 2022 Ballon d'Or?|Karim Benzema|Lionel Messi|Kylian Mbappé|Robert Lewandowski
+Which country won the 2019 Women's World Cup?|USA|Netherlands|England|Sweden
+Which club plays at the Allianz Arena?|Bayern Munich|Dortmund|Leverkusen|Schalke
+Which Premier League club is nicknamed the Toffees?|Everton|Burnley|Brighton|Southampton
+Who was top scorer at the 2022 World Cup?|Kylian Mbappé|Lionel Messi|Olivier Giroud|Julián Álvarez
+Which country won Euro 2012?|Spain|Italy|Germany|Portugal
+Which club plays at the Emirates Stadium?|Arsenal|Tottenham|West Ham|Fulham`.split('\n'),`Who scored the winning goal in the 2010 World Cup final?|Andrés Iniesta|David Villa|Xavi|Fernando Torres
 Who scored a hat-trick in the 1966 World Cup final?|Geoff Hurst|Bobby Charlton|Martin Peters|Eusébio
 Who scored 13 goals at the 1958 World Cup?|Just Fontaine|Pelé|Gerd Müller|Puskás
 Which is the only goalkeeper to win the Ballon d'Or?|Lev Yashin|Gianluigi Buffon|Manuel Neuer|Iker Casillas
@@ -6322,7 +6380,13 @@ Who did Liverpool beat on penalties in the 2005 Champions League final?|AC Milan
 Who won the first Premier League title in 1992–93?|Manchester United|Aston Villa|Blackburn|Leeds
 Which country did George Weah represent?|Liberia|Ghana|Nigeria|Ivory Coast
 Who was the first Asian team to reach a World Cup semi-final?|South Korea|Japan|Saudi Arabia|Iran
-Which club won the 1995 Champions League with a young squad?|Ajax|AC Milan|Juventus|Dortmund`.split('\n')];
+Which club won the 1995 Champions League with a young squad?|Ajax|AC Milan|Juventus|Dortmund
+Who won the 1970 World Cup?|Brazil|Italy|West Germany|Uruguay
+Who is the all-time top scorer in World Cup history?|Miroslav Klose|Ronaldo|Gerd Müller|Just Fontaine
+Which club did Diego Maradona lead to Serie A titles?|Napoli|Juventus|AC Milan|Boca Juniors
+Which country won the first Women's World Cup in 1991?|USA|Norway|Germany|China
+Which stadium hosted the 1966 World Cup final?|Wembley|Old Trafford|Villa Park|Goodison Park
+Who won the 2012 Champions League final on penalties?|Chelsea|Bayern Munich|Barcelona|Real Madrid`.split('\n')];
 const mkS = l => { const [q, r, ...w] = l.split('|'), o = shuf([r, ...w]); return { q, o, a: o.indexOf(r), fact: 'Answer: ' + r }; };
 const footQs = (e, m, h) => [e, m, h].flatMap((n, i) => shuf(FB[i]).slice(0, n).map(mkS));
 const QB_MAP = { q_an: 'an', q_tv: 'tv', q_mv: 'mv', q_pop: 'pop' };
@@ -7419,7 +7483,7 @@ function testBotMetric(game, playerMetric) {
   }
   const delta = Math.max(1, Math.round(Math.abs(playerMetric) * .12));
   botMetric = Number(playerMetric) + (Math.random() < .5 ? -delta : delta);
-  if (game === 'roulette') botMetric = Math.max(0, Math.min(30, Math.round(botMetric)));
+  if (game === 'roulette') botMetric = Math.max(0, Math.min(30, Math.round(botMetric))); 
   if (['reaction', 'nrush'].includes(game)) botMetric = Math.max(1, botMetric);
   if (game === 'blackjack') botMetric = Math.max(-1, Math.min(21, Math.round(botMetric)));
   return { metric: botMetric, label: String(Number.isInteger(botMetric) ? botMetric : botMetric.toFixed(1)) };
@@ -7908,7 +7972,27 @@ Which sport is played in Haikyu!!?|Volleyball|Basketball|Tennis|Badminton
 What is Sailor Moon's civilian name?|Usagi Tsukino|Ami Mizuno|Rei Hino|Makoto Kino
 What is Gon's father called in Hunter x Hunter?|Ging Freecss|Kite|Netero|Leorio
 What are the giant machines piloted by teens in Evangelion?|Evangelion units|Gundams|Jaegers|Titans
-Which anime stars the Soul Reaper Ichigo Kurosaki?|Bleach|Naruto|Fairy Tail|Blue Exorcist`);
+Which anime stars the Soul Reaper Ichigo Kurosaki?|Bleach|Naruto|Fairy Tail|Blue Exorcist
+Who is the three-sword swordsman of the Straw Hat crew?|Roronoa Zoro|Sanji|Usopp|Brook
+Which jutsu lets Naruto create many copies of himself?|Shadow Clone Jutsu|Chidori|Amaterasu|Sand Coffin
+Who is Goku's first son?|Gohan|Goten|Trunks|Pan
+Which breathing style does Tanjiro mainly use?|Water Breathing|Flame Breathing|Thunder Breathing|Wind Breathing
+Who is called humanity's strongest soldier in Attack on Titan?|Levi Ackerman|Erwin Smith|Eren Yeager|Jean Kirstein
+What is the hero school in My Hero Academia called?|U.A. High School|Shiketsu High|Seiai Academy|Ketsubutsu Academy
+Which anime features the Phantom Troupe?|Hunter x Hunter|Yu Yu Hakusho|Black Clover|Fairy Tail
+Who is Light Yagami's genius detective rival?|L|Near|Mello|Watari
+What name is Chihiro given in Spirited Away?|Sen|Rin|Haku|Lin
+What type of magic does Natsu use in Fairy Tail?|Fire Dragon Slayer|Ice Make|Celestial Spirit|Requip
+Who is the bounty hunter hero of Cowboy Bebop?|Spike Spiegel|Jet Black|Vash the Stampede|Faye Valentine
+What hero rank does Saitama start with?|C-Class|S-Class|A-Class|B-Class
+Which Ghibli film features a giant cat bus?|My Neighbor Totoro|Kiki's Delivery Service|Ponyo|Howl's Moving Castle
+Who is Yuji Itadori's blindfolded teacher in Jujutsu Kaisen?|Satoru Gojo|Kento Nanami|Megumi Fushiguro|Suguru Geto
+Which Pokémon does Ash start his journey with?|Pikachu|Charmander|Bulbasaur|Squirtle
+Who gave Luffy his straw hat?|Shanks|Gol D. Roger|Whitebeard|Garp
+What is the name of Vegeta's home planet?|Planet Vegeta|Namek|Earth|Yardrat
+Who is the main demon villain of Demon Slayer?|Muzan Kibutsuji|Kokushibo|Akaza|Doma
+What are Edward and Alphonse searching for?|The Philosopher's Stone|The Holy Grail|The Dragon Balls|The One Piece
+Which anime is set in the Hidden Leaf Village?|Naruto|Bleach|Black Clover|Dr. Stone`);
   const TVS = pb(`What is Walter White's alias in Breaking Bad?|Heisenberg|Scarface|The Chemist|Cap'n Cook
 Which show features the Iron Throne?|Game of Thrones|Vikings|The Witcher|Rings of Power
 What is the coffee shop in Friends?|Central Perk|Monk's Café|MacLaren's|Moe's
@@ -7928,7 +8012,27 @@ Which series follows the Pearson family?|This Is Us|Parenthood|Modern Family|Bro
 Which monarch is central to The Crown?|Elizabeth II|Victoria|Elizabeth I|Mary I
 In The Simpsons, which town do they live in?|Springfield|Shelbyville|Quahog|Langley Falls
 In which show does Eleven have telekinesis?|Stranger Things|Dark|The OA|Black Mirror
-What is Leslie's surname in Parks and Recreation?|Knope|Swanson|Haverford|Perkins`);
+What is Leslie's surname in Parks and Recreation?|Knope|Swanson|Haverford|Perkins
+What is Walter White's job at the start of Breaking Bad?|High school chemistry teacher|Lawyer|Doctor|Mechanic
+Who plays Eleven in Stranger Things?|Millie Bobby Brown|Sadie Sink|Maya Hawke|Natalia Dyer
+Who is Sheldon's roommate in The Big Bang Theory?|Leonard Hofstadter|Howard Wolowitz|Raj Koothrappali|Stuart Bloom
+Which Game of Thrones prequel follows House Targaryen?|House of the Dragon|The Last of Us|Shadow and Bone|The Wheel of Time
+What is the Child called in The Mandalorian?|Grogu|Yaddle|Wicket|Chopper
+In which city is Cheers set?|Boston|Chicago|New York|Philadelphia
+Who plays Sherlock Holmes in the BBC series Sherlock?|Benedict Cumberbatch|Tom Hiddleston|Eddie Redmayne|Martin Freeman
+What is Dexter Morgan's job?|Blood spatter analyst|Homicide detective|Medical examiner|Crime reporter
+Who is Morty's scientist grandfather?|Rick Sanchez|Jerry Smith|Birdperson|Mr. Poopybutthole
+Who is the captain of the precinct in Brooklyn Nine-Nine?|Raymond Holt|Jake Peralta|Charles Boyle|Terry Jeffords
+Which continent holds the Seven Kingdoms in Game of Thrones?|Westeros|Essos|Sothoryos|Ulthos
+Who plays Joel in HBO's The Last of Us?|Pedro Pascal|Oscar Isaac|Bryan Cranston|Jon Bernthal
+What is the bar called in How I Met Your Mother?|MacLaren's|Central Perk|Paddy's Pub|Moe's
+Who is the Regional Manager in The Office (US)?|Michael Scott|Dwight Schrute|Jim Halpert|Andy Bernard
+Which Netflix show follows chess prodigy Beth Harmon?|The Queen's Gambit|Wednesday|Bridgerton|The Crown
+Which series follows the Roy family and their media empire?|Succession|Billions|Yellowstone|Ozark
+In which US state is South Park set?|Colorado|Texas|Oregon|Montana
+Which element is Aang born able to bend?|Air|Water|Earth|Fire
+What is Joey's famous pick-up line in Friends?|How you doin'?|Bazinga!|Pivot!|Smelly Cat
+Who created The Simpsons?|Matt Groening|Seth MacFarlane|Trey Parker|Mike Judge`);
   const MOV = pb(`Which film has the line "I'll be back"?|The Terminator|Predator|Commando|Total Recall
 Who directed Titanic (1997)?|James Cameron|Steven Spielberg|Ridley Scott|Christopher Nolan
 Who is Simba's father in The Lion King?|Mufasa|Scar|Rafiki|Zazu
@@ -7969,9 +8073,49 @@ What is the smallest country in the world?|Vatican City|Monaco|Malta|San Marino
 Which mountain range contains Mount Everest?|Himalayas|Andes|Alps|Rockies
 Which country are the Giza pyramids in?|Egypt|Mexico|Sudan|Peru
 Which river is traditionally listed as the longest?|Nile|Amazon|Yangtze|Mississippi`);
+  const POPX = pb(`Who is known as the Queen of Pop?|Madonna|Beyoncé|Rihanna|Lady Gaga
+Which band sang Bohemian Rhapsody?|Queen|The Beatles|Led Zeppelin|Pink Floyd
+Which plumber is Nintendo's mascot?|Mario|Luigi|Wario|Sonic
+In Minecraft, which green mob explodes near you?|Creeper|Enderman|Zombie|Skeleton
+Which app is best known for short dance videos?|TikTok|Reddit|LinkedIn|Pinterest
+Which singer released the album Midnights?|Taylor Swift|Olivia Rodrigo|Billie Eilish|Dua Lipa
+Which K-pop group includes Jin, Suga and Jungkook?|BTS|BLACKPINK|EXO|Stray Kids
+Which superhero is the king of Wakanda?|Black Panther|Iron Man|Falcon|Vision
+Which game series stars Link and Princess Zelda?|The Legend of Zelda|Final Fantasy|Fire Emblem|Kirby
+Which battle royale game awards a Victory Royale?|Fortnite|Apex Legends|PUBG|Warzone
+Who sang Shape of You?|Ed Sheeran|Justin Bieber|Bruno Mars|Shawn Mendes
+Which Pixar film stars Joy and Sadness?|Inside Out|Soul|Luca|Coco
+Which rapper's real name is Marshall Mathers?|Eminem|Jay-Z|Drake|Kendrick Lamar
+Which Disney princess has long magical golden hair?|Rapunzel|Ariel|Belle|Merida
+Who is the lead singer of Coldplay?|Chris Martin|Bono|Thom Yorke|Brandon Flowers
+Which movie franchise features the Infinity Stones?|Marvel Cinematic Universe|DC Extended Universe|Star Wars|Transformers
+Who directed the 2023 film Barbie?|Greta Gerwig|Sofia Coppola|Jordan Peele|Patty Jenkins
+Which film won Best Picture at the 2023 Oscars?|Everything Everywhere All at Once|The Fabelmans|Top Gun: Maverick|Avatar: The Way of Water
+Which artist released the album Thriller?|Michael Jackson|Prince|Stevie Wonder|Lionel Richie
+What type is Pikachu?|Electric|Fire|Water|Grass`);
+  const MILX = pb(`What is the capital of Canada?|Ottawa|Toronto|Vancouver|Montreal
+Who wrote the novel 1984?|George Orwell|Aldous Huxley|Ray Bradbury|H.G. Wells
+What is the largest desert in the world by area?|Antarctic Desert|Sahara|Arabian|Gobi
+How many strings does a standard violin have?|4|5|6|3
+Which element has atomic number 1?|Hydrogen|Helium|Lithium|Oxygen
+What is the capital of Brazil?|Brasília|Rio de Janeiro|São Paulo|Salvador
+Which of the Seven Wonders of the Ancient World still stands?|Great Pyramid of Giza|Colossus of Rhodes|Hanging Gardens|Lighthouse of Alexandria
+Who composed The Four Seasons?|Antonio Vivaldi|Mozart|Bach|Beethoven
+Which blood cells carry oxygen?|Red blood cells|White blood cells|Platelets|Plasma
+What is the longest bone in the human body?|Femur|Tibia|Humerus|Spine
+In which year did the Titanic sink?|1912|1905|1918|1923
+Who was the first person to walk on the Moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|John Glenn
+Which language has the most native speakers?|Mandarin Chinese|English|Spanish|Hindi
+What is the currency of the United Kingdom?|Pound sterling|Euro|Dollar|Krone
+Which country gave the Statue of Liberty to the USA?|France|England|Spain|Italy
+What is the square root of 144?|12|14|11|16
+Who discovered penicillin?|Alexander Fleming|Louis Pasteur|Marie Curie|Joseph Lister
+Which planet is known for its Great Red Spot?|Jupiter|Mars|Saturn|Neptune
+What is the highest mountain above sea level?|Mount Everest|K2|Kangchenjunga|Makalu
+Which scientist formulated the laws of motion and gravity?|Isaac Newton|Albert Einstein|Galileo|Johannes Kepler`);
   TV.push(...SCI, ...HIS);
-  const ALL = [...ANIME, ...TVS, ...MOV, ...SCI, ...HIS, ...TV];
-  const QX = { an: ANIME, tv: TVS, mv: MOV, pop: [...ANIME, ...TVS, ...MOV], mil: ALL };
+  const ALL = [...ANIME, ...TVS, ...MOV, ...SCI, ...HIS, ...TV, ...MILX];
+  const QX = { an: ANIME, tv: TVS, mv: MOV, pop: [...ANIME, ...TVS, ...MOV, ...POPX], mil: ALL };
   Object.assign(QM, {
     an: ['🍥', 'Anime Quiz', 'Naruto, One Piece, Ghibli and more', 330, 12, 10],
     tv: ['📺', 'TV Shows', 'Series, characters and plot twists', 200, 12, 10],
@@ -8202,6 +8346,35 @@ Which river is traditionally listed as the longest?|Nile|Amazon|Yangtze|Mississi
   };
   let trT = null; const cache = {};
   const initTr = () => { trT = null; if (!self.Translator || lang === 'en') return; const L0 = lang; Translator.create({ sourceLanguage: 'en', targetLanguage: L0 }).then(t => { if (lang === L0) { trT = t; walk(document.body); } }).catch(() => {}); };
+  let quizTranslator = null, quizTranslatorLang = '';
+  window.__lgTranslateQuiz = async q => {
+    if (!q || lang === 'en') return q;
+    const L0 = lang, D = DICT[L0] || {};
+    const translate = async value => {
+      const v = String(value ?? '');
+      if (!v) return v;
+      if (D[v]) return D[v];
+      if (cache[L0 + v]) return cache[L0 + v];
+      if (!self.Translator) return v;
+      try {
+        if (!quizTranslator || quizTranslatorLang !== L0) {
+          quizTranslator = await Translator.create({ sourceLanguage: 'en', targetLanguage: L0 });
+          quizTranslatorLang = L0;
+        }
+        if (lang !== L0) return v;
+        const result = await quizTranslator.translate(v);
+        if (result) cache[L0 + v] = result;
+        return result || v;
+      } catch (e) { return v; }
+    };
+    const out = { ...q };
+    const values = await Promise.all([translate(q.q), ...(q.o || []).map(translate), translate(q.fact || '')]);
+    if (lang !== L0) return q;
+    out.q = values[0];
+    out.o = values.slice(1, 1 + (q.o || []).length);
+    out.fact = values[values.length - 1];
+    return out;
+  };
   const walk = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) tr(n); };
   let attrT = 0; new MutationObserver(ms => { if (lang === 'en') return; clearTimeout(attrT); attrT = setTimeout(() => trAttrs(), 60); ms.forEach(m => { m.addedNodes.forEach(n => n.nodeType === 3 ? tr(n) : n.nodeType === 1 && walk(n)); if (m.type === 'characterData' && !orig.has(m.target)) tr(m.target); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   const LABELS = ['title', 'aria-label'];
