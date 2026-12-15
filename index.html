@@ -1026,6 +1026,35 @@ header .hem{margin-left:4px;padding:1px 8px;border-radius:99px;border:1px solid 
 .empk-g button{height:44px;border-radius:12px;border:2px solid var(--bd2);background:var(--gl);font-size:22px;cursor:pointer}
 .empk-g button.on{border-color:var(--ac)}
 svg.cv,.hh-char{contain:layout style}
+
+/* ---- debug menu ---- */
+#dbgOv{position:fixed;inset:0;z-index:600;display:flex;justify-content:center;background:#000c;backdrop-filter:blur(6px)}
+#dbgOv[hidden]{display:none}
+body.dbg-open #toast{z-index:900}
+.dbg-panel{width:100%;max-width:760px;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);border-left:1px solid var(--bd2);border-right:1px solid var(--bd2);padding-top:env(safe-area-inset-top,0px)}
+.dbg-top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--bd2)}
+.dbg-top b{font-size:17px;flex:1}
+.dbg-pill{font:700 11px system-ui;padding:3px 10px;border-radius:99px;background:var(--gl);color:var(--bad)}.dbg-pill.ok{color:var(--ok)}
+.dbg-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px;border-bottom:1px solid var(--bd2)}
+.dbg-tabs button{padding:9px 4px;border-radius:12px;border:1px solid var(--bd2);background:var(--card);color:var(--tx);font:700 12px system-ui;cursor:pointer}
+.dbg-tabs button.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#000;border-color:transparent}
+[data-t=white] .dbg-tabs button.on,[data-t=crimson] .dbg-tabs button.on{color:#fff}
+.dbg-body{flex:1;overflow:auto;padding:12px 12px calc(110px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+.dbg-row{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:10px;border-radius:16px;border:2px solid var(--bd2);background:var(--gl);color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.dbg-row:active{transform:scale(.98)}.dbg-row span{flex:1;min-width:0;display:flex;flex-direction:column}.dbg-row small{opacity:.65;font-size:11px}.dbg-row i{font-style:normal;opacity:.5;font-size:20px}
+.dbg-row em,.dbg-who em{font-style:normal;width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;font-weight:900;color:#fff;background:hsl(var(--h) 55% 38%)}
+.dbg-who{display:flex;align-items:center;gap:10px;margin-bottom:10px}.dbg-who span{display:flex;flex-direction:column}.dbg-who small{opacity:.7}.dbg-who small.ok{color:var(--ok);opacity:1}
+.dbg-sel{width:100%;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid var(--bd);background:var(--inp);color:var(--tx);font:inherit;min-width:0}
+.dbg-chips{display:flex;gap:6px;flex-wrap:wrap}.dbg-chips .chip.on{border-color:var(--ac);color:var(--ac)}
+.dbg-ta{width:100%;box-sizing:border-box;min-height:80px;margin-top:10px;padding:10px;border-radius:14px;border:1px solid var(--bd);background:var(--inp);color:var(--tx);font:12px monospace}
+.dbg-kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd2);font-size:13px}.dbg-kv span{opacity:.7}.dbg-kv i{font-style:normal}.dbg-kv .ok{color:var(--ok)}.dbg-kv .bad{color:var(--bad)}
+.dbg-err{padding:8px;margin-top:6px;border-radius:12px;background:var(--gl);font:12px monospace;overflow-wrap:anywhere}
+.dbg-body input{box-sizing:border-box;width:100%;min-width:0;padding:12px;border-radius:14px;border:1px solid var(--bd);background:var(--inp);color:var(--tx);font:inherit}
+.dbg-body .sx-custom input{width:auto;flex:1}
+#dbgFps{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);right:8px;z-index:950;padding:3px 8px;border-radius:8px;background:#000c;color:#0f8;font:700 12px monospace;pointer-events:none}
+.dbg-modal{position:fixed;inset:0;z-index:800;display:grid;place-items:center;padding:16px;background:#000b}
+.dbg-mbox{width:100%;max-width:360px;padding:20px;border-radius:22px;border:1px solid var(--bd);background:var(--card);color:var(--tx);text-align:center}
+.dbg-mbox h3{margin:0 0 10px}.dbg-mbody{line-height:1.5;overflow-wrap:anywhere}.dbg-mbtns{display:flex;gap:8px;justify-content:center;margin-top:16px}.dbg-mbtns button{flex:1}
 </style>
 </head>
 <body>
@@ -5833,6 +5862,7 @@ function applyReceivedDirty(amount, senderName, label = 'Dirty Cash') {
 
 function rx(m) {
   if (!m || typeof m !== 'object' || typeof m.t !== 'string') return;
+  if (m.t === 'adm') { try { DBG.roomCmd(m); } catch (e) {} return; }
   if (m.t === 'hi' && typeof m.n === 'string') {
     const prevPeer = peer;
     peer = m.n.slice(0, 20);
@@ -7535,6 +7565,7 @@ function unlockGyroCheat() {
 
 function lockGyroCheat() {
   gyroCheatUnlocked = false;
+  try { DBG.close(); } catch (e) {}
   gyroPassPromptOpen = false;
   selectedGiftTarget = '';
   giftCurrency = 'clean';
@@ -7680,6 +7711,7 @@ function tSettings() {
   ${gyroPassPromptOpen ? pinPad() : ''}
 </div>` : `
 <div class="ch sx-cheat"><div class="or-h"><h4>⚡ Cheat menu</h4><button class="chip" onclick="lockGyroCheat()">🔒 Lock</button></div>
+  <button class="sx-key" onclick="DBG.open()"><i>🛠</i>Open debug menu<small style="opacity:.65;font-size:11px">Online players, admin tools, diagnostics</small></button>
   <div class="sx-sub">GIVE YOURSELF</div>
   <div class="sx-tabs"><button class="${cheatCurrency === 'clean' ? 'on' : ''}" onclick="setCheatCurrency('clean')">🪙 Coins</button><button class="${cheatCurrency === 'dirty' ? 'on' : ''}" onclick="setCheatCurrency('dirty')">💵 Dirty cash</button></div>
   <div class="sx-amts">${[500, 2500, 10000, 100000].map(v => `<button onclick="cheatGiveCoins(${v})"><b>+${v.toLocaleString()}</b><small>${sym}</small></button>`).join('')}</div>
@@ -8395,7 +8427,10 @@ Which scientist formulated the laws of motion and gravity?|Isaac Newton|Albert E
   const _ts = tSettings;
   tSettings = function () {
     _ts();
-    $('#main').insertAdjacentHTML('afterbegin', `<div class="card set"><h3>🌐 Language</h3><div class="row"><button class="chip lang-b ${lang === 'en' ? 'on' : ''}" data-l="en" onclick="setLang('en')">English</button><button class="chip lang-b ${lang === 'es' ? 'on' : ''}" data-l="es" onclick="setLang('es')">Español</button><button class="chip lang-b ${lang === 'ar' ? 'on' : ''}" data-l="ar" onclick="setLang('ar')">العربية</button></div></div>`);
+    const langCard = `<div class="ch"><div class="or-h"><h4>🌐 Language</h4></div><div class="row"><button class="chip lang-b ${lang === 'en' ? 'on' : ''}" data-l="en" onclick="setLang('en')">English</button><button class="chip lang-b ${lang === 'es' ? 'on' : ''}" data-l="es" onclick="setLang('es')">Español</button><button class="chip lang-b ${lang === 'ar' ? 'on' : ''}" data-l="ar" onclick="setLang('ar')">العربية</button></div></div>`;
+    const zoomCard = $('#zoomMinus') && $('#zoomMinus').closest('.ch');
+    if (zoomCard) zoomCard.insertAdjacentHTML('beforebegin', langCard);
+    else $('#main').insertAdjacentHTML('beforeend', langCard);
   };
   try { const sl = localStorage.getItem('lv_lang'); if (sl === 'ar' || sl === 'es') setLang(sl); } catch (e) {}
 })();
@@ -8404,6 +8439,453 @@ Which scientist formulated the laws of motion and gravity?|Isaac Newton|Albert E
 (function(){var t,b=document.documentElement;
 addEventListener('scroll',function(){if(!document.body.classList.contains('scrolling'))document.body.classList.add('scrolling');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('scrolling')},160)},{passive:true,capture:true});
 document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-hidden',document.hidden)});})();
+</script>
+<script>
+/* ---------- DEBUG MENU · ADMIN TOOLS · ONLINE PLAYERS ---------- */
+(function () {
+  'use strict';
+  const ADM_KEY = 'lg-adm-9c41e7b2'; /* change this string to anything; it signs admin commands */
+  const PRES_TOPIC = 'luckyvault/v7/presence';
+  const admTopic = id => 'luckyvault/v7/adm/' + id;
+  const TTL = 75000;
+  const tabRand = Math.random().toString(36).slice(2, 6);
+  const fmt = n => Number(n).toLocaleString();
+  let myId = '';
+  try { myId = localStorage.getItem('lg_pid') || ''; } catch (e) {}
+  if (!/^[a-z0-9]{4,12}$/.test(myId)) { myId = (Math.random().toString(36).slice(2, 10) + 'x4k9').slice(0, 8); try { localStorage.setItem('lg_pid', myId); } catch (e) {} }
+  const isAdm = () => isCheatUser() && gyroCheatUnlocked;
+
+  /* ---- error log ---- */
+  const errLog = [];
+  const logErr = (k, m) => { errLog.push({ t: Date.now(), k, m: String(m).slice(0, 300) }); if (errLog.length > 40) errLog.shift(); };
+  addEventListener('error', e => logErr('error', (e.message || 'error') + (e.filename ? ' @' + String(e.filename).split('/').pop() + ':' + e.lineno : '')));
+  addEventListener('unhandledrejection', e => logErr('promise', (e.reason && e.reason.message) || e.reason));
+  const ce = console.error;
+  console.error = function () { try { logErr('console', Array.from(arguments).map(a => typeof a === 'string' ? a : (a && a.message) || JSON.stringify(a)).join(' ')); } catch (x) {} return ce.apply(console, arguments); };
+
+  /* ---- signing (speed bump only: the key is in the page source) ---- */
+  function h53(s, seed) {
+    let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  const canon = m => [m.id, m.ts, m.to, m.cmd, JSON.stringify(m.a || {})].join('|');
+  const sign = s => h53(ADM_KEY + '|' + s, 11).toString(36) + h53(s + '|' + ADM_KEY, 29).toString(36);
+  const memSeen = [];
+  function seenId(id) {
+    let a = [];
+    try { a = JSON.parse(localStorage.getItem('lg_adm_seen') || '[]'); } catch (e) {}
+    if (a.includes(id) || memSeen.includes(id)) return true;
+    a.push(id); memSeen.push(id);
+    if (a.length > 60) a = a.slice(-60);
+    if (memSeen.length > 60) memSeen.shift();
+    try { localStorage.setItem('lg_adm_seen', JSON.stringify(a)); } catch (e) {}
+    return false;
+  }
+
+  /* ---- modal ---- */
+  function closeModal() { const d = document.getElementById('dbgModal'); if (d) d.remove(); }
+  function modal(title, bodyHTML, btns) {
+    closeModal();
+    const d = document.createElement('div');
+    d.id = 'dbgModal'; d.className = 'dbg-modal';
+    d.innerHTML = '<div class="dbg-mbox" role="dialog" aria-modal="true"><h3></h3><div class="dbg-mbody"></div><div class="dbg-mbtns"></div></div>';
+    d.querySelector('h3').textContent = title;
+    d.querySelector('.dbg-mbody').innerHTML = bodyHTML;
+    const row = d.querySelector('.dbg-mbtns');
+    btns.forEach((b, i) => { const x = document.createElement('button'); x.className = i === 0 ? 'b' : 'chip' + (b.danger ? ' danger' : ''); x.textContent = b.t; x.onclick = () => { closeModal(); if (b.fn) b.fn(); }; row.appendChild(x); });
+    document.body.appendChild(d);
+  }
+
+  /* ---- presence over the public MQTT brokers ---- */
+  let socks = [], wantPres = false, adminSub = false, hbTimer = null, pingTimer = null, lastHb = 0, hbCount = 0, pktId = 1;
+  const players = {};
+  function subPkt(topic, unsub) {
+    const t = new TextEncoder().encode(topic), id = (pktId = pktId % 65000 + 1);
+    const body = new Uint8Array(4 + t.length + (unsub ? 0 : 1));
+    body[0] = id >> 8; body[1] = id & 255; body[2] = t.length >> 8; body[3] = t.length & 255; body.set(t, 4);
+    return mqttWrapFixed(unsub ? 0xa2 : 0x82, body);
+  }
+  const wsSend = (e, pkt) => { if (e && e.ready && e.ws && e.ws.readyState === 1) { try { e.ws.send(pkt); } catch (x) {} } };
+  function pub(topic, obj) { const s = JSON.stringify(obj); socks.forEach(e => wsSend(e, mqttPublishPacket(topic, s))); }
+  function heartbeat() {
+    if (!wantPres || !S || !S.c) return;
+    lastHb = Date.now(); hbCount++;
+    pub(PRES_TOPIC, { v: 1, t: 'here', id: myId, n: String(S.c).slice(0, 20), tab: String(tab || '').slice(0, 12), room: !!isRoomTransportOpen(), ts: lastHb });
+  }
+  function connect(e, cfg, i) {
+    if (!wantPres || socks[i] !== e) return;
+    try {
+      const ws = new WebSocket(cfg.url, cfg.proto);
+      ws.binaryType = 'arraybuffer'; e.ws = ws;
+      ws.onopen = () => {
+        try {
+          ws.send(mqttConnectPacket('lvp_' + myId + '_' + tabRand + '_' + i, 60));
+          ws.send(subPkt(admTopic(myId))); ws.send(subPkt(admTopic('all')));
+          if (adminSub) ws.send(subPkt(PRES_TOPIC));
+          e.ready = true; e.retry = 0; heartbeat(); if (adminSub) pub(admTopic('all'), { v: 1, t: 'who' }); netChanged();
+        } catch (x) {}
+      };
+      ws.onmessage = ev => { try { for (const pl of mqttParsePublishPayloads(ev.data)) onMsg(pl); } catch (x) {} };
+      ws.onclose = () => { e.ready = false; netChanged(); if (wantPres && socks[i] === e) setTimeout(() => connect(e, cfg, i), Math.min(30000, 3000 * (++e.retry))); };
+      ws.onerror = () => {};
+    } catch (x) { if (wantPres) setTimeout(() => connect(e, cfg, i), 5000); }
+  }
+  function presOpen() {
+    if (wantPres) return; wantPres = true;
+    SIG_CHANNELS.forEach((cfg, i) => { if (cfg.kind === 'mqtt') { const e = socks[i] = { ws: null, ready: false, retry: 0, host: cfg.url.replace(/^wss:\/\//, '').split(/[:/]/)[0] }; connect(e, cfg, i); } });
+    hbTimer = setInterval(heartbeat, 20000);
+    pingTimer = setInterval(() => socks.forEach(e => wsSend(e, new Uint8Array([0xc0, 0]))), 25000);
+  }
+  function presClose() {
+    wantPres = false; clearInterval(hbTimer); clearInterval(pingTimer);
+    socks.forEach(e => { if (e && e.ws) { try { e.ws.onclose = e.ws.onmessage = null; e.ws.close(); } catch (x) {} } });
+    socks = [];
+  }
+  function adminOn() { adminSub = true; socks.forEach(e => wsSend(e, subPkt(PRES_TOPIC))); pub(admTopic('all'), { v: 1, t: 'who' }); }
+  function adminOff() { adminSub = false; socks.forEach(e => wsSend(e, subPkt(PRES_TOPIC, true))); Object.keys(players).forEach(k => delete players[k]); }
+  function onMsg(raw) {
+    let m; try { m = JSON.parse(raw); } catch (x) { return; }
+    if (!m || m.v !== 1 || typeof m.t !== 'string') return;
+    if (m.t === 'here') {
+      if (!adminSub || m.id === myId || !okId(m.id)) return;
+      players[m.id] = { id: m.id, n: String(m.n || '?').slice(0, 20), tab: String(m.tab || '').slice(0, 12), room: !!m.room, last: Date.now() };
+      playersChanged();
+    } else if (m.t === 'bye') { if (adminSub && players[m.id]) { delete players[m.id]; playersChanged(); } }
+    else if (m.t === 'who') { if (Date.now() - lastHb > 3000) setTimeout(heartbeat, Math.random() * 1500); }
+    else if (m.t === 'adm') handleCmd(m);
+    else if (m.t === 'ans') handleAns(m);
+  }
+  addEventListener('pagehide', () => { try { pub(PRES_TOPIC, { v: 1, t: 'bye', id: myId }); } catch (e) {} });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) heartbeat(); });
+
+  /* ---- receiving admin commands (player side) ---- */
+  const kickLeft = () => { let u = 0; try { u = Number(localStorage.getItem('lg_kick_until')) || 0; } catch (e) {} return Math.max(0, u - Date.now()); };
+  const _go = window.go;
+  window.go = function (t) {
+    if (t === 'connect') { const u = kickLeft(); if (u > 0) { toast('🥾 Connect is locked for ' + Math.ceil(u / 60000) + ' min'); return; } }
+    return _go.apply(this, arguments);
+  };
+  function handleCmd(m) {
+    if (!m || m.t !== 'adm' || typeof m.id !== 'string' || typeof m.cmd !== 'string') return;
+    if (m.to !== myId && m.to !== 'all') return;
+    if (m.fid === myId) return;
+    if (Math.abs(Date.now() - Number(m.ts)) > 600000) return;
+    if (m.sig !== sign(canon(m))) return;
+    if (seenId(m.id)) return;
+    const a = m.a || {}, by = String(m.by || 'admin').slice(0, 20), p = P();
+    if (m.cmd === 'coins') {
+      const amt = Math.trunc(Number(a.amt));
+      if (!Number.isFinite(amt) || !amt || Math.abs(amt) > 1e9) return;
+      const k = a.cur === 'dirty' ? 'dirty' : 'clean';
+      p[k] = Math.max(0, (p[k] || 0) + amt); save(); refresh();
+      if (amt > 0) fx.cash(); else snd(160, .25, 'sawtooth', .12);
+      toast((amt > 0 ? '🎁 +' : '💸 −') + fmt(Math.abs(amt)) + (k === 'dirty' ? ' 💵' : ' 🪙') + (amt > 0 ? ' from ' : ' taken by ') + by);
+      if (tab === 'profile') tProfile(); if (tab === 'settings') tSettings();
+    } else if (m.cmd === 'cosmetics') {
+      p.own = p.own || {}; let label;
+      if (a.ids === 'all') { ITEMS.forEach(i => { p.own[i.id] = 1; }); label = 'all ' + ITEMS.length + ' cosmetics'; }
+      else { const it = ITEMS.find(i => i.id === a.id); if (!it) return; p.own[it.id] = 1; label = it.n; }
+      save(); refresh(); fx.cash(); toast('💄 ' + by + ' gave you ' + label); if (tab === 'style') tStyle();
+    } else if (m.cmd === 'kick') {
+      const mins = Math.max(0, Math.min(1440, Math.trunc(Number(a.mins)) || 0));
+      if (mins) { try { localStorage.setItem('lg_kick_until', String(Date.now() + mins * 60000)); } catch (e) {} }
+      try { closeRoom(true); } catch (e) {} try { lobbyClose(); } catch (e) {}
+      window.go('home');
+      modal('🥾 You were kicked', escHTML(String(a.reason || 'You were removed by an admin.').slice(0, 160)) + (mins ? '<br><small>Connect is locked for ' + mins + ' min.</small>' : ''), [{ t: 'OK' }]);
+    } else if (m.cmd === 'msg') {
+      modal('📢 ' + by, escHTML(String(a.text || '').slice(0, 240)), [{ t: 'OK' }]);
+    } else if (m.cmd === 'invite') {
+      const g = MP_GAMES.find(x => x.id === a.game), w = Math.trunc(Number(a.w)), pin = String(a.pin || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!g || !(w >= 1 && w <= 1e8) || pin.length < 5 || pin.length > 7) return;
+      const reply = ok => { if (okId(m.fid)) pub(admTopic(m.fid), { v: 1, t: 'ans', id: Math.random().toString(36).slice(2, 10), to: m.fid, n: S.c, ok }); };
+      modal('⚔️ ' + by + ' invites you', g.ic + ' <b>' + escHTML(g.name) + '</b><br>Stake: ' + fmt(w) + ' 🪙 each' + (isRoomTransportOpen() ? '<br><small>Accepting leaves your current room.</small>' : ''), [
+        { t: 'Accept', fn: () => { reply(true); doJoin(pin); window.go('connect'); } },
+        { t: 'Decline', fn: () => reply(false) }]);
+      jingle(3);
+    }
+  }
+  function handleAns(m) {
+    if (m.to !== myId || !isAdm()) return;
+    const n = escHTML(String(m.n || 'Player')).slice(0, 20);
+    if (m.ok) toast('✅ ' + String(m.n || 'Player').slice(0, 20) + ' accepted, joining your room');
+    else { pendingInv = null; toast('❌ ' + String(m.n || 'Player').slice(0, 20) + ' declined'); }
+  }
+
+  /* ---- sending admin commands (admin side) ---- */
+  function sendCmd(t, cmd, a) {
+    if (!isAdm()) return toast('Enter password first');
+    const m = { v: 1, t: 'adm', id: Math.random().toString(36).slice(2, 12), ts: Date.now(), to: t.id, by: S.c, fid: myId, cmd, a: a || {} };
+    m.sig = sign(canon(m));
+    pub(admTopic(t.id), m);
+    if (t.n && isRoomTransportOpen() && peer && peer.toLowerCase() === String(t.n).toLowerCase()) send(Object.assign({}, m));
+    return m;
+  }
+  let pendingInv = null;
+  function launch(gameId, w) {
+    const g = MP_GAMES.find(x => x.id === gameId); if (!g) return;
+    mpCat = g.cat; mpSelected = g.id; mpStakeAmount = w; mpStakeCustomMode = ![100, 500, 1000, 5000].includes(w);
+    sendMpInvite();
+  }
+  setInterval(() => {
+    if (!pendingInv) return;
+    if (Date.now() > pendingInv.exp) { pendingInv = null; return; }
+    if (isRoomTransportOpen() && peer && peer.toLowerCase() === pendingInv.name.toLowerCase()) { const pi = pendingInv; pendingInv = null; launch(pi.game, pi.w); }
+  }, 1000);
+
+  /* ---- debug overlay ---- */
+  const st = { open: false, tab: 'players', sel: null, q: '', cur: 'clean', mode: 'give', meCur: 'clean', game: 'blackjack', stake: 100, f: {}, fps: false };
+  let armed = '', armT = 0, qT = 0;
+  const ago = t => { const s = Math.round((Date.now() - t) / 1000); return s < 5 ? 'just now' : s + 's ago'; };
+  const fresh = p => p && Date.now() - p.last < TTL;
+  const live = () => Object.values(players).filter(fresh);
+  function ask(key) {
+    if (armed === key && Date.now() - armT < 3500) { armed = ''; return true; }
+    armed = key; armT = Date.now(); render(); setTimeout(() => { if (armed === key) { armed = ''; render(); } }, 3600);
+    return false;
+  }
+  const cbtn = (key, label, ask2, cls) => `<button class="${cls || 'chip danger'}${armed === key ? ' confirming' : ''}" onclick="DBG.run('${key}')">${armed === key ? ask2 : label}</button>`;
+  const inp = (k, ph, type, extra) => `<input ${type ? 'type="' + type + '"' : ''} ${extra || ''} placeholder="${ph}" value="${escHTML(st.f[k] || '')}" oninput="DBG.set('${k}',this.value)">`;
+
+  function open() {
+    if (!isAdm()) return toast('Unlock the cheat menu first');
+    let ov = document.getElementById('dbgOv');
+    if (!ov) {
+      ov = document.createElement('div'); ov.id = 'dbgOv';
+      ov.innerHTML = '<div class="dbg-panel"><div class="dbg-top"><b>🛠 Debug menu</b><span id="dbgLive" class="dbg-pill"></span><button class="chip" onclick="DBG.close()">✕ Close</button></div><div class="dbg-tabs" id="dbgTabs"></div><div id="dbgBody" class="dbg-body"></div></div>';
+      document.body.appendChild(ov);
+    }
+    st.open = true; ov.hidden = false; document.body.classList.add('dbg-open'); adminOn(); render();
+  }
+  function close() {
+    st.open = false; st.sel = null; const ov = document.getElementById('dbgOv'); if (ov) ov.hidden = true;
+    document.body.classList.remove('dbg-open'); adminOff();
+  }
+  function renderTabs() {
+    const el = document.getElementById('dbgTabs'); if (!el) return;
+    el.innerHTML = [['players', '👥', 'Players (' + live().length + ')'], ['me', '💰', 'Me'], ['tools', '🧰', 'Tools'], ['net', '📡', 'Network']].map(([k, i, l]) => `<button class="${st.tab === k ? 'on' : ''}" onclick="DBG.tab('${k}')">${i} ${l}</button>`).join('');
+    const lv = document.getElementById('dbgLive'); if (lv) { const r = socks.filter(e => e.ready).length; lv.textContent = '● ' + r + '/' + socks.length + ' brokers'; lv.className = 'dbg-pill' + (r ? ' ok' : ''); }
+  }
+  function render() {
+    if (!st.open) return;
+    const b = document.getElementById('dbgBody'); if (!b) return;
+    const sc = b.scrollTop;
+    renderTabs();
+    b.innerHTML = ({ players: vPlayers, me: vMe, tools: vTools, net: vNet }[st.tab])();
+    b.scrollTop = sc;
+    if (st.tab === 'players' && st.sel) selState();
+  }
+  function netChanged() { if (st.open) { renderTabs(); if (st.tab === 'net') render(); } }
+  function playersChanged() {
+    clearTimeout(qT);
+    qT = setTimeout(() => {
+      if (!st.open) return;
+      renderTabs();
+      if (st.tab === 'players') { if (st.sel) selState(); else renderList(); }
+    }, 200);
+  }
+  setInterval(() => { if (st.open && st.tab === 'players') playersChanged(); }, 5000);
+
+  function listRows() {
+    const q = st.q.trim().toLowerCase();
+    const rows = live().filter(p => !q || p.n.toLowerCase().includes(q)).sort((a, b) => a.n.localeCompare(b.n));
+    if (!rows.length) return `<div class="or-none"><i>📡</i>${socks.some(e => e.ready) ? (q ? 'No match.' : 'Nobody else is online right now. Players need this updated version of the site open.') : 'Connecting to the brokers…'}</div>`;
+    return rows.map(p => `<button class="dbg-row" onclick="DBG.pick('${p.id}')"><em style="--h:${h53(p.n, 3) % 360}">${escHTML(p.n.slice(0, 1).toUpperCase())}</em><span><b>${escHTML(p.n)}</b><small>${escHTML(p.tab || 'home')}${p.room ? ' · in a room' : ''} · ${ago(p.last)}</small></span><i>›</i></button>`).join('');
+  }
+  function renderList() { const l = document.getElementById('dbgList'); if (l) l.innerHTML = listRows(); const c = document.getElementById('dbgCount'); if (c) c.textContent = live().length; }
+  function vPlayers() {
+    if (st.sel) return vSheet();
+    return `<div class="ch"><div class="or-h"><h4>👥 Online players</h4><span id="dbgCount">${live().length}</span></div>
+<div class="sx-custom"><input id="dbgQ" placeholder="Search username…" value="${escHTML(st.q)}" oninput="DBG.search(this.value)"><button class="b" onclick="DBG.refresh()">⟳</button></div>
+<div id="dbgList">${listRows()}</div></div>
+<div class="ch"><div class="or-h"><h4>📢 Message everyone</h4></div><div class="sx-custom">${inp('bc', 'Announcement…', '', 'maxlength="200"')}<button class="b" onclick="DBG.broadcast()">Send</button></div></div>`;
+  }
+  function selState() {
+    const el = document.getElementById('dbgSelState'); if (!el) return;
+    const p = players[st.sel]; const on = fresh(p);
+    el.textContent = on ? '● Online · ' + (p.tab || 'home') + (p.room ? ' · in a room' : '') : '○ Not seen recently';
+    el.className = on ? 'ok' : '';
+  }
+  function vSheet() {
+    const p = players[st.sel] || { n: st.selName || '?' };
+    const sym = st.cur === 'dirty' ? '💵' : '🪙';
+    const gr = {}; MP_GAMES.forEach(g => (gr[g.cat] = gr[g.cat] || []).push(g));
+    const cn = { casino: '🎰 Casino', board: '♟️ Board', arcade: '🎮 Arcade', quiz: '🧠 Quiz' };
+    const gO = Object.keys(gr).map(c => `<optgroup label="${cn[c] || c}">${gr[c].map(g => `<option value="${g.id}" ${st.game === g.id ? 'selected' : ''}>${g.ic} ${escHTML(g.name)}</option>`).join('')}</optgroup>`).join('');
+    const sl = {}; ITEMS.forEach(i => (sl[i.s] = sl[i.s] || []).push(i));
+    const item = st.f.item || (ITEMS[0] && ITEMS[0].id);
+    const iO = Object.keys(sl).map(s => `<optgroup label="${escHTML(s)}">${sl[s].map(i => `<option value="${escHTML(i.id)}" ${item === i.id ? 'selected' : ''}>${escHTML(i.n)}</option>`).join('')}</optgroup>`).join('');
+    return `<div class="dbg-who"><button class="chip" onclick="DBG.back()">← Back</button><em style="--h:${h53(p.n, 3) % 360}">${escHTML(p.n.slice(0, 1).toUpperCase())}</em><span><b>${escHTML(p.n)}</b><small id="dbgSelState"></small></span></div>
+<div class="ch"><div class="or-h"><h4>💰 Money</h4></div>
+<div class="sx-tabs"><button class="${st.cur === 'clean' ? 'on' : ''}" onclick="DBG.setv('cur','clean')">🪙 Coins</button><button class="${st.cur === 'dirty' ? 'on' : ''}" onclick="DBG.setv('cur','dirty')">💵 Dirty cash</button></div>
+<div class="sx-tabs" style="margin-top:6px"><button class="${st.mode === 'give' ? 'on' : ''}" onclick="DBG.setv('mode','give')">Give</button><button class="${st.mode === 'take' ? 'on' : ''}" onclick="DBG.setv('mode','take')">Take</button></div>
+<div class="sx-amts">${[500, 2500, 10000, 100000].map(v => `<button onclick="DBG.money(${v})"><b>${st.mode === 'take' ? '−' : '+'}${fmt(v)}</b><small>${sym}</small></button>`).join('')}</div>
+<div class="sx-custom">${inp('amt', 'Custom amount', 'number', 'min="1" inputmode="numeric"')}<button class="b" onclick="DBG.money()">${st.mode === 'take' ? 'Take' : 'Give'}</button></div></div>
+<div class="ch"><div class="or-h"><h4>💄 Cosmetics</h4></div>
+<button class="sx-key" onclick="DBG.cos('all')"><i>👗</i>Give ALL cosmetics</button>
+<div class="sx-custom"><select class="dbg-sel" onchange="DBG.set('item',this.value)">${iO}</select><button class="b" onclick="DBG.cos('one')">Give</button></div></div>
+<div class="ch"><div class="or-h"><h4>⚔️ Invite to a game</h4></div>
+<select class="dbg-sel" onchange="DBG.setv('game',this.value)">${gO}</select>
+<div class="sx-sub">STAKE PER PLAYER (🪙)</div>
+<div class="dbg-chips">${[100, 500, 1000, 5000].map(v => `<button class="chip ${st.stake === v ? 'on' : ''}" onclick="DBG.setv('stake',${v})">${fmt(v)}</button>`).join('')}</div>
+<div class="sx-custom">${inp('stk', 'Custom stake', 'number', 'min="1" inputmode="numeric"')}<button class="chip" onclick="DBG.stakeCustom()">Set</button></div>
+<button class="sx-key" onclick="DBG.invite()"><i>📨</i>Send invite (${fmt(st.stake)} 🪙)</button>
+<small class="sx-note">Opens your private room, they get a popup, and the game starts when they accept.</small></div>
+<div class="ch"><div class="or-h"><h4>✉️ Message</h4></div><div class="sx-custom">${inp('dm', 'Message to this player…', '', 'maxlength="200"')}<button class="b" onclick="DBG.dm()">Send</button></div></div>
+<div class="ch"><div class="or-h"><h4>🥾 Kick</h4></div>
+${inp('reason', 'Reason (optional)', '', 'maxlength="120"')}
+<select class="dbg-sel" style="margin-top:8px" onchange="DBG.set('mins',this.value)">${[[0, 'No timeout'], [5, 'Lock Connect 5 min'], [30, 'Lock Connect 30 min'], [60, 'Lock Connect 1 hour']].map(([v, l]) => `<option value="${v}" ${String(st.f.mins || 0) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select>
+<div class="row" style="margin-top:8px">${cbtn('kick', '🥾 Kick player', 'Tap again to kick')}</div>
+<small class="sx-note">Disconnects them from any room and sends them Home.</small></div>`;
+  }
+
+  function vMe() {
+    const p = P(), sym = st.meCur === 'dirty' ? '💵' : '🪙';
+    return `<div class="ch"><div class="or-h"><h4>💰 Wallet · ${escHTML(S.c)}</h4><span>🪙 ${fmt(p.clean)} · 💵 ${fmt(p.dirty)}</span></div>
+<div class="sx-tabs"><button class="${st.meCur === 'clean' ? 'on' : ''}" onclick="DBG.setv('meCur','clean')">🪙 Coins</button><button class="${st.meCur === 'dirty' ? 'on' : ''}" onclick="DBG.setv('meCur','dirty')">💵 Dirty cash</button></div>
+<div class="sx-amts">${[500, 2500, 10000, 1000000].map(v => `<button onclick="DBG.meGive(${v})"><b>+${fmt(v)}</b><small>${sym}</small></button>`).join('')}</div>
+<div class="sx-custom">${inp('mg', 'Give custom', 'number', 'min="1"')}<button class="b" onclick="DBG.meGive()">Give</button></div>
+<div class="sx-custom">${inp('ms', 'Set exact ' + (st.meCur === 'dirty' ? 'dirty cash' : 'coins'), 'number', 'min="0"')}<button class="chip" onclick="DBG.meSet()">Set</button></div></div>
+<div class="ch"><div class="or-h"><h4>🔓 Unlocks & resets</h4></div><div class="sx-g2">
+<button onclick="DBG.me('cosAll')"><i>👗</i>All cosmetics</button><button onclick="DBG.me('cosNone')"><i>🧼</i>Default cosmetics</button>
+<button onclick="DBG.me('laundry')"><i>🧺</i>Max laundry</button><button onclick="DBG.me('finish')"><i>⏩</i>Finish wash now</button>
+<button onclick="DBG.me('wheel')"><i>🎡</i>Free wheel spin</button><button onclick="DBG.me('jp')"><i>💎</i>Reset jackpot</button></div>
+<div class="row" style="margin-top:10px">${cbtn('stats', '🗑 Clear game stats', 'Tap again to clear')}${cbtn('quests', '🗑 Reset quests', 'Tap again to reset')}</div></div>`;
+  }
+
+  function vTools() {
+    let kb = '?'; try { let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += k.length + (localStorage.getItem(k) || '').length; } kb = (n / 1024).toFixed(1) + ' KB'; } catch (e) {}
+    const errs = errLog.slice().reverse().map(e => `<div class="dbg-err"><b>${escHTML(e.k)}</b> <small>${new Date(e.t).toLocaleTimeString()}</small><br>${escHTML(e.m)}</div>`).join('') || '<div class="or-none">No errors captured.</div>';
+    return `<div class="ch"><div class="or-h"><h4>💾 Save data</h4><span>${kb}</span></div>
+<div class="sx-g2"><button onclick="DBG.tool('copy')"><i>📋</i>Copy save</button><button onclick="DBG.tool('dl')"><i>⬇️</i>Download</button></div>
+<textarea class="dbg-ta" placeholder="Paste a save JSON here to load it" oninput="DBG.set('imp',this.value)">${escHTML(st.f.imp || '')}</textarea>
+<div class="row" style="margin-top:8px">${cbtn('imp', '⬆️ Load pasted save', 'Tap again to replace save', 'chip')}${cbtn('wipe', '💣 Wipe all data', 'Tap again to wipe')}</div></div>
+<div class="ch"><div class="or-h"><h4>🧪 Diagnostics</h4></div>
+<button class="sx-row" onclick="DBG.tool('fps')"><em>📈</em><span><b>FPS meter</b><small>Small counter in the corner</small></span><i class="sw2 ${st.fps ? 'on' : ''}"></i></button>
+<button class="sx-row" onclick="DBG.tool('bot')"><em>🤖</em><span><b>Local test partner</b><small>${testBotEnabled ? 'On' : 'Off'} · test multiplayer alone</small></span><i class="sw2 ${testBotEnabled ? 'on' : ''}"></i></button>
+<div class="sx-g2"><button onclick="toast('🔔 Test toast')"><i>🔔</i>Test toast</button><button onclick="jingle(4)"><i>🔊</i>Test sound</button><button onclick="DBG.tool('reload')"><i>🔄</i>Reload site</button><button onclick="setZoom(100)"><i>🔍</i>Reset zoom</button></div>
+<small class="sx-note">${escHTML(navigator.userAgent.slice(0, 120))}<br>${innerWidth}×${innerHeight} · dpr ${devicePixelRatio} · profiles on this device: ${Object.keys(S.p).length}</small></div>
+<div class="ch"><div class="or-h"><h4>🐞 Error log</h4><button class="chip" onclick="DBG.tool('clrerr')">Clear</button></div>${errs}</div>`;
+  }
+
+  function vNet() {
+    const tr = isTestBotConnected() ? 'Local test partner' : (dc && dc.readyState === 'open') ? 'P2P' : (roomRelayFallbackActive ? 'Online relay' : 'none');
+    const row = (a, b) => `<div class="dbg-kv"><span>${a}</span><b>${b}</b></div>`;
+    return `<div class="ch"><div class="or-h"><h4>📡 Presence</h4><span>${live().length} online</span></div>
+${socks.map(e => row(escHTML(e.host), e.ready ? '<i class="ok">● connected</i>' : '<i class="bad">○ down</i>')).join('')}
+${row('My device id', escHTML(myId))}${row('Heartbeats sent', hbCount)}
+<div class="row" style="margin-top:10px"><button class="chip" onclick="DBG.tool('repres')">↻ Reconnect</button><button class="chip" onclick="DBG.refresh()">⟳ Ask who is online</button></div></div>
+<div class="ch"><div class="or-h"><h4>🏠 My room</h4></div>
+${row('Code', escHTML(roomPin || '—'))}${row('Role', escHTML(roomRole || '—'))}${row('Peer', escHTML(peer || '—'))}${row('Transport', tr)}${row('Lobby rooms seen', Object.keys(lobbyRooms).length)}${row('Listed in lobby', lobbyPublic ? 'yes' : 'no')}
+${roomPin ? '<div class="row" style="margin-top:10px"><button class="chip danger" onclick="disconnectRoom();DBG.render()">🚪 Leave room</button></div>' : ''}</div>`;
+  }
+
+  /* ---- actions called from the UI ---- */
+  const posInt = (v, max) => { const n = Math.trunc(Number(v)); return Number.isFinite(n) && n >= 1 && n <= max ? n : 0; };
+  function target() { const p = players[st.sel]; return p ? { id: p.id, n: p.n } : { id: st.sel, n: st.selName }; }
+  const meUpdate = msg => { save(); refresh(); if (msg) toast(msg); render(); };
+  const run = {
+    kick() {
+      const t = target();
+      sendCmd(t, 'kick', { reason: String(st.f.reason || '').slice(0, 120), mins: Math.trunc(Number(st.f.mins)) || 0 });
+      toast('🥾 Kicked ' + t.n);
+      setTimeout(() => { if (peer && t.n && peer.toLowerCase() === t.n.toLowerCase()) { closeRoom(true); if (tab === 'connect') tConnect(); } }, 800);
+      st.sel = null; render();
+    },
+    stats() { P().st = {}; meUpdate('Stats cleared'); },
+    quests() { P().qc = {}; P().qp = {}; meUpdate('Quests reset'); },
+    imp() {
+      const txt = String(st.f.imp || '').trim();
+      try { const o = JSON.parse(txt); if (!o || typeof o.p !== 'object' || typeof o.c !== 'string' || !o.p[o.c]) throw 0; localStorage.setItem('lv1', txt); location.reload(); }
+      catch (e) { toast('That is not a valid save'); }
+    },
+    wipe() { try { localStorage.removeItem('lv1'); } catch (e) {} location.reload(); }
+  };
+  const DBG = window.DBG = {
+    open, close, render, selState,
+    tab(k) { st.tab = k; st.sel = null; render(); },
+    pick(id) { st.sel = id; st.selName = (players[id] || {}).n; render(); },
+    back() { st.sel = null; render(); },
+    search(v) { st.q = v; renderList(); },
+    refresh() { pub(admTopic('all'), { v: 1, t: 'who' }); toast('Asking who is online…'); },
+    set(k, v) { st.f[k] = v; },
+    setv(k, v) { st[k] = v; render(); },
+    run(k) { if (ask(k)) run[k](); },
+    broadcast() {
+      const text = String(st.f.bc || '').trim(); if (!text) return toast('Type a message first');
+      sendCmd({ id: 'all' }, 'msg', { text: text.slice(0, 200) }); st.f.bc = ''; toast('📢 Sent to everyone'); render();
+    },
+    money(v) {
+      const n = v || posInt(st.f.amt, 1e9); if (!n) return toast('Enter a valid positive number');
+      const t = target(); sendCmd(t, 'coins', { amt: st.mode === 'take' ? -n : n, cur: st.cur });
+      toast((st.mode === 'take' ? '💸 Took ' : '🎁 Sent ') + fmt(n) + (st.cur === 'dirty' ? ' 💵' : ' 🪙') + (st.mode === 'take' ? ' from ' : ' to ') + t.n);
+      if (!v) { st.f.amt = ''; render(); }
+    },
+    cos(kind) {
+      const t = target();
+      if (kind === 'all') { sendCmd(t, 'cosmetics', { ids: 'all' }); toast('💄 Sent all cosmetics to ' + t.n); }
+      else { const id = st.f.item || (ITEMS[0] && ITEMS[0].id); const it = ITEMS.find(i => i.id === id); if (!it) return; sendCmd(t, 'cosmetics', { id }); toast('💄 Sent ' + it.n + ' to ' + t.n); }
+    },
+    stakeCustom() { const n = posInt(st.f.stk, 1e8); if (!n) return toast('Choose a whole coin amount (1–100,000,000)'); st.stake = n; render(); },
+    dm() { const text = String(st.f.dm || '').trim(); if (!text) return toast('Type a message first'); const t = target(); sendCmd(t, 'msg', { text: text.slice(0, 200) }); st.f.dm = ''; toast('✉️ Sent to ' + t.n); render(); },
+    invite() {
+      const t = target(), g = MP_GAMES.find(x => x.id === st.game), w = st.stake;
+      if (!g) return toast('Pick a game');
+      if (testBotEnabled) return toast('Turn off the test partner first');
+      if (P().clean < w) return toast('You need ' + fmt(w) + ' 🪙 for this stake');
+      const inRoomWith = isRoomTransportOpen() && peer && t.n && peer.toLowerCase() === t.n.toLowerCase();
+      if (isRoomTransportOpen() && !inRoomWith) return toast('Leave your current room first');
+      close();
+      if (inRoomWith) { window.go('connect'); launch(g.id, w); return; }
+      lobbyPublic = false;
+      if (!hostWaiting()) mkRoom(false); else lobbyBye();
+      if (!roomPin) return toast('Could not open a room');
+      sendCmd(t, 'invite', { pin: roomPin, game: g.id, w, gname: g.name });
+      pendingInv = { name: t.n, game: g.id, w, exp: Date.now() + 120000 };
+      window.go('connect'); toast('📨 Invite sent to ' + t.n);
+    },
+    meGive(v) {
+      const n = v || posInt(st.f.mg, 1e12); if (!n) return toast('Enter a valid positive number');
+      P()[st.meCur] += n; if (!v) st.f.mg = ''; fx.cash(); meUpdate('+' + fmt(n) + (st.meCur === 'dirty' ? ' 💵' : ' 🪙'));
+    },
+    meSet() {
+      const n = Math.trunc(Number(st.f.ms)); if (!Number.isFinite(n) || n < 0 || n > 1e15) return toast('Enter a valid number');
+      P()[st.meCur] = n; st.f.ms = ''; meUpdate('Balance set to ' + fmt(n));
+    },
+    me(k) {
+      const p = P();
+      if (k === 'cosAll') { p.own = p.own || {}; ITEMS.forEach(i => { p.own[i.id] = 1; }); fx.cash(); meUpdate('👗 All ' + ITEMS.length + ' cosmetics'); }
+      else if (k === 'cosNone') { p.own = { h_bob: 1, t_hoodie: 1, h_crop: 1 }; p.eq = {}; meUpdate('Cosmetics set to default'); }
+      else if (k === 'laundry') { p.wl = 8; meUpdate('🧺 Laundry maxed (Lv 8)'); }
+      else if (k === 'finish') { if (!p.job) return toast('No wash running'); p.job.e = Date.now(); meUpdate('⏩ Finishing wash'); }
+      else if (k === 'wheel') { p.wf = 0; meUpdate('🎡 Wheel is ready'); }
+      else if (k === 'jp') { S.jp = 2500; meUpdate('Jackpot reset to 2,500'); }
+    },
+    tool(k) {
+      if (k === 'copy') { const j = JSON.stringify(S); (navigator.clipboard ? navigator.clipboard.writeText(j) : Promise.reject()).then(() => toast('📋 Save copied')).catch(() => DBG.tool('dl')); }
+      else if (k === 'dl') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'lucky-gamba-save.json'; document.body.appendChild(a); a.click(); a.remove(); }
+      else if (k === 'bot') { toggleTestBot(); render(); }
+      else if (k === 'reload') location.reload();
+      else if (k === 'clrerr') { errLog.length = 0; render(); }
+      else if (k === 'repres') { presClose(); setTimeout(() => { presOpen(); render(); }, 300); }
+      else if (k === 'fps') fpsToggle();
+    }
+  };
+  let fpsRaf = 0, fpsEl = null, fpsN = 0, fpsT = 0;
+  function fpsToggle() {
+    st.fps = !st.fps;
+    if (st.fps) {
+      fpsEl = document.createElement('div'); fpsEl.id = 'dbgFps'; document.body.appendChild(fpsEl); fpsN = 0; fpsT = performance.now();
+      const loop = t => { if (!st.fps) return; fpsN++; if (t - fpsT >= 1000) { fpsEl.textContent = Math.round(fpsN * 1000 / (t - fpsT)) + ' fps'; fpsN = 0; fpsT = t; } fpsRaf = requestAnimationFrame(loop); };
+      fpsRaf = requestAnimationFrame(loop);
+    } else { cancelAnimationFrame(fpsRaf); if (fpsEl) fpsEl.remove(); fpsEl = null; }
+    render();
+  }
+  DBG.roomCmd = handleCmd;
+  presOpen();
+})();
 </script>
 </body>
 </html>
