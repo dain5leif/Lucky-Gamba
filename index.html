@@ -1074,6 +1074,62 @@ body.dbg-open #toast{z-index:900}
 .dbg-modal{position:fixed;inset:0;z-index:800;display:grid;place-items:center;padding:16px;background:#000b}
 .dbg-mbox{width:100%;max-width:360px;padding:20px;border-radius:22px;border:1px solid var(--bd);background:var(--card);color:var(--tx);text-align:center}
 .dbg-mbox h3{margin:0 0 10px}.dbg-mbody{line-height:1.5;overflow-wrap:anywhere}.dbg-mbtns{display:flex;gap:8px;justify-content:center;margin-top:16px}.dbg-mbtns button{flex:1}
+
+/* ---------- ANIMATED BUSINESS BANNERS & POLISHED BUSINESS UI ---------- */
+.bz-head{background:radial-gradient(120% 100% at 50% 0,color-mix(in srgb,var(--ac2) 22%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--ac) 30%,var(--gl))}
+.bz-head-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.bz-head-top h3{margin:0;font-size:19px}
+.bz-collect-all{padding:9px 15px;font-size:13px;border-radius:99px;white-space:nowrap}
+.bz{position:relative;overflow:hidden;padding:12px;border-radius:18px;transition:transform .15s,border-color .2s}
+.bz.owned{border-color:color-mix(in srgb,var(--ac) 38%,var(--gl))}
+.bz.lock{opacity:.62}
+.bz-banner{position:relative;height:112px;border-radius:14px;overflow:hidden;margin-bottom:11px;border:1px solid #ffffff1c;box-shadow:inset 0 0 24px #0007,0 6px 14px #0005;background:#0d1018}
+.bz-banner svg{display:block;width:100%;height:100%}
+.bz-banner .bz-badge{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:#0009;backdrop-filter:blur(4px);border:1px solid #ffffff26;color:#fff;font:800 10px system-ui;letter-spacing:.08em;text-transform:uppercase}
+.bz-banner .bz-badge i{width:7px;height:7px;border-radius:50%;background:#00ffa3;box-shadow:0 0 8px #00ffa3;display:inline-block;animation:bzPulse 1.4s ease-in-out infinite}
+.bz-banner .bz-badge.off i{background:#94a3b8;box-shadow:none;animation:none}
+.bz-banner .bz-lvpill{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#000;font:900 10px system-ui;letter-spacing:.06em;box-shadow:0 2px 8px #0008}
+[data-t=white] .bz-banner .bz-lvpill,[data-t=crimson] .bz-banner .bz-lvpill{color:#fff}
+.bz-banner.locked-bn svg{filter:grayscale(.85) brightness(.45)}
+.bz-lock-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:radial-gradient(circle,#0006,#000b);color:#fff;text-align:center;padding:8px}
+.bz-lock-ov b{font-size:22px;line-height:1}
+.bz-lock-ov span{font:800 11px system-ui;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.bz-info-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bz-title-wrap{min-width:0;flex:1}
+.bz-title-wrap h3{margin:0;font-size:16px;display:flex;align-items:center;gap:6px}
+.bz-pips{display:inline-flex;gap:3px;margin-top:4px}
+.bz-pips i{width:14px;height:5px;border-radius:3px;background:var(--bd2);display:inline-block}
+.bz-pips i.on{background:linear-gradient(90deg,var(--ac),var(--ac2));box-shadow:0 0 6px color-mix(in srgb,var(--ac) 50%,transparent)}
+.bz-inc-box{text-align:right;flex:none}
+.bz-inc-box b{display:block;font-size:15px;color:var(--ac);font-variant-numeric:tabular-nums}
+.bz-inc-box small{display:block;font-size:10px;opacity:.65}
+.bz-meter-wrap{margin:10px 0 8px;padding:8px 10px;border-radius:12px;background:var(--inp);border:1px solid var(--bd2)}
+.bz-meter-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:5px}
+.bz-meter-top b{color:var(--ok);font-variant-numeric:tabular-nums}
+.bz-bar{height:8px;border-radius:99px;background:var(--bd2);margin:0;overflow:hidden}
+.bz-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s ease}
+.bz-bar.full i{background:linear-gradient(90deg,#ffd24a,#00ffa3);box-shadow:0 0 10px #00ffa388}
+.bz-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;margin-top:8px}
+.bz-actions.single{grid-template-columns:1fr}
+.bz-actions button,.bz-actions .chip{width:100%;padding:10px 8px;font-size:12px;text-align:center;border-radius:12px}
+
+/* Banner SVG Keyframes */
+@keyframes bzPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.55}}
+@keyframes bzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes bzSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes bzBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes bzSpin{to{transform:rotate(360deg)}}
+@keyframes bzSteam{0%{opacity:0;transform:translateY(4px) scale(.7)}40%{opacity:.85}100%{opacity:0;transform:translateY(-22px) scale(1.3)}}
+@keyframes bzBubble{0%{opacity:0;transform:translateY(6px) scale(.5)}30%{opacity:.95}100%{opacity:0;transform:translateY(-36px) scale(1.25)}}
+@keyframes bzShine{0%{transform:translateX(-120px) skewX(-20deg)}45%,100%{transform:translateX(420px) skewX(-20deg)}}
+@keyframes bzBlink{0%,49%,100%{opacity:1}50%,99%{opacity:.25}}
+@keyframes bzCoinPop{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:1;transform:translateY(-4px) scale(1.05)}80%{opacity:1;transform:translateY(-16px) scale(1)}100%{opacity:0;transform:translateY(-24px) scale(.8)}}
+@keyframes bzWalk{0%{transform:translateX(-40px)}45%{transform:translateX(115px)}55%{transform:translateX(115px)}100%{transform:translateX(380px)}}
+@keyframes bzWave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-16deg)}}
+@keyframes bzStick{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+@keyframes bzElev{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px)}}
+@keyframes bzSpotlight{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.bz-banner *{animation:none!important}}
 </style>
 <style id="chip-ui">
 .cz-bet.chipbox{display:block;position:relative;padding:12px 8px;border-radius:22px;text-align:center}
@@ -1290,6 +1346,167 @@ body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;b
 .pk-pay td{padding:4px 8px}.pk-pay td+td{text-align:right}
 .pk-pay tr.hi{background:#ffd24a2b;color:#ffd24a;font-weight:800}
 .hx-go:disabled{opacity:.5;cursor:not-allowed}
+</style>
+<style id="grill-banner-v2">
+.bz-banner{height:152px;border:2px solid #ffd24a88}
+.bz-banner>svg{height:110px}
+.bz-sign{position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;gap:9px;padding:0 12px;background:linear-gradient(#2a1020,#12070f);color:#fff6d8;overflow:hidden}
+.bz-sign::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:radial-gradient(circle,#ffe27a 2px,#0000 2.8px) 0 0/14px 5px;animation:bzBulb .8s steps(2) infinite}
+.bz-sign::after{content:"";position:absolute;top:0;bottom:0;width:50px;background:linear-gradient(90deg,#0000,#fff3,#0000);animation:bzShine 3.5s ease-in-out infinite}
+.bz-sign b{font-size:22px}
+.bz-sign span{font:900 15px system-ui;text-shadow:0 0 8px #ff9a3c;white-space:nowrap}
+.bz-sign em{margin-inline-start:auto;font:600 10px system-ui;font-style:normal;opacity:.8;text-align:end}
+.locked-bn .bz-sign{filter:grayscale(1) brightness(.6)}
+@keyframes bzBulb{to{background-position:14px 0}}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px;border-radius:18px;border:3px solid #555c66;background:radial-gradient(ellipse at 50% 100%,#ff5a1f66,#0000 70%),repeating-linear-gradient(90deg,#0d0e10 0 9px,#3b3f46 9px 13px,#0d0e10 13px 18px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.gz{position:relative;height:118px;border:0;border-radius:14px;background:#0004;color:#fff;font:800 11px system-ui;padding:0;touch-action:manipulation}
+.gz.hot{box-shadow:0 0 0 3px #46e07a,0 0 18px #46e07a}.gz.late{box-shadow:0 0 0 3px #ff8a2a}
+.gz i{position:absolute;left:50%;top:10px;width:74px;height:74px;margin-left:-37px;border-radius:50%;display:none}
+.gz .rg{background:conic-gradient(var(--rc,#ffb347) calc(var(--p,0)*1%),#0008 0);top:6px;width:82px;height:82px;margin-left:-41px}
+.gz .pt{border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 30% 30%,#fff3 0 6%,#0000 30%),radial-gradient(circle at 68% 62%,#0004 0 9%,#0000 11%),radial-gradient(circle at 40% 72%,#fff2 0 5%,#0000 7%),var(--top,#d9606a);border:5px solid var(--edge,#d9606a);box-shadow:0 5px 0 #0007}
+.gz .pt::after{content:"";position:absolute;inset:5px;border-radius:50%;opacity:var(--m,0);background:repeating-linear-gradient(45deg,#0000 0 9px,#1c0b04 9px 13px)}
+.gz.on i{display:block}
+.gz s{position:absolute;left:50%;top:14px;width:12px;height:24px;border-radius:50%;background:#ddd;filter:blur(6px);opacity:0;pointer-events:none}
+.gz.on s{animation:grSmoke 1.6s ease-out infinite}.gz s+s{margin-left:-24px;animation-delay:.8s!important}
+.gz.burnt s{background:#444}
+.gz small{position:absolute;left:0;right:0;bottom:5px;text-shadow:0 1px 3px #000}
+@keyframes grSmoke{30%{opacity:.6}100%{opacity:0;transform:translateY(-38px) scale(2.2)}}
+@media (prefers-reduced-motion:reduce){.gz s,.bz-sign::before,.bz-sign::after{animation:none!important}}
+</style>
+<style id="jobs-v2">
+.jw-wrap{border:4px solid #6b7785;box-shadow:0 10px 22px #0008}
+.jw-wrap canvas:last-of-type{cursor:none}
+.jw-spot{font-size:0;width:30px;height:24px;border-radius:46% 54% 60% 40%;background:radial-gradient(circle at 35% 30%,#a0764a,#4a2c14 70%);box-shadow:13px 8px 0 -8px #4a2c14,-11px -7px 0 -9px #5b3a1e}
+.jw-sp{position:absolute;width:44px;height:30px;margin:-15px 0 0 -22px;border-radius:9px;background:radial-gradient(#0003 2px,#0000 3px) 0 0/9px 9px,linear-gradient(#ffe45c 70%,#2f9e62 70%);box-shadow:0 6px 8px #0008;pointer-events:none;display:none;z-index:3}
+.js-box{padding:20px 10px 12px;border-radius:8px 8px 16px 16px;background:repeating-linear-gradient(90deg,#b98752 0 6px,#b07e4a 6px 9px);border-top:9px solid #d8ab72;box-shadow:inset 0 10px 18px #0006,0 8px 14px #0007;color:#2b1704}
+.js-t{opacity:1}
+.js-s{background:#0004;border-color:#fff8}
+.js-s.ok{background:#1f8f4f;animation:jPop .3s}
+.js-belt{height:100px;background:repeating-linear-gradient(90deg,#24272d 0 22px,#31353d 22px 26px);border:0;border-block:9px solid #8a929e;animation:jBelt .22s linear infinite}
+.js-rail{background:radial-gradient(circle,#ddd 2px,#555 5px,#0000 6px) 0 0/26px 12px;height:12px}
+.js-i{background:linear-gradient(#e2bd85,#b9874e);border:3px solid #8a5d2c;box-shadow:0 7px 6px #0009}
+.jc-cust{background:#fffdf4;color:#1d1a12;border:0;border-radius:6px 6px 0 0;box-shadow:0 8px 16px #0007;font-family:ui-monospace,monospace;padding-bottom:16px;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,#0000 0) bottom/14px 7px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,#0000 0) bottom/14px 7px repeat-x}
+.jc-sum{border-top:2px dashed #0005;padding-top:6px}.jc-sum b{color:#111}
+.jc-face{font-size:40px;animation:jPop .35s}
+.jc-pile{display:flex;justify-content:center;flex-wrap:wrap;min-height:34px;padding:6px;margin:6px 0;border-radius:12px;background:#0006;box-shadow:inset 0 4px 10px #000a}
+.jc-pile i,.jc-bill{--n:#5f9e6e;background:radial-gradient(circle,#fff5 0 11px,#0000 12px),var(--n);color:#08210f;border:2px solid #fff9;outline:2px solid var(--n);border-radius:5px}
+.jc-pile i{width:50px;height:26px;margin-right:-18px;font:900 12px/22px system-ui;font-style:normal;text-align:center;animation:jPop .25s}
+[data-v="2"]{--n:#8e84c4!important}[data-v="5"]{--n:#d98ab0!important}[data-v="10"]{--n:#e0a14e!important}[data-v="20"]{--n:#5fa8c9!important}
+.jc-bill{height:42px;box-shadow:0 5px 0 #0007}.jc-bill:active{transform:translateY(4px);box-shadow:0 1px 0 #0007}
+.jr-c{border:4px solid #6b7785;box-shadow:0 10px 22px #0008}
+@keyframes jPop{from{transform:scale(.5)}60%{transform:scale(1.15)}}
+@keyframes jBelt{from{background-position:26px 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.js-belt,.js-s.ok,.jc-face,.jc-pile i{animation:none}}
+</style>
+<style id="biz-v3">
+.bx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
+.bx{--bg:#1b2030;--ink:#fff;--a:#ffd24a;--on:#111;--f:system-ui,sans-serif;--r:20px;--pat:none;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;box-shadow:0 12px 28px #0006;border:1px solid #ffffff1f}
+.bx-lemon{--bg:#fffbe6;--ink:#2c3a10;--a:#ffd60a;--on:#2c3a10;--f:"Trebuchet MS",system-ui;--r:26px;--pat:repeating-linear-gradient(90deg,#ffd60a 0 22px,#fff 22px 44px)}
+.bx-truck{--bg:#25282a;--ink:#f6f1e7;--a:#ff6b35;--on:#1d0d04;--f:Impact,"Arial Narrow",system-ui;--r:14px;--pat:repeating-linear-gradient(135deg,#ff6b35 0 12px,#25282a 12px 24px)}
+.bx-wash{--bg:#eaf8ff;--ink:#073b5c;--a:#0891d1;--on:#fff;--f:"Century Gothic",system-ui;--r:28px;--pat:radial-gradient(circle,#0891d1 4px,#8fd8f7 5px,#0000 7px) 0 0/18px 12px}
+.bx-arcade{--bg:#160a2e;--ink:#f3eaff;--a:#ff3df2;--on:#1a0020;--f:ui-monospace,Menlo,monospace;--r:8px;--pat:repeating-linear-gradient(90deg,#ff3df2 0 8px,#22e6ff 8px 16px)}
+.bx-deal{--bg:#f4f5f7;--ink:#121418;--a:#c8102e;--on:#fff;--f:"Helvetica Neue",Arial,system-ui;--r:10px;--pat:linear-gradient(105deg,#c8102e 62%,#121418 62%)}
+.bx-hotel{--bg:#14213d;--ink:#f7ecd0;--a:#d4af5a;--on:#14213d;--f:Georgia,"Times New Roman",serif;--r:18px;--pat:repeating-linear-gradient(90deg,#d4af5a 0 2px,#14213d 2px 8px)}
+.bx .bz-banner{height:112px;margin:0;border:0;border-radius:0;box-shadow:none}.bx .bz-banner>svg{height:100%}
+.bx-strip{height:9px;background:var(--pat)}
+.bx-body{display:flex;flex-direction:column;gap:12px;padding:14px;flex:1}
+.bx-head{display:flex;align-items:center;gap:11px}
+.bx-ic{flex:none;width:48px;height:48px;border-radius:calc(var(--r)*.6);display:grid;place-items:center;font-size:27px;background:var(--a);box-shadow:0 5px 12px #0004}
+.bx .bx-head h3{margin:0;font:700 19px/1.25 var(--f);color:inherit}
+.bx-head small{display:block;font-size:12px;opacity:.75}
+.bx-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bx-stats div{padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.bx-stats small{display:block;font-size:11px;opacity:.75}.bx-stats b{font:700 17px var(--f);font-variant-numeric:tabular-nums}
+.bx-pips{display:flex;gap:4px}.bx-pips i{flex:1;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 18%,transparent)}.bx-pips i.on{background:var(--a)}
+.bx-meter{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.bx .bz-bar{height:10px;border-radius:6px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}.bx .bz-bar i{display:block;height:100%;background:var(--a)}
+.bx-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.bx .bx-act button,.bx .bx-act span{flex:1 1 120px;min-height:46px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:calc(var(--r)*.55);font:700 13px system-ui;padding:8px 12px}
+.bx .bx-act .bx-main{background:var(--a);color:var(--on);border:0;box-shadow:0 4px 0 #0004}
+.bx .bx-act .bx-main:active{transform:translateY(3px);box-shadow:0 1px 0 #0004}
+.bx .bx-act .bx-alt,.bx .bx-act span{background:transparent;color:inherit;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);box-shadow:none}
+.bx button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bx.lock .bx-body{opacity:.6}
+</style>
+<style id="banner-v4">
+.bz-banner .an{transform-box:fill-box;transform-origin:center}
+.bz-banner .anFill{transform-origin:bottom;animation:anFill 3s ease-in-out infinite}
+.bz-banner .anFlow{animation:anFlow .5s linear infinite}
+@keyframes anFill{0%{transform:scaleY(.05)}80%,100%{transform:scaleY(1)}}
+@keyframes anFlow{to{stroke-dashoffset:-9}}
+@keyframes anSpin{to{transform:rotate(360deg)}}
+@keyframes anDrift{from{transform:translateX(-50px)}to{transform:translateX(360px)}}
+@keyframes anHop{50%{transform:translateY(-9px) rotate(20deg)}}
+@keyframes anRoad{to{transform:translateX(40px)}}
+@keyframes anBob{50%{transform:translateY(-2px)}}
+@keyframes anFlip{40%{transform:translateY(-13px) rotate(180deg)}70%,100%{transform:rotate(360deg)}}
+@keyframes anSteam{from{opacity:.9}to{transform:translate(-14px,-24px) scale(2);opacity:0}}
+@keyframes anTwinkle{50%{opacity:.2;transform:scale(.6)}}
+@keyframes anPass{0%{transform:translateX(-230px)}40%,60%{transform:none}100%{transform:translateX(240px)}}
+@keyframes anBrush{50%{transform:scaleX(.55)}}
+@keyframes anRain{from{opacity:1}to{transform:translateY(58px);opacity:.2}}
+@keyframes anRise{0%{opacity:0}20%{opacity:1}to{transform:translateY(-90px);opacity:0}}
+@keyframes anPong{0%,100%{transform:translate(-18px,-10px)}25%{transform:translate(0,12px)}50%{transform:translate(12px,-8px)}75%{transform:translate(0,8px)}}
+@keyframes anMarch{50%{transform:translateX(8px)}}
+@keyframes anNeon{0%,8%,12%,100%{opacity:1}10%,52%{opacity:.35}54%{opacity:1}}
+@keyframes anSweep{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@keyframes anSearch{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@keyframes anArrive{0%{transform:translateX(-300px)}22%,82%{transform:none}100%{transform:translateX(320px)}}
+@keyframes anSwing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes anLight{0%,55%{opacity:1}60%,95%{opacity:.12}}
+@keyframes anLimo{0%{transform:translateX(-90px)}35%,65%{transform:translateX(96px)}100%{transform:translateX(350px)}}
+.bz-banner .an[style*=anSwing],.bz-banner .an[style*=anSweep]{transform-origin:top}
+.bz-banner .an[style*=anSearch]{transform-origin:bottom}
+.bz-banner.locked-bn *{animation-play-state:paused!important}
+</style>
+<style id="jobs-banner">
+#ja[data-job]{--j:#ff7a3d;border:1.5px solid color-mix(in srgb,var(--j) 60%,transparent);box-shadow:0 12px 28px #0006;overflow:hidden}
+#ja[data-job=wash]{--j:#35b6e0}#ja[data-job=stock]{--j:#a78bfa}#ja[data-job=cash]{--j:#46c98b}#ja[data-job=ride]{--j:#ff7a8a}
+.bz-banner.jbn{height:128px;margin:0 0 10px;border:0;border-radius:14px}.bz-banner.jbn>svg{height:100%}
+.bz-banner.jbn.slim{height:70px}
+#ja[data-job] .gm-head>span{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--j);box-shadow:0 5px 12px #0005}
+#ja[data-job] .jb-info>div,#ja[data-job] .jb-hud>span{border-radius:12px;background:color-mix(in srgb,var(--j) 16%,transparent);box-shadow:inset 0 -3px 0 var(--j)}
+#ja[data-job] .jb-hud>span{padding:6px 10px}
+#ja[data-job] .row .b{background:var(--j);color:#111;border:0;box-shadow:0 4px 0 #0005}
+.bz-banner .an[style*=anPrint]{transform-origin:bottom}
+@keyframes anScrub{0%,100%{transform:translateX(-24px)}50%{transform:translateX(44px) rotate(8deg)}}
+@keyframes anBelt{to{transform:translateX(90px)}}
+@keyframes anPrint{0%{transform:scaleY(.1)}60%,100%{transform:scaleY(1)}}
+@keyframes anWind{from{transform:translateX(30px);opacity:1}to{transform:translateX(-50px);opacity:0}}
+</style>
+<style id="minigame-scenes">
+.mg-start{position:relative;cursor:pointer}
+.mg-start>b{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-31px 0 0 -26px;border-radius:50%;display:grid;place-items:center;background:#000a;color:#fff;border:2px solid #fff;font-size:20px;animation:jPop .4s}
+.gr{position:relative;overflow:hidden;padding-bottom:34px;background:repeating-linear-gradient(90deg,#23252a 0 14px,#555b66 14px 19px,#23252a 19px 30px)}
+.gr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;pointer-events:none;background:radial-gradient(ellipse 8px 24px at 50% 100%,#ffe27a,#ff7a1f 55%,#0000 72%) 0 100%/22px 100% repeat-x;transform-origin:bottom;animation:mgFlame .35s ease-in-out infinite alternate}
+.mg-bub{position:absolute;bottom:-14px;width:12px;height:12px;border-radius:50%;border:1.5px solid #fff;background:#fff4;pointer-events:none;animation:mgRise 4s linear infinite}
+.js-belt{height:190px;border-top:0;background:repeating-linear-gradient(90deg,#8a929e 0 22px,#2b2f38 22px 40px) 0 164px/40px 14px repeat-x,linear-gradient(#0000 40px,#8a96b8 40px 44px,#0000 44px 84px,#8a96b8 84px 88px,#0000 88px),repeating-linear-gradient(90deg,#ff6b6b 0 17px,#0000 17px 25px,#ffd166 25px 42px,#0000 42px 50px,#4ecdc4 50px 67px,#0000 67px 75px) 8px 24px/75px 16px repeat-x,repeating-linear-gradient(90deg,#a78bfa 0 17px,#0000 17px 25px,#4ecdc4 25px 42px,#0000 42px 50px) 20px 68px/50px 16px repeat-x,linear-gradient(#1c2340,#4a5a86);animation:mgBelt .3s linear infinite}
+.js-i{top:100px}
+.mg-counter{position:relative;height:120px;border-radius:14px 14px 0 0;overflow:hidden;background:linear-gradient(#0f3d33,#2f8f6f 70%,#d8a86a 70% 74%,#7a4a25 74%)}
+.mg-counter .jc-face{position:absolute;left:12%;bottom:22px;font-size:58px}
+.mg-reg{position:absolute;right:14%;bottom:22px;width:92px;height:46px;border-radius:8px;background:#dfe6ee}
+.mg-reg b{position:absolute;bottom:44px;left:14px;width:64px;padding:4px 0;text-align:center;background:#20303c;color:#46ff7a;font:700 14px ui-monospace,monospace;border-radius:4px}
+.mg-reg i{position:absolute;inset:9px 12px;background:radial-gradient(circle,#667 4px,#0000 5px) 0 0/17px 14px}
+.mg-counter u{position:absolute;bottom:6px;left:38%;width:16px;height:16px;border-radius:50%;background:#ffd24a;border:2px solid #8a5a00;animation:mgHop 1.3s ease-in-out infinite}
+.mg-counter u+u{left:47%;animation-delay:.3s}.mg-counter u+u+u{left:56%;animation-delay:.6s}
+@keyframes mgFlame{from{transform:scaleY(.65)}to{transform:scaleY(1.1)}}
+@keyframes mgRise{to{transform:translateY(-240px);opacity:0}}
+@keyframes mgBelt{from{background-position:40px 164px,0 0,8px 24px,20px 68px,0 0}to{background-position:0 164px,0 0,8px 24px,20px 68px,0 0}}
+@keyframes mgHop{50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.gr::after,.mg-bub,.js-belt,.mg-counter u,.mg-start>b{animation:none}.mg-bub{display:none}}
+</style>
+<style id="new-games">
+.ax-c{display:block;width:min(100%,320px);margin:0 auto;border-radius:14px;border:3px solid #6b5cff;touch-action:none}
+.tr-road{background:#2b2f37;border-radius:12px;padding:6px 8px;color:#fff}.tr-lane{border-bottom:2px dashed #fff5;padding:3px 0}.tr-lane>div{position:relative;height:28px;border-right:8px solid #fff}.tr-lane span{position:absolute;left:0;top:0;transition:left .2s}
+.tr-text{font:600 17px/1.6 ui-monospace,monospace;user-select:none;-webkit-user-select:none}.tr-text b{color:#35c46f}.tr-text s{background:#ff4d4d66;text-decoration:none}
+.tr-in{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:2px solid var(--gl);background:#0006;color:#fff;font-size:16px}
+.kp{text-align:center}.kp-s{font:900 32px ui-monospace,monospace;letter-spacing:6px;background:#06140c;color:#46ff7a;border-radius:10px;padding:10px;margin-bottom:10px;direction:ltr}
+.kp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:auto;direction:ltr}.kp-g button{height:50px;border-radius:10px;border:0;background:#dfe3ea;color:#111;font:800 20px system-ui;box-shadow:0 4px 0 #0007;touch-action:manipulation}.kp-g button:active{transform:translateY(3px)}
+.hxs{--x:40px;margin-bottom:8px;border-radius:14px;overflow:hidden}.hxs svg{display:block;width:100%}
+.hxm{transform:translateX(var(--x));transition:transform .9s ease-in-out}.hxr,.hxl{opacity:0}
+.hxs.walk .hxb{animation:hxStep .3s 3}.hxs.work .hxa{animation:hxTool .25s infinite alternate;transform-origin:4px 79px}
+.hxs.fail .hxr{animation:hxAlarm .4s 5}.hxs.escape .hxl{opacity:1}.hxs.escape .hxb{animation:hxStep .3s 6}
+@keyframes hxStep{50%{transform:translateY(-4px)}}@keyframes hxTool{to{transform:rotate(-22deg)}}@keyframes hxAlarm{50%{opacity:.45}}
 </style>
 </head>
 <body>
@@ -2846,15 +3063,18 @@ function jMode(m) {
   jobCur = m;
   document.querySelectorAll('.seg-b').forEach(b => b.classList.toggle('on', b.dataset.k === m));
   const J = JOBS.find(x => x[0] === m), p = P(), r = (p.jb && p.jb[m]) || { n: 0, best: 0 };
-  $('#ja').innerHTML = `<div class="gm-head"><span>${J[1]}</span><div><h3>${J[2]}</h3><small>${J[3]}</small></div></div>
+  $('#ja').dataset.job = m;
+  $('#ja').innerHTML = `<div class="mg-start" role="button" tabindex="0" onclick="jStart()" onkeydown="if(event.key==='Enter')jStart()">${jBan(m)}<b>▶</b></div><div class="gm-head"><span>${J[1]}</span><div><h3>${J[2]}</h3><small>${J[3]}</small></div></div>
     <div class="jb-info"><div><small>RANK</small><b>${jrankOf(r.n)}</b></div><div><small>SHIFTS</small><b>${r.n}</b></div><div><small>PAY BONUS</small><b>+${Math.round((jmult(r.n) - 1) * 100)}%</b></div><div><small>BEST SHIFT</small><b>${r.best}</b></div></div>
     <div class="row"><button class="b" onclick="jStart()">▶ Start ${JSHIFT[m]}s shift</button></div>`;
 }
 function jStart() {
   ({ burger: jBurger, wash: jWash, stock: jStock, cash: jCash, ride: jRide })[jobCur]();
 }
+const jBan = (m, c = '') => `<div class="bz-banner jbn ${c}">${bBannerSVG('j_' + m, false, 1)}</div>`;
 function jArena(hud, body) {
   const J = JOBS.find(x => x[0] === jobCur);
+  $('#ja').dataset.job = jobCur;
   $('#ja').innerHTML = `<div class="gm-head"><span>${J[1]}</span><div><h3>${J[2]}</h3></div></div><div class="jb-hud">${hud}</div>${body}`;
 }
 function jClock(sec, rid, tick, end) {
@@ -2881,33 +3101,64 @@ function jEnd(base, lines) {
 }
 
 /* 🍔 Burger Flipper */
+function grColor(p) {
+  const k = [[0, 217, 96, 106], [.45, 184, 112, 88], [.85, 143, 78, 36], [1.05, 112, 56, 24], [1.4, 24, 16, 12]];
+  let i = 1;
+  while (i < k.length - 1 && p > k[i][0]) i++;
+  const a = k[i - 1], b = k[i], t = Math.max(0, Math.min(1, (p - a[0]) / (b[0] - a[0])));
+  return `rgb(${[1, 2, 3].map(j => Math.round(a[j] + (b[j] - a[j]) * t))})`;
+}
+function grSizzle() {
+  try {
+    unlockAudio();
+    const b = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < .004 ? 1 : .18);
+    const src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+    src.buffer = b; src.loop = true; f.type = 'highpass'; f.frequency.value = 2500; g.gain.value = 0;
+    src.connect(f); f.connect(g); g.connect(AC.destination); src.start();
+    return { set: n => { g.gain.value = S.muted ? 0 : Math.min(.16, n * .045); }, stop: () => { try { src.stop(); } catch (e) {} } };
+  } catch (e) { return { set() {}, stop() {} }; }
+}
 function jBurger() {
   if (busy) return;
   const rid = startRound(), TOTAL = JSHIFT.burger, N = 6;
   let left = TOTAL, sc = 0, combo = 0, served = 0, perfect = 0, burnt = 0;
   const slots = Array(N).fill(null);
   jArena(`<span>⏱ <b id="jt">${TOTAL}</b>s</span><span>🔥 ×<b id="jc">1.0</b></span><span>💰 <b id="js">0</b></span>`,
-    `<div class="jb-grid" id="jg">${slots.map((_, i) => `<button class="jb-slot" data-i="${i}"><span class="jb-e">➕</span><i class="jb-bar"><b></b><u class="g"></u><u class="p"></u></i><small>Add patty</small></button>`).join('')}</div><p class="res" id="jm">Tap a slot to drop a patty. Flip it in the green zone, then serve it.</p>`);
-  const el = $('#jg'), els = [...el.children];
+    `<div class="gr" id="jg">${slots.map((_, i) => `<button class="gz" data-i="${i}"><i class="rg"></i><i class="pt"></i><s></s><s></s><small>Add patty</small></button>`).join('')}</div><p class="res" id="jm">Tap a slot to drop a patty. Flip it in the green zone, then serve it.</p>`);
+  const el = $('#jg'), els = [...el.children], sz = grSizzle();
+  onAbort(sz.stop);
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const cook = () => Math.max(1800, 2800 - 22 * (TOTAL - left));
   const hud = () => { T('jc', (1 + .1 * Math.min(5, combo)).toFixed(1)); T('js', sc); };
+  const label = (e, t) => { const sm = e.querySelector('small'); if (sm.textContent !== t) sm.textContent = t; };
   const paint = i => {
-    const s = slots[i], e = els[i];
-    e.className = 'jb-slot' + (s ? (s.burnt ? ' burnt' : s.s === 2 ? ' s2' : ' s1') : '');
-    e.querySelector('b').style.width = '0%';
-    e.querySelector('.jb-e').textContent = !s ? '➕' : s.burnt ? '💀' : '🥩';
-    e.querySelector('small').textContent = !s ? 'Add patty' : s.burnt ? 'Burnt! Tap to scrap' : s.s === 1 ? 'Side 1' : 'Side 2';
+    const s = slots[i], e = els[i], pt = e.querySelector('.pt');
+    e.className = 'gz' + (s ? ' on' : '') + (s && s.burnt ? ' burnt' : '');
+    e.style.setProperty('--p', 0);
+    pt.style.setProperty('--top', grColor(s && s.burnt ? 1.4 : s && s.s === 2 ? s.first : 0));
+    pt.style.setProperty('--edge', grColor(s && s.burnt ? 1.4 : 0));
+    pt.style.setProperty('--m', s && s.s === 2 ? .7 : 0);
+    label(e, !s ? 'Add patty' : s.burnt ? 'Burnt! Tap to scrap' : s.s === 1 ? 'Side 1' : 'Side 2');
   };
+  const anim = (i, frames, ms) => { if (!still) els[i].querySelector('.pt').animate(frames, { duration: ms, easing: 'ease-out' }); };
+  els.forEach((_, i) => paint(i));
   el.onpointerdown = ev => {
-    const b = ev.target.closest('.jb-slot');
+    const b = ev.target.closest('.gz');
     if (!b || left <= 0) return;
     const i = +b.dataset.i, s = slots[i];
-    if (!s) { slots[i] = { s: 1, t: 0, q: [] }; snd(300, .05, 'square', .08); paint(i); return; }
+    if (!s) { slots[i] = { s: 1, t: 0, q: [] }; paint(i); anim(i, [{ transform: 'translateY(-30px) scale(1.2)' }, { transform: 'scale(1.1,.85)' }, { transform: 'none' }], 260); snd(160, .08, 'square', .1); return; }
     if (s.burnt) { slots[i] = null; paint(i); return; }
+    if (s.lock) return;
     const pct = s.t / cook();
     const q = pct < .65 ? 0 : pct < .85 ? 1 : pct <= 1.05 ? 2 : pct <= 1.25 ? 1 : 0;
     s.q.push(q);
-    if (s.s === 1) { s.s = 2; s.t = 0; snd(500, .06, 'triangle', .1); paint(i); return; }
+    if (s.s === 1) {
+      s.s = 2; s.first = pct; s.t = 0; s.lock = 1;
+      anim(i, [{ transform: 'none' }, { transform: 'translateY(-46px) rotateX(90deg) scale(1.2)' }, { transform: 'translateY(-30px) rotateX(360deg) scale(1.15)' }, { transform: 'rotateX(360deg)' }], 420);
+      trackTimeout(() => { s.lock = 0; if (slots[i] === s) paint(i); snd(500, .06, 'triangle', .1); }, still ? 0 : 210);
+      return;
+    }
     const tot = s.q[0] + s.q[1];
     slots[i] = null; paint(i);
     served++;
@@ -2918,27 +3169,30 @@ function jBurger() {
     snd(480 + tot * 90, .09, 'triangle', .13);
     T('jm', tot === 4 ? `⭐ Perfect! +${pay}` : tot >= 3 ? `Nice! +${pay}` : tot >= 2 ? `Okay +${pay}` : tot === 0 ? 'Raw! No pay' : `Meh +${pay}`);
   };
-  jClock(TOTAL, rid, l => { left = l; T('jt', Math.ceil(l)); }, () => jEnd(sc, [`🍔 Served: ${served}`, `⭐ Perfect: ${perfect}`, `🔥 Burnt: ${burnt}`]));
+  jClock(TOTAL, rid, l => { left = l; T('jt', Math.ceil(l)); }, () => { sz.stop(); jEnd(sc, [`🍔 Served: ${served}`, `⭐ Perfect: ${perfect}`, `🔥 Burnt: ${burnt}`]); });
   let last = performance.now();
   const loop = now => {
     if (rid !== roundId || !el.isConnected) return;
     const dt = Math.min(80, now - last); last = now;
     if (left > 0) {
       const D = cook();
+      let n = 0;
       slots.forEach((s, i) => {
         if (!s || s.burnt) return;
-        s.t += dt;
+        s.t += dt; n++;
         const pct = s.t / D, e = els[i];
         if (pct >= 1.4) { s.burnt = 1; burnt++; combo = 0; hud(); paint(i); snd(120, .25, 'sawtooth', .1); T('jm', '🔥 A patty burnt!'); return; }
-        e.querySelector('b').style.width = (pct / 1.4 * 100) + '%';
         const hot = pct >= .85 && pct <= 1.05;
         e.classList.toggle('hot', hot);
         e.classList.toggle('late', pct > 1.05);
-        const sm = e.querySelector('small'), want = hot ? (s.s === 1 ? 'FLIP NOW!' : 'SERVE NOW!') : (s.s === 1 ? 'Side 1' : 'Side 2');
-        if (sm.textContent !== want) sm.textContent = want;
+        e.style.setProperty('--p', pct / 1.4 * 100);
+        e.style.setProperty('--rc', hot ? '#46e07a' : pct > 1.05 ? '#ff5a2a' : '#ffb347');
+        e.querySelector('.pt').style.setProperty('--edge', grColor(pct));
+        label(e, hot ? (s.s === 1 ? 'FLIP NOW!' : 'SERVE NOW!') : (s.s === 1 ? 'Side 1' : 'Side 2'));
       });
+      sz.set(n);
+      trackRAF(loop);
     }
-    trackRAF(loop);
   };
   trackRAF(loop);
 }
@@ -2963,18 +3217,30 @@ function jWash() {
     c.moveTo(244, 146); c.arc(220, 146, 24, 0, 7);
   };
   const drawCar = () => {
-    const g = cc.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#2a2f3a'); g.addColorStop(1, '#14171d');
-    cc.fillStyle = g; cc.fillRect(0, 0, W, H);
-    cc.fillStyle = '#ffffff10'; cc.fillRect(0, 172, W, 18);
-    cc.fillStyle = color; cc.beginPath(); cc.roundRect(24, 92, 252, 50, 14); cc.fill();
-    cc.beginPath(); cc.moveTo(66, 92); cc.lineTo(94, 48); cc.lineTo(208, 48); cc.lineTo(240, 92); cc.closePath(); cc.fill();
-    cc.fillStyle = '#bfe6ff';
-    cc.beginPath(); cc.moveTo(80, 90); cc.lineTo(100, 56); cc.lineTo(146, 56); cc.lineTo(146, 90); cc.closePath(); cc.fill();
-    cc.beginPath(); cc.moveTo(156, 90); cc.lineTo(156, 56); cc.lineTo(204, 56); cc.lineTo(226, 90); cc.closePath(); cc.fill();
-    [80, 220].forEach(x => { cc.fillStyle = '#111'; cc.beginPath(); cc.arc(x, 146, 24, 0, 7); cc.fill(); cc.fillStyle = '#9aa4ad'; cc.beginPath(); cc.arc(x, 146, 10, 0, 7); cc.fill(); });
-    cc.fillStyle = '#ffe9a0'; cc.fillRect(266, 104, 10, 10);
-    cc.fillStyle = '#ff5a5a'; cc.fillRect(24, 104, 8, 10);
+    const box = (x, y, w, h, f, r = 0) => { cc.fillStyle = f; cc.beginPath(); cc.roundRect(x, y, w, h, r); cc.fill(); };
+    const grad = (y0, y1, ...st) => { const g = cc.createLinearGradient(0, y0, 0, y1); st.forEach((v, i) => g.addColorStop(i / (st.length - 1), v)); return g; };
+    const poly = (f, ...q) => { cc.fillStyle = f; cc.beginPath(); q.forEach(([x, y], i) => i ? cc.lineTo(x, y) : cc.moveTo(x, y)); cc.fill(); };
+    box(0, 0, W, H, grad(0, H, '#063a63', '#35b6e0'));
+    for (let x = 0; x < W; x += 30) box(x, 0, 1, 140, '#ffffff14');
+    for (let y = 20; y < 140; y += 30) box(0, y, W, 1, '#ffffff14');
+    box(0, 150, W, 40, grad(150, H, '#4b525c', '#22262d'));
+    box(30, 164, 240, 10, '#0007', 8);
+    const paint = grad(48, 142, '#fff', color, color, '#111');
+    box(24, 92, 252, 50, paint, 14);
+    poly(paint, [66, 93], [94, 48], [208, 48], [240, 93]);
+    const glass = grad(56, 90, '#e8fbff', '#5a9cc4');
+    poly(glass, [80, 90], [100, 56], [146, 56], [146, 90]);
+    poly(glass, [156, 90], [156, 56], [204, 56], [226, 90]);
+    poly('#fff6', [108, 56], [124, 56], [104, 90], [90, 90]);
+    box(150, 94, 2, 44, '#0005'); box(126, 102, 16, 4, '#eee', 2); box(30, 110, 240, 3, '#fff5');
+    [80, 220].forEach(x => {
+      const disc = (r, f) => { cc.fillStyle = f; cc.beginPath(); cc.arc(x, 146, r, 0, 7); cc.fill(); };
+      disc(27, '#0008'); disc(24, '#121212'); disc(15, '#cfd6de');
+      cc.strokeStyle = '#59616b'; cc.lineWidth = 4;
+      for (let a = 0; a < 6.2; a += 1.256) { cc.beginPath(); cc.moveTo(x, 146); cc.lineTo(x + Math.cos(a) * 13, 146 + Math.sin(a) * 13); cc.stroke(); }
+      disc(4, '#eee');
+    });
+    box(264, 102, 12, 11, '#ffe9a0', 4); box(24, 102, 9, 12, '#ff4747', 3);
   };
   const dirtLeft = () => {
     pc.clearRect(0, 0, 75, 48); pc.drawImage(dcv, 0, 0, 75, 48);
@@ -3020,10 +3286,12 @@ function jWash() {
     });
   };
   let down = 0, lx = 0, ly = 0;
+  const sp = document.createElement('b'); sp.className = 'jw-sp'; wrap.appendChild(sp);
+  const sponge = ([x, y]) => { sp.style.display = down ? 'block' : 'none'; sp.style.left = x / W * 100 + '%'; sp.style.top = y / H * 100 + '%'; };
   const pos = ev => { const r = top.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * W, (ev.clientY - r.top) / r.height * H]; };
-  top.onpointerdown = ev => { if (finishing || left <= 0) return; down = 1; [lx, ly] = pos(ev); try { top.setPointerCapture(ev.pointerId); } catch (e) {} scrub(lx, ly, lx, ly); };
-  top.onpointermove = ev => { if (!down || finishing || left <= 0) return; const [x, y] = pos(ev); scrub(lx, ly, x, y); lx = x; ly = y; };
-  top.onpointerup = top.onpointercancel = () => { down = 0; };
+  top.onpointerdown = ev => { if (finishing || left <= 0) return; down = 1; [lx, ly] = pos(ev); sponge([lx, ly]); try { top.setPointerCapture(ev.pointerId); } catch (e) {} scrub(lx, ly, lx, ly); };
+  top.onpointermove = ev => { if (!down || finishing || left <= 0) return; const [x, y] = pos(ev); sponge([x, y]); scrub(lx, ly, x, y); lx = x; ly = y; };
+  top.onpointerup = top.onpointercancel = () => { down = 0; sp.style.display = 'none'; };
   const finish = () => {
     const secs = (performance.now() - carT) / 1000;
     const pay = 10 + spots.length * 3 + (secs < 9 ? 8 : secs < 14 ? 4 : 0);
@@ -3032,6 +3300,7 @@ function jWash() {
     dc.clearRect(0, 0, W, H); snd(760, .12, 'triangle', .14);
     trackTimeout(() => { if (rid === roundId && top.isConnected && left > 0) newCar(); }, 600);
   };
+  wrap.insertAdjacentHTML('beforeend', Array.from({ length: 10 }, (_, i) => `<u class="mg-bub" style="left:${i * 10 + 3}%;animation-delay:${-i * .43}s"></u>`).join(''));
   newCar();
   jClock(TOTAL, rid, l => { left = l; T('jt', Math.ceil(l)); }, () => jEnd(sc, [`🚗 Cars washed: ${cars}`, `🟤 Tough spots scrubbed: ${toughN}`]));
   let lastChk = 0;
@@ -3069,7 +3338,9 @@ function jStock() {
     if (!b || left <= 0) return;
     const it = items.find(x => x.id === +b.dataset.id);
     if (!it) return;
-    items = items.filter(x => x !== it); it.e.remove();
+    items = items.filter(x => x !== it);
+    it.e.animate([{ transform: `translateX(${it.x}px)` }, { transform: `translate(${it.x}px,-70px) scale(.4) rotate(25deg)`, opacity: 0 }], { duration: 220, fill: 'forwards' });
+    trackTimeout(() => it.e.remove(), 220);
     const slot = req.find(r => !r.d && r.k === it.k);
     if (slot) {
       slot.d = 1; snd(560 + req.filter(r => r.d).length * 60, .07, 'triangle', .12);
@@ -3113,8 +3384,9 @@ function jCash() {
   const GOODS = [['🥛', 3], ['🍞', 4], ['🧃', 2], ['🍎', 2], ['🧀', 6], ['🍫', 3], ['🥩', 9], ['🧴', 7], ['🧦', 5], ['🔋', 8], ['📓', 4]];
   let left = TOTAL, sc = 0, served = 0, streak = 0, best = 0, cust = null, give = 0;
   jArena(`<span>⏱ <b id="jt">${TOTAL}</b>s</span><span>🧾 <b id="jc">0</b> served</span><span>💰 <b id="js">0</b></span>`,
-    `<div class="jc-cust"><div class="jc-items" id="jci"></div><div class="jc-sum"><span>Total <b id="jtot"></b></span><span>Paid <b id="jpd"></b></span></div></div>
+    `<div class="mg-counter"><div class="jc-face" id="jfc"></div><div class="mg-reg"><b id="mgs">$0</b><i></i></div><u></u><u></u><u></u></div><div class="jc-cust"><div class="jc-items" id="jci"></div><div class="jc-sum"><span>Total <b id="jtot"></b></span><span>Paid <b id="jpd"></b></span></div></div>
      <div class="jc-give">Change you give: <b id="jgv">$0</b></div>
+     <div class="jc-pile" id="jpl"></div>
      <div class="row" id="jden">${[1, 2, 5, 10, 20].map(v => `<button class="chip jc-bill" data-v="${v}">$${v}</button>`).join('')}</div>
      <div class="row"><button class="chip" id="jclr">Clear</button><button class="b" id="jok">Give change ✔</button></div>
      <p class="res" id="jm">Customer pays with a big bill. Hand back the right change!</p>`);
@@ -3122,12 +3394,15 @@ function jCash() {
     const n = 2 + (Math.random() * 3 | 0), it = Array.from({ length: n }, () => GOODS[Math.random() * GOODS.length | 0]);
     const total = it.reduce((s, x) => s + x[1], 0), paid = [10, 20, 50].find(v => v >= total) || 100;
     cust = { total, paid, change: paid - total }; give = 0;
+    $('#jpl').innerHTML = '';
+    const f = $('#jfc'); f.textContent = ['🧑', '👩', '👨‍🦱', '👵', '👴', '🧔'][Math.random() * 6 | 0];
+    f.animate([{ transform: 'translateX(-90px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 280);
     $('#jci').innerHTML = it.map(x => `<span>${x[0]}<small>$${x[1]}</small></span>`).join('');
-    T('jtot', '$' + total); T('jpd', '$' + paid); T('jgv', '$0');
+    T('mgs', '$' + paid); T('jtot', '$' + total); T('jpd', '$' + paid); T('jgv', '$0');
   };
   next();
-  $('#jden').onpointerdown = ev => { const b = ev.target.closest('.jc-bill'); if (!b || left <= 0) return; give += +b.dataset.v; T('jgv', '$' + give); snd(520, .04, 'square', .07); };
-  $('#jclr').onclick = () => { give = 0; T('jgv', '$0'); };
+  $('#jden').onpointerdown = ev => { const b = ev.target.closest('.jc-bill'); if (!b || left <= 0) return; give += +b.dataset.v; $('#jpl').insertAdjacentHTML('beforeend', `<i data-v="${b.dataset.v}">$${b.dataset.v}</i>`); T('jgv', '$' + give); snd(520, .04, 'square', .07); };
+  $('#jclr').onclick = () => { give = 0; $('#jpl').innerHTML = ''; T('jgv', '$0'); };
   $('#jok').onclick = () => {
     if (left <= 0 || !cust) return;
     if (give === cust.change) {
@@ -3179,13 +3454,27 @@ function jRide() {
       }
       return true;
     });
-    c.fillStyle = '#23262d'; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#ffffff55';
-    for (let y = -40 + off; y < H; y += 40) { c.fillRect(100, y, 4, 22); c.fillRect(196, y, 4, 22); }
-    c.fillStyle = '#e8c547'; c.fillRect(0, 0, 5, H); c.fillRect(W - 5, 0, 5, H);
-    c.font = '34px serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    objs.forEach(o => c.fillText(o.k, LX[o.l], o.y));
-    if (!inv || ((now / 90) | 0) % 2) c.fillText('🛵', px, 322);
+    const R = (x, y, w, h, f, r = 0) => { c.fillStyle = f; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+    const D = (x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+    R(0, 0, W, H, '#2b2f37');
+    for (let y = -40 + off; y < H; y += 40) { R(100, y, 4, 22, '#eee9', 2); R(196, y, 4, 22, '#eee9', 2); R(0, y, 9, 20, '#d33'); R(W - 9, y, 9, 20, '#d33'); R(0, y + 20, 9, 20, '#eee'); R(W - 9, y + 20, 9, 20, '#eee'); }
+    objs.forEach(o => {
+      const x = LX[o.l], y = o.y;
+      if (o.k === '🚕') { R(x - 24, y - 30, 8, 60, '#111', 3); R(x + 16, y - 30, 8, 60, '#111', 3); R(x - 21, y - 34, 42, 68, '#f5c518', 12); R(x - 15, y - 18, 30, 15, '#274a63', 4); R(x - 15, y + 12, 30, 11, '#274a63', 4); R(x - 9, y + 1, 18, 7, '#fff', 2); }
+      else if (o.k === '🚧') { R(x - 26, y - 10, 52, 18, '#fff', 3); for (let i = -22; i < 24; i += 16) R(x + i, y - 10, 8, 18, '#f0531c'); R(x - 22, y + 8, 6, 10, '#999'); R(x + 16, y + 8, 6, 10, '#999'); }
+      else if (o.k === '🛢️') { D(x, y, 20, '#8f2f22'); D(x, y, 15, '#c4493a'); D(x - 5, y - 5, 4, '#fff6'); }
+      else if (o.k === '📦') { R(x - 17, y - 17, 34, 34, '#c8955a', 4); R(x - 4, y - 17, 8, 34, '#f1dcae'); }
+      else { R(x - 20, y - 12, 40, 24, '#3fbf6b', 4); D(x, y, 8, '#d9ffe4'); }
+    });
+    const sg = c.createLinearGradient(0, 0, 0, 62); sg.addColorStop(0, '#1a1446'); sg.addColorStop(1, '#ff7a8a');
+    R(0, 0, W, 62, sg);
+    for (let i = 0; i < 12; i++) { const h = 16 + (i * 41) % 30; R(i * 26, 62 - h, 22, h, '#1b1438'); R(i * 26 + 7, 68 - h, 4, 5, '#ffd27a'); }
+    for (let i = 0; i < 4; i++) R(px - 34 + i * 21, 362 + (off * 3 + i * 23) % 36, 2, 18, '#fff7', 1);
+    if (!inv || ((now / 90) | 0) % 2) {
+      c.fillStyle = '#fff3b022'; c.beginPath(); c.moveTo(px - 6, 296); c.lineTo(px - 30, 220); c.lineTo(px + 30, 220); c.lineTo(px + 6, 296); c.fill();
+      R(px - 5, 292, 10, 18, '#111', 4); R(px - 5, 340, 10, 18, '#111', 4); R(px - 11, 304, 22, 44, '#e63950', 9); R(px - 18, 306, 36, 5, '#ccc', 2);
+      R(px - 14, 316, 28, 18, '#2b6cb0', 8); D(px, 316, 10, '#ffd24a'); R(px - 13, 333, 26, 22, '#c8955a', 4); R(px - 3, 333, 6, 22, '#f1dcae');
+    }
     trackRAF(loop);
   };
   trackRAF(loop);
@@ -3193,16 +3482,111 @@ function jRide() {
 
 /* ---------- BUSINESSES ---------- */
 const BIZ = [
-  { id: 'lemon', ic: '🍋', n: 'Lemonade Stand', cost: 800, inc: 130 },
-  { id: 'truck', ic: '🚚', n: 'Food Truck', cost: 4000, inc: 650 },
-  { id: 'wash', ic: '🚿', n: 'Car Wash Co.', cost: 12000, inc: 2000 },
-  { id: 'arcade', ic: '🕹️', n: 'Arcade Hall', cost: 35000, inc: 5800 },
-  { id: 'deal', ic: '🚗', n: 'Car Dealership', cost: 100000, inc: 16500 },
-  { id: 'hotel', ic: '🏨', n: 'Grand Hotel', cost: 300000, inc: 50000 }
+  { id: 'lemon', ic: '🍋', n: 'Lemonade Stand', cost: 800, inc: 130, tag: 'Fresh Squeezed' },
+  { id: 'truck', ic: '🚚', n: 'Food Truck', cost: 4000, inc: 650, tag: 'Street Kitchen' },
+  { id: 'wash', ic: '🚿', n: 'Car Wash Co.', cost: 12000, inc: 2000, tag: 'Auto Spa' },
+  { id: 'arcade', ic: '🕹️', n: 'Arcade Hall', cost: 35000, inc: 5800, tag: 'Neon Tokens' },
+  { id: 'deal', ic: '🚗', n: 'Car Dealership', cost: 100000, inc: 16500, tag: 'Luxury Motors' },
+  { id: 'hotel', ic: '🏨', n: 'Grand Hotel', cost: 300000, inc: 50000, tag: '5-Star Resort' }
 ];
 const BMAX = 5, BCAP = 6, BUP = [0, .8, 1.5, 2.8, 5];
 const bIncome = (b, lv) => Math.round(b.inc * (1 + .35 * (lv - 1)));
 const bUpCost = (b, lv) => Math.round(b.cost * BUP[lv]);
+
+function bBannerSVG(id, active, lv) {
+  const d = t => (t * (1 - Math.min(5, lv) * .05)).toFixed(2);
+  const R = (x, y, w, h, f, r = 0, ex = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${ex}/>`;
+  const C = (x, y, r, f, ex = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${ex}/>`;
+  const P = (q, f, ex = '') => `<path d="${q}" fill="${f}" ${ex}/>`;
+  const A = (n, t, body, delay = 0, ease = 'linear') => `<g class="an" style="animation:${n} ${d(t)}s ${ease} ${delay}s infinite">${body}</g>`;
+  const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const sky = (a, b) => `<defs><linearGradient id="bn_${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${R(0, 0, 340, 112, `url(#bn_${id})`)}`;
+  const wheel = (x, y, r = 10) => A('anSpin', .7, C(x, y, r, '#15171c') + C(x, y, r * .55, '#cfd6de') + R(x - 1, y - r * .55, 2, r * 1.1, '#555') + R(x - r * .55, y - 1, r * 1.1, 2, '#555'));
+  const star = (x, y, delay) => A('anTwinkle', 1.6, P(`M${x} ${y - 7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z`, '#fff'), delay, 'ease-in-out');
+  let g = '';
+  if (id === 'lemon') {
+    g = sky('#6fd3ff', '#fff3b0')
+      + A('anSpin', 14, many(10, i => R(52, -12, 5, 76, '#ffe45c', 2, `opacity=".55" transform="rotate(${i * 18} 54.5 26)"`))) + C(54, 26, 17, '#ffd60a')
+      + A('anDrift', 16, C(0, 24, 11, '#fff') + C(14, 20, 14, '#fff') + C(28, 25, 10, '#fff'))
+      + R(0, 96, 340, 16, '#69b84a') + R(112, 34, 5, 62, '#8a5a2b') + R(223, 34, 5, 62, '#8a5a2b')
+      + many(8, i => P(`M${106 + i * 16} 16h16v20q-8 10-16 0z`, i % 2 ? '#fff' : '#ffb703'))
+      + R(104, 70, 132, 28, '#c98a45', 4) + `<text x="170" y="89" font-size="13" font-weight="900" text-anchor="middle" fill="#fff">LEMONADE</text>`
+      + P('M138 46h24l-4 24h-16z', '#fff8', 'stroke="#fff"') + R(141, 54, 18, 14, '#ffe14d')
+      + P('M160 50q18 0 24 12', 'none', 'stroke="#ffd60a" stroke-width="3" stroke-dasharray="6 3" class="anFlow"')
+      + R(176, 56, 17, 14, '#fff6') + `<g class="an anFill">${R(178, 58, 13, 12, '#ffd60a')}</g>`
+      + [[78, 82, 0], [268, 74, .5], [300, 90, 1]].map(([x, y, t]) => A('anHop', 1.5, C(x, y, 13, '#ffd60a') + C(x, y, 9, '#fff6a8') + P(`M${x - 9} ${y}h18M${x} ${y - 9}v18`, 'none', 'stroke="#ffd60a" stroke-width="1.5"'), t, 'ease-in-out')).join('');
+  } else if (id === 'truck') {
+    g = sky('#2b1b4d', '#ff8a5c')
+      + many(12, i => R(i * 30, 40 + (i * 37) % 30, 26, 60, '#1d1535') + R(i * 30 + 6, 50 + (i * 37) % 30, 4, 5, '#ffd27a'))
+      + R(0, 92, 340, 20, '#25262c') + A('anRoad', .5, many(12, i => R(i * 40 - 40, 101, 20, 3, '#f5d442')))
+      + A('anBob', .45, R(92, 36, 118, 52, '#ff5d2e', 8) + P('M210 50h26l18 22v16h-44z', '#ffb703') + P('M216 55h18l12 16h-30z', '#bfe8ff')
+        + R(108, 46, 70, 26, '#2a1208', 4) + A('anFlip', 1.3, R(130, 58, 26, 7, '#7a3b16', 4), 0, 'ease-in-out') + R(126, 68, 34, 3, '#999')
+        + many(6, i => P(`M${104 + i * 13} 40h13v6q-6 6-13 0z`, i % 2 ? '#fff' : '#d62828')) + `<text x="143" y="84" font-size="10" font-weight="900" text-anchor="middle" fill="#fff">STREET EATS</text>`)
+      + wheel(120, 90) + wheel(228, 90)
+      + many(3, i => A('anSteam', 1.8, C(112 + i * 9, 30, 5, '#fff9'), i * .5))
+      + many(14, i => A('anTwinkle', 1.2, C(12 + i * 24, 10 + (i % 2) * 4, 3, '#ffe27a'), i % 3 * .3));
+  } else if (id === 'wash') {
+    g = sky('#0b4f7a', '#7fd8f5') + R(0, 94, 340, 18, '#31414f')
+      + A('anPass', 5, P('M112 72h18l18-20h46l20 20h14q8 2 8 10v6H112z', '#ff4d6d') + P('M138 70l13-14h18v14zM175 70V56h18l13 14z', '#d8f6ff') + wheel(138, 88) + wheel(206, 88), 0, 'ease-in-out')
+      + [96, 244].map(x => R(x - 4, 8, 8, 90, '#c9d6e2') + many(11, i => A('anBrush', .35, R(x - 17, 24 + i * 6.5, 34, 5, i % 2 ? '#2ee6d6' : '#2f7df6', 3), i * -.07))).join('')
+      + R(80, 4, 180, 16, '#ffd60a', 6) + `<text x="170" y="16" font-size="10" font-weight="900" text-anchor="middle" fill="#073b5c">SPARKLE WASH</text>`
+      + many(16, i => A('anRain', .8, R(108 + i * 8, 22, 2, 8, '#cdefff', 1), (i * 7 % 10) * -.08))
+      + many(12, i => A('anRise', 2.6, C(20 + i * 28, 100, 4 + i % 4 * 2, '#fff5', 'stroke="#fff"'), i * -.3))
+      + star(150, 60, 0) + star(205, 70, .6) + star(182, 46, 1.1);
+  } else if (id === 'arcade') {
+    const cab = (x, c, inner) => P(`M${x} 108V30l8-14h48l8 14v78z`, c) + R(x + 6, 19, 52, 10, '#fff', 3) + R(x + 8, 36, 48, 36, '#05020f', 3) + inner + R(x + 4, 76, 56, 10, '#0006') + C(x + 20, 80, 4, '#ff2d55') + C(x + 44, 80, 3, '#ffe600') + C(x + 53, 80, 3, '#22e6ff');
+    g = sky('#0a0220', '#3b0a5e') + C(170, 70, 40, '#ff3d9a', 'opacity=".5"')
+      + P('M0 82H340M0 92H340M0 106H340' + many(13, i => `M170 72L${i * 50 - 130} 112`), 'none', 'stroke="#22e6ff" opacity=".45"')
+      + cab(34, '#7b2ff7', A('anPong', 1.4, C(68, 54, 3, '#fff'), 0, 'ease-in-out') + R(45, 46, 3, 16, '#22e6ff') + R(85, 46, 3, 16, '#ff3df2'))
+      + cab(242, '#e6196e', A('anMarch', 1.6, many(8, i => R(254 + (i % 4) * 11, 42 + (i >> 2) * 10, 7, 6, '#46ff7a', 2)), 0, 'steps(4)') + R(266, 64, 12, 4, '#22e6ff'))
+      + A('anNeon', 2.4, `<text x="170" y="42" font-size="28" font-weight="900" font-family="monospace" text-anchor="middle" fill="#fff" stroke="#ff3df2" stroke-width="1.5">ARCADE</text>`)
+      + A('anTwinkle', .9, `<text x="170" y="60" font-size="9" font-family="monospace" text-anchor="middle" fill="#ffe600">INSERT COIN</text>`)
+      + [125, 170, 215].map((x, i) => A('anHop', 1.1, C(x, 92, 8, '#ffd24a', 'stroke="#a86b00" stroke-width="2"'), i * .25, 'ease-in-out')).join('');
+  } else if (id === 'deal') {
+    g = sky('#0c0d12', '#3a3f4c') + many(9, i => R(i * 42, 0, 2, 82, '#ffffff14')) + R(0, 82, 340, 30, '#c9ced8') + R(0, 82, 340, 3, '#c8102e')
+      + [70, 270].map((x, i) => A('anSweep', 3.5, P(`M${x} 0L${x - 34} 96h68z`, '#fff', 'opacity=".14"'), i * -1.7, 'ease-in-out')).join('')
+      + A('anArrive', 6, P('M78 86q0-16 20-18l34-4 24-18q30-8 58 6l18 14q30 2 32 14v6z', '#e3122f') + P('M140 63l20-14q22-5 42 4l12 11z', '#bfe8ff') + P('M84 76h172', 'none', 'stroke="#fff8" stroke-width="2"') + R(252, 72, 10, 5, '#fff3a0', 2) + wheel(116, 88, 13) + wheel(224, 88, 13), 0, 'ease-out')
+      + A('anSwing', 2, R(289, 0, 2, 22, '#fff') + R(268, 20, 44, 20, '#ffd60a', 4) + `<text x="290" y="34" font-size="11" font-weight="900" text-anchor="middle" fill="#111">SALE</text>`, 0, 'ease-in-out')
+      + star(96, 40, 0) + star(245, 52, .8)
+      + `<text x="14" y="18" font-size="10" font-weight="900" letter-spacing="2" fill="#fff">VIP MOTORS</text>`;
+  } else if (id === 'j_burger') {
+    g = sky('#3a0f0a', '#a8321c') + many(12, i => R(i * 30, 0, 1, 70, '#ffffff14')) + R(60, 76, 220, 36, '#23252a', 5) + many(10, i => R(70 + i * 21, 80, 6, 28, '#555b66', 3))
+      + [100, 170, 240].map((x, i) => A('anFlip', 1.8, R(x - 24, 70, 48, 11, '#7a3b16', 6) + R(x - 18, 72, 36, 2, '#2a1208'), i * .4, 'ease-in-out') + A('anSteam', 1.6, C(x, 58, 6, '#fff7'), i * .5)).join('')
+      + many(11, i => A('anHop', .5, P(`M${66 + i * 20} 112q-4-12 6-20q0 8 8 12q2 4-2 8z`, i % 2 ? '#ffb000' : '#ff5a1f'), i * -.13, 'ease-in-out'));
+  } else if (id === 'j_wash') {
+    g = sky('#063a63', '#35b6e0') + R(0, 94, 340, 18, '#2c3e4d') + P('M92 80h22l22-24h56l24 24h24q10 2 10 12v4H92z', '#ffd60a') + P('M140 77l16-16h20v16zM182 77V61h10l17 16z', '#d8f6ff') + wheel(125, 96, 12) + wheel(218, 96, 12)
+      + A('anScrub', 1.4, R(134, 62, 34, 20, '#ff5fa2', 6) + many(5, i => C(132 + i * 10, 84, 6, '#fff')), 0, 'ease-in-out')
+      + many(14, i => A('anRise', 2.4, C(30 + i * 21, 100, 3 + i % 4 * 2, '#fff5', 'stroke="#fff"'), i * -.37)) + star(105, 60, 0) + star(236, 66, .7);
+  } else if (id === 'j_stock') {
+    const box = x => R(x, 56, 38, 30, '#c8955a', 3) + R(x + 15, 56, 8, 30, '#f1dcae');
+    g = sky('#1c2340', '#4a5a86') + [20, 44].map(y => R(0, y, 340, 3, '#8a96b8') + many(14, i => R(8 + i * 25, y - 15, 17, 15, ['#ff6b6b', '#ffd166', '#4ecdc4', '#a78bfa'][(i + y) % 4], 2))).join('')
+      + R(0, 86, 340, 12, '#8a929e') + A('anRoad', .6, many(11, i => R(i * 40 - 40, 89, 20, 6, '#2b2f38', 2))) + A('anBelt', 3, many(5, i => box(i * 90 - 90))) + many(12, i => wheel(15 + i * 28, 104, 6));
+  } else if (id === 'j_cash') {
+    g = sky('#0f3d33', '#2f8f6f') + R(0, 84, 340, 28, '#7a4a25') + R(0, 84, 340, 4, '#d8a86a')
+      + R(128, 46, 84, 38, '#dfe6ee', 6) + R(138, 24, 44, 24, '#20303c', 3) + A('anTwinkle', 1.5, `<text x="160" y="41" font-size="13" font-family="monospace" text-anchor="middle" fill="#46ff7a">$24</text>`) + many(12, i => R(138 + (i % 4) * 17, 54 + (i / 4 | 0) * 8, 11, 5, '#667', 1))
+      + A('anPrint', 2.5, R(188, 20, 18, 28, '#fff') + many(4, i => R(191, 25 + i * 5, 12, 1.5, '#999')))
+      + [40, 82, 258, 300].map((x, i) => A('anHop', 1.4, R(x - 17, 62, 34, 18, '#8fd39a', 3, 'stroke="#fff"') + C(x, 71, 5, '#2f7a48'), i * .3, 'ease-in-out')).join('')
+      + many(6, i => A('anRise', 2.6, C(30 + i * 56, 100, 6, '#ffd24a', 'stroke="#8a5a00"'), i * -.43));
+  } else if (id === 'j_ride') {
+    g = sky('#1a1446', '#ff7a8a') + many(12, i => R(i * 30, 30 + (i * 41) % 34, 25, 60, '#1b1438') + R(i * 30 + 7, 42 + (i * 41) % 34, 4, 5, '#ffd27a'))
+      + R(0, 86, 340, 26, '#2b2f37') + A('anRoad', .35, many(12, i => R(i * 40 - 40, 99, 20, 3, '#fff')))
+      + many(6, i => A('anWind', .7, R(60 + (i % 3) * 20, 48 + i * 7, 34, 2, '#fff9', 1), i * -.17))
+      + A('anBob', .3, R(143, 48, 30, 28, '#c8955a', 3) + R(155, 48, 6, 28, '#f1dcae') + P('M150 82h46l10-22h8l6 24h-12q-10-8-18 4h-36z', '#e63950') + P('M178 76l2-24 16 6 12 8-4 4-14-6v16z', '#2b6cb0') + C(187, 43, 10, '#ffd24a') + P('M216 66l40 8v10l-40-10z', '#fff3b055'))
+      + wheel(155, 90) + wheel(214, 90);
+  } else {
+    g = sky('#050a24', '#3d2a68') + C(290, 24, 13, '#fff4c2') + C(296, 20, 12, '#121542')
+      + many(16, i => A('anTwinkle', 2, C((i * 67) % 340, 6 + (i * 29) % 44, 1.4, '#fff'), i * -.27))
+      + [60, 280].map((x, i) => A('anSearch', 4, P(`M${x} 112L${x - 24} 0h48z`, '#ffe9a0', 'opacity=".14"'), i * -2)).join('')
+      + R(112, 22, 116, 82, '#1b2450', 3) + R(86, 50, 28, 54, '#151c40') + R(226, 50, 28, 54, '#151c40') + P('M112 22l58-18 58 18z', '#d4af5a')
+      + many(24, i => A('anLight', 4, R(121 + (i % 6) * 18, 36 + (i / 6 | 0) * 12, 9, 7, '#ffd97a', 1), -(i * 1.7 % 4)))
+      + `<text x="170" y="32" font-size="9" font-family="serif" letter-spacing="2" text-anchor="middle" fill="#ffe9a0">★ GRAND ★</text>`
+      + R(156, 84, 28, 20, '#ffd97a', 8) + R(169, 84, 2, 20, '#7a5a10') + R(0, 102, 340, 10, '#22202c') + P('M152 112l8-10h20l8 10z', '#b3122f')
+      + A('anLimo', 7, R(0, 90, 74, 13, '#f4f4f4', 6) + P('M16 90l8-8h30l10 8z', '#dfe6ee') + wheel(16, 103, 6) + wheel(60, 103, 6), 0, 'ease-in-out');
+  }
+  const coins = active ? many(3, i => A('anRise', 2.4, C(24 + i * 146, 100, 6, '#ffd24a', 'stroke="#8a5a00" stroke-width="1.5"'), i * -.8)) : '';
+  return `<svg viewBox="0 0 340 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}${coins}</svg>`;
+}
+
 function bPending(p, b) {
   const o = p.biz && p.biz[b.id];
   if (!o) return 0;
@@ -3215,21 +3599,37 @@ function tBiz() {
   p.biz = p.biz || {};
   const owned = BIZ.filter(b => p.biz[b.id]);
   const inc = owned.reduce((s, b) => s + bIncome(b, p.biz[b.id].lv), 0);
-  $('#main').innerHTML = `<div class="card bz-head"><h3>🏢 Your businesses</h3>
-    <div class="jb-info"><div><small>OWNED</small><b>${owned.length}/${BIZ.length}</b></div><div><small>INCOME / HR</small><b>+${inc.toLocaleString()}</b></div><div><small>READY</small><b id="bzr">0</b></div></div>
-    <div class="row"><button class="b" onclick="bCollect()">Collect all</button></div>
-    <small class="bz-note">Each business stores up to ${BCAP} hours of earnings, so collect before it fills up. Higher levels earn more, but cost a lot more.</small></div>`
-    + BIZ.map((b, i) => {
+  $('#main').innerHTML = `<div class="card bz-head">
+    <div class="bz-head-top"><h3>🏢 Your Businesses</h3><button class="b bz-collect-all" onclick="bCollect()">Collect All</button></div>
+    <div class="jb-info">
+      <div><small>OWNED</small><b>${owned.length}/${BIZ.length}</b></div>
+      <div><small>INCOME / HR</small><b>+${inc.toLocaleString()}</b></div>
+      <div><small>READY</small><b id="bzr">0</b></div>
+    </div>
+    <small class="bz-note">Each business stores up to ${BCAP}h of earnings. Upgrade levels to boost hourly profit and production speed.</small>
+  </div>`
+    + '<div class="bx-grid">' + BIZ.map((b, i) => {
       const o = p.biz[b.id], open = i === 0 || p.biz[BIZ[i - 1].id];
+      const card = (cls, art, badge, sub, body) => `<article class="bx bx-${b.id} ${cls}">
+        <div class="bz-banner ${cls === 'lock' ? 'locked-bn' : ''}">${art}${badge}</div><div class="bx-strip"></div>
+        <div class="bx-body"><div class="bx-head"><span class="bx-ic">${b.ic}</span><div><h3>${b.n}</h3><small>${sub}</small></div></div>${body}</div></article>`;
+      const stats = (k1, v1, k2, v2) => `<div class="bx-stats"><div><small>${k1}</small><b>${v1}</b></div><div><small>${k2}</small><b>${v2}</b></div></div>`;
       if (o) {
-        const up = o.lv < BMAX ? bUpCost(b, o.lv) : 0;
-        return `<div class="card bz"><div class="bz-top"><span class="bz-ic">${b.ic}</span><div><h3>${b.n}</h3><small>Lv ${o.lv}/${BMAX} · ${'●'.repeat(o.lv)}${'○'.repeat(BMAX - o.lv)}</small></div><b class="bz-inc">+${bIncome(b, o.lv).toLocaleString()}/hr</b></div>
-          <div class="bz-bar"><i id="bzb_${b.id}"></i></div><div class="bz-pend">Stored: <b id="bzp_${b.id}">0 🪙</b> <small>(max ${(bIncome(b, o.lv) * BCAP).toLocaleString()})</small></div>
-          <div class="row"><button class="b" onclick="bCollect('${b.id}')">Collect</button>${o.lv < BMAX ? `<button class="chip" onclick="bUp('${b.id}')">Upgrade 🪙 ${up.toLocaleString()} <small>(+${Math.round(b.inc * .35).toLocaleString()}/hr)</small></button>` : '<span class="chip on">MAX LEVEL</span>'}</div></div>`;
+        const inc = bIncome(b, o.lv), up = o.lv < BMAX ? bUpCost(b, o.lv) : 0;
+        return card('owned', bBannerSVG(b.id, true, o.lv), `<span class="bz-badge"><i></i>Operating</span><span class="bz-lvpill">LV ${o.lv}/${BMAX}</span>`, b.tag,
+          `<div class="bx-pips">${Array.from({ length: BMAX }, (_, x) => `<i class="${x < o.lv ? 'on' : ''}"></i>`).join('')}</div>
+          ${stats('INCOME / HR', `+${inc.toLocaleString()} 🪙`, 'Capacity', `${(inc * BCAP).toLocaleString()} 🪙`)}
+          <div><div class="bx-meter"><span>Stored Vault</span><b id="bzp_${b.id}">0 🪙</b></div><div class="bz-bar"><i id="bzb_${b.id}"></i></div></div>
+          <div class="bx-act"><button class="bx-main" onclick="bCollect('${b.id}')">Collect</button>${o.lv < BMAX
+            ? `<button class="bx-alt" onclick="bUp('${b.id}')">Upgrade 🪙 ${up.toLocaleString()} (+${Math.round(b.inc * .35).toLocaleString()}/hr)</button>`
+            : '<span>★ MAX LEVEL</span>'}</div>`);
       }
-      if (open) return `<div class="card bz"><div class="bz-top"><span class="bz-ic">${b.ic}</span><div><h3>${b.n}</h3><small>Earns ${b.inc.toLocaleString()} 🪙/hr · pays itself back in ~${Math.round(b.cost / b.inc)}h</small></div></div><div class="row"><button class="b" onclick="bBuy('${b.id}')">Buy 🪙 ${b.cost.toLocaleString()}</button></div></div>`;
-      return `<div class="card bz lock"><div class="bz-top"><span class="bz-ic">🔒</span><div><h3>${b.n}</h3><small>Own the ${BIZ[i - 1].n} first</small></div></div></div>`;
-    }).join('');
+      if (open) return card('sale', bBannerSVG(b.id, false, 1), '<span class="bz-badge off"><i></i>For Sale</span>', b.tag,
+        `${stats('INCOME / HR', `+${b.inc.toLocaleString()} 🪙`, 'ROI', `~${Math.round(b.cost / b.inc)}h`)}
+        <div class="bx-act"><button class="bx-main" onclick="bBuy('${b.id}')">Buy Business · 🪙 ${b.cost.toLocaleString()}</button></div>`);
+      return card('lock', bBannerSVG(b.id, false, 1), `<div class="bz-lock-ov"><b>🔒</b><span>Unlock ${BIZ[i - 1].n} First</span></div>`, b.tag,
+        stats('INCOME / HR', `+${b.inc.toLocaleString()} 🪙`, 'Price', `${b.cost.toLocaleString()} 🪙`));
+    }).join('') + '</div>';
   bTick();
   trackInterval(bTick, 1000);
 }
@@ -3257,7 +3657,7 @@ function bBuy(id) {
   p.clean -= b.cost;
   p.biz[id] = { lv: 1, t: Date.now() };
   save(); refresh(); jingle(4);
-  toast(b.ic + ' ' + b.n + ' is yours!');
+  toast(b.ic + ' ' + b.n + ' is now operating!');
   tBiz();
 }
 function bPay(amt) {
@@ -4597,8 +4997,161 @@ function snake() {
   };
   draw(); trackTimeout(tick, 500);
 }
-const SKG = [['sc', '🎯', 'Skill Check'], ['rc', '⚡', 'Reaction'], ['cm', '🎨', 'Color Match'], ['nr', '🔢', 'Number Rush'], ['mp', '🧩', 'Memory Pads'], ['sn', '🐍', 'Snake']];
+const SKG = [['sc', '🎯', 'Skill Check'], ['rc', '⚡', 'Reaction'], ['cm', '🎨', 'Color Match'], ['nr', '🔢', 'Number Rush'], ['mp', '🧩', 'Memory Pads'], ['sn', '🐍', 'Snake'], ['tr', '🏎️', 'Type Race']];
 let skCur = 'sc';
+/* ---------- NEW: AIM GAMES, TYPE RACE, VAULT CODE, HEIST SCENE ---------- */
+function aimSeg() {
+  const g = $('#main .seg'); if (!g) return;
+  g.style.gridTemplateColumns = '1fr 1fr';
+  g.innerHTML = [['d', '🎯', 'Dot Trainer'], ['s', '🔫', 'Shooter Range'], ['r', '🪃', 'Ricochet'], ['b', '🗡️', 'Orb Slice']].map(([k, i, n]) => `<button class="seg-b ${aimM === k ? 'on' : ''}" onclick="abortRound();aimM='${k}';tAim()"><b>${i}</b>${n}</button>`).join('');
+}
+const AIMX = {
+  r: ['🪃', 'Ricochet', 'Drag to aim and release. Bank the ball off the walls to hit several targets with one shot. You have 8 shots.'],
+  b: ['🗡️', 'Orb Slice', 'Swipe through the orbs before they fall. Slice several in one swipe for a combo. Avoid the bombs.']
+};
+function aimX(k) {
+  const rid = startRound(), cv = $('#axc'), c = cv.getContext('2d'), W = 300, H = 380;
+  let sc = 0, shots = 8, life = 3, t = 30, wave = 0, tg = [], ball = null, aim = null, trail = [], combo = 0, spawn = 0, last = performance.now();
+  const D = (x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+  const newWave = () => { wave++; tg = Array.from({ length: Math.min(8, 3 + wave) }, () => ({ x: 25 + Math.random() * 250, y: 25 + Math.random() * 220, vx: wave > 2 ? (Math.random() - .5) * 60 : 0 })); };
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
+  const end = () => { busy = 0; const pay = Math.min(120, sc); if (pay) { earn(AIMX[k][1], pay); jingle(3); } save(); refresh(); T('axm', `Game over. +${pay} 🪙`); };
+  let over = 0;
+  if (k === 'r') newWave();
+  cv.onpointerdown = e => { if (over) return; try { cv.setPointerCapture(e.pointerId); } catch (x) {} aim = pos(e); if (k === 'b') { trail = [aim]; combo = 0; } };
+  cv.onpointermove = e => {
+    if (!aim || over) return;
+    aim = pos(e);
+    if (k !== 'b') return;
+    const a = trail[trail.length - 1]; trail.push(aim); if (trail.length > 7) trail.shift();
+    tg.forEach(o => {
+      const dx = aim.x - a.x, dy = aim.y - a.y, u = Math.max(0, Math.min(1, ((o.x - a.x) * dx + (o.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+      if (o.cut || Math.hypot(a.x + u * dx - o.x, a.y + u * dy - o.y) > 19) return;
+      o.cut = 1;
+      if (o.bomb) { life--; combo = 0; snd(110, .3, 'sawtooth', .12); } else { combo++; sc += combo > 2 ? 2 : 1; snd(500 + combo * 90, .06, 'triangle', .1); }
+    });
+  };
+  cv.onpointerup = () => {
+    if (k === 'r' && aim && !ball && shots > 0 && !over) {
+      const a = Math.atan2(Math.min(-20, aim.y - 360), aim.x - 150);
+      ball = { x: 150, y: 360, vx: Math.cos(a) * 430, vy: Math.sin(a) * 430, n: 0, hit: 0 }; shots--; snd(300, .08, 'square', .08);
+    }
+    aim = null; trail = [];
+  };
+  const loop = now => {
+    if (rid !== roundId || !cv.isConnected) return;
+    const dt = Math.min(.033, (now - last) / 1000); last = now;
+    c.fillStyle = '#141031'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#ffffff0d'; for (let i = 0; i < W; i += 30) { c.fillRect(i, 0, 1, H); c.fillRect(0, i, W, 1); }
+    if (k === 'r') {
+      tg.forEach(o => { o.x += o.vx * dt; if (o.x < 20 || o.x > 280) o.vx *= -1; D(o.x, o.y, 15, '#ff3d7f'); D(o.x, o.y, 9, '#fff'); D(o.x, o.y, 4, '#ff3d7f'); });
+      if (ball) {
+        const b = ball; b.x += b.vx * dt; b.y += b.vy * dt;
+        if (b.x < 7 || b.x > 293) { b.vx *= -1; b.x = Math.max(7, Math.min(293, b.x)); b.n++; }
+        if (b.y < 7) { b.vy *= -1; b.y = 7; b.n++; }
+        tg = tg.filter(o => { if (Math.hypot(o.x - b.x, o.y - b.y) > 22) return true; b.hit++; sc += b.hit * 2; snd(500 + b.hit * 120, .07, 'triangle', .12); return false; });
+        D(b.x, b.y, 7, '#22e6ff');
+        if (b.y > 390 || b.n > 4) ball = null;
+        if (!tg.length) { sc += 5; newWave(); ball = null; shots = Math.min(8, shots + 3); }
+        if (!ball && !shots) over = 1;
+      } else if (aim) {
+        const a = Math.atan2(Math.min(-20, aim.y - 360), aim.x - 150);
+        let x = 150, y = 360, vx = Math.cos(a) * 14;
+        for (let i = 0; i < 26; i++) { x += vx; y += Math.sin(a) * 14; if (x < 7 || x > 293) vx *= -1; D(x, y, 2, '#ffffff88'); }
+      }
+      D(150, 360, 13, '#ffd24a');
+      T('axm', `Score ${sc} · Shots ${shots} · Wave ${wave}`);
+    } else {
+      t -= dt; spawn -= dt;
+      if (spawn <= 0) { spawn = .55 + Math.random() * .4; const x = 40 + Math.random() * 220; tg.push({ x, y: 400, vx: (150 - x) * .4, vy: -430 - Math.random() * 80, bomb: Math.random() < .18, col: ['#ff5d5d', '#ffb020', '#46e07a', '#b06bff'][Math.random() * 4 | 0] }); }
+      tg.forEach(o => {
+        o.x += o.vx * dt; o.y += o.vy * dt; o.vy += 420 * dt;
+        if (o.cut) { if (!o.bomb) { D(o.x - 14, o.y, 9, o.col); D(o.x + 14, o.y + 6, 9, o.col); o.cut += dt * 60; } return; }
+        D(o.x, o.y, 17, o.bomb ? '#000' : o.col); D(o.x - 5, o.y - 6, 4, '#fff8');
+        if (o.bomb) { D(o.x + 10, o.y - 16, 4, '#ff8a1f'); c.strokeStyle = '#ff4d4d'; c.lineWidth = 2; c.stroke(); }
+      });
+      tg = tg.filter(o => o.y < 420 && !(o.cut && (o.bomb || o.cut > 20)));
+      c.strokeStyle = '#fff'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); trail.forEach((q, i) => i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)); c.stroke();
+      T('axm', `Score ${sc} · ${'❤️'.repeat(Math.max(0, life))} · ${Math.ceil(t)}s`);
+      if (t <= 0 || life <= 0) over = 1;
+    }
+    if (over) return end();
+    trackRAF(loop);
+  };
+  trackRAF(loop);
+}
+
+const TRS = ['The quick driver shifts gears before the last corner.', 'A bright neon sign flickers above the empty street.', 'Fresh lemonade tastes best on a warm summer day.', 'She parked the yellow taxi beside the busy market.', 'Every champion started as someone who refused to quit.', 'The night train rolled slowly across the old iron bridge.', 'Keep your eyes on the road and your hands on the wheel.', 'We packed the boxes quickly and shipped them by noon.'];
+function typeRace(el = $('#sa2'), seed = Math.random() * 1e6 | 0, mp = false) {
+  const rid = mp ? roundId : startRound();
+  const i = seed % TRS.length, text = TRS[i] + ' ' + TRS[(i + 3) % TRS.length];
+  const car = col => `<svg viewBox="0 0 60 26" width="52"><path d="M2 18v-6l10-2 8-8h18l10 8 10 3v5z" fill="${col}"/><path d="M22 4h7v7h-13zM32 4h5l7 7H32z" fill="#cfefff"/><circle cx="15" cy="20" r="5" fill="#111" stroke="#ccc"/><circle cx="46" cy="20" r="5" fill="#111" stroke="#ccc"/></svg>`;
+  el.innerHTML = `<div class="tr-road" dir="ltr">${[['me', 'You', '#ff4d6d'], ['op', mp ? escHTML(mpOppName()) : 'Pace car', '#35b6e0']].map(([k, n, col]) => `<div class="tr-lane"><small>${n}</small><div><span id="tr-${k}">${car(col)}</span></div></div>`).join('')}</div>
+    <p class="tr-text" dir="ltr" id="trt"></p><input id="tri" class="tr-in" dir="ltr" disabled autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Get ready…"><p class="res" id="trm">3</p>`;
+  const inp = $('#tri');
+  let t0 = 0, done = 0, opp = 0, pr = 0, sent = 0;
+  const move = (k, v) => { const e = $('#tr-' + k); if (e) e.style.left = `calc((100% - 52px) * ${Math.min(1, v)})`; };
+  const paint = v => { let n = 0; while (n < v.length && v[n] === text[n]) n++; $('#trt').innerHTML = `<b>${escHTML(text.slice(0, n))}</b><s>${escHTML(text.slice(n, v.length))}</s>${escHTML(text.slice(v.length))}`; return n; };
+  const finish = won => {
+    if (done) return; done = 1; inp.disabled = true;
+    const sec = (performance.now() - t0) / 1000, wpm = Math.round(pr * text.length / 5 / (sec / 60));
+    if (mp) { mpSendLive({ tr: pr }); submitMpScore(won ? 1000 + wpm : Math.round(pr * 100), won ? wpm + ' WPM' : Math.round(pr * 100) + '%'); return; }
+    busy = 0;
+    const pay = won ? Math.min(50, Math.round(wpm / 2) + (opp < 1 ? 10 : 0)) : 0;
+    if (pay) { earn('Type Race', pay); jingle(3); save(); refresh(); }
+    T('trm', won ? `🏁 ${wpm} WPM${opp < 1 ? ', you won!' : ''} +${pay} 🪙` : 'Time is up. Try again!');
+  };
+  inp.onpaste = inp.ondrop = e => e.preventDefault();
+  inp.oninput = () => { if (done) return; pr = paint(inp.value) / text.length; move('me', pr); if (mp && Date.now() - sent > 300) { sent = Date.now(); mpSendLive({ tr: pr }); } if (inp.value === text) finish(true); };
+  if (mp) mpHook(d => { if (d && d.tr != null) { opp = d.tr; move('op', opp); } });
+  paint('');
+  const start = performance.now() + 3000;
+  const id = trackInterval(() => {
+    if (rid !== roundId || !inp.isConnected || done) return clearInterval(id);
+    const now = performance.now();
+    if (now < start) return T('trm', Math.ceil((start - now) / 1000));
+    if (!t0) { t0 = now; inp.disabled = false; inp.placeholder = 'Type the sentences here'; inp.focus(); T('trm', 'GO!'); }
+    if (!mp) { opp = (now - t0) / 1000 * (35 * 5 / 60) / text.length; move('op', opp); }
+    if (now - t0 > 90000) finish(false);
+  }, 100);
+}
+
+function heistCode(el, df, rid) {
+  return new Promise(res => {
+    const code = Array.from({ length: 3 + df }, () => Math.random() * 10 | 0).join('');
+    let typed = '', round = 1, miss = 0, open = 0, done = 0;
+    const fin = ok => { if (!done) { done = 1; res(ok); } };
+    onAbort(() => fin(false));
+    el.innerHTML = `<div class="kp"><p id="kpm">Memorize the code</p><div class="kp-s" id="kps">${code}</div><div class="kp-g" id="kpg">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, '✔'].map(k => `<button data-k="${k}">${k}</button>`).join('')}</div></div>`;
+    const show = () => T('kps', typed.padEnd(code.length, '•'));
+    trackTimeout(() => { if (rid !== roundId) return; open = 1; show(); T('kpm', 'Type the code'); }, 900 + code.length * 450);
+    $('#kpg').onpointerdown = e => {
+      const b = e.target.closest('button'); if (!b || !open || done) return;
+      const k = b.dataset.k; snd(440 + (+k || 0) * 40, .05, 'square', .07);
+      if (k === '⌫') typed = typed.slice(0, -1);
+      else if (k !== '✔') typed = (typed + k).slice(0, code.length);
+      else if (typed === code) { typed = ''; if (round++ === 2) { open = 0; T('kpm', 'Vault open'); return trackTimeout(() => fin(true), 400); } T('kpm', 'Correct. Type it again to confirm'); }
+      else { typed = ''; if (++miss > 1) { open = 0; T('kpm', 'Locked out'); return trackTimeout(() => fin(false), 500); } T('kpm', 'Wrong code. One try left'); }
+      show();
+    };
+  });
+}
+
+function hxScene() {
+  const t = TG[hsel] || TG[0], R = (x, y, w, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+  const n = t.short;
+  const place = n === 'Yacht' ? R(0, 92, 340, 28, '#1668a8') + '<path d="M170 72h160l-22 30H196z" fill="#f4f6fa"/>' + R(214, 48, 80, 24, '#dfe6ee', 6) + R(232, 32, 44, 16, '#f4f6fa', 5) + R(244, 76, 18, 24, '#5b3a1e', 3) + R(0, 96, 176, 6, '#8a5a2b')
+    : R(0, 100, 340, 20, '#2b2f37') + R(206, 34, 120, 66, n === 'Bank' ? '#d9d2bd' : n === 'Gallery' ? '#3f7f94' : '#a8503a') + (n === 'Bank' ? '<path d="M200 36l66-24 66 24z" fill="#b9b097"/>' + [214, 236, 288, 310].map(x => R(x, 40, 8, 60, '#fff')).join('') : R(212, 56, 34, 28, '#ffe9a0') + R(292, 56, 28, 28, '#ffe9a0')) + R(252, 62, 30, 38, '#3a2a18', 3);
+  return `<svg viewBox="0 0 340 120"><rect width="340" height="120" fill="#101a3a"/><circle cx="40" cy="24" r="12" fill="#fff4c2"/>${place}<text x="${n === 'Yacht' ? 254 : 266}" y="${n === 'Yacht' ? 63 : 50}" font-size="11" font-weight="900" text-anchor="middle" fill="#111">${n.toUpperCase()}</text>
+    <g class="hxm"><g class="hxb">${R(-7, 74, 14, 17, '#222', 4)}<circle cy="67" r="8" fill="#f1c9a0"/>${R(-8, 63, 16, 6, '#111', 3)}<circle cx="3" cy="66" r="1.4" fill="#fff"/>${R(-7, 90, 5, 12, '#333', 2)}${R(2, 90, 5, 12, '#333', 2)}<g class="hxa">${R(4, 77, 16, 4, '#f1c9a0', 2)}${R(18, 73, 4, 12, '#bbb', 1)}</g><g class="hxl"><circle cx="-12" cy="84" r="9" fill="#c8955a"/><text x="-12" y="88" font-size="11" text-anchor="middle">$</text></g></g></g>
+    <rect class="hxr" width="340" height="120" fill="#ff2030"/></svg>`;
+}
+function hxAct(state, f) {
+  const e = $('#hxs'); if (!e) return;
+  e.className = 'hxs ' + state;
+  if (f != null) e.style.setProperty('--x', (state === 'escape' ? 16 : 120 + f * 118) + 'px');
+}
+
 function tSkill() {
   $('#main').innerHTML = `<div class="seg">${SKG.map(([k, i, n], j) => `<button class="seg-b" data-k="${k}" style="--h:${j * 70}" onclick="skMode('${k}')"><b>${i}</b>${n}</button>`).join('')}</div><div class="card gm" id="sa"></div><div class="card" id="questBox"></div>`;
   renderQuestCard();
@@ -4614,6 +5167,7 @@ function skMode(m) {
     cm: ['🎨', 'Color Match', 'Tap the INK colour, not the word. 15 seconds, a wrong tap costs a point and a second.', '<div id="sa2"></div>', 'stroop()'],
     nr: ['🔢', 'Number Rush', 'Tap 1 to 9 in order. Each wrong tap adds half a second.', '<div id="sa2"></div>', 'nrush()'],
     mp: ['🧩', 'Memory Pads', 'Repeat the growing pattern. It speeds up as you climb.', '<div id="sa2"></div>', 'simon()'],
+    tr: ['🏎️', 'Type Race', 'Type the sentences exactly to drive your car to the finish. Race the pace car here, or a friend from Play with friends.', '<div id="sa2"></div>', 'typeRace()'],
     sn: ['🐍', 'Snake', 'Swipe, use the arrow keys or the pad. Each apple pays 5 coins, hitting a wall or yourself ends the run.', '<div id="sa2"></div>', 'snake()']
   }[m];
   $('#sa').innerHTML = `<div class="gm-head"><span>${D[0]}</span><div><h3>${D[1]}</h3><small>${D[2]}</small></div></div>${D[3]}<div class="row"><button class="b" onclick="${D[4]}">▶ Start</button></div>`;
@@ -4957,6 +5511,12 @@ function shPick(k) {
 
 let aimM = 'd';
 function tAim() {
+  if (AIMX[aimM]) {
+    const A = AIMX[aimM];
+    $('#main').innerHTML = `<div class="seg"></div><div class="card gm"><div class="gm-head"><span>${A[0]}</span><div><h3>${A[1]}</h3><small>${A[2]}</small></div></div><canvas id="axc" class="ax-c" width="300" height="380"></canvas><p class="res" id="axm">Ready</p><div class="row"><button class="b" onclick="aimX(aimM)">▶ Start</button></div></div>`;
+    aimSeg();
+    return;
+  }
   const shooter = `<div class="gm-head"><span>🔫</span><div><h3>Shooter Range</h3><small>Targets pop up from behind cover. Kill them before their ring fills, aim for the head, spare the civilians in white hats.</small></div></div>
 <div class="sh-wps">${Object.entries(SHW).map(([k, v]) => `<button class="sh-wp ${shWp === k ? 'on' : ''}" data-w="${k}" onclick="shPick('${k}')"><i>${v.ic}</i><b>${k}</b><small>${v.note}</small></button>`).join('')}</div>
 <div class="sh-bar"><button class="b" onclick="shoot()">▶ Start</button><button class="chip" onclick="window.reloadG && reloadG()">↻ Reload</button></div>
@@ -4964,6 +5524,7 @@ function tAim() {
 <div class="sh-legend"><span>🔴 Hostile</span><span>🛡️ Heavy ×3</span><span>🤍 Civilian −15 HP</span><span>🟡 Drone +3s</span></div>`;
   const dots = `<div class="gm-head"><span>🎯</span><div><h3>Dot Trainer</h3><small>Dots drift, bounce and shrink before they vanish. They speed up as you score. Misses break your combo.</small></div></div><p id="aimt" class="res">20s · ready</p><div id="arena"></div><div class="row"><button class="b" onclick="aim()">▶ Start</button></div>`;
   $('#main').innerHTML = `<div class="seg" style="grid-template-columns:1fr 1fr"><button class="seg-b ${aimM === 'd' ? 'on' : ''}" style="--h:200" onclick="aimM='d';tAim()"><b>🎯</b>Dot Trainer</button><button class="seg-b ${aimM === 's' ? 'on' : ''}" style="--h:0" onclick="aimM='s';tAim()"><b>🔫</b>Shooter Range</button></div><div class="card gm">${aimM === 'd' ? dots : shooter}</div>`;
+  aimSeg();
   if (aimM === 's') shIdle();
 }
 function aim() {
@@ -5371,7 +5932,9 @@ const TG = [
   }
 ];
 
+TG.forEach(t => t.steps.splice(1, 0, ['🔢', 'Vault Code', 'code']));
 const HHINT = {
+  code: 'Memorize the number, then type it twice on the keypad.',
   circuit: 'Watch the lights, then repeat the order.',
   dial: 'Lock each pin when the dial glows green.',
   laser: 'Tap GO when the beam above you goes dark. Yellow means it is about to relight.',
@@ -5446,6 +6009,7 @@ function tHeist() {
     <div class="tiles cz" id="hxtiles">${TG.map((x, i) => `<button class="tl ${hsel === i ? 'on' : ''}" style="--h:${x.h}" onclick="hxPick(${i})"><b>${x.ic}</b>${x.short}</button>`).join('')}</div>
     <div class="cz-table" style="--h:${t.h}">
       <div class="cz-title"><span>${t.ic} ${escHTML(t.name)}</span><small>${'⭐'.repeat(t.stars)}</small></div>
+      <div id="hxs" class="hxs">${hxScene()}</div>
       <div class="card" id="hv">${hxPlanHTML()}</div>
     </div>
     <div class="hx-gear" id="hxg">${hxGearHTML()}</div>`;
@@ -5984,6 +6548,7 @@ async function heist() {
 
       const [ic, nm, ty] = tgt.steps[i];
       top(i);
+      hxAct('walk', i / tgt.steps.length);
       hs.innerHTML = `
         <div class="hx-intro">
           <div class="hx-bigic">${ic}</div>
@@ -6000,7 +6565,10 @@ async function heist() {
       hs.innerHTML = '';
 
       let ok = false;
-      if (ty === 'circuit') {
+      hxAct('work');
+      if (ty === 'code') {
+        ok = await heistCode(hs, df, rid);
+      } else if (ty === 'circuit') {
         ok = await heistCircuit(hs, df, rid);
       } else if (ty === 'dial') {
         ok = await heistDial(hs, df, rid);
@@ -6027,6 +6595,7 @@ async function heist() {
       }
 
       top(-1);
+      hxAct(ok ? 'walk' : 'fail', (i + (ok ? 1 : 0)) / tgt.steps.length);
       hs.innerHTML = `<p class="hx-flash ${ok ? 'win' : 'lose'}">${ok ? 'Phase cleared' : 'Alarm tripped'}</p>`;
       await zz(850);
     }
@@ -6044,6 +6613,7 @@ async function heist() {
   refresh();
   loot ? jingle(5) : snd(130, .5, 'sawtooth', .18);
   lockEls.forEach(e => e.classList.remove('lock'));
+  hxAct(loot ? 'escape' : 'fail', 0);
 
   el.innerHTML = `
     <div class="hx">
@@ -6307,7 +6877,8 @@ const MP_GAMES = [
   { id: 'nrush', cat: 'arcade', ic: '🔢', name: 'Number Rush', desc: 'Tap 1 to 9 in order — fastest clear wins' },
   { id: 'simon', cat: 'arcade', ic: '🧩', name: 'Memory Pads', desc: 'Shared pad sequence — longest streak wins' },
   { id: 'aim', cat: 'arcade', ic: '🎮', name: 'Dot Blitz', desc: 'Hit as many targets as possible in 8 seconds' },
-  { id: 'snake', cat: 'arcade', ic: '🐍', name: 'Snake', desc: 'Same apple layout for both — eat the most apples before you crash' }
+  { id: 'snake', cat: 'arcade', ic: '🐍', name: 'Snake', desc: 'Same apple layout for both — eat the most apples before you crash' },
+  { id: 'typerace', cat: 'arcade', ic: '🏎️', name: 'Type Race', desc: 'Same sentences for both. First to type them wins the race' }
 ];
 
 let mpCat = 'casino';
@@ -7427,7 +7998,7 @@ function selectMpGame(id) {
 function buildGameSeed(gameId) {
   if (gameId.startsWith('q_')) return { qs: quizQs(gameId) };
   if (gameId === 'duel') return { qs: duelQs() };
-  if (MPB.includes(gameId) || gameId === 'snake') return { n: (Math.random() * 2147483646 | 0) + 1 };
+  if (MPB.includes(gameId) || gameId === 'snake' || gameId === 'typerace') return { n: (Math.random() * 2147483646 | 0) + 1 };
   if (gameId === 'keno') {
     const draw = [];
     while (draw.length < 8) {
@@ -8308,6 +8879,8 @@ function launchMpGame(sess) {
         };
       });
     })();
+  } else if (sess.game === 'typerace') {
+    typeRace(area, sess.seed.n, true);
   } else if (sess.game === 'snake') {
     const rg = srng(((sess.seed && sess.seed.n) | 0) || 1);
     area.innerHTML = `<p class="res" id="mpSnHud">Apples: 0</p><canvas id="mpSn" width="320" height="320" style="width:100%;max-width:320px;touch-action:none;border-radius:12px;display:block;margin:auto"></canvas><div class="dpad">${[['▲', 0, -1], ['◀', -1, 0], ['▼', 0, 1], ['▶', 1, 0]].map(([l, x, y]) => btn(l, `mpSnT(${x},${y})`, 'bj-btn dbl')).join('')}</div>`;
@@ -8657,6 +9230,7 @@ function toggleTestBot() {
 
 function testBotMetric(game, playerMetric) {
   let botMetric;
+  if (game === 'typerace') { botMetric = 25 + (Math.random() * 25 | 0); return { metric: 1000 + botMetric, label: botMetric + ' WPM' }; }
   if (game === 'duel' || (game.startsWith('q_') && game !== 'q_mil')) {
     botMetric = Math.max(0, Math.min(5, Math.round(playerMetric + (Math.random() < .5 ? -1 : 1))));
     return { metric: botMetric, label: botMetric + '/5' };
@@ -9363,6 +9937,7 @@ Which scientist formulated the laws of motion and gravity?|Isaac Newton|Albert E
   'Play with a friend':'العب مع صديق','Open rooms':'الغرف المفتوحة','Choose your game':'اختر لعبتك','Match settings':'إعدادات المباراة','Reset my progress':'إعادة ضبط تقدمي','Players in this room':'اللاعبون في الغرفة',
   'Best streak this session':'أفضل سلسلة في هذه الجلسة','Correct':'صحيح','Answered':'أجبت','Won':'ربحت','Walk away':'انسحب','Swap':'استبدال','Audience':'الجمهور','Audience poll':'استطلاع الجمهور','Brilliant!':'رائع!','Solid run':'أداء جيد','Keep practising':'واصل التدرّب','MILLIONAIRE!':'مليونير!','You walked away':'لقد انسحبت','Game over':'انتهت اللعبة','Coins':'العملات','Dirty':'الأموال القذرة','Lock':'قفل'};
   Object.assign(AR, {"Civilian": "مدني", "Businesses": "الأعمال", "Burger Flipper": "قلاب البرغر", "Car Wash": "مغسلة السيارات", "Mall Stocker": "مرتب المول", "Cashier": "أمين الصندوق", "Courier": "موصّل الطلبات", "Rank": "الرتبة", "Shifts": "الورديات", "Pay bonus": "مكافأة الراتب", "Best shift": "أفضل وردية", "Shift complete!": "انتهت الوردية!", "Shift over": "انتهت الوردية", "▶ Another shift": "▶ وردية أخرى", "Back": "رجوع", "Your businesses": "أعمالك", "Collect": "تحصيل", "Collect all": "تحصيل الكل", "Upgrade": "ترقية", "MAX LEVEL": "أعلى مستوى", "Own the previous business first": "امتلك العمل السابق أولاً", "Nothing to collect yet": "لا يوجد شيء للتحصيل بعد", "Not enough coins": "لا تملك عملات كافية", "Give change ✔": "سلّم الباقي ✔", "Clear": "مسح", "Lemonade Stand": "كشك الليمونادة", "Food Truck": "شاحنة طعام", "Car Wash Co.": "شركة غسيل السيارات", "Arcade Hall": "صالة ألعاب", "Car Dealership": "معرض سيارات", "Grand Hotel": "الفندق الكبير"});
+  Object.assign(AR, {"Capacity": "السعة", "ROI": "استرداد التكلفة", "Price": "السعر"});
   Object.assign(AR, {"HIT": "سحب", "STAND": "وقوف", "DOUBLE": "مضاعفة", "SPLIT": "تقسيم", "DEAL": "وزّع", "SPIN": "أدِر", "DROP": "أسقط", "CYCLE": "دورة", "Clear": "مسح", "DRAWN": "المسحوبة", "Draw 8": "اسحب 8", "Held": "محتجز", "Quick Pick": "اختيار سريع", "Paytable": "جدول الأرباح", "Heads": "صورة", "Tails": "كتابة", "Single number": "رقم واحد", "Dozens": "دزينات", "EVEN": "زوجي", "ODD": "فردي", "Bank": "البنك", "Press Deal": "اضغط وزّع", "Flush": "فلاش", "Four of a Kind": "أربعة متشابهة", "Full House": "فل هاوس", "Royal Flush": "رويال فلاش", "Straight": "تسلسل", "Straight Flush": "تسلسل فلاش", "Three of a Kind": "ثلاثة متشابهة", "Two Pair": "زوجان", "Jacks or Better": "الولد أو أعلى", "Free": "مجاني", "Play": "العب", "Gold": "ذهبي", "White": "أبيض", "Neon": "نيون", "Ocean": "محيط", "Sunset": "غروب", "Hey": "مرحبًا", "GG": "لعبة حلوة", "Status": "الحالة", "Gallery": "المعرض", "Earn": "اكسب", "Save": "حفظ", "Back": "رجوع", "Female": "أنثى", "Male": "ذكر", "Hair": "الشعر", "Hats": "القبعات", "Face": "الوجه", "Clothes": "الملابس", "Effects": "التأثيرات", "None": "بدون", "Win rate": "نسبة الفوز", "Heist": "سرقة", "Standard": "عادي", "Deep Clean": "تنظيف عميق", "IDLE": "خامل", "READY": "جاهز", "ON TABLE": "على الطاولة", "GEAR": "المعدات", "HOW MUCH": "كم المبلغ", "AMOLED": "أمولد", "Create room": "إنشاء غرفة", "Join room": "انضم إلى غرفة", "Not in a room": "لست في غرفة", "Looking for rooms…": "جارٍ البحث عن غرف…", "Auto: OFF": "تلقائي: إيقاف", "Welcome, tester!": "مرحبًا!", "WELCOME TO": "مرحبًا بك في", "Basic kit": "عدة أساسية", "Slow trace": "تتبع بطيء", "Longer circuits": "دوائر أطول", "Big bag, hot start": "غنيمة كبيرة وبداية ساخنة", "Ghost": "شبح", "Netrunner": "قرصان", "Blitz": "هجوم", "Rush": "اندفاع", "Pistol": "مسدس", "SMG": "رشاش", "Shotgun": "بندقية", "Start heist": "ابدأ السرقة", "Machine idle": "الآلة متوقفة", "Nothing to wash": "لا شيء للغسل", "Nothing played yet.": "لم تلعب شيئًا بعد.", "No dirty cash to wash.": "لا أموال قذرة للغسل.", "Spin history appears here": "سيظهر سجل اللفات هنا", "Free spin every hour": "لفة مجانية كل ساعة", "Wheel of Fortune": "عجلة الحظ", "Midnight Bodega": "البقالة الليلية", "Lucky Lofi music": "موسيقى لوكي لوفي", "Sound effects": "المؤثرات الصوتية", "Play now": "العب الآن", "Dress up": "غيّر مظهرك", "Machine upgrade": "ترقية الآلة", "Choose your status emoji": "اختر رمز حالتك", "PLINKO · 8 ROWS": "بلينكو · 8 صفوف", "VIDEO POKER · JACKS OR BETTER": "فيديو بوكر · الولد أو أعلى", "LUCKY 7s": "الحظ 7", "GRAND 777 JACKPOT": "الجائزة الكبرى 777", "Casino King Crown": "تاج ملك الكازينو", "Dealer Visor": "قبعة الموزع", "Gamer Snapback": "قبعة اللاعب", "Heist Beanie": "قبعة السرقة", "High Roller Fedora": "قبعة كبار اللاعبين", "Jackpot Top Hat": "قبعة الجاكبوت", "Pro Headset": "سماعة المحترفين", "Vault Crew Helmet": "خوذة طاقم الخزنة", "Lightning Reflex": "ردة فعل البرق", "Color Master": "سيد الألوان", "Combo King": "ملك الكومبو", "Sharpshooter": "القناص", "Speed Demon": "شيطان السرعة", "Range Ace": "بطل الميدان", "Quiz Scholar": "عالم الاختبارات", "Photographic Mind": "ذاكرة فوتوغرافية", "BLACKJACK PAYS 3 TO 2 · DEALER STANDS ON 17": "البلاك جاك يدفع 3 إلى 2 · الموزع يقف عند 17", "Install: browser menu, then Add to Home screen.": "التثبيت: قائمة المتصفح ثم إضافة إلى الشاشة الرئيسية.", "Tap the table to stack chips (bet size is set below).": "اضغط على الطاولة لوضع الرقائق (حجم الرهان محدد بالأعلى).", "Red, Black, Odd, Even, Low, High": "أحمر، أسود، فردي، زوجي، منخفض، مرتفع", "Pull jobs for dirty cash, then launder it in the Laundry.": "نفّذ عمليات للحصول على أموال قذرة ثم بيّضها في المغسلة.", "Risk them on blackjack, slots, roulette and more.": "خاطر بها في البلاك جاك والماكينات والروليت وغيرها.", "Skill & Aim games pay out clean coins.": "ألعاب المهارة والتصويب تدفع عملات نظيفة.", "Spend coins dressing your character in the Style tab.": "أنفق العملات على تجهيز شخصيتك في تبويب الأناقة.", "Skill & Arcade Quests": "مهام المهارة والأركيد", "Hey Player": "مرحبًا", "Match colour or symbol. Empty your hand first.": "طابق اللون أو الرمز. أفرغ يدك أولًا.", "Match either end of the chain. First to empty your hand wins.": "طابق أي طرف في السلسلة. أول من يفرغ يده يفوز.", "8-ball. Pot your group, then the 8. Fouls reset the cue ball.": "بلياردو 8. أدخل كراتك ثم الكرة 8. الأخطاء تعيد كرة اللعب.", "Captures are a must. Men only move and capture forward. Kings fly.": "الأكل إجباري. الحجر العادي يمشي ويأكل للأمام فقط. الملوك تطير.", "You are white. Checkmate the dealer. Pawns promote to queens.": "أنت الأبيض. اعمل كش مات على الموزع. الجنود تترقى إلى وزراء.", "15 turns. Buy, collect rent, finish richer than the dealer.": "15 دورًا. اشترِ واجمع الإيجار وانتهِ أغنى من الموزع.", "Swipe or use arrows. Each apple pays 5 coins.": "اسحب أو استخدم الأسهم. كل تفاحة تدفع 5 عملات.", "Tap 1 to 9 in order. Each wrong tap adds half a second.": "اضغط من 1 إلى 9 بالترتيب. كل خطأ يضيف نصف ثانية.", "Repeat the growing pattern. It speeds up as you climb.": "كرر النمط المتزايد. يزداد سرعة كلما تقدمت."});
   const RULES = [[/^Wrong! It was (.*)$/, (m, a) => 'خطأ! الإجابة كانت ' + (AR[a] || a)],[/^Time up\. /, () => 'انتهى الوقت. '],[/^(Common|Uncommon|Rare|Epic|Legendary) (\d+%)$/, (m, a, n) => AR[a] + ' ' + n],[/^(\d+)(st|nd|rd|th) (\d+)$/, (m, a, b, c) => ({ 1: 'أول', 2: 'ثاني', 3: 'ثالث' }[a] || a) + ' ' + c],[/^MACHINE LV (\d+)/, (m, n) => 'مستوى الآلة ' + n],[/^Pays x([\d.]+)/, (m, n) => 'يدفع x' + n],[/^Free spin (\d+%)/, (m, n) => 'لفة مجانية ' + n],[/^(.*?) · (\d+) questions$/, (m, a, n) => (AR[a] || a) + ' · ' + n + ' سؤال'],[/^(\d+) questions$/, (m, n) => n + ' سؤال'],[/^Bet (\W*)(\d+)$/, (m, e, n) => 'الرهان ' + e + n],[/^Level (\d+)/, (m, n) => 'المستوى ' + n],[/^(\d+) hits$/, (m, n) => n + ' إصابات'],[/^Question (\d+)\/(\d+)/, (m, a, b) => 'السؤال ' + a + '/' + b],[/^Apples: (\d+)/, (m, n) => 'التفاح: ' + n],[/^Q(\d+)\.?$/, (m, n) => 'س' + n + '.']];
   Object.assign(AR, {"Answer 20 Quiz questions correctly": "أجب عن 20 سؤالًا في الاختبار بشكل صحيح", "Clear Number Rush in under 6.5s": "أنهِ سباق الأرقام في أقل من 6.5 ثانية", "Eliminate 15 targets in Shooter Range": "أسقط 15 هدفًا في ميدان الرماية", "Hit 3 PERFECT stops in Skill Check": "حقق 3 توقفات مثالية في اختبار المهارة", "Hit a 12x combo in Dot Trainer": "حقق كومبو 12x في مدرب النقاط", "Reach Level 5 in Memory Pads": "اوصل إلى المستوى 5 في لوحات الذاكرة", "React under 260ms in Reaction": "استجب في أقل من 260ms في رد الفعل", "Score 12+ in a single Color Match round": "سجّل 12+ في جولة مطابقة ألوان واحدة", "Velvet Chips": "رقائق مخملية", "Yacht": "يخت", "Bodega": "البقالة", "English": "English", "Nothing played yet": "لم تلعب شيئًا بعد", "Common": "شائع", "Uncommon": "غير شائع", "Rare": "نادر", "Epic": "ملحمي", "Legendary": "أسطوري"});
