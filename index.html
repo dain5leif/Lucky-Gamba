@@ -601,6 +601,20 @@ header .hname{flex:1;min-width:0;font-weight:800;font-size:14px;white-space:nowr
 .aud-v{display:flex;align-items:center;gap:8px;margin-top:12px}.aud-v input{flex:1;padding:0;accent-color:var(--ac)}
 .hh-txt{flex:1 1 150px}.hh-char{flex:none}.home-hero{flex-wrap:wrap;justify-content:center}
 .pl-felt,.pk-felt{background:radial-gradient(ellipse at 50% 0,#0b7a45,#054d2b 75%);border:5px solid #5a3a1a;border-radius:22px;padding:10px 6px 12px;text-align:center;box-shadow:inset 0 0 30px #000a;color:#f2f2f5}
+.mp-at-table .vs{display:none}
+.mp-gate{background:var(--card);border:1px solid var(--bd2);border-radius:20px;padding:12px;margin:10px 0;text-align:center}.mp-gate h3{margin:6px 0 2px;font-size:17px}
+.mpg-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:13px}.mpg-ser{opacity:.7;font-weight:800}
+.locked #bjb,#mpPrev #bjb,#mpPrev .rl-bar,#mpPrev .bj-deal{display:none}
+.mpg-lock{pointer-events:none;opacity:.5}
+.mpg-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:12px 0 6px}.mpg-vs em{font:900 12px system-ui;opacity:.6}
+.mpg-p{border:2px solid var(--bd2);border-radius:16px;padding:9px 4px;display:flex;flex-direction:column;gap:3px;min-width:0}.mpg-p small{font:800 9px system-ui;letter-spacing:.18em;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mpg-p b{font-size:19px}.mpg-p i{font-style:normal;font-size:11px;opacity:.7}
+.mpg-p.rdy{border-color:var(--ok);box-shadow:0 0 14px color-mix(in srgb,var(--ok) 40%,transparent)}
+.mp-gate .mp-go:disabled{opacity:.6;box-shadow:none}
+.pl-odds{display:grid;grid-template-columns:repeat(9,1fr);padding:0 2%;margin-top:-4px}.pl-odds>div{border:2px solid;border-radius:7px;margin:0 1px;padding:3px 0;font:700 8px system-ui;color:#fff;background:#0005;text-align:center;min-width:0;transition:transform .2s,background .2s}.pl-odds b{display:block;font-size:10px;line-height:1.2}.pl-odds>div.hit{transform:translateY(-4px) scale(1.12);background:#fff4;box-shadow:0 0 14px #fff8}
+.pl-leg{display:flex;justify-content:center;gap:16px;font:800 11px system-ui;margin:4px 0 6px}.pl-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:0 0 6px currentColor}
+.bj-zone.bj-duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-items:start}.bj-col{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}.bj-col+.bj-col{border-left:1px dashed #ffffff33}.bj-col>small{font:800 9px system-ui;letter-spacing:.2em;color:#fff;opacity:.7;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bj-duo .pc{width:38px;height:56px;margin-left:-17px;border-radius:6px}.bj-duo .pc:first-child{margin-left:0}.bj-duo .pc b{font-size:11px;left:3px;top:2px}.bj-duo .pc b i{font-size:10px}.bj-duo .pc u{font-size:20px}.bj-duo .pcs{min-height:56px}.bj-duo .bj-idle small{font-size:11px;letter-spacing:0}.bj-duo .bj-hands{gap:2px}.bj-duo .bj-hand{padding:3px}
+.rt .oc{position:absolute;right:1px;top:1px;min-width:15px;height:15px;border-radius:8px;background:#ff2bd6;color:#fff;font:900 8px/15px system-ui;font-style:normal;text-align:center;padding:0 3px;z-index:3;box-shadow:0 1px 4px #000b;pointer-events:none}
 .pl-hist{display:flex;gap:5px;justify-content:center;min-height:24px;margin-top:6px;flex-wrap:wrap}.pl-hist span{font:800 11px system-ui;color:#000;border-radius:10px;padding:3px 8px}
 .pk-row{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}.pkw{cursor:pointer}.pkw small{height:14px;font-size:10px;color:#ffd24a;font-weight:800;margin-top:6px}
 .pc2{width:54px;height:78px;background:#fff;border-radius:9px;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;box-shadow:0 4px 10px #0008;border:3px solid transparent;transition:transform .15s,box-shadow .15s;animation:dl .25s ease-out;user-select:none}
@@ -1056,6 +1070,165 @@ body.dbg-open #toast{z-index:900}
 .dbg-mbox{width:100%;max-width:360px;padding:20px;border-radius:22px;border:1px solid var(--bd);background:var(--card);color:var(--tx);text-align:center}
 .dbg-mbox h3{margin:0 0 10px}.dbg-mbody{line-height:1.5;overflow-wrap:anywhere}.dbg-mbtns{display:flex;gap:8px;justify-content:center;margin-top:16px}.dbg-mbtns button{flex:1}
 </style>
+<style id="chip-ui">
+.cz-bet.chipbox{display:block;position:relative;padding:12px 8px;border-radius:22px;text-align:center}
+.cz-bet.chipbox>small{display:block;writing-mode:horizontal-tb;transform:none;margin-bottom:10px}
+.rl-table .cz-bet.chipbox{grid-column:1/-1;grid-row:6;margin:8px 0 0;background:#063a20;border-color:#ffffff1f}
+.pchips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;max-width:340px;margin:0 auto;direction:ltr}
+.pchip{--c:#16a34a;--s:#fff;position:relative;flex:none;box-sizing:border-box;width:66px;height:66px;padding:0;margin:0;border:0;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(circle,transparent 66%,#0000001f 67% 69%,transparent 70%),repeating-conic-gradient(from 19deg,var(--s) 0 22deg,var(--c) 22deg 60deg);
+  box-shadow:inset 0 0 0 1.5px #0003,inset 0 2px 3px #fff5,inset 0 -3px 4px #0004,0 4px 9px #000a;transition:transform .18s,box-shadow .18s}
+.pchip::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0002,inset 0 2px 3px #fff3}
+.pchip span{position:absolute;inset:13px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#fff 35%,#dcdfe3);color:#2b2e33;text-shadow:none;font:800 15px/1 system-ui,sans-serif;letter-spacing:-.02em;box-shadow:0 0 0 1px #0002,inset 0 1px 3px #0002}
+.pchip[data-b="10"],.pchip[data-mp-casino-bet="10"],.pchip[data-mp-stake="10"]{--c:#1f9e1f}
+.pchip[data-b="25"],.pchip[data-mp-casino-bet="25"],.pchip[data-mp-stake="25"]{--c:#1565d8}
+.pchip[data-b="50"],.pchip[data-mp-casino-bet="50"],.pchip[data-mp-stake="50"]{--c:#d5d8dc;--s:#1c1c1e}
+.pchip[data-b="100"],.pchip[data-mp-casino-bet="100"],.pchip[data-mp-stake="100"]{--c:#ff7a00}
+.pchip[data-b="250"],.pchip[data-mp-casino-bet="250"],.pchip[data-mp-stake="250"]{--c:#f8b800}
+.pchip[data-b="500"],.pchip[data-mp-casino-bet="500"],.pchip[data-mp-stake="500"]{--c:#8b4df0}
+.pchip[data-b="1000"],.pchip[data-mp-casino-bet="1000"],.pchip[data-mp-stake="1000"]{--c:#242426}
+.pchip:active{transform:scale(.93)}
+.pchip.on{transform:translateY(-5px) scale(1.08);box-shadow:inset 0 0 0 1.5px #0003,inset 0 2px 3px #fff5,inset 0 -3px 4px #0004,0 0 0 2.5px #ffd24a,0 0 16px #ffd24aaa,0 9px 14px #000a}
+.chipbox .chip-custom{display:block;box-sizing:border-box;width:min(200px,100%);margin:14px auto 0;padding:10px 8px;border-radius:14px;text-align:center;font-size:16px;font-weight:800}
+.rl-table .chipbox .chip-custom{background:#0006;color:#fff;border:1px solid #ffffff26}
+.mp-bet .pchips{margin-bottom:12px;gap:12px 7px}.mp-bet .pchip{width:60px;height:60px}.mp-bet .pchip::before{inset:7px}.mp-bet .pchip span{inset:11px;font-size:14px}
+@media (max-width:350px){.pchip{width:58px;height:58px}.pchip::before{inset:7px}.pchip span{inset:11px;font-size:13px}.pchips{gap:10px 7px;max-width:290px}}
+@media (prefers-reduced-motion:reduce){.pchip{transition:none}}
+</style>
+<style id="bet-ui-v2">
+/* Roulette table: tall pill cells, light-green 0, dozens + outside rows (matches the reference) */
+.rl-table{grid-template-columns:1.25fr repeat(12,minmax(0,1fr));grid-template-rows:repeat(3,56px) 38px 42px;gap:3px;padding:10px 8px;margin:12px 0;border-width:5px;border-radius:24px;background:radial-gradient(120% 90% at 50% 0,#0f7a43,#0a4a29 70%,#073a20);border-color:#7a4a22}
+.rl-table .rt{border:1.5px solid #ffffff22;border-radius:11px;font-size:13px;font-weight:800;padding:0;letter-spacing:-.02em}
+.rl-table .rt.g0{background:#0f8f4f;font-size:22px;border-radius:14px;border-color:#2fd37f55}
+.rl-table .rt.w{font-size:14px;border-radius:12px;background:#0b5a35;letter-spacing:0}
+.rl-table .rt[data-c]::after{width:21px;height:21px;margin:-10px 0 0 -10px;font:900 8px/21px system-ui}
+/* Bet panel: same for every game */
+.cz-bet.chipbox{background:linear-gradient(#052e1a,#063a20);border:1px solid #ffffff14;border-radius:18px;padding:9px 6px 12px;box-shadow:inset 0 3px 10px #0008}
+.cz-bet.chipbox>small{font-size:10px;letter-spacing:.3em;opacity:.6;margin-bottom:9px}
+.pchips{flex-wrap:nowrap;gap:5px;max-width:none;width:100%;justify-content:center;align-items:center;padding:4px 2px}
+.pchips .pchip{flex:1 1 0;width:auto;height:auto;min-width:0;max-width:54px;aspect-ratio:1/1}
+.pchips .pchip:nth-child(3){margin-right:8px}
+.pchips .pchip::before{inset:11%}
+.pchips .pchip span{inset:22%;font-size:clamp(9px,2.9vw,14px)}
+.pchips .pchip.on{transform:scale(1.1)}
+.bet-custom{display:flex;gap:8px;max-width:320px;margin:12px auto 0}
+.bet-custom .chip-custom{flex:1;width:auto;min-width:0;margin:0;font-size:15px}
+.bet-ok{flex:none;border:0;border-radius:14px;padding:10px 16px;font:800 14px system-ui,sans-serif;background:#ffd24a;color:#1b1200;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 10px #0006}
+.bet-ok:active{transform:scale(.95)}
+.mp-bet .pchips{margin-bottom:12px}
+.mp-bet .mp-stake-custom .bet-ok{padding:10px 14px}
+/* Plinko risk picker */
+.pl-risk{display:flex;gap:6px;margin:8px 0 2px}
+.pl-risk button{flex:1;padding:9px 0;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:800 13px system-ui,sans-serif;cursor:pointer}
+.pl-risk button.on{border-color:#ffd24a;color:#ffd24a;background:#ffd24a1a}
+</style>
+<style id="bet-ui-v3">
+/* chips placed on the table look like the chips in the bet card */
+.rt[data-c]::after,.rl-table .rt[data-c]::after{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:max(22px,100%);max-width:28px;height:auto;aspect-ratio:1/1;margin:0;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:50%;color:#23262b;font:800 7px/1 system-ui,sans-serif;letter-spacing:-.04em;
+  background:radial-gradient(circle,#fff 0 62%,var(--c,#1f9e1f) 63% 78%,transparent 79%),repeating-conic-gradient(from 19deg,var(--s,#fff) 0 22deg,var(--c,#1f9e1f) 22deg 60deg);
+  box-shadow:inset 0 0 0 1px #0003,0 2px 4px #000b;z-index:3}
+.rt[data-t="10"]{--c:#1f9e1f}.rt[data-t="25"]{--c:#1565d8}.rt[data-t="50"]{--c:#d5d8dc;--s:#1c1c1e}.rt[data-t="100"]{--c:#ff7a00}
+.rt[data-t="250"]{--c:#f8b800}.rt[data-t="500"]{--c:#8b4df0}.rt[data-t="1000"]{--c:#242426}
+
+</style>
+<style id="vr-slots">
+.vr-cab{position:relative;overflow:hidden;border-radius:24px;padding:10px 10px 12px;background:radial-gradient(120% 70% at 50% 0,#3b1260,#150726 60%,#0a0314);border:3px solid #ffd24a;box-shadow:0 0 0 3px #4a1678,0 8px 30px #000a,inset 0 0 40px #000c}
+.vr-cab.fs{background:radial-gradient(120% 70% at 50% 0,#0f4a45,#06201f 60%,#020d0d);border-color:#5dffd0;box-shadow:0 0 0 3px #0e6b5e,0 0 34px #2dffc055,inset 0 0 40px #000c}
+.vr-cab.flash{animation:vrfl .5s 3}@keyframes vrfl{50%{box-shadow:0 0 0 3px #ffd24a,0 0 44px #ffd24a,inset 0 0 36px #000b}}
+.vr-bulbs{display:flex;justify-content:space-between;margin:2px 4px 6px}.vr-bulbs i{width:7px;height:7px;border-radius:50%;background:#ffd24a;box-shadow:0 0 8px #ffb300;animation:vrb 1.2s infinite alternate}.vr-bulbs i:nth-child(odd){animation-delay:.6s}@keyframes vrb{from{opacity:.35}to{opacity:1}}
+.vr-title{text-align:center;font:900 30px/1 system-ui,sans-serif;letter-spacing:.08em;color:#fff;text-shadow:0 2px 0 #4a1678,0 0 18px #b45cff}.vr-title span{background:linear-gradient(#fff3b0,#ffc400 55%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #5a3a00)}
+.vr-jp{margin:8px 0;text-align:center;background:#000;border:1px solid #ffd24a88;border-radius:12px;padding:5px}.vr-jp small{display:block;font-size:9px;letter-spacing:.18em;opacity:.7;color:#ffe066}.vr-jp b{font:800 21px ui-monospace,monospace;color:#ffe066;text-shadow:0 0 10px #ffb300}
+.vr-fsbar{display:none;justify-content:space-between;gap:8px;margin:0 0 6px;font:800 11px system-ui,sans-serif;letter-spacing:.1em;color:#bffff0}.vr-fsbar.show{display:flex}.vr-fsbar span{flex:1;text-align:center;background:#00000088;border:1px solid #5dffd066;border-radius:10px;padding:5px}.vr-fsbar b{font-size:16px;color:#fff}
+.vr-board{position:relative;display:flex;gap:4px;background:#05020c;padding:5px;border-radius:14px;border:2px solid #ffd24a;box-shadow:inset 0 0 18px #000}
+.vr-reel{position:relative;flex:1;height:174px;overflow:hidden;border-radius:8px;background:linear-gradient(#2a1450,#1a0b36 50%,#2a1450)}
+.vr-reel::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#000a,transparent 28%,transparent 72%,#000a)}
+.vr-reel.ant{box-shadow:0 0 0 2px #ffd24a,0 0 18px #ffd24a;animation:vran .3s infinite alternate}@keyframes vran{to{box-shadow:0 0 0 2px #fff,0 0 28px #ff9d00}}
+.vr-strip{will-change:transform}.vr-reel.sp .vr-strip{filter:blur(1.3px)}
+.vr-cell{height:58px;display:grid;place-items:center}.vr-cell svg{width:80%;max-width:46px;height:auto;filter:drop-shadow(0 2px 2px #0008)}
+.vr-cell.win{background:radial-gradient(circle,#ffe06677,transparent 72%)}.vr-cell.win svg{animation:vrp .45s ease-in-out infinite alternate}@keyframes vrp{to{transform:scale(1.18) rotate(-4deg)}}
+.vr-bn{position:absolute;left:14px;right:14px;top:132px;z-index:12;text-align:center;border-radius:16px;padding:8px 10px;background:linear-gradient(#ffd24a,#d99a00);color:#2a1700;box-shadow:0 6px 24px #000c;transform:scale(.6);opacity:0;pointer-events:none;transition:.22s}
+.vr-bn span{display:block;font:900 12px system-ui,sans-serif;letter-spacing:.14em}.vr-bn b{font:900 24px system-ui,sans-serif}.vr-bn.show{transform:scale(1);opacity:1}.vr-bn.big{background:linear-gradient(#fff3b0,#ffc400);box-shadow:0 0 0 3px #fff,0 0 40px #ffd24a}
+.vr-stats{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 2px 6px}.vr-stats>div:not(.vr-cost){min-width:74px;text-align:center;background:#000a;border:1px solid #ffffff22;border-radius:10px;padding:4px 8px}.vr-stats small{display:block;font-size:9px;letter-spacing:.15em;opacity:.6}.vr-stats b{font-size:15px;color:#ffe066}.vr-cost{flex:1;text-align:center;font:700 10px system-ui,sans-serif;color:#ffd24a}
+.vr-ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0}
+.vr-spin{flex:1;max-width:170px;border:0;border-radius:40px;padding:15px;font:900 20px system-ui,sans-serif;letter-spacing:.12em;color:#fff;background:linear-gradient(#ff4d6d,#c1121f);box-shadow:0 5px 0 #6d0a1c,0 8px 20px #0008;cursor:pointer;touch-action:manipulation}
+.vr-spin:active{transform:translateY(3px);box-shadow:0 2px 0 #6d0a1c}.vr-spin:disabled{opacity:.6}
+.vr-side{flex:none;min-width:84px;border:1px solid #ffffff33;border-radius:14px;padding:11px 8px;background:#ffffff10;color:#fff;font:800 12px system-ui,sans-serif;cursor:pointer}.vr-side.on{border-color:#ffd24a;color:#ffd24a;background:#ffd24a1a}
+.vr-ctl2{display:flex;gap:6px;margin-top:6px}.vr-pill{flex:1;border:1px solid #ffffff33;border-radius:12px;padding:10px 4px;background:#ffffff10;color:#fff;font:800 11px system-ui,sans-serif;cursor:pointer}.vr-pill.on{border-color:#5dffd0;color:#5dffd0;background:#5dffd01a}.vr-pill.gold{border-color:#ffd24a;color:#2a1700;background:linear-gradient(#ffd24a,#e0a000)}
+.vr-mod{display:none;position:absolute;inset:0;z-index:30;background:#000d;align-items:center;justify-content:center;padding:12px}.vr-mod.show{display:flex}
+.vr-card{width:100%;max-height:100%;overflow:auto;background:linear-gradient(#2a1450,#150726);border:2px solid #ffd24a;border-radius:18px;padding:14px;color:#fff}
+.vr-card h3{margin:0 0 4px;text-align:center;color:#ffe066;letter-spacing:.1em}.vr-sub{text-align:center;font-size:11px;opacity:.7;margin:0 0 10px}
+.vr-x{display:block;margin:12px auto 0;border:0;border-radius:12px;padding:10px 26px;font:800 13px system-ui,sans-serif;background:#ffffff22;color:#fff;cursor:pointer}
+.vr-buy{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0;padding:12px;border:1px solid #ffd24a;border-radius:14px;background:#ffd24a14;color:#fff;text-align:left;cursor:pointer}.vr-buy:disabled{opacity:.4}.vr-buy i{font-style:normal;font-size:26px}.vr-buy span{flex:1}.vr-buy b{display:block;font-size:14px}.vr-buy small{opacity:.7;font-size:11px}.vr-buy em{font-style:normal;font-weight:900;color:#ffe066;font-size:15px}
+.vr-pt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.vr-pt div{display:flex;flex-direction:column;align-items:center;gap:1px;background:#0006;border-radius:10px;padding:6px 2px;font-size:10px}.vr-pt svg{width:34px;height:34px}.vr-pt b{color:#ffe066}
+.vr-rule{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:11px}.vr-rule svg{width:40px;height:40px;flex:none}.vr-rule i{font-style:normal;font-size:28px;flex:none;width:40px;text-align:center}.vr-rule p{margin:0}
+</style>
+<style id="mx-ui">
+.mx-lobby{animation:none!important}
+.mx-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.mx-head h3{margin:0;font-size:18px}.mx-head small{color:var(--mut)}
+.mx-lobby #mpPick{background:none;border:0;padding:0;margin:0}
+.mx-seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--inp);border:1px solid var(--bd2);margin:8px 0}
+.mx-seg button{flex:1;border:0;border-radius:9px;background:none;color:var(--mut);font:700 12px system-ui;padding:9px 2px;cursor:pointer}
+.mx-seg button.on{background:var(--ac);color:#000}
+[data-t=white] .mx-seg button.on,[data-t=crimson] .mx-seg button.on{color:#fff}
+.mx-lobby #mpPick .mx-games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mx-lobby #mpPick .mx-games .mp-tile{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:8px 2px;min-height:68px;font-size:11px;box-shadow:none}
+.mx-lobby #mpPick .mx-games .mp-tile b{background:none;height:28px;flex:none;font-size:24px}
+.mx-note{font-size:12px;color:var(--mut);text-align:center;margin:8px 0}
+.mx-lobby .mp-go,#mpArena .mp-go{width:100%;margin-top:6px}
+.mx-chatbox{margin-top:14px;border-top:1px solid var(--bd2)}.mx-chatbox summary,.mx-more summary{cursor:pointer;font-size:12px;color:var(--mut);padding:10px 0;text-align:center}
+.mx-room{display:flex;justify-content:space-between}
+.mx-link{background:none;border:0;color:var(--mut);font:12px system-ui;text-decoration:underline;padding:8px;cursor:pointer}
+.mx-inv{text-align:center;padding:24px 8px}.mx-inv>b{font-size:44px}.mx-inv h3{margin:8px 0 2px}.mx-inv p{color:var(--mut);margin:0 0 14px}.mx-inv .row{justify-content:center}
+/* full-screen match */
+body:has(#mpArena){overflow:hidden}
+body:has(#mpArena) header,body:has(#mpArena) nav,body:has(#mpArena) #aud{display:none}
+body:has(#mpArena) #main>.card{animation:none!important;transform:none!important;filter:none!important;backdrop-filter:none!important;contain:none!important;overflow:visible!important}
+#mpArena{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:0 10px calc(12px + env(safe-area-inset-bottom,0px))}
+#mpArena>*{max-width:520px;margin-left:auto;margin-right:auto}
+.mx-top{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 0 8px;text-align:center}
+.mx-top>div{flex:1;min-width:0}.mx-top b{display:block;font-size:14px}.mx-top small{font-size:11px;color:var(--mut)}
+.mx-top button{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd2);background:var(--card);color:var(--tx);cursor:pointer}
+.mx-score{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px auto}
+.mx-score>div{flex:1;min-width:0}.mx-score>div.o{text-align:right}.mx-score span{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mx-score p{display:flex;gap:4px;margin:5px 0 0}.mx-score .o p{justify-content:flex-end}
+.mx-score i{width:8px;height:8px;border-radius:50%;background:var(--bd)}.mx-score i.on{background:var(--ac)}
+.mx-score>b{font-size:28px;font-variant-numeric:tabular-nums}
+.mx-amt{text-align:center;margin:16px 0 10px}.mx-amt>span{display:block;font-size:12px;color:var(--mut)}.mx-amt b{font-size:30px}
+.mx-res{text-align:center;padding-top:8px}.mx-res h2{margin:6px 0;font-size:24px}.mx-res.w h2{color:var(--ok)}.mx-res.l h2{color:var(--bad,#ff5d7a)}.mx-pay{font-size:20px;font-weight:800}.mx-res p{font-size:12px;color:var(--mut);margin:6px 0}
+#mpArena.done>#mpPlayArea{display:none}#mpArena.done.peek>#mpPlayArea{display:block;pointer-events:none}
+#mpArena .cz-table{margin:0;padding:8px;box-shadow:none}
+#mpArena .bj-arc,#mpArena .sl-pt,#mpArena .mp-mode-note{display:none}
+#mpArena #bjb,#mpArena .mx-dock{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0}
+#mpArena #rw{max-width:min(210px,56vw);height:auto}
+#mpArena .mx-dock .cz-bet{margin:0 0 6px;padding:6px}#mpArena .mx-dock .cz-bet>small,#mpArena .mx-dock .bet-custom{display:none}
+#mpArena .mx-dock .pchips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px}#mpArena .mx-dock .pchip{flex:0 0 40px;width:40px;height:40px}
+#mpArena .mx-dock .rl-bar{margin:0}
+body:has(#mpArena) .ch{display:none}
+body.mx-chat:has(#mpArena) .mx-chatbox{display:block}
+body.mx-chat:has(#mpArena) .mx-chatbox::details-content{content-visibility:visible}
+body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;bottom:8px;z-index:60;max-width:520px;margin:auto;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:8px}
+#toast{z-index:200}
+#mpArena #rw{max-width:150px}#mpArena .rl-hist,#mpArena .cz-title{display:none}
+#mpArena #mpRInfo{margin:6px 0 0;font-size:12px}
+#mpArena .vr-jp,#mpArena .vr-cab button{display:none}
+#mpArena .mp-casino-bet{margin:0 auto 8px;padding:6px}#mpArena .mp-casino-bet>small,#mpArena .mp-casino-bet .bet-custom{display:none}
+#mxStage{position:relative;min-height:300px}
+#mpArena .mx-pre{pointer-events:none}
+#mpArena .mx-pre #bjb,#mpArena .mx-pre .row,#mpArena .mx-pre .rl-bar,#mpArena .mx-pre .pl-risk,#mpArena .mx-pre .kx-picks,#mpArena .mx-pre .bj-idle small{display:none}
+#mpAfter{position:absolute;inset:0;z-index:8;border-radius:20px;background:color-mix(in srgb,var(--bg) 92%,transparent);padding:16px;animation:mxin .3s 1.2s both}
+#mpAfter[hidden]{display:none}#mpAfter .mx-link{display:block;margin:4px auto}
+@keyframes mxin{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+#mpArena:has(#mpAfter:not([hidden])) #mpGateBox .mp-go{display:none}
+#mpGateBox .mx-amt{display:flex;justify-content:center;align-items:baseline;gap:8px;margin:8px 0 6px}#mpGateBox .mx-amt b{font-size:18px}
+#mpGateBox .pchips{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:3px}#mpGateBox .pchip{width:44px;height:44px;flex:0 1 44px}
+#mpGateBox .locked{opacity:.45;pointer-events:none}
+#mpArena[data-game=roulette] #mpGateBox .locked{display:none}
+#mpArena #bjb,#mpArena .mx-dock{position:static}
+#mpArena .bj-bet{display:none}
+.mx-coins{flex:none;padding:6px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--card);font-weight:800;font-size:13px;white-space:nowrap}
+#mpArena .mx-pre p,#mpArena .mx-pre .res,#mpArena .mx-pre .rl-hist{display:none}
+#mpArena[data-game=plinko] .rl-tot{visibility:hidden}
+</style>
 </head>
 <body>
 <header>
@@ -1111,10 +1284,13 @@ function abortRound() {
   rafs.clear();
   cleanups.forEach(fn => { try { fn(); } catch (e) {} });
   cleanups.clear();
+  mpLive = null;
   window.reloadG = null;
 }
 function startRound() {
+  const live = mpLive;
   abortRound();
+  mpLive = live;
   busy = 1;
   return roundId;
 }
@@ -1726,8 +1902,7 @@ C('back','b_wheel','Spinning Roulette',1600,`<g transform="translate(60 92)"><g>
   /* 6. Deal With It */
   EM('em_deal', 'Deal With It', 900, '',
     mx('mx-glass', '<rect x="30" y="61" width="28" height="15" rx="3" fill="#0b0b12"/><rect x="62" y="61" width="28" height="15" rx="3" fill="#0b0b12"/><rect x="56" y="62" width="8" height="4" fill="#0b0b12"/><path d="M30 63L23 60M90 63L97 60" stroke="#0b0b12" stroke-width="3" stroke-linecap="round"/><path d="M33 64H41L35 73Z M65 64H73L67 73Z" fill="#fff" opacity=".28"/>') +
-    mx('mx-gl1', sp(37, 66, 7), { }) + mx('mx-gl2', sp(70, 66, 7), { }) +
-    mx('mx-dtxt', tt(0, 0, 10, 'DEAL WITH IT', '#fff'), { x: 60, y: 14 }));
+    mx('mx-gl1', sp(37, 66, 7), { }) + mx('mx-gl2', sp(70, 66, 7), { }));
 
   /* 7. Power Surge */
   const flame = (x, i) => mx('mx-flame', '<g transform="scale(.6)"><path d="M-13 0Q-14-22 -2-34Q-4-48 6-62Q4-40 12-28Q18-14 12 0Z" fill="#fbbf24"/><path d="M-6 0Q-7-12 1-24Q2-12 7-10Q9-4 6 0Z" fill="#fff7c2"/></g>', { x, y: 150, t: .5 + (i % 3) * .08, d: i * .13 });
@@ -1914,6 +2089,7 @@ function walSet(id, box, n) {
 }
 function refresh() {
   walSet('bc', 'wc', P().clean);
+  document.querySelectorAll('.mx-coins').forEach(e => { e.textContent = '🪙 ' + mxCoins(); });
   walSet('bd', 'wd', P().dirty);
   const hav = $('#hav');
   if (hav) hav.innerHTML = avh(P());
@@ -1971,6 +2147,17 @@ function claimQuest(qid) {
   if (tab === 'skill') renderQuestCard();
 }
 let mpLive = null;
+/* Shared-board live channel: both players act on ONE board and see each other's moves */
+let mpOppBuf = [], mpOppHook = null;
+const mpOppName = () => isTestBotConnected() ? 'Test Bot' : String(peer || 'Opponent').slice(0, 12);
+const mpSendLive = d => { if (!mpSession) return; try { send({ t: 'mp_live', sid: mpSession.sid, d }); } catch (e) {} };
+function mpLiveIn(d) { if (mpOppHook) { try { mpOppHook(d); } catch (e) {} } else { mpOppBuf.push(d); if (mpOppBuf.length > 60) mpOppBuf.shift(); } }
+function mpHook(fn) {
+  mpOppHook = fn;
+  onAbort(() => { if (mpOppHook === fn) mpOppHook = null; });
+  mpOppBuf.splice(0).forEach(d => { try { fn(d); } catch (e) {} });
+}
+const mpLegend = () => `<div class="pl-leg"><span><i style="background:var(--ac)"></i>You</span><span><i style="background:#ff2bd6"></i>${escHTML(mpOppName())}</span></div>`;
 const MPCZ = ['blackjack', 'slots', 'roulette', 'coin', 'plinko', 'keno', 'poker'];
 function stake() {
   if (mpLive) return 1;
@@ -2030,9 +2217,9 @@ function tBoard() {
   const keys = Object.keys(BG), g = BG[bgk], h = keys.indexOf(bgk) * 50;
   bgOver = true;
   $('#main').innerHTML = `<div class="tiles cz">${keys.map((k, i) => `<button class="tl ${k === bgk ? 'on' : ''}" style="--h:${i * 50}" onclick="bgPick('${k}')"><b>${BG[k][0]}</b>${BG[k][1]}</button>`).join('')}</div>
-  <div class="cz-table" style="--h:${h}"><div class="cz-title"><span>${g[0]} ${g[1]}</span><small id="czbet">Bet 🪙 ${S.bet}</small></div>
+  <div class="cz-table" style="--h:${h}"><div class="cz-title"><span>${g[0]} ${g[1]}</span><small id="czbet">Bet 🪙 ${fmtK(S.bet)}</small></div>
   <div id="bgx"><p class="bgi">${BGI[bgk]}</p></div><p id="res" class="res"></p><div class="row" style="justify-content:center">${btn('Play, win pays x2', 'bgStart()', 'rl-spin')}</div></div>
-  <div class="cz-bet"><small>BET</small><div class="row">${[10, 25, 100, 500].map(v => `<button class="bc ${S.bet === v ? 'on' : ''}" data-b="${v}" onclick="setBet(${v})">${v}</button>`).join('')}</div></div>`;
+  ${betBoxHTML()}`;
 }
 function bgPick(k) { abortRound(); bgk = k; tBoard(); }
 function bgStart() {
@@ -2566,40 +2753,55 @@ const CG = {
 };
 const G = {};
 
+const CHIPS = [10, 25, 50, 100, 250, 500, 1000];
+function fmtK(n) {
+  n = Math.round(Number(n) || 0);
+  const f = (v, u) => String(Math.round(v * 100) / 100).replace(/\.0+$/, '') + u;
+  if (n >= 1e9) return f(n / 1e9, 'B');
+  if (n >= 1e6) return f(n / 1e6, 'M');
+  if (n >= 1e3) return f(n / 1e3, 'K');
+  return String(n);
+}
+const chipTier = n => CHIPS.filter(v => v <= n).pop() || 10;
+function chipsHTML(attr, cur, fn) {
+  return `<div class="pchips">${CHIPS.map(v => `<button type="button" class="pchip${cur === v ? ' on' : ''}" ${attr}="${v}" aria-label="${v} coins" onclick="${fn}(${v})"><span>${v < 1000 ? v : v / 1000 + 'K'}</span></button>`).join('')}</div>`;
+}
+function betBoxHTML() {
+  return `<div class="cz-bet chipbox"><small>BET</small>${chipsHTML('data-b', S.bet, 'setBet')}<div class="bet-custom"><input id="customBetIn" class="chip-custom" type="number" min="1" step="1" inputmode="numeric" aria-label="Custom bet amount" placeholder="Custom amount" value="${CHIPS.includes(S.bet) ? '' : S.bet}" onkeydown="if(event.key==='Enter'){applyCustomBet(this.value,true);this.blur()}"><button type="button" class="bet-ok" onclick="applyCustomBet($('#customBetIn').value,true)">✓ Confirm</button></div></div>`;
+}
 function setBet(v, silent) {
   if (busy) return;
   const num = Math.floor(Number(v));
   if (!Number.isFinite(num) || num < 1) return;
   S.bet = num;
   save();
-  document.querySelectorAll('.bc,.rl-bp').forEach(btn => {
+  document.querySelectorAll('.pchip[data-b]').forEach(btn => {
     btn.classList.toggle('on', Number(btn.dataset.b) === num);
   });
   const ci = $('#customBetIn');
   if (ci && document.activeElement !== ci) {
-    ci.value = String(num);
+    ci.value = CHIPS.includes(num) ? '' : String(num);
   }
   if (!silent) snd(520, .04, 'triangle', .08);
   if (S.cg === 'keno' && window.kpay && !mpSession) kpay();
-  T('slbet', '🪙 ' + num);
-  T('czbet', 'Bet 🪙 ' + num);
+  T('slbet', '🪙 ' + fmtK(num));
+  if (!mpLive) document.querySelectorAll('.betlbl').forEach(e => { e.textContent = '🪙 ' + fmtK(num); });
+  T('czbet', 'Bet 🪙 ' + fmtK(num));
   if (S.cg === 'blackjack' && $('#bjv') && (!bj || bj.over)) bjUI();
 }
 function applyCustomBet(rawVal, commit) {
   if (busy) return;
+  if (!commit) return; /* custom amounts only apply when Confirm is pressed */
   const cleaned = String(rawVal ?? '').replace(/[^0-9]/g, '');
-  if (!cleaned) {
-    if (commit) {
-      const ci = $('#customBetIn');
-      if (ci) ci.value = String(S.bet);
-    }
-    return;
-  }
+  if (!cleaned) return toast('Enter a bet amount, then confirm');
   const num = Math.min(1000000000, Math.max(1, parseInt(cleaned, 10)));
-  setBet(num, !commit);
+  setBet(num, false);
+  const ci = $('#customBetIn');
+  if (ci) ci.value = CHIPS.includes(num) ? '' : String(num);
+  toast('Bet set to 🪙 ' + fmtK(num));
 }
 function rlBetSelHTML() {
-  return `<i class="rl-sep" style="grid-column:1/-1;grid-row:6"></i>${[10, 25, 100, 500].map((v, i) => `<button class="rt w rl-bp ${S.bet === v ? 'on' : ''}" data-b="${v}" style="grid-column:${2 + i * 2}/span 2;grid-row:7" onclick="setBet(${v})"><span>${v}</span></button>`).join('')}<label class="rt w rl-bcus" style="grid-column:10/span 4;grid-row:7"><input id="customBetIn" type="number" min="1" step="1" inputmode="numeric" aria-label="Custom bet amount" placeholder="Custom" value="${S.bet}" oninput="applyCustomBet(this.value,false)" onchange="applyCustomBet(this.value,true)" onkeydown="if(event.key==='Enter'){applyCustomBet(this.value,true);this.blur()}"></label>`;
+  return betBoxHTML();
 }
 function setCasinoGame(k) {
   abortRound();
@@ -2611,8 +2813,8 @@ function tCasino() {
   const gi = Object.keys(CG).indexOf(S.cg), cg = CG[S.cg];
   $('#main').innerHTML = `
     <div class="tiles cz">${Object.entries(CG).map(([k, v], i) => `<button class="tl ${S.cg === k ? 'on' : ''}" style="--h:${i * 50}" onclick="setCasinoGame('${k}')"><b>${v[0]}</b>${v[1]}</button>`).join('')}</div>
-    <div class="cz-table" style="--h:${gi * 50}"><div class="cz-title"><span>${cg[0]} ${cg[1]}</span><small id="czbet">Bet 🪙 ${S.bet}</small></div><div class="card" id="gv"></div></div>
-    <div class="cz-bet"><small>BET</small><div class="row">${[10, 25, 100, 500].map(v => `<button class="bc ${S.bet === v ? 'on' : ''}" data-b="${v}" onclick="setBet(${v})">${v}</button>`).join('')}<input id="customBetIn" type="number" min="1" step="1" inputmode="numeric" aria-label="Custom bet amount" placeholder="Custom" value="${S.bet}" oninput="applyCustomBet(this.value,false)" onchange="applyCustomBet(this.value,true)" onkeydown="if(event.key==='Enter'){applyCustomBet(this.value,true);this.blur()}" style="width:82px;padding:6px 8px;font-size:13px;font-weight:700;text-align:center"></div></div>`;
+    <div class="cz-table" style="--h:${gi * 50}"><div class="cz-title"><span>${cg[0]} ${cg[1]}</span><small id="czbet">Bet 🪙 ${fmtK(S.bet)}</small></div><div class="card" id="gv"></div></div>
+    ${betBoxHTML()}`;
   G[S.cg]($('#gv'));
   if (S.cg === 'roulette') {
     /* order: wheel, spin bar, betting table with the bet picker inside, payouts */
@@ -2630,7 +2832,7 @@ function tCasino() {
 }
 
 /* Blackjack - felt table, dealt cards, flip reveal */
-let bj = null, bjUid = 0;
+let bj = null, bjUid = 0, bjDQ = null, bjDI = 0, bjOpp = null;
 const card = () => ({ r: 1 + Math.random() * 13 | 0, s: '♠♥♦♣'[Math.random() * 4 | 0], id: ++bjUid });
 const bjPts = c => c.r > 10 ? 10 : c.r === 1 ? 11 : c.r;
 const val = h => {
@@ -2640,6 +2842,7 @@ const val = h => {
   return t;
 };
 const bjSoft = h => { let t = 0, a = 0; h.forEach(c => { t += bjPts(c); if (c.r === 1) a++; }); while (t > 21 && a > 0) { t -= 10; a--; } return a > 0 && t <= 21; };
+const dcard = () => { if (bjDQ && bjDI < bjDQ.length) { const [r, s] = bjDQ[bjDI++]; return { r, s, id: ++bjUid }; } return card(); };
 const cd = c => `<span class="cd ${'♥♦'.includes(c.s) ? 'rd' : ''}">${({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }[c.r] || c.r) + c.s}</span>`;
 const RK = r => ({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }[r] || r);
 function bjCard(c, hide, di) {
@@ -2657,11 +2860,20 @@ function bjTot(h, hidden) {
   return `<span class="bj-tot ${v > 21 ? 'b' : v === 21 ? 'w' : ''}">${v > 21 ? 'BUST ' + v : v}${bjSoft(h) && v < 21 ? ' <small>soft</small>' : ''}</span>`;
 }
 G.blackjack = el => {
-  bj = null;
+  bj = null; bjOpp = null; bjDQ = null; bjDI = 0;
+  if (mpLive) {
+    const dq = mpSession && mpSession.seed && mpSession.seed.dq;
+    if (Array.isArray(dq) && dq.length >= 8) bjDQ = dq.slice(0, 16).filter(c => Array.isArray(c) && Number.isInteger(c[0]) && c[0] >= 1 && c[0] <= 13 && '♠♥♦♣'.includes(c[1]) && String(c[1]).length === 1);
+    mpHook(d => {
+      if (d.g !== 'bj' || !Array.isArray(d.hs)) return;
+      bjOpp = { done: d.done || d.over ? 1 : 0, over: d.over ? 1 : 0, hs: d.hs.slice(0, 4).map(h => ({ res: String(h.res || '').slice(0, 20), c: (Array.isArray(h.c) ? h.c : []).slice(0, 12).filter(c => Array.isArray(c) && Number.isInteger(c[0]) && c[0] >= 1 && c[0] <= 13 && '♠♥♦♣'.includes(c[1]) && String(c[1]).length === 1).map(c => ({ r: c[0], s: c[1], dn: c[2] ? 1 : 0 })) })) };
+      bjUI();
+    });
+  }
   onAbort(() => {
-    if (bj && !bj.over) {
+    if (bj && !bj.over && !mpLive) {
       bj.dt = 1;
-      if (bj.hands.some(hd => val(hd.c) <= 21)) while (val(bj.d) < 17) bj.d.push(card());
+      if (bj.hands.some(hd => val(hd.c) <= 21)) while (val(bj.d) < 17) bj.d.push(dcard());
       bjE();
     }
     bj = null;
@@ -2675,7 +2887,7 @@ function bjUI() {
   const live = bj && !bj.over, hid = live && !bj.rev;
   let me = '', dl = '';
   if (!bj) {
-    me = `<div class="bj-idle">♠ ♥ ♦ ♣<br><small>Bet 🪙 ${S.bet} · press DEAL</small></div>`;
+    me = `<div class="bj-idle">♠ ♥ ♦ ♣<br><small>Bet 🪙 ${fmtK(S.bet)} · press DEAL</small></div>`;
   } else {
     me = `<div class="bj-hands">${bj.hands.map((hd, idx) => `
       <div class="bj-hand ${live && !bj.dt && bj.cur === idx && bj.hands.length > 1 ? 'act' : ''}">
@@ -2686,13 +2898,24 @@ function bjUI() {
     dl = `<div class="pcs">${bj.d.map((c, k) => bjCard(c, k === 1 && hid, k * 2 + 1)).join('')}</div><div>${bjTot(bj.d, hid)}</div>`;
   }
   const ban = bj && bj.over && bj.ban ? `<div class="bj-ban ${bj.ban.net > 0 ? 'win' : bj.ban.net < 0 ? 'lose' : 'push'}"><span>${bj.ban.t}</span><b>${bj.ban.net > 0 ? '+' + bj.ban.net : bj.ban.net < 0 ? bj.ban.net : 'Push'}${bj.ban.net ? ' 🪙' : ''}</b></div>` : '';
+  let seats = `<div class="bj-zone"><small>${escHTML(S.c.toUpperCase())}</small>${me}</div>`;
+  if (mpLive) {
+    const o = bjOpp;
+    const oc = !o || !o.hs.length ? `<div class="bj-idle"><small>Waiting to deal…</small></div>` : `<div class="bj-hands">${o.hs.map(hd => {
+      const show = o.over && bj && bj.over;
+      const vis = hd.c.filter(c => show || !c.dn);
+      return `<div class="bj-hand"><div class="pcs">${hd.c.map(c => (!show && c.dn) ? '<div class="pc back"></div>' : `<div class="pc${'♥♦'.includes(c.s) ? ' rd' : ''}"><b>${RK(c.r)}<i>${c.s}</i></b><u>${c.s}</u></div>`).join('')}</div><div>${bjTot(vis)}</div>${show && hd.res ? `<div class="bj-res">${escHTML(hd.res)}</div>` : ''}</div>`;
+    }).join('')}</div>`;
+    seats = `<div class="bj-zone bj-duo"><div class="bj-col"><small>${escHTML(S.c.toUpperCase())}</small>${me}</div><div class="bj-col"><small>${escHTML(mpOppName().toUpperCase())}</small>${oc}</div></div>`;
+  }
   v.innerHTML = `<div class="bjt">
     <div class="bj-arc">BLACKJACK PAYS 3 TO 2 · DEALER STANDS ON 17</div>
     <div class="bj-zone"><small>DEALER</small>${dl}</div>
-    <div class="bj-zone"><small>${S.c.toUpperCase()}</small>${me}</div>${ban}</div>`;
+    ${seats}${ban}</div>`;
+  if (mpLive && bj) mpSendLive({ g: 'bj', done: bj.dt ? 1 : 0, over: bj.over ? 1 : 0, hs: bj.hands.map(hd => ({ res: hd.res || '', c: hd.c.map(c => [c.r, c.s, c.id === hd.down ? 1 : 0]) })) });
   if (bj) { bj.init = 0; snd(700, .05, 'triangle', .1); }
   const b = $('#bjb');
-  if (!live) { b.innerHTML = `<button class="bj-deal" onclick="bjD()">🃏 DEAL <small>🪙 ${S.bet}</small></button>`; return; }
+  if (!live) { b.innerHTML = `<button class="bj-deal" onclick="bjD()">🃏 DEAL <small>🪙 ${fmtK(S.bet)}</small></button>`; return; }
   const cur = bj.hands[bj.cur], off = bj.dt ? 'disabled' : '';
   const canD = !bj.dt && cur.c.length === 2 && P().clean >= cur.b;
   const canS = !bj.dt && bj.hands.length === 1 && cur.c.length === 2 && bjPts(cur.c[0]) === bjPts(cur.c[1]) && P().clean >= cur.b;
@@ -2709,8 +2932,10 @@ function bjD() {
   if (!b) return;
   busy = 1;
   T('res', '');
-  bj = { hands: [{ b, c: [card(), card()], res: '' }], cur: 0, d: [card(), card()], init: 1 };
+  bjDI = 0;
+  bj = { hands: [{ b, c: [card(), card()], res: '' }], cur: 0, d: [dcard(), dcard()], init: 1 };
   if (val(bj.hands[0].c) === 21) {
+    if (mpLive) return void bjDealerTurn();
     bj.dt = 1; bj.rev = 1; bjUI();
     trackTimeout(() => { if (bj && !bj.over) bjE(); }, 1000);
   } else bjUI();
@@ -2756,12 +2981,19 @@ function bjSplit() {
 }
 async function bjDealerTurn() {
   const me = bj;
-  bj.dt = 1; bj.rev = 1; bjUI();
+  bj.dt = 1; bjUI();
+  if (mpLive) {
+    if (!(bjOpp && bjOpp.done)) T('res', 'Waiting for ' + mpOppName() + ' to finish…');
+    while (!(bjOpp && bjOpp.done)) { await zz(200); if (bj !== me) return; }
+    T('res', '');
+  }
+  bj.rev = 1; bjUI();
   await zz(650);
   if (bj !== me) return;
-  if (bj.hands.some(hd => hd.down || val(hd.c) <= 21)) {
+  const oppLive = mpLive && bjOpp.hs.some(h => h.c.some(c => c.dn) || val(h.c) <= 21);
+  if (oppLive || bj.hands.some(hd => hd.down || val(hd.c) <= 21)) {
     while (val(bj.d) < 17) {
-      bj.d.push(card());
+      bj.d.push(dcard());
       bjUI();
       await zz(650);
       if (bj !== me) return;
@@ -2801,169 +3033,261 @@ function bjE() {
 const SY = ['🍒', '🍋', '🔔', '💎', '7️⃣'];
 const SM = { '🍒': 10, '🍋': 10, '🔔': 15, '💎': 25, '7️⃣': 50 };
 const SLH = 70, slRnd = () => SY[Math.random() * 5 | 0];
-const slCells = a => a.map(s => `<div class="sl-cell">${s}</div>`).join('');
-const SLOT_SPEEDS = [
-  { mult: 1, label: '1X' },
-  { mult: 1.5, label: '1,5X' },
-  { mult: 2, label: '2X' }
-];
-let slotHist = [], slotView = null, slotAutoTimer = null, slotSpeedIdx = 0;
+/* ===== VAULT RUSH logic (pure) ===== */
+const VR_PAY = { '7': [60, 320, 1600], D: [30, 130, 640], C: [24, 96, 400], B: [16, 64, 240], A: [8, 32, 130], K: [8, 32, 130], Q: [6, 20, 80], J: [6, 20, 80] };
+const VR_W = { '7': 2, D: 3, C: 4, B: 5, A: 8, K: 8, Q: 10, J: 10, W: 3, X: 1.6 };
+const VR_K = 0.9; /* global payout tuning */
+const VR_SCAT = [0, 0, 3, 15, 75]; /* scatter pays x total bet for 3/4/5 -> index n-1 */
+const VR_LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[1,0,1,2,1]];
+function vrPick(col, ante, free) {
+  let tot = 0; const w = {};
+  for (const k in VR_W) {
+    let x = VR_W[k];
+    if (k === 'W' && (col === 0 || col === 4)) x = 0;
+    if (k === 'W' && free) x = x * 3;
+    if (k === 'X') x = x * (ante ? 1.15 : 1);
+    w[k] = x; tot += x;
+  }
+  let r = Math.random() * tot;
+  for (const k in w) { r -= w[k]; if (r < 0) return k; }
+  return 'J';
+}
+function vrGrid(ante, free) { return [0, 1, 2, 3, 4].map(c => [0, 1, 2].map(() => vrPick(c, ante, free))); }
+/* grid[col][row]; returns win in multiples of total bet */
+function vrEval(g) {
+  const lines = []; let lw = 0;
+  VR_LINES.forEach((ln, li) => {
+    const cells = ln.map((r, c) => g[c][r]);
+    if (cells[0] === 'X') return;
+    let base = cells.find(s => s !== 'W');
+    if (base === 'X') { base = cells.slice(0, cells.indexOf('X')).find(s => s !== 'W'); if (!base) base = '7'; }
+    if (!base) base = '7';
+    let n = 0;
+    while (n < 5 && (cells[n] === base || cells[n] === 'W')) n++;
+    if (n >= 3 && VR_PAY[base]) { const p = VR_PAY[base][n - 3] * VR_K / 10; lines.push({ li, sym: base, n, p }); lw += p; }
+  });
+  let sc = 0; g.forEach(col => col.forEach(s => { if (s === 'X') sc++; }));
+  return { lines, lw, sc, sw: sc >= 3 ? VR_SCAT[Math.min(sc, 5) - 1] * VR_K : 0 };
+}
+function vrFeature(n, m0, ante) { /* whole free-spin feature, bet multiples */
+  let left = n, m = m0, tot = 0, cnt = 0;
+  while (left-- > 0) {
+    const e = vrEval(vrGrid(ante, true));
+    const w = (e.lw + e.sw) * m;
+    if (e.lw + e.sw > 0) { tot += w; m = Math.min(m + 1, 15); }
+    if (e.sc >= 3) left += 5;
+    if (++cnt > 60) break;
+  }
+  return tot;
+}
+const VR_FS = sc => sc >= 5 ? 15 : sc === 4 ? 12 : 8;
+
+/* ===== VAULT RUSH - 5x3 video slot: 10 lines, wilds, scatter free spins, multiplier, bonus buy, ante ===== */
+const VR_BUY = [35, 82]; /* price in x bet (priced from simulated feature value, ~95% RTP) */
+const VCH = 58;
+const vrCol = { A: '#e11d48', K: '#8b3df0', Q: '#0ea5a4', J: '#2563eb' };
+function vrSvg(k) {
+  const o = '<svg viewBox="0 0 48 48" aria-hidden="true">', e = '</svg>';
+  if (k === '7') return o + '<path d="M8 8h32v8L25 42h-10l13-24H8z" fill="#e11d2e" stroke="#ffd24a" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 11h24v2.5H12z" fill="#ff9aa5"/>' + e;
+  if (k === 'D') return o + '<polygon points="24,43 4,18 12,6 36,6 44,18" fill="#27c9ff" stroke="#e8fbff" stroke-width="2" stroke-linejoin="round"/><path d="M4 18h40M17 6l-5 12 12 25 12-25-5-12M17 6l7 12 7-12" fill="none" stroke="#e8fbff" stroke-width="1.4" opacity=".8"/>' + e;
+  if (k === 'C') return o + '<path d="M5 35L8 13l10 10 6-14 6 14 10-10 3 22z" fill="#ffc400" stroke="#7a4a00" stroke-width="2" stroke-linejoin="round"/><rect x="5" y="35" width="38" height="7" rx="2" fill="#e0a000" stroke="#7a4a00" stroke-width="2"/><circle cx="24" cy="26" r="3" fill="#e11d48"/><circle cx="14" cy="30" r="2.2" fill="#2dd4ff"/><circle cx="34" cy="30" r="2.2" fill="#22c55e"/>' + e;
+  if (k === 'B') return o + '<path d="M3 40l4-11h14l4 11z" fill="#ffcf3a" stroke="#7a4a00" stroke-width="2" stroke-linejoin="round"/><path d="M23 40l4-11h14l4 11z" fill="#ffcf3a" stroke="#7a4a00" stroke-width="2" stroke-linejoin="round"/><path d="M13 29l4-11h14l4 11z" fill="#ffd95e" stroke="#7a4a00" stroke-width="2" stroke-linejoin="round"/><path d="M9 33h8M29 33h8M19 22h8" stroke="#fff6c2" stroke-width="2" stroke-linecap="round"/>' + e;
+  if (k === 'W') return o + '<polygon points="24,2 29,14 42,10 35,22 46,30 32,31 30,45 24,34 18,45 16,31 2,30 13,22 6,10 19,14" fill="#ffb800" stroke="#7a2a9a" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="11" fill="#5b0f7e"/><text x="24" y="28" text-anchor="middle" font-size="10" font-weight="900" fill="#ffe066" font-family="system-ui,sans-serif">WILD</text>' + e;
+  if (k === 'X') return o + '<circle cx="24" cy="24" r="21" fill="#8b95a5" stroke="#252c3a" stroke-width="3"/><circle cx="24" cy="24" r="14" fill="#535d70" stroke="#252c3a" stroke-width="2"/><g stroke="#ffd24a" stroke-width="3.2" stroke-linecap="round"><path d="M24 11v26M11 24h26M15 15l18 18M33 15L15 33"/></g><circle cx="24" cy="24" r="5" fill="#ffd24a" stroke="#7a4a00" stroke-width="1.5"/><g fill="#d1d7e2"><circle cx="8" cy="24" r="1.8"/><circle cx="40" cy="24" r="1.8"/><circle cx="24" cy="8" r="1.8"/><circle cx="24" cy="40" r="1.8"/></g>' + e;
+  return o + '<rect x="5" y="5" width="38" height="38" rx="9" fill="' + vrCol[k] + '" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/><rect x="9" y="8" width="30" height="9" rx="4.5" fill="#fff" opacity=".18"/><text x="24" y="35" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" stroke="#ffd24a" stroke-width="1" font-family="system-ui,sans-serif">' + k + '</text>' + e;
+}
+const vrCells = a => a.map(s => `<div class="vr-cell" data-s="${s}">${vrSvg(s)}</div>`).join('');
+let vrAnte = false, vrView = null, slotAutoTimer = null, slotSpeedIdx = 0;
+const SLOT_SPEEDS = [{ mult: 1, label: '1X' }, { mult: 1.6, label: '2X' }, { mult: 2.6, label: 'TURBO' }];
 const getSlotSpeed = () => SLOT_SPEEDS[slotSpeedIdx] || SLOT_SPEEDS[0];
+function syncSlotSpeedBtn() { const b = $('#spdb'); if (!b) return; b.textContent = '⚡ ' + getSlotSpeed().label; b.classList.toggle('on', slotSpeedIdx > 0); }
+function cycleSlotSpeed() { slotSpeedIdx = (slotSpeedIdx + 1) % SLOT_SPEEDS.length; syncSlotSpeedBtn(); snd(540 + slotSpeedIdx * 110, .05, 'triangle', .1); }
+function syncAutoBtn() { const b = $('#aub'); if (!b) return; b.textContent = sauto ? '⏹ AUTO' : '🔁 AUTO'; b.classList.toggle('on', Boolean(sauto)); syncSlotSpeedBtn(); }
+function stopAutoSpin() { sauto = 0; if (slotAutoTimer) { clearTimeout(slotAutoTimer); slotAutoTimer = null; } syncAutoBtn(); }
+function toggleAutoSpin() { if (sauto) { stopAutoSpin(); toast('Auto spin OFF'); return; } sauto = 1; syncAutoBtn(); toast('Auto spin ON'); if (!busy) vrSpin(); }
+function vrToggleAnte() {
+  if (busy || mpLive) return;
+  vrAnte = !vrAnte; const b = $('#vrante'); if (b) b.classList.toggle('on', vrAnte);
+  snd(vrAnte ? 700 : 450, .06, 'triangle', .1); vrCost();
+}
+function vrCost() { const e = $('#vrcost'); if (e) e.textContent = mpLive ? '' : vrAnte ? 'ANTE: bet 🪙 ' + fmtK(Math.ceil(S.bet * 1.25)) + ' / spin · 2x bonus chance' : ''; }
+function vrModal(html) { const m = $('#vrmod'); if (!m) return; m.innerHTML = html ? `<div class="vr-card">${html}<button class="vr-x" onclick="vrModal()">Close</button></div>` : ''; m.className = 'vr-mod' + (html ? ' show' : ''); }
+function vrBuyMenu() {
+  if (busy) return;
+  if (mpLive) return toast('Bonus buy is off in online matches');
+  const row = (i, ic, nm, ds) => { const c = S.bet * VR_BUY[i]; return `<button class="vr-buy" ${P().clean < c ? 'disabled' : ''} onclick="vrModal();vrSpin('${i ? 'super' : 'buy'}')"><i>${ic}</i><span><b>${nm}</b><small>${ds}</small></span><em>🪙 ${fmtK(c)}</em></button>`; };
+  vrModal(`<h3>💰 BONUS BUY</h3><p class="vr-sub">Skip the grind and jump straight into the feature.</p>${row(0, '🔓', 'Free Spins', '8 free spins · multiplier starts x1')}${row(1, '💥', 'Super Free Spins', '10 free spins · multiplier starts x3')}`);
+}
+function vrInfo() {
+  const f = n => (Math.round(n * 10) / 10).toString();
+  vrModal(`<h3>📖 PAYTABLE</h3><p class="vr-sub">10 lines · pays left to right · values are x your bet</p><div class="vr-pt">${Object.entries(VR_PAY).map(([k, p]) => `<div>${vrSvg(k)}<span>3: <b>x${f(p[0] * VR_K / 10)}</b></span><span>4: <b>x${f(p[1] * VR_K / 10)}</b></span><span>5: <b>x${f(p[2] * VR_K / 10)}</b></span></div>`).join('')}</div>
+  <div class="vr-rule">${vrSvg('W')}<p><b>WILD</b> replaces everything except the bonus vault. Lands on reels 2-4.</p></div>
+  <div class="vr-rule">${vrSvg('X')}<p><b>BONUS VAULT</b> - 3+ anywhere pays x${VR_SCAT[2] * VR_K} / x${VR_SCAT[3] * VR_K} / x${VR_SCAT[4] * VR_K} and starts <b>FREE SPINS</b> (8 / 12 / 15). 3 more vaults = +5 spins. Every winning free spin raises the <b>multiplier</b> by +1 (max x15).</p></div>
+  <div class="vr-rule"><i>👑</i><p>5 red 7s on a line also wins the <b>GRAND JACKPOT</b>.</p></div>
+  <div class="vr-rule"><i>🎲</i><p><b>ANTE</b> costs +25% per spin and doubles your chance to trigger free spins.</p></div>`);
+}
+function vrBanner(h, ms, cls) { const b = $('#vrbn'); if (!b) return; b.innerHTML = h; b.className = 'vr-bn show ' + (cls || ''); if (ms) trackTimeout(() => b.classList.remove('show'), ms); }
+function vrCoins(n) { const sm = $('#smc'); if (!sm) return; for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.textContent = '🪙'; s.style.cssText = `position:absolute;left:${Math.random() * 92}%;top:-24px;font-size:22px;z-index:9;animation:fall 1.5s ${Math.random() * .7}s ease-in forwards;pointer-events:none`; sm.appendChild(s); trackTimeout(() => s.remove(), 2500); } }
 
-function syncSlotSpeedBtn() {
-  const b = $('#spdb');
-  if (!b) return;
-  const sp = getSlotSpeed();
-  b.textContent = sp.label;
-  b.classList.toggle('on', sp.mult > 1);
-  b.title = 'Spin speed: ' + sp.label;
-}
-function cycleSlotSpeed() {
-  slotSpeedIdx = (slotSpeedIdx + 1) % SLOT_SPEEDS.length;
-  const sp = getSlotSpeed();
-  syncSlotSpeedBtn();
-  snd(540 + slotSpeedIdx * 110, .05, 'triangle', .1);
-  toast('⚡ Spin Speed: ' + sp.label);
-}
-
-function syncAutoBtn() {
-  const b = $('#aub');
-  if (!b) return;
-  b.textContent = sauto ? 'Auto: ON' : 'Auto: OFF';
-  b.classList.toggle('on', Boolean(sauto));
-  syncSlotSpeedBtn();
-}
-function stopAutoSpin() {
-  sauto = 0;
-  if (slotAutoTimer) { clearTimeout(slotAutoTimer); slotAutoTimer = null; }
-  syncAutoBtn();
-}
 G.slots = el => {
   stopAutoSpin();
   onAbort(() => { sauto = 0; if (slotAutoTimer) { clearTimeout(slotAutoTimer); slotAutoTimer = null; } });
-  if (!slotView) slotView = [0, 1, 2].map(() => [slRnd(), slRnd(), slRnd()]);
-  const bl = `<div class="sl-bulbs">${'<i></i>'.repeat(13)}</div>`;
+  if (mpLive) vrAnte = false;
+  if (!vrView) vrView = [0, 1, 2, 3, 4].map(c => [vrPick(c), vrPick(c), vrPick(c)]);
+  const bl = `<div class="vr-bulbs">${'<i></i>'.repeat(15)}</div>`;
   el.innerHTML = `
-    <div class="sl-cab" id="smc">
+    <div class="vr-cab" id="smc">
       ${bl}
-      <div class="sl-title">LUCKY 7s</div>
-      <div class="sl-jp"><small>👑 GRAND 777 JACKPOT</small><b id="jpVal">${S.jp.toLocaleString()}</b></div>
-      <div class="sl-win">${[0, 1, 2].map(i => `<div class="sl-reel" id="r${i}"><div class="sl-strip">${slCells(slotView[i])}</div></div>`).join('')}<div class="sl-line"></div></div>
+      <div class="vr-title"><span>VAULT</span> RUSH</div>
+      <div class="vr-jp"><small>👑 GRAND JACKPOT</small><b id="jpVal">${S.jp.toLocaleString()}</b></div>
+      <div class="vr-fsbar" id="vrfs"></div>
+      <div class="vr-board" id="vrboard">${[0, 1, 2, 3, 4].map(i => `<div class="vr-reel" id="r${i}"><div class="vr-strip">${vrCells(vrView[i])}</div></div>`).join('')}</div>
+      <div class="vr-bn" id="vrbn"></div>
+      <div class="vr-stats"><div><small>WIN</small><b id="vrwin">0</b></div><div id="vrcost" class="vr-cost"></div><div><small>BET</small><b id="slbet">🪙 ${fmtK(S.bet)}</b></div></div>
+      <div class="vr-ctl">
+        <button class="vr-side" id="aub" onclick="toggleAutoSpin()">🔁 AUTO</button>
+        <button class="vr-spin" id="spb" onclick="vrSpin()">SPIN</button>
+        <button class="vr-side" id="spdb" onclick="cycleSlotSpeed()">⚡ 1X</button>
+      </div>
+      <div class="vr-ctl2">
+        <button class="vr-pill ${vrAnte ? 'on' : ''}" id="vrante" onclick="vrToggleAnte()">🎲 ANTE +25%</button>
+        <button class="vr-pill gold" onclick="vrBuyMenu()">💰 BONUS BUY</button>
+        <button class="vr-pill" onclick="vrInfo()">📖 INFO</button>
+      </div>
+      <div class="vr-mod" id="vrmod"></div>
       ${bl}
-      <div class="sl-bn" id="slbn"></div>
     </div>
-    <div class="sl-ctl">
-      <button class="chip" id="aub" onclick="toggleAutoSpin()">Auto: OFF</button>
-      <button class="chip" id="spdb" onclick="cycleSlotSpeed()">1X</button>
-      <button class="sl-spin" id="spb" onclick="spin()">SPIN</button>
-      <div class="sl-bet"><small>BET</small><b id="slbet">🪙 ${S.bet}</b></div>
-    </div>
-    <p id="res" class="res"></p>
-    <div id="slotHist" class="sl-hist"></div>
-    <div class="sl-pt">${Object.entries(SM).map(([s, m], i) => `<div id="slp${i}"><span>${s}${s}${s}</span><b>x${m}</b></div>`).join('')}<div id="slp5"><span>🍒🍒</span><b>x1</b></div></div>`;
-  renderSlotHist();
-  syncAutoBtn();
+    <p id="res" class="res"></p>`;
+  syncAutoBtn(); vrCost();
 };
-function renderSlotHist() {
-  const e = $('#slotHist');
-  if (e && slotHist.length) e.innerHTML = slotHist.slice(0, 6).map(x => `<span>${x}</span>`).join('');
-}
-function toggleAutoSpin() {
-  if (sauto) { stopAutoSpin(); toast('Auto Spin OFF'); return; }
-  sauto = 1; syncAutoBtn(); toast('Auto Spin ON');
-  if (!busy) spin();
-}
-async function spin() {
-  if (slotAutoTimer) { clearTimeout(slotAutoTimer); slotAutoTimer = null; }
-  if (busy) return;
-  if (P().clean < S.bet) { stopAutoSpin(); return toast('Not enough coins - try Skill, Aim or Quiz'); }
-  const keepAuto = sauto;
-  const rid = startRound();
-  sauto = keepAuto;
-  syncAutoBtn();
-  const b = stake();
-  if (!b) { busy = 0; stopAutoSpin(); return; }
-  S.jp = (S.jp || 2500) + Math.max(5, Math.round(b * .25));
-  save();
-  T('jpVal', S.jp.toLocaleString());
 
-  const r = [0, 1, 2].map(slRnd);
-  const triple7 = r.every(x => x === '7️⃣');
-  const m = r[0] === r[1] && r[1] === r[2] ? SM[r[0]] : r.filter(x => x === '🍒').length === 2 ? 1 : 0;
-  let settled = false, bonusJp = 0;
+async function vrSpin(mode) {
+  if (slotAutoTimer) { clearTimeout(slotAutoTimer); slotAutoTimer = null; }
+  if (busy || !$('#smc')) return;
+  const buy = mode === 'buy' || mode === 'super';
+  if (mpLive && buy) return;
+  const ante = vrAnte && !mpLive && !buy, bet = mpLive ? 1 : S.bet;
+  const cost = mpLive ? 1 : buy ? bet * VR_BUY[mode === 'super' ? 1 : 0] : Math.ceil(bet * (ante ? 1.25 : 1));
+  if (!mpLive && P().clean < cost) { stopAutoSpin(); return toast('Not enough coins - try Skill, Aim or Quiz'); }
+  const keepAuto = sauto, rid = startRound();
+  sauto = keepAuto;
+  if (!mpLive) { P().clean -= cost; refresh(); if (!buy) { S.jp = (S.jp || 2500) + Math.max(1, Math.round(bet * .03)); } save(); T('jpVal', S.jp.toLocaleString()); }
+  const alive = () => rid === roundId && $('#smc');
+  let tot = 0, jp = 0, settled = false;
+  const unit = mpLive ? 1 : bet;
   const settle = () => {
-    if (settled) return;
-    settled = true;
-    cleanups.delete(settle);
-    busy = 0;
-    if (triple7) { bonusJp = S.jp; P().clean += bonusJp; S.jp = 2500; save(); refresh(); }
-    slotHist.unshift(r.join('') + (m ? ` x${m}` : ''));
-    slotHist.length = Math.min(slotHist.length, 6);
-    done('Slots', b, m, triple7 ? `👑 JACKPOT +${bonusJp}!` : m >= 25 ? '💎 BIG WIN!' : m ? 'Winner!' : 'No luck');
+    if (settled) return; settled = true; cleanups.delete(settle); busy = 0;
+    if (jp && !mpLive) { P().clean += jp; S.jp = 2500; save(); refresh(); }
+    const coins = Math.round(tot * unit) + jp;
+    const m = mpLive ? tot : coins / cost;
+    const t = jp ? `👑 JACKPOT +${fmtK(jp)}!` : m >= 50 ? '🔥 EPIC WIN' : m >= 20 ? '💎 MEGA WIN' : m >= 10 ? '⭐ BIG WIN' : m > 1 ? 'Winner!' : coins ? 'Small win' : 'No luck';
+    done('Slots', cost, m, t);
   };
   onAbort(settle);
-
-  T('res', '');
-  const bn = $('#slbn'); if (bn) bn.className = 'sl-bn';
-  document.querySelectorAll('.sl-cell.win,.sl-pt .got').forEach(x => x.classList.remove('win', 'got'));
+  const setWin = () => T('vrwin', fmtK(Math.round(tot * unit)));
   const sb = $('#spb'); if (sb) { sb.disabled = true; sb.textContent = '···'; }
+  const obn = $('#vrbn'); if (obn) obn.classList.remove('show');
+  T('res', ''); setWin();
   const spd = getSlotSpeed().mult;
-  noise(.08, .25, 300);
-  const dur = [1400, 1950, 2500].map(d => Math.round(d / spd)), fin = r.map(s => [slRnd(), s, slRnd()]);
-  [0, 1, 2].forEach(i => {
-    const reel = $('#r' + i); if (!reel) return;
-    const strip = reel.firstElementChild, len = 14 + i * 6, seq = slotView[i].slice();
-    while (seq.length < len - 3) seq.push(slRnd());
-    seq.push(...fin[i]);
-    strip.style.transition = 'none'; strip.style.transform = 'translateY(0)';
-    strip.innerHTML = slCells(seq);
-    reel.classList.add('sp');
-    void strip.offsetHeight;
-    strip.style.transition = `transform ${dur[i]}ms cubic-bezier(.22,.9,.3,1.05)`;
-    strip.style.transform = `translateY(-${(len - 3) * SLH}px)`;
-    slotView[i] = fin[i];
-    trackTimeout(() => { reel.classList.remove('sp'); snd(170, .1, 'square', .2); noise(.05, .15, 2000); }, dur[i]);
-  });
-  const tk = trackInterval(() => snd(380 + Math.random() * 260, .03, 'triangle', .04), Math.max(45, Math.round(110 / spd)));
-  trackTimeout(() => clearInterval(tk), Math.max(80, dur[2] - Math.round(150 / spd)));
-  await zz(dur[2] + Math.round(280 / spd));
-  if (rid !== roundId || !$('#smc')) return;
 
-  [0, 1, 2].forEach(i => { const s = $('#r' + i).firstElementChild; s.style.transition = 'none'; s.style.transform = 'none'; s.innerHTML = slCells(fin[i]); });
-  settle();
-  const net = Math.round(b * m) - b;
-  if (m) {
-    const cherryPair = m === 1;
-    [0, 1, 2].forEach(i => { if (!cherryPair || r[i] === '🍒') $('#r' + i).children[0].children[1].classList.add('win'); });
-    const pi = cherryPair ? 5 : SY.indexOf(r[0]), pe = $('#slp' + pi); if (pe) pe.classList.add('got');
-    const sm = $('#smc');
-    if (bn) {
-      bn.innerHTML = triple7 ? `<span>👑 JACKPOT</span><b>+${bonusJp.toLocaleString()} 🪙</b>` : `<span>${m >= 25 ? 'BIG WIN' : 'WIN'} x${m}</span><b>+${net.toLocaleString()} 🪙</b>`;
-      bn.className = 'sl-bn show' + (m >= 10 ? ' big' : '');
-      trackTimeout(() => bn.classList.remove('show'), 2400);
+  const land = async (grid, free, forceAnt) => { /* animate reels to land on grid */
+    document.querySelectorAll('.vr-cell.win').forEach(x => x.classList.remove('win'));
+    document.querySelectorAll('.vr-reel').forEach(x => x.classList.remove('ant'));
+    noise(.08, .25, 300);
+    let xs = 0, extra = 0, last = 0;
+    for (let i = 0; i < 5; i++) {
+      const reel = $('#r' + i); if (!reel) return;
+      if (i >= 3 && !free && xs >= 2 && (forceAnt || grid.slice(i).some(c => c.includes('X')))) { extra += 650; reel.classList.add('ant'); }
+      const dur = Math.round((780 + i * 240 + extra) / spd);
+      const strip = reel.firstElementChild, len = 11 + i * 4, seq = vrView[i].slice();
+      while (seq.length < len - 3) seq.push(vrPick(i));
+      seq.push(...grid[i]);
+      strip.style.transition = 'none'; strip.style.transform = 'translateY(0)'; strip.innerHTML = vrCells(seq);
+      reel.classList.add('sp'); void strip.offsetHeight;
+      strip.style.transition = `transform ${dur}ms cubic-bezier(.2,.85,.3,1.04)`;
+      strip.style.transform = `translateY(-${(len - 3) * VCH}px)`;
+      vrView[i] = grid[i].slice();
+      const hasX = grid[i].includes('X');
+      trackTimeout(() => { reel.classList.remove('sp', 'ant'); snd(hasX ? 880 : 170, .1, hasX ? 'triangle' : 'square', .2); noise(.05, .15, 2000); }, dur);
+      if (hasX) xs += grid[i].filter(s => s === 'X').length;
+      last = dur;
     }
-    if (sm) {
-      if (m >= 10) { sm.classList.add('flash'); trackTimeout(() => sm.classList.remove('flash'), 1900); }
-      for (let i = 0; i < (m >= 10 ? 18 : 6); i++) {
-        const s = document.createElement('span');
-        s.textContent = '🪙';
-        s.style.cssText = `position:absolute;left:${Math.random() * 95}%;top:-24px;font-size:22px;z-index:6;animation:fall 1.5s ${Math.random() * .6}s ease-in forwards`;
-        sm.appendChild(s);
-        trackTimeout(() => s.remove(), 2400);
-      }
+    const tk = trackInterval(() => snd(380 + Math.random() * 260, .03, 'triangle', .04), Math.max(45, Math.round(110 / spd)));
+    trackTimeout(() => clearInterval(tk), Math.max(80, last - 120));
+    await zz(last + Math.round(220 / spd));
+    if (!alive()) return false;
+    for (let i = 0; i < 5; i++) { const s = $('#r' + i).firstElementChild; s.style.transition = 'none'; s.style.transform = 'none'; s.innerHTML = vrCells(grid[i]); }
+    return true;
+  };
+  const light = ev => { /* highlight winning cells */
+    ev.lines.forEach(l => { for (let c = 0; c < l.n; c++) { const cell = $('#r' + c).firstElementChild.children[VR_LINES[l.li][c]]; if (cell) cell.classList.add('win'); } });
+    if (ev.sc >= 3) document.querySelectorAll('.vr-cell[data-s="X"]').forEach(x => x.classList.add('win'));
+  };
+  const forceScatters = g => { const cols = [0, 1, 2, 3, 4].sort(() => Math.random() - .5).slice(0, 3); cols.forEach(c => { g[c][Math.random() * 3 | 0] = 'X'; }); return g; };
+  const reveal = async (ev, mult, label) => {
+    const w = (ev.lw + ev.sw) * mult;
+    if (w > 0) {
+      tot += w; setWin(); light(ev);
+      const coins = Math.round(w * unit);
+      vrBanner(`<span>${label || (w >= 10 ? 'BIG WIN' : 'WIN')}${mult > 1 ? ' · x' + mult : ''}</span><b>+${fmtK(coins)} 🪙</b>`, 1500 / spd, w >= 10 ? 'big' : '');
+      if (w >= 5) { vrCoins(w >= 20 ? 20 : 8); const sm = $('#smc'); if (sm) { sm.classList.add('flash'); trackTimeout(() => sm.classList.remove('flash'), 1500); } }
+      snd(520 + Math.min(w, 20) * 25, .12, 'triangle', .15);
+      await zz(Math.round((w >= 5 ? 1500 : 900) / spd));
     }
+    return w;
+  };
+  const jpCheck = ev => { if (!mpLive && !jp && ev.lines.some(l => l.sym === '7' && l.n === 5)) jp = S.jp; };
+
+  /* ---- base spin ---- */
+  let g = vrGrid(ante, false), forced = false;
+  if (buy) { g = forceScatters(g); forced = true; }
+  if (!(await land(g, false, forced))) return;
+  let ev = vrEval(g);
+  if (buy) ev = Object.assign(vrEval(g), { sc: Math.max(3, vrEval(g).sc) }); /* guarantee trigger */
+  jpCheck(ev);
+  await reveal(ev, 1);
+  if (!alive()) return;
+  if (jp) { vrBanner(`<span>👑 GRAND JACKPOT</span><b>+${fmtK(jp)} 🪙</b>`, 2600, 'big'); vrCoins(30); fx.fanfare && fx.fanfare(); await zz(2200); if (!alive()) return; }
+
+  /* ---- free spins ---- */
+  if (ev.sc >= 3) {
+    let left = mode === 'super' ? 10 : VR_FS(ev.sc), mult = mode === 'super' ? 3 : 1, cnt = 0;
+    const fsb = $('#vrfs'), cab = $('#smc');
+    cab.classList.add('fs');
+    vrBanner(`<span>🎉 FREE SPINS</span><b>${left} SPINS</b>`, 1900, 'big'); vrCoins(14); fx.siren && fx.siren();
+    await zz(2000); if (!alive()) return;
+    const featStart = tot;
+    while (left > 0 && cnt++ < 60) {
+      left--;
+      if (fsb) { fsb.innerHTML = `<span>FREE SPINS <b>${left + 1}</b></span><span>MULTIPLIER <b>x${mult}</b></span>`; fsb.classList.add('show'); }
+      const fg = vrGrid(ante, true);
+      if (!(await land(fg, true))) return;
+      const fe = vrEval(fg);
+      jpCheck(fe);
+      const w = await reveal(fe, mult, 'FREE SPIN');
+      if (!alive()) return;
+      if (w > 0 && mult < 15) mult++;
+      if (fe.sc >= 3) { left += 5; vrBanner('<span>RETRIGGER</span><b>+5 SPINS</b>', 1500, 'big'); await zz(1600); if (!alive()) return; }
+      if (fsb) fsb.innerHTML = `<span>FREE SPINS <b>${left}</b></span><span>MULTIPLIER <b>x${mult}</b></span>`;
+    }
+    if (fsb) fsb.classList.remove('show');
+    cab.classList.remove('fs');
+    const fw = Math.round((tot - featStart) * unit);
+    vrBanner(`<span>FEATURE TOTAL</span><b>+${fmtK(fw)} 🪙</b>`, 2600, 'big'); vrCoins(26);
+    await zz(2400); if (!alive()) return;
   }
-  renderSlotHist();
+
+  settle();
   if (sb) { sb.disabled = false; sb.textContent = 'SPIN'; }
   syncAutoBtn();
   if (sauto && $('#smc')) {
     slotAutoTimer = setTimeout(() => {
       slotAutoTimer = null;
-      if (sauto && !busy && $('#smc')) spin();
-      else if (P().clean < S.bet) stopAutoSpin();
-    }, Math.max(250, Math.round(1000 / getSlotSpeed().mult)));
+      if (sauto && !busy && $('#smc')) vrSpin();
+    }, Math.max(250, Math.round(900 / spd)));
   }
 }
+const spin = () => vrSpin();
 
 /* Roulette - wheel, ball and a full vertical betting table */
 const RED = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
@@ -2981,7 +3305,7 @@ const rpay = (k, n) => {
 const rtot = () => Object.values(rb).reduce((a, b) => a + b, 0);
 const rcol = n => n === 0 ? 'g' : RED.includes(n) ? 'r' : '';
 function rinfo(t) {
-  T('rltot', rtot().toLocaleString() + ' 🪙');
+  T('rltot', fmtK(rtot()) + ' 🪙');
   if (t !== undefined) T('res', t);
 }
 function rhist() {
@@ -2991,7 +3315,7 @@ function rhist() {
 function rsyncChips() {
   document.querySelectorAll('.rt').forEach(e => {
     const amt = rb[e.dataset.k];
-    if (amt) e.dataset.c = amt; else delete e.dataset.c;
+    if (amt) { e.dataset.c = fmtK(amt); e.dataset.t = chipTier(amt); } else { delete e.dataset.c; delete e.dataset.t; }
     e.classList.remove('won', 'hit-num');
   });
 }
@@ -3191,25 +3515,67 @@ async function flip(c) {
 }
 
 /* Plinko (with multi-ball batch tally) */
-const PM = [8, 3, 1.4, .6, .3, .6, 1.4, 3, 8];
+/* Paytables modelled on real casino 8-row Plinko boards: low / medium / high risk, ~99% RTP (1% house edge) */
+const PLT = { low: [5.6, 2.1, 1.1, 1, .5, 1, 1.1, 2.1, 5.6], med: [13, 3, 1.3, .7, .4, .7, 1.3, 3, 13], high: [29, 4, 1.5, .3, .2, .3, 1.5, 4, 29] };
+let plRisk = (() => { try { const v = localStorage.getItem('lv_plrisk'); return PLT[v] ? v : 'med'; } catch (e) { return 'med'; } })();
+let PM = PLT[plRisk].slice();
 const C8 = [1, 8, 28, 56, 70, 56, 28, 8, 1];
 const PD = [.3, .27, .27, .27, .27, .27, .27, .27, .38];
 const PC = PD.reduce((a, x) => (a.push((a.length ? a[a.length - 1] : 0) + x), a), []);
-const pcol = m => m >= 3 ? '#ffd24a' : m >= 1 ? '#00ffa3' : '#ff4d6d';
-let pbs = [], pps = [], pfl = {}, pbf = {};
+const pcol = m => m >= 10 ? '#ff7a00' : m >= 3 ? '#ffd24a' : m >= 1 ? '#00ffa3' : '#ff4d6d';
+let pbs = [], pps = [], pfl = {}, pbf = {}, plMine = 0, plSh = false, plMyNet = 0, plOppNet = 0;
+const plNet = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmtK(Math.abs(n));
+function plScore() {
+  if (plSh) {
+    const e = $('#plscore'); if (e) e.innerHTML = `<span>You x${plTot} · ${PL_BALLS - plN} left</span><span>${escHTML(mpOppName())} x${plOppNet} · ${Math.max(0, PL_BALLS - plOppN)} left</span>`;
+    const r = $('#plrisk'); if (r && plN) r.style.display = 'none';
+    return;
+  }
+  const e = $('#plscore'); if (!e) return;
+  e.innerHTML = '';
+}
 
 G.plinko = el => {
-  pbs = []; pps = []; pfl = {}; pbf = {}; plHist = [];
+  plSh = !!(mpSession && mpSession.game === 'plinko' && el.closest && el.closest('#mpArena') && !el.closest('.mx-pre'));
+  plN = 0; plTot = 0; plDone = 0; plOppN = 0;
+  PM = PLT[plRisk].slice();
+  pbs = []; pps = []; pfl = {}; pbf = {}; plHist = []; plMine = 0; plMyNet = 0; plOppNet = 0;
   onAbort(() => { pbs = []; pps = []; });
+  if (plSh) mpHook(d => {
+    if (d.g !== 'pl' || !Array.isArray(d.ks) || d.ks.length !== 9 || d.ks[0] !== 0) return;
+    for (let i = 1; i < 9; i++) { const df = d.ks[i] - d.ks[i - 1]; if (df !== 0 && df !== 1) return; }
+    const bet = Math.max(0, Math.min(1e9, Math.floor(Number(d.b)) || 0)), pm = PLT[d.r] || PLT.med;
+    pbs.push({ ks: d.ks.map(Number), t0: performance.now() + Math.max(0, Math.min(2000, Number(d.dl) || 0)), h: -1, tr: [], opp: 1, dn: pm[d.ks[8]] });
+    ploop();
+  });
   el.innerHTML = `
-    <div class="pl-felt"><div class="ft">PLINKO · 8 ROWS</div>
-      <canvas id="pc" style="width:min(100%,300px,calc((100svh - 420px) * .88));min-width:230px;aspect-ratio:300/340;display:block;margin:auto"></canvas>
+    <div class="pl-felt"><div class="ft" id="plft">PLINKO · 8 ROWS</div>${plSh ? mpLegend() + '<div class="pl-leg" id="plscore"></div>' : ''}
+      <div style="width:min(100%,300px,calc((100svh - 420px) * .88));min-width:230px;margin:auto"><canvas id="pc" style="width:100%;aspect-ratio:300/312;display:block"></canvas><div class="pl-odds" id="plpt"></div></div>
       <div class="pl-hist" id="plh"></div></div>
-    <div class="rl-bar"><div class="rl-tot"><small>BET</small><b>🪙 ${mpLive ? 'MATCH' : S.bet}</b></div><button class="rl-spin" onclick="drop(1)">DROP</button><div class="rl-mini"><button class="chip" onclick="drop(5)">×5</button></div></div>
-    <div class="pt">${PM.map((m, i) => `<div style="border-color:${pcol(m)}"><b style="color:${pcol(m)}">x${m}</b>${(C8[i] / 2.56).toFixed(1)}%</div>`).join('')}</div>
+    <div class="pl-risk" id="plrisk"></div>
+    <div class="rl-bar"><div class="rl-tot"><small>BET</small><b class="betlbl">🪙 ${fmtK(S.bet)}</b></div><button class="rl-spin" id="pldrop" onclick="drop(1)">DROP</button><div class="rl-mini"><button class="chip" onclick="drop(5)">×5</button></div></div>
     <p id="res" class="res"></p>`;
+  plRender();
+  plScore();
   ploop();
 };
+function plRender() {
+  if (plSh && plN) setTimeout(() => { const r = $('#plrisk'); if (r) r.style.display = 'none'; });
+  const rtp = PM.reduce((t, m, i) => t + m * C8[i], 0) / 256 * 100;
+  T('plft', 'PLINKO · 8 ROWS · RTP ' + rtp.toFixed(1) + '%');
+  const pt = $('#plpt');
+  if (pt) pt.innerHTML = PM.map((m, i) => `<div style="border-color:${pcol(m)}"><b style="color:${pcol(m)}">x${m}</b>${(C8[i] / 2.56).toFixed(1)}%</div>`).join('');
+  const rk = $('#plrisk');
+  if (rk) rk.innerHTML = [['low', 'Low'], ['med', 'Medium'], ['high', 'High']].map(([k, l]) => `<button type="button" class="${plRisk === k ? 'on' : ''}" onclick="setPlRisk('${k}')">${l}</button>`).join('');
+}
+function setPlRisk(k) {
+  if (!PLT[k] || k === plRisk) return;
+  if (pbs.length) return toast('Wait for the balls to land');
+  plRisk = k; PM = PLT[k].slice();
+  try { localStorage.setItem('lv_plrisk', k); } catch (e) {}
+  snd(520, .04, 'triangle', .08);
+  plRender(); ploop();
+}
 function bpos(b, t) {
   let j = PC.findIndex(x => t < x);
   if (j < 0) j = 8;
@@ -3241,10 +3607,10 @@ function ploop() {
 function pdraw2(c) {
   const d = window.devicePixelRatio || 1, now = performance.now();
   const ac = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim() || '#00ffa3';
-  if (c.width !== 300 * d || c.height !== 340 * d) { c.width = 300 * d; c.height = 340 * d; }
+  if (c.width !== 300 * d || c.height !== 312 * d) { c.width = 300 * d; c.height = 312 * d; }
   const g = c.getContext('2d');
   g.setTransform(d, 0, 0, d, 0, 0);
-  g.clearRect(0, 0, 300, 340);
+  g.clearRect(0, 0, 300, 312);
 
   for (let r = 0; r < 8; r++) {
     for (let i = 0; i <= r; i++) {
@@ -3255,19 +3621,6 @@ function pdraw2(c) {
     }
   }
   g.shadowBlur = 0;
-  g.font = 'bold 11px sans-serif';
-  g.textAlign = 'center';
-  PM.forEach((m, i) => {
-    const x = 150 + (i - 4) * 32, a = now - (pbf[i] || -1e9), gl = a < 600 ? 1 - a / 600 : 0;
-    g.fillStyle = pcol(m);
-    g.globalAlpha = .22 + gl * .7;
-    g.beginPath(); g.roundRect(x - 16, 298, 32, 28, 6); g.fill();
-    g.globalAlpha = 1;
-    g.strokeStyle = pcol(m); g.lineWidth = 2; g.stroke();
-    g.fillStyle = '#fff';
-    g.fillText('x' + m, x, 316);
-  });
-
   pbs = pbs.filter(b => {
     const t = (now - b.t0) / 1000;
     if (t < 0) return true;
@@ -3281,19 +3634,22 @@ function pdraw2(c) {
     const [x, y] = bpos(b, t);
     b.tr.push([x, y]);
     if (b.tr.length > 12) b.tr.shift();
+    const bc = b.opp ? '#ff2bd6' : ac;
     b.tr.forEach(([tx, ty], i) => {
       g.globalAlpha = i / b.tr.length * .4;
-      g.fillStyle = ac;
+      g.fillStyle = bc;
       g.beginPath(); g.arc(tx, ty, 6 * i / b.tr.length, 0, 7); g.fill();
     });
     g.globalAlpha = 1;
     const gr = g.createRadialGradient(x - 2, y - 2, 1, x, y, 8);
-    gr.addColorStop(0, '#fff'); gr.addColorStop(1, ac);
+    gr.addColorStop(0, '#fff'); gr.addColorStop(1, bc);
     g.fillStyle = gr;
     g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill();
 
     if (t >= PC[8]) {
       pbf[b.ks[8]] = now;
+      { const bx = $('#plpt') && $('#plpt').children[b.ks[8]]; if (bx) { bx.classList.add('hit'); setTimeout(() => bx.classList.remove('hit'), 650); } }
+      if (b.opp) { plOppN++; plOppNet = plR(plOppNet + (b.dn || 0)); plScore(); }
       const m = PM[b.ks[8]];
       snd(m >= 1 ? 220 : 120, .12, 'square', .12);
       for (let i = 0; i < (m >= 3 ? 60 : m >= 1 ? 25 : 8); i++) {
@@ -3313,7 +3669,31 @@ function pdraw2(c) {
     return p.l > 0;
   });
 }
+let plN = 0, plTot = 0, plDone = 0, plOppN = 0;
+const PL_BALLS = 10, plR = v => Math.round(v * 100) / 100;
+function mpDrop(n) {
+  if (!mpSession || mpSession.myMetric != null) return;
+  const rid = roundId, k0 = Math.min(n, PL_BALLS - plN);
+  for (let q = 0; q < k0; q++) {
+    let k = 0;
+    const ks = [0];
+    for (let i = 0; i < 8; i++) { k += Math.random() < .5 ? 1 : 0; ks.push(k); }
+    const mult = PM[k];
+    plN++;
+    mpSendLive({ g: 'pl', ks, r: plRisk, b: 1, dl: q * 260 });
+    pbs.push({ ks, t0: performance.now() + q * 260, h: -1, tr: [] });
+    trackTimeout(() => {
+      if (rid !== roundId) return;
+      plDone++; plTot = plR(plTot + mult); plh(mult); plScore();
+      if (plDone === PL_BALLS) submitMpScore(plTot, 'x' + plTot + ' from 10 balls');
+    }, q * 260 + PC[8] * 1000);
+  }
+  if (plN >= PL_BALLS) { const b = $('#pldrop'); if (b) b.disabled = true; }
+  plScore();
+  ploop();
+}
 function drop(n) {
+  if (plSh) return mpDrop(n);
   const rid = roundId, who = S.c;
   const batch = { count: 0, returned: 0, spent: 0 };
   for (let q = 0; q < n; q++) {
@@ -3325,10 +3705,12 @@ function drop(n) {
     const ks = [0];
     for (let s = 0; s < 8; s++) { k += Math.random() < .5 ? 1 : 0; ks.push(k); }
     const mult = PM[k];
+    if (plSh) mpSendLive({ g: 'pl', ks, r: plRisk, b, dl: q * 260 });
     pbs.push({ ks, t0: performance.now() + q * 260, h: -1, tr: [] });
     trackTimeout(() => {
       if (rid !== roundId) return;
       batch.returned += Math.round(b * mult); plh(mult);
+      if (plSh) { plMyNet += Math.round(b * mult) - b; plScore(); }
       done('Plinko', b, mult, n > 1 ? `${batch.count} balls · returned ${batch.returned}/${batch.spent} 🪙` : 'x' + mult, who);
     }, q * 260 + PC[8] * 1000);
   }
@@ -3494,7 +3876,7 @@ G.poker = el => {
       <div class="pk-row" id="pkc"></div>
       <div class="ft" id="pkn"></div>
       <div id="pkhint" style="margin-top:6px"></div></div>
-    <div class="rl-bar"><div class="rl-tot"><small>BET</small><b>🪙 ${mpLive ? 'MATCH' : S.bet}</b></div><span id="pkb" style="flex:1;display:flex;justify-content:center"></span><div style="width:48px"></div></div>
+    <div class="rl-bar"><div class="rl-tot"><small>BET</small><b class="betlbl">🪙 ${mpLive ? 'MATCH' : fmtK(S.bet)}</b></div><span id="pkb" style="flex:1;display:flex;justify-content:center"></span><div style="width:48px"></div></div>
     <p id="res" class="res"></p>
     <details class="pk-pay"><summary>📜 Paytable</summary><table id="ptb"></table></details>`;
   pkUI();
@@ -5311,7 +5693,7 @@ const MP_GAMES = [
   { id: 'slots', cat: 'casino', ic: '🎰', name: 'Lucky Slots', desc: '3-reel spin showdown — highest payout multiplier wins' },
   { id: 'roulette', cat: 'casino', ic: '🎡', name: 'Roulette', desc: 'Independent predictions on the same wheel result — score match points' },
   { id: 'coin', cat: 'casino', ic: '🪙', name: 'Coin Flip', desc: 'Shared coin toss — call Heads or Tails for the pot' },
-  { id: 'plinko', cat: 'casino', ic: '🔻', name: 'Plinko', desc: 'Drop a peg ball and see who lands the higher multiplier' },
+  { id: 'plinko', cat: 'casino', ic: '🔻', name: 'Plinko', desc: '10 balls each, highest total multiplier wins' },
   { id: 'keno', cat: 'casino', ic: '🔢', name: 'Keno', desc: 'Shared 8-ball draw — pick 5 from 1–20; most hits wins' },
   { id: 'poker', cat: 'casino', ic: '♠️', name: 'Video Poker', desc: '5-card draw — hold cards & draw for the best hand' },
   { id: 'chess', cat: 'board', ic: '♟️', name: 'Chess', desc: 'Live chess: host plays white. Checkmate wins the pot' },
@@ -5342,7 +5724,7 @@ let mpCat = 'casino';
 let mpSelected = 'blackjack';
 let mpSession = null;
 let mpIncoming = null;
-let mpSeriesTarget = 1;
+let mpSeriesTarget = 3;
 let mpStakeAmount = 100;
 let mpStakeCustomMode = false;
 let mpSeries = null;
@@ -5943,7 +6325,7 @@ function rx(m) {
     snd(100, .6, 'sawtooth', .2);
     toast('⚠️ Your entire profile was reset!');
     go(tab);
-  } else if (m.t === 'mp_invite' && typeof m.game === 'string' && Number.isSafeInteger(Number(m.w)) && Number(m.w) >= 1 && Number(m.w) <= 100000000) {
+  } else if (m.t === 'mp_invite' && typeof m.game === 'string' && Number.isSafeInteger(Number(m.w)) && Number(m.w) >= 0 && Number(m.w) <= 100000000) {
     const gObj = MP_GAMES.find(g => g.id === m.game);
     if (!gObj) return;
     setFriendActivity({ status: 'playing', game: MP_GAMES.find(g => g.id === m.game)?.name || m.game, outcome: '', metric: '', coins: 0, net: 0 });
@@ -5965,7 +6347,7 @@ function rx(m) {
     if (mpSession && !mpSession.started) {
       mpSession.started = true;
       renderMpStage();
-      launchMpGame(mpSession);
+      mpOpenRound(mpSession);
     }
   } else if (m.t === 'mp_decline') {
     if (m.sid && (!mpSession || m.sid !== mpSession.sid)) return; // stale decline
@@ -5976,16 +6358,20 @@ function rx(m) {
     renderMpStage();
   } else if (m.t === 'mp_cancel') {
     abortRound();
+    const hadStake = !!(mpSession && mpSession.stakeDebited && !mpSession.stakeSettled);
     if (mpSession) refundMpStake(mpSession);
-    toast('Match cancelled by opponent · stake refunded');
+    toast(hadStake ? 'Match cancelled by opponent · stake refunded' : 'Opponent left the table');
     mpSession = null;
     mpIncoming = null;
     renderMpStage();
   } else if (m.t === 'mp_result' && mpSession && m.sid === mpSession.sid && typeof m.metric === 'number') {
     mpSession.oppMetric = m.metric;
     mpSession.oppLabel = typeof m.label === 'string' ? m.label.slice(0, 40) : '';
+    { const o = $('#mpOppSt'); if (o) o.textContent = ' ✅ finished'; }
     setFriendActivity({ status: 'finished', game: MP_GAMES.find(g => g.id === mpSession.game)?.name || mpSession.game, metric: mpSession.oppLabel });
     resolveMpSession();
+  } else if (m.t === 'mp_live' && mpSession && m.sid === mpSession.sid && m.d && typeof m.d === 'object') {
+    if (m.d.g === 'gate') mpGateIn(m.d); else mpLiveIn(m.d);
   } else if (m.t === 'mp_move' && mpSession && m.sid === mpSession.sid && m.mv && Number.isInteger(m.mv.q)) {
     mbIn(m.mv);
   } else if (m.t === 'mp_round_update' && typeof m.game === 'string') {
@@ -6000,7 +6386,7 @@ function rx(m) {
     });
   } else if (
     m.t === 'duel' &&
-    Number.isSafeInteger(m.w) && m.w >= 1 && m.w <= 100000000 &&
+    Number.isSafeInteger(m.w) && m.w >= 0 && m.w <= 100000000 &&
     Array.isArray(m.qs) && m.qs.length === 5 &&
     m.qs.every(q => q && typeof q.q === 'string' && Array.isArray(q.o) && q.o.length === 4 && q.o.every(v => typeof v === 'string') && Number.isInteger(q.a) && q.a >= 0 && q.a < 4)
   ) {
@@ -6020,7 +6406,7 @@ function rx(m) {
     if (mpSession && !mpSession.started) {
       mpSession.started = true;
       renderMpStage();
-      launchMpGame(mpSession);
+      mpOpenRound(mpSession);
     } else if (duel) {
       runDuel();
     }
@@ -6040,7 +6426,11 @@ function rx(m) {
   }
 }
 
+let mxSeen = 0;
 function cview() {
+  const last = String(chat[chat.length - 1] || '');
+  if (chat.length > mxSeen && $('#mpArena') && !document.body.classList.contains('mx-chat') && !last.startsWith('You:')) toast('💬 ' + last);
+  mxSeen = chat.length;
   const e = $('#clog');
   if (e) {
     e.replaceChildren(...chat.slice(-30).map(x => {
@@ -6065,7 +6455,7 @@ function renderHostRoomBox(statusText = '') {
   const box = $('#cbox');
   if (!box || !roomPin) return;
   box.innerHTML = `
-    <h3 style="font-size:14px;margin:4px 0">Players in this room</h3>${roomPlayers()}${friendActivityCard()}<div id="lobbyReqs"></div>
+    <h3 style="font-size:14px;margin:4px 0">Players in this room</h3>${roomPlayers()}<div id="lobbyReqs"></div>
     <p style="text-align:center;font-size:13px;margin:8px 0 4px">Room code (tap to ${showCode ? 'hide' : 'reveal'})</p>
     <div class="room-code" onclick="toggleCode()">${showCode ? escHTML(roomPin) : '••••••'}</div>
     <div class="row"><button class="chip" onclick="toggleCode()">${showCode ? '🙈 Hide' : '👁 Show'}</button><button class="chip" onclick="copyPin()">📋 Copy</button></div>
@@ -6445,8 +6835,8 @@ function selectMpGame(id) {
     btn.classList.toggle('on', btn.dataset.g === id);
   });
   const gObj = MP_GAMES.find(g => g.id === id);
-  const selected = $('.mp-selected-game');
-  if (selected && gObj) selected.innerHTML = `<span class="ico">${gObj.ic}</span><span><b>${escHTML(gObj.name)}</b><small>${escHTML(gObj.desc)}</small></span>`;
+  T('mxGo', mxGoLabel());
+  T('mxDesc', gObj ? gObj.desc : '');
 }
 
 function buildGameSeed(gameId) {
@@ -6462,6 +6852,7 @@ function buildGameSeed(gameId) {
     return { draw };
   }
   if (gameId === 'coin') return { outcome: Math.random() < .5 ? 0 : 1 };
+  if (gameId === 'blackjack') return { dq: Array.from({ length: 12 }, () => [1 + Math.random() * 13 | 0, '♠♥♦♣'[Math.random() * 4 | 0]]) };
   if (gameId === 'roulette') return { number: WH[Math.random() * 37 | 0] };
   if (gameId === 'simon') return { seq: [...Array(5)].map(() => Math.random() * 4 | 0) };
   return {};
@@ -6525,26 +6916,24 @@ function sendMpInvite() {
   if (!isRoomTransportOpen() && !isTestBotConnected()) return toast('Connect to a room first');
   if (mpSession && mpSession.started) return toast('Finish the active match first');
   if (isTestBotConnected() && MPB.includes(mpSelected)) return toast('Board games need a real opponent');
-  const w = Math.floor(Number(mpStakeAmount));
-  if (!Number.isSafeInteger(w) || w < 1) return toast('Choose a coin stake first');
-  if (P().clean < w) return toast('Not enough coins for this stake');
+  const w = 0; // the bet is chosen at the table, before each round
   if (!mpRematchPending || !mpSeries) mpSeries = { target: mpSeriesTarget, me: 0, opp: 0 };
   mpRematchPending = false;
+  mpOppBuf = []; mpOppHook = null;
   abortRound();
-  if (!debitMpStake(w)) return toast('Not enough coins for this stake');
   const sid = Math.random().toString(36).slice(2, 10);
   const seed = buildGameSeed(mpSelected);
   mpSession = {
     sid, game: mpSelected, w, seed, host: true, series: mpSeriesSnapshot(),
-    started: false, settled: false, stakeDebited: true, stakeSettled: false,
-    myMetric: null, myLabel: '', oppMetric: null, oppLabel: ''
+    started: false, settled: false, stakeDebited: false, stakeSettled: false,
+    myMetric: null, myLabel: '', oppMetric: null, oppLabel: '', rd: 0
   };
   setFriendActivity({ status: 'playing', game: MP_GAMES.find(g => g.id === mpSelected)?.name || mpSelected, outcome: '', metric: '', coins: 0, net: 0 });
   if (isTestBotConnected()) {
     mpSession.started = true;
-    toast(TEST_BOT_NAME + ' accepted · ' + w.toLocaleString() + ' coins staked');
+    toast(TEST_BOT_NAME + ' joined the table');
     renderMpStage();
-    launchMpGame(mpSession);
+    mpOpenRound(mpSession);
   } else if (mpSelected === 'duel') {
     send({ t: 'duel', w, series: mpSeriesSnapshot(), qs: seed.qs, n: S.c, sid, profile: mpProfileSnapshot() });
     renderMpStage();
@@ -6557,7 +6946,7 @@ function sendMpInvite() {
 function acceptMpInvite() {
   if (!mpIncoming) return;
   const inc = mpIncoming;
-  const w = Math.floor(Number(inc.w));
+  const w = 0;
   if (!Number.isSafeInteger(w) || w < 1 || P().clean < w) {
     toast('Not enough coins to accept this ' + (Number.isFinite(w) ? w.toLocaleString() : '') + ' coin stake');
     send({ t: 'mp_decline', sid: inc.sid });
@@ -6565,21 +6954,21 @@ function acceptMpInvite() {
     renderMpStage();
     return;
   }
-  if (!debitMpStake(w)) return toast('Not enough coins to accept');
+  mpOppBuf = []; mpOppHook = null;
   mpIncoming = null;
   mpSeries = inc.series || { target: mpSeriesTarget, me: 0, opp: 0 };
   mpSeriesTarget = mpSeries.target;
   mpSession = {
     sid: inc.sid || Math.random().toString(36).slice(2, 10),
     game: inc.game, w, host: false, series: mpSeriesSnapshot(), seed: inc.seed || {}, qs: inc.qs,
-    started: true, settled: false, stakeDebited: true, stakeSettled: false,
-    myMetric: null, myLabel: '', oppMetric: null, oppLabel: ''
+    started: true, settled: false, stakeDebited: false, stakeSettled: false,
+    myMetric: null, myLabel: '', oppMetric: null, oppLabel: '', rd: 0
   };
   setFriendActivity({ status: 'playing', game: MP_GAMES.find(g => g.id === inc.game)?.name || inc.game, outcome: '', metric: '', coins: 0, net: 0 });
   send({ t: 'mp_accept', sid: mpSession.sid, w, profile: mpProfileSnapshot() });
-  toast('Accepted · ' + w.toLocaleString() + ' coins staked');
+  toast('Joined the table');
   renderMpStage();
-  launchMpGame(mpSession);
+  mpOpenRound(mpSession);
 }
 
 function declineMpInvite() {
@@ -6592,10 +6981,11 @@ function declineMpInvite() {
 
 function abortMpMatchRefund() {
   if (!mpSession) return;
+  const had = mpSession.stakeDebited && !mpSession.stakeSettled;
   refundMpStake(mpSession);
   abortRound();
   if (!isTestBotConnected()) send({ t: 'mp_cancel', sid: mpSession.sid });
-  toast('Match cancelled · stake refunded');
+  toast(had ? 'Match cancelled · stake refunded' : 'Left the table');
   mpSession = null;
   renderMpStage();
 }
@@ -6620,19 +7010,21 @@ function submitMpScore(metric, label) {
   if (!isTestBotConnected()) send({ t: 'mp_result', sid: mpSession.sid, game: mpSession.game, metric: mpSession.myMetric, label: mpSession.myLabel });
   if (isTestBotConnected()) {
     const sid = mpSession.sid, game = mpSession.game, metric = mpSession.myMetric;
-    trackTimeout(() => {
+    const botWait = () => {
       if (!isTestBotConnected() || !mpSession || mpSession.sid !== sid || mpSession.settled) return;
-      const result = testBotMetric(game, metric);
+      if (['blackjack', 'roulette', 'plinko'].includes(game) && !mpSession.bot) return void trackTimeout(botWait, 400);
+      const result = mpSession.bot || testBotMetric(game, metric);
       mpSession.oppMetric = result.metric;
       mpSession.oppLabel = result.label;
       resolveMpSession();
-    }, 700);
+    };
+    trackTimeout(botWait, 700);
   }
   if (mpSession.oppMetric == null) {
     const st = $('#mpArena');
     if (st) {
       st.insertAdjacentHTML('beforeend', `
-        <div class="mp-scorebar"><span>Your Result: ${escHTML(mpSession.myLabel)}</span><span>⏳ Waiting for ${escHTML(isTestBotConnected() ? TEST_BOT_NAME : (peer || 'opponent'))}...</span></div>
+        <div class="mp-scorebar" id="mpWaitBar"><span>Your Result: ${escHTML(mpSession.myLabel)}</span><span>⏳ Waiting for ${escHTML(isTestBotConnected() ? TEST_BOT_NAME : (peer || 'opponent'))}...</span></div>
         <div class="row" id="mpWaitCancel" style="display:none"><button class="chip danger" onclick="abortMpMatchRefund()">Cancel Match</button></div>`);
       trackTimeout(() => {
         const wc = $('#mpWaitCancel');
@@ -6657,7 +7049,6 @@ function resolveMpSession() {
   if (win) mpSeries.me += 1; else if (!tie) mpSeries.opp += 1;
   const seriesTarget = Math.max(1, Number(mpSeries.target) || 5);
   const seriesDone = false; // open-ended: rematch as often as you like
-  const seriesLine = `Score ${mpSeries.me}–${mpSeries.opp}`;
 
   // Each player independently settles their own escrow after both scores arrive.
   const stakePayout = settleMpStake(s, win ? 'win' : tie ? 'tie' : 'loss');
@@ -6672,27 +7063,218 @@ function resolveMpSession() {
 
   const st = $('#mpArena');
   if (st) {
-    const foeN = isTestBotConnected() ? TEST_BOT_NAME : (peer || 'Opponent');
-const side = (p, n, score, w) => `<div class="rs-p ${w ? 'w' : ''}"><i>${w ? '👑' : ''}</i><div class="vs-av">${p ? charSVG(p, 74) : `<b>${isTestBotConnected() ? '🤖' : '👤'}</b>`}</div><span>${escHTML(n)}</span><strong>${escHTML(score)}</strong></div>`;
-st.innerHTML = `<div class="rs ${win ? 'w' : tie ? 't' : 'l'}">
-${win ? '<div class="rs-fx">' + Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37) % 96}%;--d:${i % 7 / 10}s">${'🪙✨🎉'.match(/./gu)[i % 3]}</i>`).join('') + '</div>' : ''}
-<small>${gObj.ic} ${gObj.name}</small>
-<h2>${win ? 'YOU WIN!' : tie ? 'TIE GAME!' : 'YOU LOSE!'}</h2>
-<div class="rs-pay">${win ? '+' + stakePayout.toLocaleString() : tie ? 'Stake refunded' : '−' + s.w.toLocaleString()} 🪙</div>
-<div class="rs-vs">${side(P(), S.c, s.myLabel, win)}<em>VS</em>${side(peerProfile, foeN, s.oppLabel, friendWon)}</div>
-<p>${seriesLine}</p>
-<button class="mp-go" onclick="rematchMpGame('${s.game}')">🔁 Play Same Game Again</button>
-<button class="rs-alt" onclick="endMpSeriesAndBrowse()">🎮 Play Another Game</button>
-</div>`;
-}
+    const foeN = mpOppName(), over = mxOver(), sWin = over && mpSeries.me > mpSeries.opp;
+    ['#mpWaitBar', '#mpWaitCancel', '#mpAfter'].forEach(q => { const e = st.querySelector(q); if (e) e.remove(); });
+    ($('#mxStage') || st).insertAdjacentHTML('beforeend', `<div class="mx-res ${win ? 'w' : tie ? 't' : 'l'}" id="mpAfter">
+      <h2>${over && mpSeries.target > 1 ? (sWin ? 'You won the series' : escHTML(foeN) + ' won the series') : win ? 'You win' : tie ? 'Tie, play it again' : 'You lose'}</h2>
+      <div class="mx-pay">${win ? '+' + stakePayout.toLocaleString() : tie ? 'Bet refunded' : '−' + s.w.toLocaleString()} 🪙</div>
+      ${mxScore()}
+      <p>You: ${escHTML(s.myLabel)}<br>${escHTML(foeN)}: ${escHTML(s.oppLabel)}</p>
+      <button class="mp-go" id="mxNext" onclick="mpGateReady()">Next round</button>
+      <button class="mx-link" onclick="$('#mpAfter').hidden=true">See the table</button>
+    </div>`);
+    mpGateOpen(s);
+  }
 win ? jingle(5) : tie ? snd(320, .2) : snd(140, .4, 'sawtooth', .12);
-  mpSession = null;
-  if (seriesDone) { mpSeries = null; mpRematchPending = false; }
+}
+
+
+/* ---------- TABLE FLOW: pick game -> bet together -> play -> play again with a new bet ---------- */
+let mpGateCustomMode = false;
+function mpOpenRound(sess) {
+  mpGateOpen(sess);
+}
+function mpAgain() { if (mpSession && mpSession.settled) mpGateOpen(mpSession); }
+const mxNeed = () => Math.floor(((mpSeries && mpSeries.target) || mpSeriesTarget) / 2) + 1;
+const mxOver = () => !!mpSeries && Math.max(mpSeries.me, mpSeries.opp) >= mxNeed();
+function mxScore() {
+  const n = mxNeed(), me = mpSeries ? mpSeries.me : 0, op = mpSeries ? mpSeries.opp : 0;
+  const pips = v => Array.from({ length: n }, (_, i) => `<i class="${i < v ? 'on' : ''}"></i>`).join('');
+  return `<div class="mx-score"><div><span>${escHTML(S.c)}</span><p>${pips(me)}</p></div><b>${me} : ${op}</b><div class="o"><span>${escHTML(mpOppName())}</span><p>${pips(op)}</p></div></div>`;
+}
+function mxChat() { const on = document.body.classList.toggle('mx-chat'), d = $('.mx-chatbox'); if (d) d.open = on; cview(); }
+const mxCoins = () => { const n = P().clean; return n < 1e6 ? n.toLocaleString() : fmtK(n); };
+function mxTop(sess) {
+  const g = MP_GAMES.find(x => x.id === sess.game) || { name: 'Match' };
+  const t = (mpSeries && mpSeries.target) || mpSeriesTarget;
+  const sub = (t > 1 ? 'Best of ' + t + ' · ' + (mpSeries ? mpSeries.me + ':' + mpSeries.opp : '0:0') : 'Single game') + (sess.w ? ' · pot ' + fmtK(sess.w * 2) : '');
+  return `<div class="mx-top"><button onclick="abortMpMatchRefund()" aria-label="Leave table">✕</button><div><b>${escHTML(g.name)}</b><small>${sub}<span id="mpOppSt"></span></small></div><span class="mx-coins">🪙 ${mxCoins()}</span><button onclick="mxChat()" aria-label="Chat">💬</button></div>`;
+}
+const mxFrame = sess => mxTop(sess) + '<div id="mxStage"><div id="mpPlayArea"></div></div><div id="mpGateBox"></div>';
+function mxPreview(sess) {
+  const el = $('#mpPlayArea'), g = MP_GAMES.find(x => x.id === sess.game) || { ic: '🎮', name: 'Game', desc: '' };
+  el.className = 'mx-pre';
+  if (MPCZ.includes(sess.game)) {
+    el.innerHTML = `<div class="cz-table" style="--h:${MPCZ.indexOf(sess.game) * 50}"><div class="card" id="gv"></div></div>`;
+    try { G[sess.game]($('#gv')); } catch (e) {}
+    busy = 0;
+  } else el.innerHTML = `<div class="mx-inv"><b>${g.ic}</b><h3>${escHTML(g.name)}</h3><p>${escHTML(g.desc || '')}</p></div>`;
+}
+function mpGateOpen(sess) {
+  if (!mpSession || mpSession !== sess || !$('#mpArena')) return;
+  abortRound(); busy = 0; mpOppBuf = []; mpOppHook = null;
+  document.body.classList.remove('mx-chat');
+  sess.rd = (sess.rd || 0) + 1;
+  Object.assign(sess, { w: 0, settled: false, stakeDebited: false, stakeSettled: false, myMetric: null, myLabel: '', oppMetric: null, oppLabel: '', gMy: 0, gGo: 0, bot: null, phase: 'gate' });
+  if (sess.host) sess.seed = buildGameSeed(sess.game);
+  if (!$('#mxStage')) { $('#mpArena').innerHTML = mxFrame(sess); mxPreview(sess); }
+  mpGateDraw(sess);
+}
+function mpGateDraw(s) {
+  const st = $('#mpGateBox');
+  if (!st || !mpSession || mpSession !== s) return;
+  const bal = P().clean, foe = escHTML(mpOppName()), playing = !!s.gGo;
+  const oppBet = s.oppG && s.oppG.rd === s.rd ? s.oppG.bet : 0;
+  let cur = Math.floor(Number(mpStakeAmount)) || 10;
+  if (!playing && cur > bal) { cur = [...CHIPS].reverse().find(v => v <= bal) || Math.max(0, bal); mpStakeAmount = cur; mpGateCustomMode = false; }
+  const ready = !!s.gMy, after = !!$('#mpAfter');
+  const label = ready ? 'Waiting for ' + foe + '…' : mxOver() ? 'Play again' : after ? 'Next round' : mpStartLabel(s.game);
+  const nx = $('#mxNext'); if (nx) { nx.textContent = label; nx.disabled = ready || bal < 1; }
+  st.innerHTML = `<div class="mx-bet ${playing ? 'locked' : ''}">
+    <div class="${ready ? 'mpg-lock' : ''}"><div class="mx-amt"><span>${playing ? 'In this round' : 'Your bet'}</span><b>🪙 <span id="mxAmt">${fmtK(playing ? s.w : ready ? s.gMy : cur)}</span></b></div>${chipsHTML('data-mpg', mpGateCustomMode ? null : cur, 'mpGateSet')}
+    ${playing ? '' : `<details class="mx-more"><summary>Custom amount</summary><div class="mp-stake-custom"><input id="mpgCustom" type="number" min="1" max="100000000" step="1" inputmode="numeric" placeholder="Custom bet" aria-label="Custom bet"><button type="button" class="bet-ok" onclick="mpGateCustom()">✓</button></div></details>`}</div>
+    ${playing ? '' : bal < 1 ? '<p class="res lose">You are out of coins. Win some in Skill, Aim or Quiz.</p>' : `<button class="mp-go" onclick="mpGateReady()" ${ready ? 'disabled' : ''}>${label}</button>
+    <p class="mx-note">${oppBet ? foe + ' is ready with 🪙 ' + fmtK(oppBet) : foe + ' is choosing'}. The lower bet is played. You have 🪙 ${fmtK(bal)}.</p>`}
+  </div>`;
+}
+const mpStartLabel = g => ({ blackjack: 'Deal', poker: 'Deal', slots: 'Spin' })[g] || 'Start';
+function mpGateSet(v) {
+  const s = mpSession; if (!s || s.gMy) return;
+  const n = Math.floor(Number(v));
+  if (!Number.isSafeInteger(n) || n < 1 || n > 100000000) return toast('Choose a whole coin amount');
+  mpStakeAmount = n; mpGateCustomMode = false;
+  document.querySelectorAll('[data-mpg]').forEach(b => b.classList.toggle('on', Number(b.dataset.mpg) === n));
+  const c = $('#mpgCustom'); if (c) c.value = '';
+  T('mxAmt', fmtK(n));
+  snd(520, .04, 'triangle', .08);
+}
+function mpGateCustom() {
+  const s = mpSession, el = $('#mpgCustom'); if (!s || s.gMy || !el) return;
+  const n = Math.floor(Number(el.value));
+  if (!Number.isSafeInteger(n) || n < 1 || n > 100000000) return toast('Choose a whole coin amount');
+  mpStakeAmount = n; mpGateCustomMode = true;
+  document.querySelectorAll('[data-mpg]').forEach(b => b.classList.remove('on'));
+  T('mxAmt', fmtK(n));
+  snd(520, .04, 'triangle', .08);
+}
+function mpGateReady() {
+  const s = mpSession; if (!s || s.gMy || s.gGo) return;
+  const bet = Math.floor(Number(mpStakeAmount));
+  if (!Number.isSafeInteger(bet) || bet < 1 || bet > P().clean) return toast('Not enough coins for this bet');
+  if (mxOver()) { mpSeries.me = 0; mpSeries.opp = 0; }
+  s.gMy = bet;
+  if (isTestBotConnected()) { const rd = s.rd, seed = s.seed; trackTimeout(() => { if (mpSession !== s || s.rd !== rd || s.gGo) return; s.oppG = { rd, bet, seed }; mpGateDraw(s); mpGateCheck(s); }, 900 + Math.random() * 900); }
+  else send({ t: 'mp_live', sid: s.sid, d: { g: 'gate', rd: s.rd, bet, seed: s.host ? s.seed : undefined } });
+  mpGateDraw(s); mpGateCheck(s);
+}
+function mpGateIn(d) {
+  const s = mpSession; if (!s) return;
+  const rd = Number(d.rd), bet = Math.floor(Number(d.bet));
+  if (!Number.isSafeInteger(rd) || rd < 1 || !Number.isSafeInteger(bet) || bet < 1 || bet > 100000000) return;
+  if (s.oppG && s.oppG.rd > rd) return;
+  s.oppG = { rd, bet, seed: d.seed && typeof d.seed === 'object' ? d.seed : null };
+  if (s.rd === rd) { mpGateDraw(s); mpGateCheck(s); }
+}
+function mpGateCheck(s) {
+  if (!s || s !== mpSession || !s.gMy || s.gGo || !s.oppG || s.oppG.rd !== s.rd) return;
+  if (!s.host && !s.oppG.seed) return;
+  let seed = s.host ? s.seed : s.oppG.seed, qs;
+  if (!s.host && s.game === 'duel') {
+    const okQ = q => q && typeof q.q === 'string' && Array.isArray(q.o) && q.o.length === 4 && q.o.every(v => typeof v === 'string') && Number.isInteger(q.a) && q.a >= 0 && q.a < 4;
+    if (!Array.isArray(seed.qs) || seed.qs.length !== 5 || !seed.qs.every(okQ)) return;
+    qs = seed.qs.map(q => ({ ...q, q: escHTML(q.q), o: q.o.map(escHTML), big: escHTML(String(q.big || '')) }));
+  } else if (seed && Array.isArray(seed.qs)) qs = seed.qs;
+  const w = Math.min(s.gMy, s.oppG.bet);
+  if (!debitMpStake(w)) { s.gMy = 0; toast('Not enough coins for this bet'); mpGateDraw(s); return; }
+  s.gGo = 1; s.w = w; s.stakeDebited = true; s.stakeSettled = false; s.settled = false;
+  s.seed = seed; s.qs = qs; s.phase = 'play';
+  launchMpGame(s);
+}
+
+/* ---------- TEST BOT: plays for real on the shared board through the same live channel ---------- */
+function mpBotPlay(sess, rid) {
+  const alive = () => rid === roundId && mpSession === sess && !sess.settled;
+  const at = (ms, fn) => trackTimeout(() => { if (alive()) fn(); }, ms);
+  const g = sess.game, seed = sess.seed || {};
+  const rnd = n => Math.random() * n | 0;
+  if (g === 'blackjack') {
+    const okC = c => Array.isArray(c) && Number.isInteger(c[0]) && c[0] >= 1 && c[0] <= 13 && '♠♥♦♣'.includes(c[1]);
+    const dqs = (Array.isArray(seed.dq) ? seed.dq : []).filter(okC).map(c => ({ r: c[0], s: c[1] }));
+    let di = 0;
+    const dn = () => di < dqs.length ? dqs[di++] : { r: 1 + rnd(13), s: '♠♥♦♣'[rnd(4)] };
+    const mine = () => ({ r: 1 + rnd(13), s: '♠♥♦♣'[rnd(4)] });
+    const dealer = [dn(), dn()], hand = [mine(), mine()];
+    const push = res => mpLiveIn({ g: 'bj', over: res ? 1 : 0, hs: [{ res: res || '', c: hand.map(c => [c.r, c.s, 0]) }] });
+    let t = 1000;
+    at(t, () => push(''));
+    const plan = () => {
+      if (val(hand) < 17 && hand.length < 8) {
+        t += 1100;
+        at(t, () => { hand.push(mine()); push(''); plan(); });
+      } else {
+        t += 900;
+        at(t, () => {
+          const p = val(hand);
+          while (val(dealer) < 17 && p <= 21) dealer.push(dn());
+          const d = val(dealer);
+          let m = 0, txt = 'Dealer wins';
+          if (p > 21) txt = 'Bust';
+          else if (p === 21 && hand.length === 2 && !(d === 21 && dealer.length === 2)) { m = 2.5; txt = 'Blackjack!'; }
+          else if (d > 21 || p > d) { m = 2; txt = 'You win'; }
+          else if (p === d) { m = 1; txt = 'Push'; }
+          sess.bot = { metric: m, label: txt + ' · x' + m };
+          push(txt);
+        });
+      }
+    };
+    plan();
+  } else if (g === 'plinko') {
+    let n = 0, tot = 0;
+    const drop = () => {
+      const ks = [0]; let k = 0;
+      for (let i = 0; i < 8; i++) { k += Math.random() < .5 ? 1 : 0; ks.push(k); }
+      mpLiveIn({ g: 'pl', ks, r: plRisk, b: 1, dl: 0 });
+      tot = Math.round((tot + PLT[plRisk][k]) * 100) / 100;
+      if (++n < 10) at(500, drop); else at(1800, () => { sess.bot = { metric: tot, label: 'x' + tot + ' from 10 balls' }; });
+    };
+    at(900, drop);
+  } else if (g === 'roulette') { at(50, () => {
+    const keys = [...document.querySelectorAll('.rt[data-k]')].filter(e => !e.classList.contains('rl-bp') && !e.classList.contains('rl-bcus')).map(e => e.dataset.k);
+    if (!keys.length) return;
+    const num = Number(seed.number ?? 0), b = {}, n = 3 + rnd(3), unit = S.bet;
+    for (let i = 0; i < n; i++) {
+      const k = keys[rnd(keys.length)];
+      at(900 + i * 800, () => { b[k] = (b[k] || 0) + unit; mpLiveIn({ g: 'rl', b: { ...b } }); snd(600, .04, 'triangle', .08); });
+    }
+    at(900 + n * 800, () => {
+      mpLiveIn({ g: 'rl', b: { ...b }, lock: 1 });
+      const total = Object.values(b).reduce((a, x) => a + x, 0), payout = Object.keys(b).reduce((a, k) => a + b[k] * rpay(k, num), 0), net = payout - total;
+      const color = num === 0 ? 'Green' : RED.includes(num) ? 'Red' : 'Black';
+      sess.bot = { metric: payout, label: `${num} ${color} · ${payout} return (${net >= 0 ? '+' : ''}${net} net)` };
+    });
+  });
+  } else if (g === 'coin') {
+    const o = seed.outcome === 1 ? 1 : 0, pick = rnd(2), hit = pick === o ? 1 : 0;
+    at(1500, () => { sess.bot = { metric: hit, label: (pick ? 'Tails' : 'Heads') + ' → ' + (o ? 'Tails' : 'Heads') + (hit ? ' ✓' : ' ✗') }; });
+  } else if (g === 'keno') {
+    const draw = Array.isArray(seed.draw) ? seed.draw : [], ch = [];
+    while (ch.length < 5) { const x = 1 + rnd(20); if (!ch.includes(x)) ch.push(x); }
+    const hits = ch.filter(x => draw.includes(x)).length;
+    at(2500, () => { sess.bot = { metric: hits, label: hits + '/5 hits' }; });
+  }
 }
 
 function endMpSeriesAndBrowse() { mpSession = null; mpSeries = null; mpRematchPending = false; renderMpStage(); }
 
-let mpRoulettePicks = [];
+let mpRoulettePicks = [], mpRoLock = 0, mpRoOppLock = 0, mpRoSpun = 0;
+const mpRoShare = lock => mpSendLive({ g: 'rl', b: { ...rb }, lock: lock ? 1 : 0 });
+function mpRoOpp(b) {
+  document.querySelectorAll('.rt').forEach(e => {
+    const old = e.querySelector('.oc'); if (old) old.remove();
+    const a = Number(b[e.dataset.k]);
+    if (a > 0 && a < 1e12) { const i = document.createElement('i'); i.className = 'oc'; i.textContent = fmtK(a); e.appendChild(i); }
+  });
+}
 
 
 
@@ -6701,13 +7283,13 @@ function rinfoMp() {
   const total = rtot();
   T('rltot', total.toLocaleString() + ' 🪙');
   T('mpRInfo', total ? 'Chips placed · spin when ready' : 'Tap the table to stack chips.');
-  T('mpRBet', 'Bet 🪙 ' + S.bet);
+  T('mpRBet', 'Bet 🪙 ' + fmtK(S.bet));
 }
 function mpRoulettePlace(key) {
-  if (!mpSession || mpSession.myMetric != null || mpSession.game !== 'roulette') return;
+  if (!mpSession || mpSession.myMetric != null || mpRoLock || mpSession.game !== 'roulette') return;
   rb[key] = (rb[key] || 0) + S.bet;
   rbStack.push([key,S.bet]);
-  rsyncChips(); rinfoMp(); snd(600,.04,'triangle',.1);
+  rsyncChips(); rinfoMp(); snd(600,.04,'triangle',.1); mpRoShare();
 }
 
 // Multiplayer casino games share the exact chip denominations and custom bet control
@@ -6721,23 +7303,24 @@ function setMpCasinoBet(value) {
     b.classList.toggle('on', Number(b.dataset.mpCasinoBet) === n);
   });
   const input = $('#mpCasinoBetCustom');
-  if (input && document.activeElement !== input) input.value = String(n);
+  if (input && document.activeElement !== input) input.value = CHIPS.includes(n) ? '' : String(n);
   const rouletteBet = $('#mpRBet');
-  if (rouletteBet) rouletteBet.textContent = 'Bet 🪙 ' + n.toLocaleString();
+  if (rouletteBet) rouletteBet.textContent = 'Bet 🪙 ' + fmtK(n);
   snd(520, .04, 'triangle', .08);
 }
 function applyMpCasinoCustomBet(commit) {
+  if (!commit) return;
   const input = $('#mpCasinoBetCustom');
   if (!input) return;
   const cleaned = String(input.value || '').replace(/[^0-9]/g, '');
-  if (!cleaned) {
-    if (commit) input.value = String(S.bet);
-    return;
-  }
-  setMpCasinoBet(Math.min(1000000000, Math.max(1, parseInt(cleaned, 10))));
+  if (!cleaned) return toast('Enter a bet amount, then confirm');
+  const n = Math.min(1000000000, Math.max(1, parseInt(cleaned, 10)));
+  setMpCasinoBet(n);
+  input.value = CHIPS.includes(n) ? '' : String(n);
+  toast('Bet set to 🪙 ' + fmtK(n));
 }
 function mpCasinoBetControl() {
-  return `<div class="cz-bet mp-casino-bet" id="mpCasinoBet"><small>BET</small><div class="row">${[10,25,100,500].map(v => `<button class="bc ${S.bet === v ? 'on' : ''}" data-mp-casino-bet="${v}" onclick="setMpCasinoBet(${v})">${v}</button>`).join('')}<input id="mpCasinoBetCustom" type="number" min="1" max="1000000000" step="1" inputmode="numeric" aria-label="Custom online casino bet" placeholder="Custom" value="${S.bet}" oninput="applyMpCasinoCustomBet(false)" onchange="applyMpCasinoCustomBet(true)" onkeydown="if(event.key==='Enter'){applyMpCasinoCustomBet(true);this.blur()}" style="width:82px;padding:6px 8px;font-size:13px;font-weight:700;text-align:center"></div></div>`;
+  return `<div class="cz-bet chipbox mp-casino-bet" id="mpCasinoBet"><small>BET</small>${chipsHTML('data-mp-casino-bet', S.bet, 'setMpCasinoBet')}<div class="bet-custom"><input id="mpCasinoBetCustom" class="chip-custom" type="number" min="1" max="1000000000" step="1" inputmode="numeric" aria-label="Custom online casino bet" placeholder="Custom amount" value="${CHIPS.includes(S.bet) ? '' : S.bet}" onkeydown="if(event.key==='Enter'){applyMpCasinoCustomBet(true);this.blur()}"><button type="button" class="bet-ok" onclick="applyMpCasinoCustomBet(true)">✓ Confirm</button></div></div>`;
 }
 
 /* ---------- ONLINE BOARD GAMES (turn-based, move sync) ---------- */
@@ -6877,9 +7460,12 @@ function launchMpGame(sess) {
   // Each player has already escrowed the displayed coin stake; settle after both scores arrive.
   const rid = startRound();
   const gObj = MP_GAMES.find(g => g.id === sess.game);
-  const casinoBetControl = MPCZ.includes(sess.game) && sess.game !== 'roulette' ? mpCasinoBetControl() : '';
-  st.innerHTML = `<div class="mp-scorebar"><span>${gObj ? gObj.ic + ' ' + gObj.name : 'Match'}</span><span>${sess.w.toLocaleString()} coins staked · Winner takes pot</span><button class="chip" onclick="abortMpMatchRefund()">↩ Change game</button></div>${casinoBetControl}<div id="mpPlayArea"></div>`;
+  document.body.classList.remove('mx-chat');
+  st.innerHTML = mxFrame(sess);
+  st.dataset.game = sess.game;
+  mpGateDraw(sess);
   const area = $('#mpPlayArea');
+  if (isTestBotConnected()) mpBotPlay(sess, rid);
 
   if (sess.game === 'roulette') {
     // Multiplayer roulette now uses the same wheel and chip table as Casino Roulette.
@@ -6887,16 +7473,17 @@ function launchMpGame(sess) {
     rb = {}; rbStack = [];
     const table = rtable('mpRoulettePlace');
     busy = 0; // startRound() sets busy=1, which would make the bet buttons ignore taps
-    area.innerHTML = `<div class="cz-table" style="--h:${Object.keys(CG).indexOf('roulette') * 50}"><div class="cz-title"><span>🎡 Roulette</span><small id="czbet">Bet 🪙 ${S.bet}</small></div><div class="card" id="gv"><div class="rl-wheel"><canvas id="rw"></canvas><div class="rl-res" id="rlres"></div></div><div class="rl-hist" id="rhist">Shared wheel result appears here</div></div><div class="rl-bar"><div class="rl-tot"><small>ON TABLE</small><b id="rltot">0 🪙</b></div><button class="rl-spin" id="mpRSpin">🎡 SPIN</button><div class="rl-mini"><button class="chip" id="mpRUndo">↩️</button><button class="chip" id="mpRClear">🗑</button></div></div><p id="mpRInfo" class="res">Tap the table to stack chips. Both players use the same result.</p></div><div class="rl-table">${table}<div class="rl-betsel">${rlBetSelHTML()}</div></div><div class="sl-pt" style="grid-template-columns:repeat(3,1fr)"><div><span>Single number</span><b>x36</b></div><div><span>Dozens</span><b>x3</b></div><div><span>Red, Black, Odd, Even, Low, High</span><b>x2</b></div></div><p class="mp-mode-note">Your multiplayer match stake is already reserved above. Table chips set your round score and do not charge extra coins.</p>`;
+    area.innerHTML = mpLegend() + `<div class="cz-table" style="--h:${Object.keys(CG).indexOf('roulette') * 50}"><div class="cz-title"><span>🎡 Roulette</span><small id="czbet">Bet 🪙 ${fmtK(S.bet)}</small></div><div class="card" id="gv"><div class="rl-wheel"><canvas id="rw"></canvas><div class="rl-res" id="rlres"></div></div><div class="rl-hist" id="rhist">Shared wheel result appears here</div></div><div class="rl-bar"><div class="rl-tot"><small>ON TABLE</small><b id="rltot">0 🪙</b></div><button class="rl-spin" id="mpRSpin">🎡 SPIN</button><div class="rl-mini"><button class="chip" id="mpRUndo">↩️</button><button class="chip" id="mpRClear">🗑</button></div></div><p id="mpRInfo" class="res">Tap the table to stack chips. Both players share this table and the same spin.</p></div><div class="rl-table">${table}<div class="rl-betsel">${rlBetSelHTML()}</div></div><div class="sl-pt" style="grid-template-columns:repeat(3,1fr)"><div><span>Single number</span><b>x36</b></div><div><span>Dozens</span><b>x3</b></div><div><span>Red, Black, Odd, Even, Low, High</span><b>x2</b></div></div><p class="mp-mode-note">Your multiplayer match stake is already reserved above. Table chips set your round score and do not charge extra coins.</p>`;
+    { const dock = document.createElement('div'); dock.className = 'mx-dock'; dock.append(area.querySelector('.rl-betsel'), area.querySelector('.rl-bar'), area.querySelector('#mpRInfo')); area.append(dock); }
     wdraw();
     const resultNum = Number(sess.seed?.number ?? WH[Math.random()*37|0]);
-    $('#mpRUndo').onclick = () => { if (mpSession?.myMetric != null || !rbStack.length) return; const [k,a] = rbStack.pop(); rb[k] = (rb[k]||0)-a; if (rb[k]<=0) delete rb[k]; rsyncChips(); rinfoMp(); };
-    $('#mpRClear').onclick = () => { if (mpSession?.myMetric != null) return; rb={}; rbStack=[]; rsyncChips(); rinfoMp(); };
-    $('#mpRSpin').onclick = async () => {
-      if (rid !== roundId || !mpSession || mpSession.myMetric != null) return;
+    $('#mpRUndo').onclick = () => { if (mpSession?.myMetric != null || mpRoLock || !rbStack.length) return; const [k,a] = rbStack.pop(); rb[k] = (rb[k]||0)-a; if (rb[k]<=0) delete rb[k]; rsyncChips(); rinfoMp(); mpRoShare(); };
+    $('#mpRClear').onclick = () => { if (mpSession?.myMetric != null || mpRoLock) return; rb={}; rbStack=[]; rsyncChips(); rinfoMp(); mpRoShare(); };
+    mpRoLock = 0; mpRoOppLock = 0; mpRoSpun = 0;
+    const runSpin = async () => {
+      if (mpRoSpun || rid !== roundId || !mpSession || mpSession.myMetric != null) return;
+      mpRoSpun = 1;
       const keys = Object.keys(rb), total = rtot();
-      if (!total) return toast('Tap the table to place chips');
-      $('#mpRSpin').disabled = true;
       const payout = keys.reduce((sum,k)=>sum + rb[k]*rpay(k,resultNum),0);
       const idx = WH.indexOf(resultNum), start = ra, target = -Math.PI/2 - (idx + .5)*S37;
       const delta = ((target-start)%(2*Math.PI)+2*Math.PI)%(2*Math.PI), end = start+delta+8*Math.PI;
@@ -6911,12 +7498,25 @@ function launchMpGame(sess) {
       T('mpRInfo',`Result: ${resultNum} ${color} · Return ${payout} · Net ${net}`);
       submitMpScore(payout,`${resultNum} ${color} · ${payout} return (${net>=0?'+':''}${net} net)`);
     };
+    $('#mpRSpin').onclick = () => {
+      if (rid !== roundId || !mpSession || mpRoLock || mpSession.myMetric != null) return;
+      if (!rtot()) return toast('Tap the table to place chips');
+      mpRoLock = 1; $('#mpRSpin').disabled = true;
+      mpRoShare(1);
+      if (mpRoOppLock) runSpin(); else T('mpRInfo', 'Locked in · waiting for ' + mpOppName() + '…');
+    };
+    mpHook(d => {
+      if (d.g !== 'rl' || !d.b || typeof d.b !== 'object') return;
+      mpRoOpp(d.b);
+      if (d.lock) { mpRoOppLock = 1; if (mpRoLock) runSpin(); else T('mpRInfo', mpOppName() + ' is ready · place your chips and spin'); }
+    });
   } else if (MPCZ.includes(sess.game)) {
     area.innerHTML = `<div class="cz-table" id="mpPlay" style="--h:${MPCZ.indexOf(sess.game) * 50}"><div class="card" id="gv"></div></div>`;
-    mpLive = { sid: sess.sid };
+    if (sess.game !== 'plinko') mpLive = { sid: sess.sid };
     busy = 0; // startRound() sets busy=1, which made every casino button ignore taps
     G[sess.game]($('#gv'));
-    onAbort(() => { mpLive = null; });
+    busy = 0;
+    if (sess.game === 'blackjack') bjD(); else if (sess.game === 'slots') vrSpin(); else if (sess.game === 'poker') pkD();
   } else if (MPB.includes(sess.game)) {
     busy = 0; mbStart(area, sess);
   } else if (sess.game === 'q_mil') {
@@ -7015,7 +7615,7 @@ function launchMpGame(sess) {
         await zz(110);
         if (rid !== roundId) return;
       }
-      const mult = PM[k];
+      const mult = PLT.med[k];
       T('mpPRes', 'Landed on x' + mult);
       submitMpScore(mult, 'x' + mult);
     };
@@ -7224,22 +7824,35 @@ function launchMpGame(sess) {
 }
 
 function renderMpStage() {
+  document.body.classList.toggle('mp-at-table', !!(mpSession && mpSession.started));
   const wrap = $('#mpStageWrap');
   if (!wrap) return;
   const gO = id => MP_GAMES.find(g => g.id === id) || { ic: '🎮', name: 'Game' };
   const pk = $('#mpPick');
   if (pk) pk.style.display = (mpSession || mpIncoming) ? 'none' : 'block';
+  const fmt = t => t > 1 ? 'Best of ' + t : 'Single game';
+  const card = (g, title, sub, actions) => `<div class="mx-inv"><b>${g.ic}</b><h3>${title}</h3><p>${sub}</p><div class="row">${actions}</div></div>`;
   if (mpIncoming) {
     const g = gO(mpIncoming.game);
-    wrap.innerHTML = friendActivityCard() + `<div class="mp-invite"><div class="big" style="margin:0">${g.ic}</div><h3>${escHTML(mpIncoming.from)} challenges you!</h3><p style="margin:0 0 8px">${escHTML(g.name)} · First to ${mpIncoming.series?.target || 5} round wins · ${Number(mpIncoming.w).toLocaleString()} coins each</p><div class="row"><button class="b" onclick="acceptMpInvite()">✅ Accept</button><button class="chip danger" onclick="declineMpInvite()">Decline</button></div></div>`;
+    wrap.innerHTML = card(g, escHTML(mpIncoming.from) + ' challenges you', escHTML(g.name) + ' · ' + fmt(mpIncoming.series.target), '<button class="b" onclick="acceptMpInvite()">Accept</button><button class="chip" onclick="declineMpInvite()">Decline</button>');
     return;
   }
   if (mpSession && !mpSession.started) {
     const g = gO(mpSession.game);
-    wrap.innerHTML = friendActivityCard() + `<div class="mp-invite"><div class="big" style="margin:0">${g.ic}</div><h3>Waiting for ${escHTML(peer || 'your friend')}…</h3><p style="margin:0 0 8px">${escHTML(g.name)} · First to ${mpSession.series?.target || 5} round wins · ${mpSession.w.toLocaleString()} coins staked</p><button class="chip danger" onclick="abortMpMatchRefund()">Cancel</button></div>`;
+    wrap.innerHTML = card(g, 'Waiting for ' + escHTML(peer || 'your friend'), escHTML(g.name) + ' · ' + fmt(mpSession.series.target), '<button class="chip" onclick="abortMpMatchRefund()">Cancel</button>');
     return;
   }
-  wrap.innerHTML = friendActivityCard() + '<div id="mpArena"></div>';
+  document.body.classList.remove('mx-chat');
+  wrap.innerHTML = mpSession ? '<div id="mpArena"></div>' : '';
+}
+
+function mxGoLabel() {
+  const g = MP_GAMES.find(x => x.id === mpSelected);
+  return 'Play ' + g.name;
+}
+function mpSetSeries(n) {
+  mpSeriesTarget = n;
+  document.querySelectorAll('[data-bo]').forEach(b => b.classList.toggle('on', Number(b.dataset.bo) === n));
 }
 
 function disconnectRoom() {
@@ -7380,35 +7993,25 @@ function _tConnect() {
   let body;
   if (on) {
     const foe = isTestBotConnected() ? TEST_BOT_NAME : (peer || 'friend');
-const side = (p, n) => `<div class="vs-p"><div class="vs-av">${p ? charSVG(p, 78) : `<b>${isTestBotConnected() ? '🤖' : '?'}</b>`}</div><span>${escHTML(n)}</span></div>`;
-body = `<div class="vs">${side(P(), S.c)}<em>VS</em>${side(peerProfile, foe)}</div>
-<div id="mpStageWrap"></div>
+    body = `<div id="mpStageWrap"></div>
 <div id="mpPick">
-<h3>Choose your game</h3>
-<div class="mp-cat">${cats.map(([k, i, n]) => `<button class="chip ${mpCat === k ? 'on' : ''}" onclick="setMpCat('${k}')"><i>${i}</i><span>${n}</span></button>`).join('')}</div>
-<div class="mp-picker">${list.map(g => `<button class="mp-tile ${g.id === mpSelected ? 'on' : ''}" data-g="${g.id}" onclick="selectMpGame('${g.id}')"><b>${g.ic}</b><span>${escHTML(g.name)}</span></button>`).join('')}</div>
-<div class="mp-bet">
-<div class="mp-selected-game"><span class="ico">${ag.ic}</span><span><b>${escHTML(ag.name)}</b><small>${escHTML(ag.desc)}</small></span></div>
-<label>🪙 Stake per player</label>
-<div class="mp-stake-options">${[100,500,1000,5000].map(n => `<button class="chip ${!mpStakeCustomMode && mpStakeAmount===n?'on':''}" data-mp-stake="${n}" onclick="setMpStake(${n})">${n.toLocaleString()}</button>`).join('')}</div>
-<div class="mp-stake-custom"><input id="mpStakeCustom" type="number" min="1" max="100000000" step="1" inputmode="numeric" placeholder="Custom coins" aria-label="Custom coin stake"><button class="chip" onclick="setMpStakeCustom()">Set</button></div>
-<p class="mp-stake-note" id="mpStakeLabel">Pot: ${(mpStakeAmount*2).toLocaleString()} coins</p>
-<p class="mp-stake-note">Balance: ${P().clean.toLocaleString()} coins</p>
-<button class="mp-go" onclick="sendMpInvite()">⚔️ Challenge ${escHTML(foe)}</button>
-<p class="mp-mode-note">Both players stake the same amount. The winner takes the pot. Ties refund both players.</p>
+  <div class="mx-seg">${cats.map(([k, i, n]) => `<button class="${mpCat === k ? 'on' : ''}" onclick="setMpCat('${k}')">${n}</button>`).join('')}</div>
+  <div class="mx-games">${list.map(g => `<button class="mp-tile ${g.id === mpSelected ? 'on' : ''}" data-g="${g.id}" onclick="selectMpGame('${g.id}')"><b>${g.ic}</b><span>${escHTML(g.name)}</span></button>`).join('')}</div>
+  <p class="mx-note" id="mxDesc">${escHTML(ag.desc)}</p>
+  <div id="mxBo"><div class="mx-seg">${[1, 3, 5, 10].map(n => `<button data-bo="${n}" class="${mpSeriesTarget === n ? 'on' : ''}" onclick="mpSetSeries(${n})">${n === 1 ? '1 game' : 'Best of ' + n}</button>`).join('')}</div></div>
+  <button class="mp-go" id="mxGo" onclick="sendMpInvite()">${escHTML(mxGoLabel())}</button>
 </div>
-</div>
- <div class="ch"><h4>💬 Room chat</h4><div id="clog"></div>
+<details class="mx-chatbox"><summary>Chat and room</summary>
+<div class="ch"><div id="clog"></div>
 <div class="ch-q">${['GG 🤝','Nice! 🔥','Rematch? 🔁','😂'].map(t => `<button onclick="$('#cm').value='${t}';csend()">${t}</button>`).join('')}</div>
 <div class="ch-in"><input id="cm" placeholder="Message" onkeydown="if(event.key==='Enter')csend()"><button aria-label="Send" onclick="csend()">➤</button></div></div>
-<div class="rb"><button onclick="chooseGame()"><i>🎮</i>Choose game</button><button onclick="resetSameRoom()"><i>🔁</i>Reset room</button><button class="x" onclick="disconnectRoom()"><i>🚪</i>Leave room</button></div>`;
+<div class="mx-room"><button class="mx-link" onclick="resetSameRoom()">Reset room</button><button class="mx-link" onclick="disconnectRoom()">Leave room</button></div></details>`;
 } else if (roomPin) {
     body = '<div id="cbox"></div>';
   } else {
-    body = `<div class="st-hero"><div>🎲<b>⚔️</b>🃏</div><p>Create a room and share its code, or join a friend's room. Works on the same Wi-Fi or online.</p></div>
-<div class="st-go"><button class="a" onclick="mkRoom(false)"><i>🏠</i><b>Create room</b><small>Get a code to share</small></button><button onclick="joinUI()"><i>🔑</i><b>Join room</b><small>Enter a friend's code</small></button></div><div id="cbox"></div><div id="lobby"></div>`;
+    body = `<div class="st-go"><button class="a" onclick="mkRoom(false)"><i>🏠</i><b>Create room</b><small>Get a code to share</small></button><button onclick="joinUI()"><i>🔑</i><b>Join room</b><small>Enter a friend's code</small></button></div><div id="cbox"></div><div id="lobby"></div>`;
 }
-$('#main').innerHTML = `<div class="card"><h3>🌐 Play with a friend</h3><p class="res">${on ? '🟢 Connected to ' + escHTML(isTestBotConnected() ? TEST_BOT_NAME : (peer || 'friend')) + ' (' + link + ')' : roomPin ? '🟡 Room open' : '⚪ Not in a room'}</p>${body}</div>`;
+$('#main').innerHTML = `<div class="card mx-lobby"><div class="mx-head"><h3>Play with a friend</h3><small>${on ? '🟢 ' + escHTML(isTestBotConnected() ? TEST_BOT_NAME : (peer || 'friend')) : roomPin ? '🟡 Room open' : ''}</small></div>${body}</div>`;
   if (on) { renderMpStage(); cview(); }
   else if (roomPin && roomRole !== 'guest') renderHostRoomBox();
   else if (roomPin) { const b = $('#cbox'); if (b) b.innerHTML = `<p class="res">Joining room…</p><div class="row"><button class="chip danger" onclick="disconnectRoom()">Cancel</button></div>`; }
@@ -7725,6 +8328,7 @@ function tSettings() {
   $('#main').innerHTML = `
 <div class="sx-hero"><div class="sx-ava">${charSVG(p, 92)}</div><h2>Settings</h2><small>${escHTML(S.c)} · ${th} theme</small></div>
 <div class="pr-tiles"><div><i>🎨</i><b>${th}</b>Theme</div><div><i>${S.muted ? '🔇' : '🔊'}</i><b>${S.muted ? 'Muted' : 'On'}</b>Effects</div><div><i>🎵</i><b>${S.music ? 'On' : 'Off'}</b>Music</div></div>
+${cheat}
 <div class="ch"><div class="or-h"><h4>🎨 Appearance</h4><span>${th}</span></div>
   <div class="sx-th-grid">${THEMES.map(([k, l]) => `<button class="sx-th ${S.t === k ? 'on' : ''}" data-t="${k}" onclick="setTheme('${k}')"><span class="pv"><i></i><u></u></span>${l}</button>`).join('')}</div></div>
 <div class="ch"><div class="or-h"><h4>🔍 Display zoom</h4><span>Saved on this device</span></div>
@@ -7734,7 +8338,6 @@ function tSettings() {
 <div class="ch"><div class="or-h"><h4>🎧 Sound</h4><span>${S.muted ? 'Effects muted' : 'Effects on'}</span></div>
   ${row('🔊', 'Sound effects', 'Clicks, wins, shots and coins', !S.muted, 'toggleMute();tSettings()')}
   ${row('🎵', 'Lucky Lofi music', 'Chill background music', !!S.music, 'toggleMusic();tSettings()')}</div>
-${cheat}
 <div class="ch"><div class="or-h"><h4>💾 Data</h4><span>This device</span></div>
   <button class="sx-reset ${confirmResetFlag ? 'confirming' : ''}" onclick="resetCurrentPlayer()"><i>🗑️</i><span>${confirmResetFlag ? 'Tap again to erase everything' : 'Reset my progress'}</span></button>
   <small class="sx-note">Install: browser menu, then Add to Home screen.</small></div>`;
@@ -8626,7 +9229,7 @@ document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-
   let pendingInv = null;
   function launch(gameId, w) {
     const g = MP_GAMES.find(x => x.id === gameId); if (!g) return;
-    mpCat = g.cat; mpSelected = g.id; mpStakeAmount = w; mpStakeCustomMode = ![100, 500, 1000, 5000].includes(w);
+    mpCat = g.cat; mpSelected = g.id; mpStakeAmount = w; mpStakeCustomMode = !CHIPS.includes(w);
     sendMpInvite();
   }
   setInterval(() => {
