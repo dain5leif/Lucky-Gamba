@@ -1276,6 +1276,21 @@ body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;b
 .bz-bar{height:9px;border-radius:5px;background:#ffffff14;margin:10px 0 6px;overflow:hidden}.bz-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb347,#ffd86b)}.bz-bar.full i{background:#46e07a}
 .bz-pend{font-size:13px}.bz.lock{opacity:.55}
 </style>
+<style>
+.pk-felt .pk-row{gap:5px;padding:8px 0 0}
+.pk-felt .pkw{flex:1;max-width:66px;min-width:0}
+.pk-felt .pc2{box-sizing:border-box;width:100%;height:auto;aspect-ratio:5/7;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:9px;box-shadow:0 4px 10px #0009;transition:transform .15s}
+.pk-felt .pc2 i{font:900 22px/1 system-ui,sans-serif;font-style:normal}
+.pk-felt .pc2 b{font-size:28px;line-height:1.1}
+.pk-felt .pc2.hold{transform:translateY(-8px);box-shadow:0 0 0 3px #ffd24a,0 8px 14px #000a}
+.pk-felt .pc2.winc{box-shadow:0 0 0 3px #3ddc84,0 0 18px #3ddc84}
+.pk-felt .pc2.deal{animation:pkIn .3s ease-out backwards}
+@keyframes pkIn{from{opacity:0;transform:translateY(-30px) rotateY(90deg)}}
+.pk-pay table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.pk-pay td{padding:4px 8px}.pk-pay td+td{text-align:right}
+.pk-pay tr.hi{background:#ffd24a2b;color:#ffd24a;font-weight:800}
+.hx-go:disabled{opacity:.5;cursor:not-allowed}
+</style>
 </head>
 <body>
 <header>
@@ -2097,7 +2112,8 @@ function normalizeState(raw) {
       qp,
       qc,
       ...cleanCos(value),
-      ...cleanWork(value)
+      ...cleanWork(value),
+      hcd: Object.fromEntries(Object.entries(value.hcd || {}).filter(([, t]) => Number.isFinite(t)).slice(0, 20))
     };
   }
   if (!Object.keys(base.p).length) base.p.Player = mk();
@@ -2767,10 +2783,10 @@ const TABS = [
   ['home', '🏠', 'Home'],
   ['casino', '🎰', 'Casino'],
   ['board', '♟️', 'Board'],
+  ['heist', '🕵️', 'Heists'],
   ['skill', '🎯', 'Skill'],
   ['aim', '🎮', 'Aim'],
   ['quiz', '🧠', 'Quiz'],
-  ['heist', '🕵️', 'Heists'],
   ['jobs', '🧑‍🍳', 'Civilian'],
   ['biz', '🏢', 'Businesses'],
   ['laundry', '🧺', 'Laundry'],
@@ -4025,7 +4041,7 @@ async function flip(c) {
   noise(.1, .15, 1500);
   snd(500, .25, 'sine', .12);
   if (cn) {
-    cn.textContent = r ? '🦅' : '👑';
+    const roll = setInterval(() => { cn.textContent = cn.textContent === '👑' ? '🦅' : '👑'; }, 90); /* faces alternate so the result stays hidden */
     try {
       await cn.animate([
         { transform: 'translateY(0) rotateY(0deg) scale(1)' },
@@ -4033,6 +4049,8 @@ async function flip(c) {
         { transform: 'translateY(0) rotateY(2160deg) scale(1)' }
       ], { duration: 1400, easing: 'cubic-bezier(.3,.6,.4,1)' }).finished;
     } catch (e) {}
+    clearInterval(roll);
+    cn.textContent = r ? '🦅' : '👑';
   }
   if (rid !== roundId) return;
   busy = 0;
@@ -4400,6 +4418,27 @@ function pkHint(h) {
   if (highs) return `Hint: ${highs} high card${highs > 1 ? 's' : ''} (J/Q/K/A)`;
   return 'Tip: Hold pairs or 4-card flushes';
 }
+/* which cards are worth keeping */
+function pkBest(h) {
+  const all = f => h.map(f);
+  const [name, mult] = pe(h);
+  if (mult >= 4 && name !== 'Four of a Kind') return all(() => true);
+  const count = r => h.filter(c => c.r === r).length;
+  if (h.some(c => count(c.r) > 1)) {
+    return all(c => count(c.r) > 1);
+  }
+  const suit = '♠♥♦♣'.split('').find(s => h.filter(c => c.s === s).length === 4);
+  if (suit) return all(c => c.s === suit);
+  for (let lo = 1; lo <= 11; lo++) { /* four to a straight (ace low or high) */
+    const seen = new Set(), keep = all(c => {
+      const r = c.r === 1 && lo > 1 ? 14 : c.r;
+      if (r < lo || r > lo + 4 || seen.has(r)) return false;
+      seen.add(r); return true;
+    });
+    if (seen.size === 4) return keep;
+  }
+  return all(c => c.r === 1 || c.r > 10);
+}
 G.poker = el => {
   pk = null;
   onAbort(() => { pk = null; });
@@ -4410,22 +4449,24 @@ G.poker = el => {
       <div id="pkhint" style="margin-top:6px"></div></div>
     <div class="rl-bar"><div class="rl-tot"><small>BET</small><b class="betlbl">🪙 ${mpLive ? 'MATCH' : fmtK(S.bet)}</b></div><span id="pkb" style="flex:1;display:flex;justify-content:center"></span><div style="width:48px"></div></div>
     <p id="res" class="res"></p>
-    <details class="pk-pay"><summary>📜 Paytable</summary><table id="ptb"></table></details>`;
+    <div class="pk-pay"><table id="ptb"></table></div>`;
   pkUI();
 };
 function pkUI() {
   const c = $('#pkc');
   if (!c) return;
   const nm = pk && pk.over ? pe(pk.h)[0] : '', rk = r => ({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }[r] || r);
+  const win = pk && pk.over && pe(pk.h)[1] > 0 ? (pe(pk.h)[1] >= 4 && nm !== 'Four of a Kind' ? pk.h.map(() => true) : pk.h.map(x => pk.h.filter(y => y.r === x.r).length > 1)) : [];
   c.innerHTML = pk
-    ? pk.h.map((x, i) => `<div class="pkw" onclick="pkh(${i})"><div class="pc2 ${'♥♦'.includes(x.s) ? 'rd' : ''} ${pk.hold[i] && !pk.over ? 'hold' : ''}"><i>${rk(x.r)}</i><b>${x.s}</b></div><small>${pk.hold[i] && !pk.over ? 'HELD' : '&nbsp;'}</small></div>`).join('')
+    ? pk.h.map((x, i) => `<div class="pkw" onclick="pkh(${i})"><div class="pc2 ${'♥♦'.includes(x.s) ? 'rd' : ''} ${pk.hold[i] && !pk.over ? 'hold' : ''} ${win[i] ? 'winc' : ''} ${pk.fresh[i] ? 'deal' : ''}" style="animation-delay:${i * 80}ms"><i>${rk(x.r)}</i><b>${x.s}</b></div><small>${pk.hold[i] && !pk.over ? 'HELD' : '&nbsp;'}</small></div>`).join('')
     : [0, 1, 2, 3, 4].map(() => '<div class="pkw"><div class="pc2 bk"><b>★</b></div><small>&nbsp;</small></div>').join('');
-  T('pkn', pk ? (pk.over ? nm : 'Tap cards to hold, then Draw') : 'Press Deal');
+  if (pk) pk.fresh = [];
+  T('pkn', pk ? (pk.over ? nm : 'Best cards are held for you. Tap to change, then Draw') : 'Press Deal');
   const hb = $('#pkhint');
   if (hb) hb.innerHTML = pk && !pk.over ? `<span class="hint-pill">${escHTML(pkHint(pk.h))}</span>` : '';
   $('#pkb').innerHTML = pk && !pk.over ? '<button class="rl-spin" onclick="pkDraw()">DRAW</button>' : '<button class="rl-spin" onclick="pkD()">DEAL</button>';
   const t = $('#ptb');
-  if (t) t.innerHTML = PTB.map(([n, m]) => `<tr class="${n === nm ? 'hi' : ''}"><td>${n}</td><td>x${m}</td></tr>`).join('');
+  if (t) t.innerHTML = PTB.map(([n, m]) => `<tr class="${n === nm ? 'hi' : ''}"><td>${n}</td><td>x${m}</td><td>${mpLive ? '' : '🪙 ' + fmtK(m * (pk ? pk.b : S.bet))}</td></tr>`).join('');
 }
 function pkD() {
   if (busy) return;
@@ -4434,7 +4475,8 @@ function pkD() {
   busy = 1;
   $('#res').textContent = '';
   const d = deck();
-  pk = { b, d, h: d.splice(0, 5), hold: [false, false, false, false, false], over: false };
+  const h = d.splice(0, 5);
+  pk = { b, d, h, hold: pkBest(h), over: false, fresh: [1, 1, 1, 1, 1] };
   pkUI();
 }
 function pkh(i) {
@@ -4445,6 +4487,7 @@ function pkh(i) {
 }
 function pkDraw() {
   if (!pk || pk.over) return;
+  pk.fresh = pk.hold.map(k => !k);
   pk.h = pk.h.map((c, i) => pk.hold[i] ? c : pk.d.pop());
   pk.over = true;
   busy = 0;
@@ -5362,7 +5405,7 @@ function hxPlanHTML() {
       </div>
       <div class="hx-route">${hxRoute(t)}</div>
       <p class="hx-note">${t.steps.length} phases</p>
-      <div class="row" style="margin:0"><button class="hx-go" onclick="heist()">Start heist</button></div>
+      <div class="row" style="margin:0"><button class="hx-go" data-h="${hsel}" data-go="Start heist" onclick="heist()">Start heist</button></div>
     </div>`;
 }
 
@@ -5862,8 +5905,21 @@ function heistPivot(el, loot, trace, rid) {
   });
 }
 
+/* per-heist cooldown: 2 minutes per star, saved with the player */
+const hxWait = t => Math.max(0, Math.min(t.stars * 120000, ((P().hcd || {})[t.short] || 0) - Date.now()));
+const hxWaitTxt = ms => { const n = Math.ceil(ms / 1000); return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); };
+function hxTick() {
+  document.querySelectorAll('.hx-go[data-h]').forEach(b => {
+    const t = TG[b.dataset.h], ms = t ? hxWait(t) : 0, txt = ms ? '⏳ ' + hxWaitTxt(ms) : b.dataset.go;
+    if (b.textContent !== txt) b.textContent = txt;
+    b.disabled = !!ms;
+  });
+}
+setInterval(hxTick, 500);
 async function heist() {
   if (busy) return;
+  const cd = TG[hsel] || TG[0];
+  if (hxWait(cd)) return toast('This heist is cooling down: ' + hxWaitTxt(hxWait(cd)));
   const gear = HGEAR[hgear] || HGEAR.none;
   if (gear[2] > 0) {
     if (P().clean < gear[2]) return toast('Not enough coins for ' + gear[1]);
@@ -5873,6 +5929,8 @@ async function heist() {
   }
   const rid = startRound();
   const tgt = TG[hsel] || TG[0];
+  (P().hcd || (P().hcd = {}))[tgt.short] = Date.now() + tgt.stars * 120000; /* starts now, so leaving early can't skip it */
+  save();
   const df = tgt.stars;
   const el = $('#hv');
   const lockEls = ['#hxtiles', '#hxg'].map(s => $(s)).filter(Boolean);
@@ -5994,7 +6052,7 @@ async function heist() {
         <div class="kx-big">${loot ? '+' + loot + ' 💵' : busted ? 'Busted' : 'Empty-handed'}</div>
         <div class="kx-t">${busted ? 'Trace hit 100%. The loot is gone.' : loot ? `Trace ${trace}% · added to your dirty cash` : 'You got out, but with nothing.'}</div>
       </div>
-      <div class="row" style="margin:0"><button class="hx-go" onclick="heist()">Run it again</button></div>
+      <div class="row" style="margin:0"><button class="hx-go" data-h="${hsel}" data-go="Run it again" onclick="heist()">Run it again</button></div>
       <div class="row" style="margin:0">
         <button class="chip" onclick="tHeist()">Change plan</button>
         ${loot ? `<button class="chip" onclick="go('laundry')">Launder cash</button>` : ''}
@@ -8074,13 +8132,15 @@ function launchMpGame(sess) {
       $('#mpT').disabled = true;
       const cn = $('#mpCn');
       if (cn) {
-        cn.textContent = outcome ? '🦅' : '👑';
+        const roll = setInterval(() => { cn.textContent = cn.textContent === '👑' ? '🦅' : '👑'; }, 90);
         try {
           await cn.animate([
             { transform: 'rotateY(0deg) scale(1)' },
             { transform: 'rotateY(1080deg) scale(1.25)' }
           ], { duration: 900 }).finished;
         } catch (e) {}
+        clearInterval(roll);
+        cn.textContent = outcome ? '🦅' : '👑';
       }
       if (rid !== roundId) return;
       const hit = choice === outcome ? 1 : 0;
