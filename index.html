@@ -1502,11 +1502,28 @@ body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;b
 .tr-in{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:2px solid var(--gl);background:#0006;color:#fff;font-size:16px}
 .kp{text-align:center}.kp-s{font:900 32px ui-monospace,monospace;letter-spacing:6px;background:#06140c;color:#46ff7a;border-radius:10px;padding:10px;margin-bottom:10px;direction:ltr}
 .kp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:auto;direction:ltr}.kp-g button{height:50px;border-radius:10px;border:0;background:#dfe3ea;color:#111;font:800 20px system-ui;box-shadow:0 4px 0 #0007;touch-action:manipulation}.kp-g button:active{transform:translateY(3px)}
-.hxs{--x:40px;margin-bottom:8px;border-radius:14px;overflow:hidden}.hxs svg{display:block;width:100%}
-.hxm{transform:translateX(var(--x));transition:transform .9s ease-in-out}.hxr,.hxl{opacity:0}
-.hxs.walk .hxb{animation:hxStep .3s 3}.hxs.work .hxa{animation:hxTool .25s infinite alternate;transform-origin:4px 79px}
-.hxs.fail .hxr{animation:hxAlarm .4s 5}.hxs.escape .hxl{opacity:1}.hxs.escape .hxb{animation:hxStep .3s 6}
-@keyframes hxStep{50%{transform:translateY(-4px)}}@keyframes hxTool{to{transform:rotate(-22deg)}}@keyframes hxAlarm{50%{opacity:.45}}
+.hxs{--x:40px;margin-bottom:8px;border-radius:14px;overflow:hidden}
+.hxs svg{display:block;width:100%}
+.hxm{transform:translateX(var(--x));transition:transform .9s ease-in-out}
+.hxr,.hxl,.hxd,.hxk,.hxp{opacity:0}
+.hxp{transform:translateX(-170px);transition:transform .8s ease-out,opacity .2s}
+.hxb{animation:hxIdle 1.6s ease-in-out infinite}
+.hxs .g1,.hxs .g2{transform-origin:0 -17px;transform-box:view-box}
+.hxs.walk .g1,.hxs.escape .g1{animation:hxStep .28s infinite alternate}
+.hxs.walk .g2,.hxs.escape .g2{animation:hxStep .28s infinite alternate-reverse}
+.hxs.walk .hxd,.hxs.escape .hxd{animation:hxDust .5s infinite}
+.hxs.work .hxa{animation:hxTool .18s infinite alternate}
+.hxs.work .hxk{animation:hxSpark .22s infinite}
+.hxs.fail .hxr{animation:hxAlarm .4s infinite}
+.hxs.fail .hxp{opacity:1;transform:none}
+.hxs.fail .hxt,.hxs.escape .hxt{opacity:0}
+.hxs.escape .hxl{opacity:1}
+@keyframes hxIdle{50%{transform:translateY(-1.5px)}}
+@keyframes hxStep{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+@keyframes hxTool{to{transform:translate(3px,-2px)}}
+@keyframes hxSpark{50%{opacity:1}}
+@keyframes hxDust{0%{opacity:.6}100%{opacity:0;transform:translate(-12px,-6px)}}
+@keyframes hxAlarm{50%{opacity:.35}}
 </style>
 </head>
 <body>
@@ -1519,6 +1536,7 @@ body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;b
 <div id="np" class="np"></div>
 </header>
 <div id="aud"></div>
+<div id="subnav"></div>
 <main id="main"></main>
 <div id="toast"></div>
 <nav id="nav"></nav>
@@ -2330,6 +2348,7 @@ function normalizeState(raw) {
       qc,
       ...cleanCos(value),
       ...cleanWork(value),
+      ...(value.cx && value.cx.h && Array.isArray(value.cx.o) && Array.isArray(value.cx.al) && Array.isArray(value.cx.log) ? { cx: value.cx } : {}),
       hcd: Object.fromEntries(Object.entries(value.hcd || {}).filter(([, t]) => Number.isFinite(t)).slice(0, 20))
     };
   }
@@ -2999,6 +3018,7 @@ let tab = 'home';
 const TABS = [
   ['home', '🏠', 'Home'],
   ['casino', '🎰', 'Casino'],
+  ['crypto', '📈', 'Crypto'],
   ['board', '♟️', 'Board'],
   ['heist', '🕵️', 'Heists'],
   ['skill', '🎯', 'Skill'],
@@ -3012,20 +3032,25 @@ const TABS = [
   ['profile', '👤', 'Profile'],
   ['settings', '⚙️', 'Settings']
 ];
+const NAVG = [['🏠', 'Home', ['home']], ['🎮', 'Games', ['casino', 'board', 'skill', 'aim', 'quiz']], ['💰', 'Money', ['jobs', 'biz', 'heist', 'laundry', 'crypto']], ['🌐', 'Friends', ['connect']], ['👤', 'Me', ['profile', 'style', 'settings']]];
+const NAVLAST = {};
 function go(t) {
   abortRound();
   tab = t;
   if (t !== 'connect' && !hostWaiting()) lobbyClose();
   const nav = $('#nav');
-  nav.innerHTML = TABS.map(x => `<button data-tab="${x[0]}" class="${x[0] === t ? 'on' : ''}" onclick="go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('');
-  const activeNav = nav.querySelector(`button[data-tab="${t}"]`);
-  if (activeNav && activeNav.scrollIntoView) {
-    activeNav.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-  }
+  const grp = NAVG.find(g => g[2].includes(t)) || NAVG[0];
+  NAVLAST[grp[1]] = t;
+  nav.innerHTML = NAVG.map(g => `<button class="${g === grp ? 'on' : ''}" onclick="go(NAVLAST['${g[1]}']||'${g[2][0]}')"><b>${g[0]}</b>${g[1]}</button>`).join('');
+  const sub = $('#subnav');
+  sub.hidden = grp[2].length < 2;
+  sub.innerHTML = grp[2].map(id => { const x = TABS.find(y => y[0] === id); return `<button data-tab="${id}" class="${id === t ? 'on' : ''}" onclick="go('${id}')"><b>${x[1]}</b><span>${x[2]}</span></button>`; }).join('');
+  scrollTo(0, 0);
   ({
     home: tHome,
     style: tStyle,
     casino: tCasino,
+    crypto: tCrypto,
     board: tBoard,
     skill: tSkill,
     aim: tAim,
@@ -3040,15 +3065,170 @@ function go(t) {
   })[t]();
 }
 
+/* ---------- CRYPTO ---------- */
+const CXC = [ /* id, icon, name, base price, volatility, risk, hue */
+  ['btc', '₿', 'Bitcoin', 60000, .025, 'Medium risk', 32], ['usd', '🏦', 'VaultUSD', 1, .0008, 'Very low risk', 210],
+  ['lck', '🍀', 'LuckyCoin', 100, .018, 'Low risk', 140], ['chp', '🎰', 'ChipToken', 6, .045, 'Medium risk', 190],
+  ['ace', '♠️', 'AceShot', 1200, .075, 'High risk', 330], ['dog', '🐕', 'Doggo', .04, .12, 'Very high risk', 48], ['rug', '🧶', 'RugPull', 1.5, .2, 'Extreme risk', 270]
+];
+const CXR = { '15m': 9e5, '1h': 36e5, '6h': 216e5, '24h': 864e5, '7d': 6048e5 };
+let cxSel = 'lck', cxRg = '1h', cxSide = 'buy', cxTab = 'trades';
+const cxInfo = id => CXC.find(c => c[0] === id);
+/* prices depend only on the clock, so history and waiting orders work while the game is closed */
+function cxP(id, t = Date.now()) {
+  const c = cxInfo(id), seed = CXC.indexOf(c) * 97 + 13;
+  const h = n => { const x = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; };
+  let v = 0;
+  [2e4, 12e4, 9e5, 36e5, 216e5, 864e5, 4e8].forEach((p, k) => { const q = t / p + k * 1000, i = Math.floor(q), f = q - i; v += (h(i) + (h(i + 1) - h(i)) * f * f * (3 - 2 * f)) * Math.sqrt(Math.min(p, 864e5) / 36e5); });
+  return c[3] * Math.exp(v * c[4]);
+}
+const cxF = v => '🪙 ' + v.toLocaleString(undefined, { maximumFractionDigits: v < 1 ? 4 : v < 1000 ? 2 : 0 });
+const cxChg = (id, ms) => (cxP(id) / cxP(id, Date.now() - ms) - 1) * 100;
+const cxPct = v => `<span style="color:${v < 0 ? '#ff5d6c' : '#46e07a'}">${v < 0 ? '' : '+'}${v.toFixed(2)}%</span>`;
+function cxS() { const p = P(); return p.cx || (p.cx = { h: {}, r: 0, o: [], log: [], al: [], ck: Date.now() }); }
+function cxTrade(side, id, amt, price = cxP(id)) { /* amt: coins to spend (buy) or units (sell) */
+  const p = P(), x = cxS(), o = x.h[id] || { q: 0, c: 0 };
+  if (side === 'buy') {
+    amt = Math.floor(amt);
+    if (!(amt >= 1) || amt > p.clean) return false;
+    p.clean -= amt; o.q += amt * .995 / price; o.c += amt; x.h[id] = o;
+  } else {
+    amt = Math.min(amt, o.q);
+    if (!(amt > 0)) return false;
+    const got = Math.floor(amt * price * .995), cost = o.c * amt / o.q;
+    const pl = Math.round(got - cost);
+    p.clean += got; x.r += pl; x.lastPl = pl;
+    x[pl < 0 ? 'l' : 'w'] = (x[pl < 0 ? 'l' : 'w'] || 0) + 1; x.best = Math.max(x.best || 0, pl); x.worst = Math.min(x.worst || 0, pl); o.q -= amt; o.c -= cost;
+    if (o.q * price < 1) delete x.h[id];
+  }
+  x.log.unshift({ s: side, id, t: Date.now(), v: Math.round(side === 'buy' ? amt : amt * price * .995), pl: side === 'sell' ? x.lastPl : 0 }); x.log.length = Math.min(20, x.log.length);
+  save(); refresh(); return true;
+}
+function cxCheck() {
+  const x = P().cx; if (!x) return;
+  const now = Date.now(), from = Math.max(x.ck || now, now - 6048e5), step = Math.max(3000, (now - from) / 3000);
+  let changed = 0;
+  if (x.o.length) for (let t = from; t <= now; t += step) x.o.slice().forEach(o => {
+    const v = cxP(o.id, t);
+    if (!(o.type === 'lb' || o.type === 'sl' ? v <= o.px : v >= o.px)) return;
+    x.o.splice(x.o.indexOf(o), 1); changed = 1;
+    const ok = cxTrade(o.type === 'lb' ? 'buy' : 'sell', o.id, o.amt, v);
+    toast(ok ? `Order filled: ${cxInfo(o.id)[2]}` : `Order cancelled: not enough funds`);
+  });
+  x.al = x.al.filter(a => { const hit = a.up ? cxP(a.id) >= a.px : cxP(a.id) <= a.px; if (hit) { toast(`🔔 ${cxInfo(a.id)[2]} reached ${cxF(a.px)}`); changed = 1; } return !hit; });
+  x.ck = now; save();
+  if (changed && tab === 'crypto') cxRedraw();
+}
+setInterval(cxCheck, 3000);
+let cxView = 'market';
+const cxCol = v => v < 0 ? '#ff5d6c' : '#46e07a';
+const cxSign = v => (v < 0 ? '−' : '+') + cxF(Math.abs(Math.round(v)));
+const cxTabs = () => `<div class="cxrow">${[['market', '📈 Market'], ['inv', '💼 My investments']].map(([k, n]) => `<button class="${cxView === k ? 'on' : ''}" onclick="cxView='${k}';cxRedraw()">${n}</button>`).join('')}</div>`;
+function cxInvest() {
+  const x = cxS(), rows = Object.entries(x.h).map(([id, o]) => ({ id, o, w: o.q * cxP(id) })).sort((a, b) => b.w - a.w);
+  const put = rows.reduce((s, r) => s + r.o.c, 0), worth = rows.reduce((s, r) => s + r.w, 0), open = worth - put, total = Math.round(open + x.r);
+  const verdict = !total ? ['#8892a6', '➖', 'You’re even'] : total > 0 ? [cxCol(1), '🤑', 'You MADE money'] : [cxCol(-1), '📉', 'You LOST money'];
+  const cell = (l, v, c = '') => `<div><small>${l}</small><b style="color:${c}">${v}</b></div>`;
+  $('#cxinv').innerHTML = `<div class="cxver" style="--c:${verdict[0]}"><i>${verdict[1]}</i><span>${verdict[2]}</span><b>${total ? cxSign(total) : cxF(0)}</b><small>Sold coins and coins you still hold, together</small></div>
+    <div class="jb-info">${cell('YOU PUT IN', cxF(Math.round(put)))}${cell('WORTH NOW', cxF(Math.round(worth)))}${cell('IF YOU SELL ALL', cxSign(worth * .995 - put), cxCol(worth * .995 - put))}${cell('ALREADY CASHED', cxSign(x.r), cxCol(x.r))}</div>
+    <div class="jb-info">${cell('WINNING SALES', x.w || 0)}${cell('LOSING SALES', x.l || 0)}${cell('BEST SALE', cxSign(x.best || 0))}${cell('WORST SALE', cxSign(x.worst || 0))}</div>
+    ${rows.map(({ id, o, w }) => { const c = cxInfo(id), d = w - o.c, pc = d / (o.c || 1) * 100; return `<div class="card cxpos" style="border-left:5px solid ${cxCol(d)}">
+      <div><b>${c[1]} ${c[2]}</b><b style="color:${cxCol(d)}">${d < 0 ? '▼ Losing' : '▲ Winning'} ${cxSign(d)} (${pc.toFixed(1)}%)</b></div>
+      <div><small>Paid ${cxF(Math.round(o.c))}</small><small>Now ${cxF(Math.round(w))}</small></div>
+      <div><small>Bought at ${cxF(o.c * .995 / o.q)}</small><small>Price ${cxF(cxP(id))}</small></div>
+      <div class="cxrow"><button onclick="cxView='market';cxPick('${id}')">View chart</button><button onclick="cxSellAll('${id}')">Sell all</button></div></div>`; }).join('') || '<div class="card">You have no coins yet. Buy one on the Market page.</div>'}
+    <div class="card"><b>🧾 History</b>${x.log.map(l => typeof l === 'string' ? `<p>${l}</p>` : `<p class="cxh"><span>${l.s === 'buy' ? '🛒 Bought' : '💰 Sold'} ${cxInfo(l.id)[2]}<small>${new Date(l.t).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })} · ${cxF(l.v)}</small></span>${l.s === 'sell' ? `<b style="color:${cxCol(l.pl)}">${l.pl < 0 ? 'Lost' : 'Made'} ${cxF(Math.abs(l.pl))}</b>` : ''}</p>`).join('') || '<p>No trades yet.</p>'}</div>`;
+}
+function cxSellAll(id) { const o = cxS().h[id]; if (o && cxTrade('sell', id, o.q)) { fx.coin(); cxRedraw(); } }
+function cxExtra() {
+  const now = Date.now(), v = Array.from({ length: 97 }, (_, i) => cxP(cxSel, now - i * 9e5));
+  const mv = CXC.map(c => [c, cxChg(c[0], 36e5)]).sort((a, b) => b[1] - a[1]);
+  const risk = CXC.indexOf(cxInfo(cxSel));
+  $('#cxex').innerHTML = `<div class="jb-info"><div><small>24H HIGH</small><b>${cxF(Math.max(...v))}</b></div><div><small>24H LOW</small><b>${cxF(Math.min(...v))}</b></div><div><small>LAST HOUR</small><b>${cxPct(cxChg(cxSel, 36e5))}</b></div><div><small>7 DAYS</small><b>${cxPct(cxChg(cxSel, 6048e5))}</b></div></div>
+    <small>Risk ${'🔥'.repeat([3, 1, 2, 3, 4, 5, 5][risk])}</small>
+    <div class="cxau">${[['🚀 Top riser', mv[0]], ['🧊 Top faller', mv[mv.length - 1]]].map(([l, [c, p]]) => `<button onclick="cxPick('${c[0]}')">${l} (1h)<br><b>${c[1]} ${c[2]}</b> ${cxPct(p)}</button>`).join('')}</div>`;
+}
+let cxPart = 25, cxOpen = false;
+function cxSpark(id, w, h, ms, n = 48) {
+  const now = Date.now(), v = Array.from({ length: n }, (_, i) => cxP(id, now - ms + i * ms / (n - 1))), lo = Math.min(...v), d = Math.max(...v) - lo || 1;
+  const col = v[n - 1] < v[0] ? '#ff5d6c' : '#46e07a', Y = y => (h - 8 - (y - lo) / d * (h - 16)).toFixed(1);
+  const pts = v.map((y, i) => `${(i * (w - 6) / (n - 1)).toFixed(1)},${Y(y)}`).join(' L');
+  return `<svg viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g${id}${w}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".45"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="M${pts} L${w - 6},${h} L0,${h}Z" fill="url(#g${id}${w})"/><path d="M${pts}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${w - 6}" cy="${Y(v[n - 1])}" r="4" fill="${col}"/></svg>`;
+}
+const cxBuyAmt = () => Math.floor(P().clean * cxPart / 100);
+const cxWorth = id => Math.floor((cxS().h[id]?.q || 0) * cxP(id));
+function cxLive() {
+  const x = cxS();
+  let held = 0, cost = 0;
+  for (const id in x.h) { held += x.h[id].q * cxP(id); cost += x.h[id].c; }
+  const up = Math.round(held - cost);
+  $('#cxtot').textContent = cxF(Math.round(P().clean + held));
+  $('#cxsub').innerHTML = `Cash ${cxF(P().clean)} · Coins ${cxF(Math.round(held))}${held ? ` · <b style="color:${up < 0 ? '#ff5d6c' : '#46e07a'}">${up < 0 ? '▼' : '▲'} ${cxF(Math.abs(up))}</b>` : ''}`;
+  if (cxView === 'inv') return cxInvest();
+  cxExtra();
+  CXC.forEach(([id]) => { $('#cxv_' + id).innerHTML = cxPct(cxChg(id, 864e5)); });
+  $('#cxpx').textContent = cxF(cxP(cxSel));
+  $('#cxdl').innerHTML = cxPct(cxChg(cxSel, CXR[cxRg]));
+  $('#cxch').innerHTML = cxSpark(cxSel, 340, 150, CXR[cxRg]);
+  const own = x.h[cxSel], w = cxWorth(cxSel), pl = own ? w - Math.round(own.c) : 0;
+  $('#cxown').innerHTML = own ? `You own <b>${cxF(w)}</b> <span style="color:${pl < 0 ? '#ff5d6c' : '#46e07a'}">(${pl < 0 ? 'down' : 'up'} ${cxF(Math.abs(pl))})</span>` : `You don’t own this yet`;
+  $('#cxbuy').innerHTML = `Buy<small>${cxF(cxBuyAmt())}</small>`;
+  $('#cxsell').innerHTML = `Sell<small>${cxF(Math.floor(w * cxPart / 100))}</small>`;
+  $('#cxbuy').disabled = cxBuyAmt() < 1;
+  $('#cxsell').disabled = !own;
+}
+function tCrypto() {
+  cxCheckSafe();
+  const x = cxS(), c = cxInfo(cxSel);
+  const auto = [['sl', .9, '🛡️ Sell if it drops 10%'], ['ls', 1.2, '🎯 Sell if it rises 20%'], ['lb', .9, '🛒 Buy if it drops 10%']];
+  if (cxView === 'inv') {
+    $('#main').innerHTML = `<div class="cxtop"><small>Your money</small><b id="cxtot"></b><span id="cxsub"></span></div>${cxTabs()}<div id="cxinv"></div>`;
+    cxLive(); trackInterval(cxLive, 3000); return;
+  }
+  $('#main').innerHTML = `<div class="cxtop"><small>Your money</small><b id="cxtot"></b><span id="cxsub"></span></div>${cxTabs()}
+    <div class="cxco">${CXC.map(([id, ic, n, , , , h]) => `<button class="${id === cxSel ? 'on' : ''}" style="--h:${h}" onclick="cxPick('${id}')"><i>${ic}</i><b>${n}</b><em id="cxv_${id}"></em></button>`).join('')}</div>
+    <div class="cz-table" style="--h:${c[6]}"><div class="cz-title"><span>${c[1]} ${c[2]}</span><small>${c[5]}</small></div>
+      <div class="cxpr"><b id="cxpx"></b><span id="cxdl"></span></div><div id="cxch"></div>
+      <div class="cxrow">${Object.keys(CXR).map(r => `<button class="${r === cxRg ? 'on' : ''}" onclick="cxRg='${r}';cxRedraw()">${r}</button>`).join('')}</div></div>
+    <div class="card cxtr"><p id="cxown"></p>
+      <div class="cxrow">${[10, 25, 50, 100].map(n => `<button class="${n === cxPart ? 'on' : ''}" onclick="cxPart=${n};cxRedraw()">${n === 100 ? 'All' : n + '%'}</button>`).join('')}</div>
+      <div class="cxbs"><button id="cxbuy" onclick="cxGo('buy')"></button><button id="cxsell" onclick="cxGo('sell')"></button></div></div>
+    <div class="card" id="cxex"></div>
+    <details class="card" ${cxOpen ? 'open' : ''} ontoggle="cxOpen=this.open"><summary>⚙️ Auto trade and history</summary>
+      <div class="cxau">${auto.map(([t, m, l]) => `<button onclick="cxAuto('${t}',${m})">${l}</button>`).join('')}<button onclick="cxAlert()">🔔 Alert me at +5%</button></div>
+      ${x.o.map((o, i) => `<p>⏳ ${{ lb: 'Buy', ls: 'Sell', sl: 'Sell' }[o.type]} ${cxInfo(o.id)[2]} at ${cxF(o.px)} <button class="cxx" onclick="cxS().o.splice(${i},1);save();cxRedraw()">✕</button></p>`).join('')}
+      </details>`;
+  cxLive();
+  trackInterval(cxLive, 3000);
+}
+let cxBusy = 0;
+function cxCheckSafe() { if (cxBusy) return; cxBusy = 1; const t = tab; tab = ''; cxCheck(); tab = t; cxBusy = 0; }
+function cxRedraw() { const y = scrollY, row = $('.cxco')?.scrollLeft || 0; abortRound(); tCrypto(); if ($('.cxco')) $('.cxco').scrollLeft = row; scrollTo(0, y); }
+function cxPick(id) { cxSel = id; cxRedraw(); }
+function cxGo(side) {
+  const amt = side === 'buy' ? cxBuyAmt() : (cxS().h[cxSel]?.q || 0) * cxPart / 100;
+  if (!cxTrade(side, cxSel, amt)) return toast(side === 'buy' ? 'Not enough coins' : 'Nothing to sell');
+  fx.coin(); const pl = cxS().lastPl; toast(side === 'buy' ? 'Bought!' : `Sold: you ${pl < 0 ? 'lost' : 'made'} ${cxF(Math.abs(pl))}`); cxRedraw();
+}
+function cxAuto(type, mult) {
+  const x = cxS(), amt = type === 'lb' ? cxBuyAmt() : x.h[cxSel]?.q;
+  if (!amt) return toast(type === 'lb' ? 'Not enough coins' : 'Buy this coin first');
+  if (x.o.length >= 8) return toast('8 orders max');
+  x.o.push({ id: cxSel, type, px: cxP(cxSel) * mult, amt }); x.ck = Date.now(); save(); toast('Auto order set'); cxRedraw();
+}
+function cxAlert() { cxS().al.push({ id: cxSel, px: cxP(cxSel) * 1.05, up: true }); save(); toast('🔔 Alert set'); }
+
 /* ---------- CIVILIAN JOBS ---------- */
 const JOBS = [
   ['burger', '🍔', 'Burger Flipper', 'Drop patties on the grill, flip each one in the green zone, then serve it. Perfect timing pays most; burnt patties pay nothing and break your combo.'],
   ['wash', '🚗', 'Car Wash', 'Scrub the dirt off with your finger. Tough spots need extra scrubbing. Fast, spotless cars pay a bonus.'],
   ['stock', '📦', 'Mall Stocker', 'Pack each box from the conveyor belt. Tap only the items the box needs, wrong items cost you.'],
   ['cash', '🛒', 'Cashier', 'Work out the right change and hand it over with bills. Streaks earn tips.'],
-  ['ride', '🛵', 'Courier', 'Tap the left or right side to switch lanes. Grab parcels and dodge the traffic.']
+  ['ride', '🛵', 'Courier', 'Tap the left or right side to switch lanes. Grab parcels and dodge the traffic.'],
+  ['fire', '🚒', 'Firefighter', 'Spray the burning windows before the rooms are lost. Watch your water.'],
+  ['crane', '🏗️', 'Crane Operator', 'Drop floors off the swinging crane and build the tallest tower.']
 ];
-const JSHIFT = { burger: 45, wash: 50, stock: 45, cash: 45, ride: 40 };
+const JSHIFT = { burger: 45, wash: 50, stock: 45, cash: 45, ride: 40, fire: 45, crane: 45 };
 let jobCur = 'burger';
 const jrankOf = n => n >= 40 ? 'Veteran' : n >= 20 ? 'Pro' : n >= 8 ? 'Regular' : 'Rookie';
 const jmult = n => 1 + Math.min(.4, n * .01);
@@ -3069,9 +3249,103 @@ function jMode(m) {
     <div class="row"><button class="b" onclick="jStart()">▶ Start ${JSHIFT[m]}s shift</button></div>`;
 }
 function jStart() {
-  ({ burger: jBurger, wash: jWash, stock: jStock, cash: jCash, ride: jRide })[jobCur]();
+  ({ burger: jBurger, wash: jWash, stock: jStock, cash: jCash, ride: jRide, fire: jFire, crane: jCrane })[jobCur]();
 }
-const jBan = (m, c = '') => `<div class="bz-banner jbn ${c}">${bBannerSVG('j_' + m, false, 1)}</div>`;
+const JART = {fire: '<svg viewBox="0 0 320 128" width="100%" preserveAspectRatio="xMidYMid slice"><rect width="320" height="128" fill="#0b1026"/><rect x="90" y="18" width="140" height="92" fill="#6b2c2c"/><rect x="100" y="34" width="32" height="28" fill="#ffb347"/><rect x="144" y="34" width="32" height="28" fill="#8fd3ff"/><rect x="188" y="34" width="32" height="28" fill="#ffb347"/><path d="M100 62q8-44 16-18q8-22 16 18ZM188 62q8-44 16-18q8-22 16 18Z" fill="#ff4d1a"><animate attributeName="opacity" values="1;.6;1" dur=".4s" repeatCount="indefinite"/></path><rect y="110" width="320" height="18" fill="#222"/><text x="36" y="116" font-size="34">🚒</text></svg>',crane: '<svg viewBox="0 0 320 128" width="100%" preserveAspectRatio="xMidYMid slice"><rect width="320" height="128" fill="#3b1d55"/><path d="M50 128V16H250" stroke="#ffd24a" stroke-width="7" fill="none"/><g><path d="M190 16V46" stroke="#ffd24a" stroke-width="2"/><rect x="160" y="46" width="60" height="18" fill="#38bdf8"/><animateTransform attributeName="transform" type="translate" values="-30 0;30 0;-30 0" dur="3s" repeatCount="indefinite"/></g><rect x="150" y="108" width="80" height="20" fill="#e0567a"/><rect x="158" y="88" width="70" height="20" fill="#f59e0b"/></svg>'};
+const jBan = (m, c = '') => m === 'fire' || m === 'crane' ? `<div class="bz-banner jbn ${c}">${JART[m]}</div>` : `<div class="bz-banner jbn ${c}">${bBannerSVG('j_' + m, false, 1)}</div>`;
+function jCanvas(hint) {
+  jArena(`<span>⏱ <b id="jt"></b>s</span><span>💰 <b id="js">0</b></span><span id="jx"></span>`, `<canvas class="jcv" id="jc2" width="320" height="380"></canvas><p class="res" id="jm">${hint}</p>`);
+  const c = $('#jc2');
+  const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * 320 / r.width, (e.clientY - r.top) * 380 / r.height]; };
+  return [c, c.getContext('2d'), at];
+}
+function jFire() {
+  if (busy) return;
+  const rid = startRound(), T0 = JSHIFT.fire, [c, g, at] = jCanvas('Hold on a burning window to spray. Let go to refill water.');
+  const W = Array.from({ length: 12 }, (_, i) => ({ x: 46 + (i % 3) * 86, y: 40 + (i / 3 | 0) * 70, f: 0 })), drops = [];
+  let sc = 0, out = 0, lost = 0, water = 100, aim = null, spawn = .2, over = 0, last = performance.now(), t = 0;
+  c.onpointerdown = e => { c.setPointerCapture(e.pointerId); aim = at(e); };
+  c.onpointermove = e => { if (aim) aim = at(e); };
+  c.onpointerup = c.onpointercancel = () => aim = null;
+  const loop = now => {
+    if (rid !== roundId || !c.isConnected || over) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+    if ((spawn -= dt) <= 0) { const free = W.filter(w => !w.f); if (free.length) free[Math.random() * free.length | 0].f = .25; spawn = Math.max(.7, 1.8 - t * .025); }
+    const spray = aim && water > 0;
+    water = Math.max(0, Math.min(100, water + dt * (aim ? -30 : 45)));
+    g.fillStyle = '#0b1026'; g.fillRect(0, 0, 320, 380);
+    g.fillStyle = '#6b2c2c'; g.fillRect(28, 20, 264, 312);
+    W.forEach(w => {
+      if (w.f) {
+        w.f += dt * .09;
+        if (spray && Math.abs(aim[0] - w.x - 28) < 36 && Math.abs(aim[1] - w.y - 24) < 32) { w.f -= dt * 1.4; if (w.f <= .05) { w.f = 0; out++; sc += 3; T('js', sc); snd(700, .08, 'triangle', .1); } }
+        else if (w.f >= 1) { w.f = 0; lost++; sc = Math.max(0, sc - 4); T('js', sc); snd(110, .3, 'sawtooth', .12); }
+      }
+      g.fillStyle = w.f ? '#ffb347' : '#8fd3ff'; g.fillRect(w.x, w.y, 56, 48);
+      for (let k = 0; w.f && k < 7; k++) {
+        const h = 16 + w.f * 42 + Math.sin(t * 14 + k * 2) * 7, x = w.x + 4 + k * 8;
+        g.fillStyle = k % 2 ? '#ff4d1a' : '#ffcf33'; g.beginPath(); g.moveTo(x - 7, w.y + 48); g.quadraticCurveTo(x, w.y + 48 - h * 1.5, x + 7, w.y + 48); g.fill();
+      }
+      g.strokeStyle = '#2a1010'; g.lineWidth = 4; g.strokeRect(w.x, w.y, 56, 48);
+    });
+    g.fillStyle = '#222'; g.fillRect(0, 332, 320, 48);
+    g.font = '30px system-ui'; g.fillText('🚒', 140, 366);
+    if (spray) for (let k = 0; k < 4; k++) drops.push({ p: 0, x: aim[0] + Math.random() * 18 - 9, y: aim[1] + Math.random() * 18 - 9 });
+    for (let k = drops.length - 1; k >= 0; k--) {
+      const d = drops[k]; d.p += dt * 4;
+      if (d.p >= 1) { drops.splice(k, 1); continue; }
+      g.fillStyle = '#7fd4ff'; g.beginPath(); g.arc(155 + (d.x - 155) * d.p, 350 + (d.y - 350) * d.p - Math.sin(d.p * 3.14) * 40, 3, 0, 7); g.fill();
+    }
+    g.fillStyle = '#ffffff30'; g.fillRect(10, 370, 300, 6); g.fillStyle = '#38bdf8'; g.fillRect(10, 370, water * 3, 6);
+    trackRAF(loop);
+  };
+  trackRAF(loop);
+  jClock(T0, rid, l => T('jt', Math.ceil(l)), () => { over = 1; jEnd(sc, [`🔥 Fires out: ${out}`, `💥 Rooms lost: ${lost}`]); });
+}
+function jCrane() {
+  if (busy) return;
+  const rid = startRound(), T0 = JSHIFT.crane, [c, g] = jCanvas('Tap to drop the floor. Line it up for perfect bonuses.');
+  const st = [{ x: 90, w: 140 }];
+  let sc = 0, perfect = 0, combo = 0, over = 0, x = 0, fall = null, t = 0, cam = 0, last = performance.now(), debris = [];
+  c.onpointerdown = () => { if (!fall && !over) { fall = { x, y: 50 }; snd(300, .05, 'square', .08); } };
+  const block = (bx, y, w, n) => {
+    g.fillStyle = `hsl(${(n * 23 + 200) % 360} 65% 52%)`; g.fillRect(bx, y, w, 30);
+    g.fillStyle = '#fff6b0'; for (let k = bx + 7; k < bx + w - 10; k += 20) g.fillRect(k, y + 8, 9, 12);
+  };
+  const loop = now => {
+    if (rid !== roundId || !c.isConnected || over) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const top = st[st.length - 1], n = st.length, w = top.w;
+    t += dt * (2 + Math.min(2.2, n * .09));
+    x = 160 - w / 2 + Math.sin(t) * (155 - w / 2);
+    cam += (Math.max(0, n * 30 - 170) - cam) * dt * 6;
+    const ly = 350 - n * 30 + cam;
+    const sky = g.createLinearGradient(0, 0, 0, 380); sky.addColorStop(0, '#120b2e'); sky.addColorStop(1, '#c2557a'); g.fillStyle = sky; g.fillRect(0, 0, 320, 380);
+    st.forEach((b, k) => block(b.x, 350 - k * 30 + cam, b.w, k));
+    g.strokeStyle = '#ffd24a'; g.lineWidth = 6; g.beginPath(); g.moveTo(0, 14); g.lineTo(320, 14); g.stroke();
+    const hx = (fall ? fall.x : x) + w / 2;
+    g.lineWidth = 2; g.beginPath(); g.moveTo(hx, 14); g.lineTo(hx, 50); g.stroke();
+    if (fall) {
+      fall.y += dt * 620;
+      if (fall.y >= ly) {
+        let l = Math.max(fall.x, top.x), r = Math.min(fall.x + w, top.x + top.w);
+        if (r - l < 6) { combo = 0; debris.push({ x: fall.x, y: ly, w }); sc = Math.max(0, sc - 5); T('jm', 'Missed! −5'); snd(120, .3, 'sawtooth', .12); }
+        else {
+          if (Math.abs(fall.x - top.x) < 6) { l = top.x; r = l + w; perfect++; combo++; const p = 6 + Math.min(4, combo); sc += p; T('jm', `Perfect! +${p}`); snd(600 + combo * 90, .12, 'triangle', .15); }
+          else { combo = 0; sc += 3; T('jm', '+3'); snd(400, .08, 'triangle', .12); }
+          st.push({ x: l, w: r - l });
+          if (r - l < 30) { st[st.length - 1].w = 60; st[st.length - 1].x = Math.min(260, l); }
+        }
+        fall = null; T('js', sc); T('jx', `🏢 ${st.length - 1}`);
+      } else block(fall.x, fall.y, w, n);
+    } else block(x, 50, w, n);
+    debris.forEach(d => { d.y += dt * 400; block(d.x, d.y, d.w, 8); });
+    debris = debris.filter(d => d.y < 400);
+    trackRAF(loop);
+  };
+  trackRAF(loop);
+  jClock(T0, rid, l => T('jt', Math.ceil(l)), () => { over = 1; jEnd(sc, [`🏢 Floors: ${st.length - 1}`, `⭐ Perfect: ${perfect}`]); });
+}
 function jArena(hud, body) {
   const J = JOBS.find(x => x[0] === jobCur);
   $('#ja').dataset.job = jobCur;
@@ -5138,13 +5412,49 @@ function heistCode(el, df, rid) {
 }
 
 function hxScene() {
-  const t = TG[hsel] || TG[0], R = (x, y, w, h, f, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
-  const n = t.short;
-  const place = n === 'Yacht' ? R(0, 92, 340, 28, '#1668a8') + '<path d="M170 72h160l-22 30H196z" fill="#f4f6fa"/>' + R(214, 48, 80, 24, '#dfe6ee', 6) + R(232, 32, 44, 16, '#f4f6fa', 5) + R(244, 76, 18, 24, '#5b3a1e', 3) + R(0, 96, 176, 6, '#8a5a2b')
-    : R(0, 100, 340, 20, '#2b2f37') + R(206, 34, 120, 66, n === 'Bank' ? '#d9d2bd' : n === 'Gallery' ? '#3f7f94' : '#a8503a') + (n === 'Bank' ? '<path d="M200 36l66-24 66 24z" fill="#b9b097"/>' + [214, 236, 288, 310].map(x => R(x, 40, 8, 60, '#fff')).join('') : R(212, 56, 34, 28, '#ffe9a0') + R(292, 56, 28, 28, '#ffe9a0')) + R(252, 62, 30, 38, '#3a2a18', 3);
-  return `<svg viewBox="0 0 340 120"><rect width="340" height="120" fill="#101a3a"/><circle cx="40" cy="24" r="12" fill="#fff4c2"/>${place}<text x="${n === 'Yacht' ? 254 : 266}" y="${n === 'Yacht' ? 63 : 50}" font-size="11" font-weight="900" text-anchor="middle" fill="#111">${n.toUpperCase()}</text>
-    <g class="hxm"><g class="hxb">${R(-7, 74, 14, 17, '#222', 4)}<circle cy="67" r="8" fill="#f1c9a0"/>${R(-8, 63, 16, 6, '#111', 3)}<circle cx="3" cy="66" r="1.4" fill="#fff"/>${R(-7, 90, 5, 12, '#333', 2)}${R(2, 90, 5, 12, '#333', 2)}<g class="hxa">${R(4, 77, 16, 4, '#f1c9a0', 2)}${R(18, 73, 4, 12, '#bbb', 1)}</g><g class="hxl"><circle cx="-12" cy="84" r="9" fill="#c8955a"/><text x="-12" y="88" font-size="11" text-anchor="middle">$</text></g></g></g>
-    <rect class="hxr" width="340" height="120" fill="#ff2030"/></svg>`;
+  const t = TG[hsel] || TG[0], n = t.short;
+  const R = (x, y, w, h, f, r = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+  const C = (x, y, r, f, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+  const P = (d, f, e = '') => `<path d="${d}" fill="${f}" ${e}/>`;
+  const An = (a, v, d, b = 0) => `<animate attributeName="${a}" values="${v}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/>`;
+  const many = (k, f) => Array.from({ length: k }, (_, i) => f(i)).join('');
+  const col = { Bodega: '#2bff9a', Gallery: '#38d5ff', Bank: '#ffc14a', Yacht: '#d65cff' }[n] || '#2bff9a';
+  const sign = (x, y, s) => `<text x="${x}" y="${y}" font-size="13" font-weight="900" letter-spacing="2" text-anchor="middle" fill="#fff" stroke="${col}" stroke-width="3" paint-order="stroke">${s}${An('opacity', '1;1;.45;1;1;.7;1', 3)}</text>`;
+  const win = (x, y, w, h) => R(x, y, w, h, 'url(#hxw)', 2, 'stroke="#1a1020" stroke-width="2"') + P(`M${x + w / 2} ${y}v${h}M${x} ${y + h / 2}h${w}`, 'none', 'stroke="#1a102088" stroke-width="1.5"');
+  let place;
+  if (n === 'Yacht') place = R(0, 104, 340, 36, '#08254a') + many(3, i => P(`M-40 ${114 + i * 9}q10-5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0`, 'none', `stroke="#3aa0e055" stroke-width="2"`).replace('/>', `><animateTransform attributeName="transform" type="translate" values="0 0;${i % 2 ? -40 : 40} 0;0 0" dur="${4 + i}s" repeatCount="indefinite"/></path>`))
+    + P('M170 88H338L316 116H196Z', '#eef2ff') + P('M180 100H330L324 107H188Z', col) + R(208, 62, 92, 26, '#cfd8ee', 8) + R(230, 44, 52, 18, '#eef2ff', 7) + many(4, i => win(216 + i * 21, 68, 14, 12)) + P('M256 44V20', 'none', 'stroke="#cbd5e1" stroke-width="2"') + C(256, 20, 3, '#ff4d6d', '') + R(0, 112, 200, 7, '#8a5a2b') + many(6, i => R(12 + i * 36, 118, 6, 22, '#5b3a1e')) + sign(256, 57, 'YACHT');
+  else {
+    const bank = n === 'Bank', gal = n === 'Gallery';
+    place = R(0, 112, 340, 28, '#1b1e2b') + R(0, 112, 340, 4, '#4b5066') + many(7, i => R(8 + i * 52, 128, 24, 3, '#ffd24a66', 1));
+    place += R(196, 40, 136, 72, bank ? '#cfc6aa' : gal ? '#24586e' : '#8f3d30');
+    if (bank) place += P('M188 42L264 8L340 42Z', '#b4a988') + C(264, 30, 7, '#ffd24a') + many(5, i => R(202 + i * 29, 48, 9, 60, '#f7f2df', 2)) + R(250, 66, 28, 46, '#2a2015', 14) + C(271, 90, 2, '#ffd24a') + R(192, 108, 144, 4, '#f7f2df') + R(232, 42, 64, 16, '#1a1408', 4) + sign(264, 55, 'BANK');
+    else {
+      place += R(192, 34, 144, 10, '#160f1c', 3) + R(212, 14, 104, 22, '#12091a', 6, `stroke="${col}" stroke-width="2"`) + sign(264, 30, n.toUpperCase());
+      place += win(206, 66, 36, 34) + win(290, 66, 32, 34) + R(251, 64, 30, 48, '#2a1a12', 3) + C(275, 90, 2, '#ffd24a');
+      place += many(8, i => P(`M${196 + i * 17} 46h17v10q-8.500 8-17 0Z`, i % 2 ? '#fff' : gal ? '#1297c9' : '#19a463'));
+      if (gal) place += [224, 306].map((x, i) => P(`M${x} 80l7 7-7 9-7-9Z`, '#dff8ff', '').replace('/>', `>${An('opacity', '1;.3;1', 1.4, i * .6)}</path>`)).join('');
+    }
+  }
+  const leg = (c, x) => `<g class="${c}">${R(x, -18, 6, 17, '#232634', 3)}${R(x - 1, -4, 10, 5, '#0b0b10', 2)}</g>`;
+  return `<svg viewBox="0 0 340 140"><defs><linearGradient id="hxk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090b24"/><stop offset=".7" stop-color="#2b1b55"/><stop offset="1" stop-color="#6b2f6e"/></linearGradient><linearGradient id="hxw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ff9f43"/></linearGradient><linearGradient id="hxf"><stop offset="0" stop-color="#fff8c0" stop-opacity=".7"/><stop offset="1" stop-color="#fff8c0" stop-opacity="0"/></linearGradient></defs>
+    ${R(0, 0, 340, 140, 'url(#hxk)')}${many(26, i => `<circle cx="${(i * 67) % 340}" cy="${(i * 29) % 60 + 4}" r="${i % 3 ? .8 : 1.4}" fill="#fff">${An('opacity', '1;.15;1', 1.5 + i % 4 * .5, i % 5 * .3)}</circle>`)}
+    ${C(44, 28, 20, '#fff4c2', 'opacity=".15"')}${C(44, 28, 12, '#fff4c2')}${C(49, 25, 3, '#e8d9a0')}
+    ${many(10, i => { const h = 30 + (i * 37) % 40, x = i * 35; return R(x, 112 - h, 30, h, '#14112e') + many(4, k => (i + k) % 3 ? '' : R(x + 5 + k % 2 * 13, 118 - h + (k >> 1) * 12, 6, 6, '#ffd96b88')); })}
+    <path d="M170 112L110 0H150Z" fill="${col}" opacity=".12"><animateTransform attributeName="transform" type="rotate" values="-10 170 112;55 170 112;-10 170 112" dur="7s" repeatCount="indefinite"/></path>
+    ${place}
+    <g class="hxp">${R(100, 100, 54, 15, '#e8edff', 6)}${P('M112 101l7-10h18l8 10Z', '#1e3a8a')}${C(112, 115, 6, '#08080c')}${C(142, 115, 6, '#08080c')}<circle cx="122" cy="89" r="5" fill="#ff2030">${An('fill', '#ff2030;#2060ff;#ff2030', .4)}</circle><circle cx="133" cy="89" r="5" fill="#2060ff">${An('fill', '#2060ff;#ff2030;#2060ff', .4)}</circle></g>
+    <g class="hxm"><g transform="translate(0 118)">${C(0, 1, 1, 'none')}<ellipse cy="1" rx="17" ry="3.5" fill="#0008"/>
+      <g class="hxd">${[0, 1, 2].map(i => C(-18 - i * 9, -3, 4 - i, '#c9c3e0')).join('')}</g><g class="hxb">
+      ${P('M8-35L62-48V-12Z', 'url(#hxf)', 'class="hxt"')}${leg('g1', -8)}${leg('g2', 2)}
+      <g class="hxl">${C(-13, -30, 11, '#c8955a')}${P('M-17-41h8l-2 5h-4Z', '#a57038')}<text x="-13" y="-26" font-size="12" font-weight="900" text-anchor="middle" fill="#2b1a05">$</text></g>
+      ${R(-10, -36, 20, 21, '#343a52', 7)}${P('M-9-28h18M-9-22h18', 'none', 'stroke="#ffffff22" stroke-width="2"')}
+      ${C(1, -44, 10, '#f1c9a0')}${P('M-10-46a11 11 0 0 1 22 0Z', '#151722')}${R(-9, -46, 21, 6, '#0b0b10', 3)}${C(3, -43, 1.6, '#fff')}${C(9, -43, 1.6, '#fff')}
+      <g class="hxa">${R(1, -32, 14, 6, '#343a52', 3)}${C(15, -29, 3.500, '#f1c9a0')}${R(16, -33, 9, 6, '#cbd5e1', 2)}</g>
+      ${[0, 1, 2, 3].map(i => `<path class="hxk" d="M${24 + i * 3} ${-34 + i * 5}l8 ${i * 3 - 5}" stroke="#ffd24a" stroke-width="2"/>`).join('')}
+    </g></g></g>
+    ${many(14, i => `<path d="M${(i * 53) % 340} -8l-3 8" stroke="#bcd0ff44"><animateTransform attributeName="transform" type="translate" values="0 0;-40 150" dur="${1 + i % 3 * .3}s" begin="-${i * .17}s" repeatCount="indefinite"/></path>`)}
+    <rect class="hxr" width="340" height="140" fill="#ff2030"/></svg>`;
 }
 function hxAct(state, f) {
   const e = $('#hxs'); if (!e) return;
@@ -5807,7 +6117,7 @@ function runQuiz(el, qs, tag, cb, rid = roundId, timePerQ = 12) {
 const QM = { f: ['🏳️', 'Flag Rush', 'Name the flag', 0, 12, 10], t: ['🧠', 'Trivia', 'Mixed general knowledge', 260, 12, 10], b: ['⚡', 'Speed Blitz', 'Flags + trivia, 6s each', 40, 6, 12], s: ['⚽', 'Football', 'Soccer: easy to hard', 120, 12, 10] };
 let qzBest = 0;
 function tQuiz() {
-  $('#main').innerHTML = `<div class="card"><h3>🧠 Quiz</h3><p style="margin:0;font-size:13px;opacity:.8">Right answers pay more with a streak, and faster answers earn a speed bonus. Each round has one ✂️ 50/50 lifeline.</p><small>Best streak this session: <b>${qzBest}</b></small></div>${Object.entries(QM).map(([k, m]) => `<button class="gcard" style="--h:${m[3]}" onclick="startQ('${k}')"><span class="gi">${m[0]}</span><span><b>${m[1]}</b><small>${m[2]} · ${m[5]} questions</small></span><i>▶</i></button>`).join('')}<div class="card" id="qv" style="display:none"></div>`;
+  $('#main').innerHTML = `<div class="qzh"><b>Quiz</b><small>Best streak ${qzBest}</small></div><div class="qzg">${Object.entries(QM).map(([k, m]) => `<button style="--h:${m[3]}" onclick="startQ('${k}')"><i>${m[0]}</i><b>${m[1]}</b></button>`).join('')}</div><div class="card" id="qv" style="display:none"></div>`;
 }
 function startQ(m) {
   const rid = startRound(), v = $('#qv'), M = QM[m];
@@ -9470,18 +9780,30 @@ try {
 /* ---------- WHEEL OF FORTUNE ---------- */
 const WF_CD = 3600000;
 const WF = [
-  { t: '🪙 40', c: 40, w: 16, k: 'c' }, { t: '💵 50', d: 50, w: 12, k: 'c' }, { t: '🪙 60', c: 60, w: 14, k: 'c' }, { t: '💵 75', d: 75, w: 10, k: 'c' },
-  { t: '🔁 FREE', free: 1, w: 5, k: 'f' }, { t: '💵 150', d: 150, w: 7, k: 'u' }, { t: '🪙 200', c: 200, w: 9, k: 'u' }, { t: '🪙 300', c: 300, w: 6, k: 'u' },
-  { t: '💵 500', d: 500, w: 4, k: 'r' }, { t: '🪙 750', c: 750, w: 4, k: 'r' }, { t: '💎 5K', c: 5000, w: 1, k: 'j' }, { t: '🪙 100', c: 100, w: 12, k: 'c' }
+  { t: '🪙 500', c: 500, w: 16, k: 'c' },
+  { t: '💵 500', d: 500, w: 16, k: 'c' },
+  { t: '🪙 750', c: 750, w: 13, k: 'c' },
+  { t: '💵 750', d: 750, w: 12, k: 'c' },
+  { t: '🔁 FREE', free: 1, w: 6, k: 'f' },
+  { t: '💵 1K', d: 1000, w: 10, k: 'u' },
+  { t: '🪙 1.5K', c: 1500, w: 9, k: 'u' },
+  { t: '🪙 2K', c: 2000, w: 7, k: 'u' },
+  { t: '💵 3K', d: 3000, w: 5, k: 'r' },
+  { t: '🪙 5K', c: 5000, w: 3, k: 'r' },
+  { t: '🪙 50K', c: 50000, w: 0.1, k: 'j' },
+  { t: '🪙 1K', c: 1000, w: 11, k: 'c' }
 ];
 const WFV = '#3b1a7a', WFB = '#111111', WFR = '#c1121f';
-const WFT = { c: ['Common', WFV, '#a78bfa'], f: ['Free spin', WFB, 'var(--tx)'], u: ['Uncommon', WFV, '#a78bfa'], r: ['Rare', WFB, 'var(--tx)'], j: ['💎 JACKPOT 5,000 🪙', WFR, '#ff4d6d'] };
+const WFT = { c: ['Common', WFV, '#a78bfa'], f: ['Free spin', WFB, 'var(--tx)'], u: ['Uncommon', WFV, '#a78bfa'], r: ['Rare', WFB, 'var(--tx)'], j: ['💎 JACKPOT 50,000 🪙', WFR, '#ff4d6d'] };
 let wheelRot = 0, wfSpinning = false, wfHist = [];
+const wfW = w => w.k === 'j' ? 8 : (360 - 8) / (WF.length - 1);
+const wfAt = i => WF.slice(0, i).reduce((a, w) => a + wfW(w), 0) + (wfW(WF[i]) - wfW(WF[0])) / 2;
 function wheelSVG() {
   const R = 100, n = WF.length, step = 360 / n, pt = (a, r) => [(r * Math.sin(a * Math.PI / 180)).toFixed(1), (-r * Math.cos(a * Math.PI / 180)).toFixed(1)];
   const sl = WF.map((w, i) => {
-    const a = i * step, [x1, y1] = pt(a - step / 2, R), [x2, y2] = pt(a + step / 2, R);
+    const a = wfAt(i), h = wfW(w) / 2, [x1, y1] = pt(a - h, R), [x2, y2] = pt(a + h, R);
     const fill = w.k === 'j' ? WFR : (i % 2 ? WFV : WFB), tc = '#fff';
+    if (w.k === 'j') return `<path d="M0 0L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z" fill="${fill}" stroke="#ffd24a" stroke-width="1.2"/><g transform="rotate(${a})"><text transform="translate(0 -70) rotate(-90)" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="900" fill="#fff">50K</text></g>`;
     return `<path d="M0 0L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z" fill="${fill}" stroke="#ffd24a" stroke-width="1.2"/><g transform="rotate(${a})" text-anchor="middle" fill="${tc}"><text y="-77" font-size="${w.k === 'j' ? 13 : 12.5}" font-weight="800">${w.t.slice(w.t.indexOf(' ') + 1)}</text><text y="-59" font-size="15">${w.t.slice(0, w.t.indexOf(' '))}</text></g>`;
   }).join('');
   const bulbs = [...Array(24)].map((_, i) => { const [x, y] = pt(i * 15, 105); return `<circle class="wf-b" cx="${x}" cy="${y}" r="2.6" style="animation-delay:${i % 2 * .4}s"/>`; }).join('');
@@ -9505,8 +9827,8 @@ function spinWheel() {
   wfSpinning = true;
   let r = Math.random() * WF.reduce((a, w) => a + w.w, 0), k = 0;
   for (; k < WF.length - 1; k++) { r -= WF[k].w; if (r < 0) break; }
-  const pz = WF[k], step = 360 / WF.length, off = (Math.random() - .5) * step * .7;
-  const target = ((360 - k * step + off) % 360 + 360) % 360;
+  const pz = WF[k], step = 360 / WF.length, off = (Math.random() - .5) * wfW(pz) * .7;
+  const target = ((360 - wfAt(k) + off) % 360 + 360) % 360;
   wheelRot += 2160 + (((target - wheelRot % 360) % 360) + 360) % 360;
   p.wf = pz.free ? 0 : Date.now();
   if (pz.c) p.clean += pz.c; else if (pz.d) p.dirty += pz.d;
@@ -9533,7 +9855,7 @@ function spinWheel() {
     const rs2 = $('#wfres'), wr2 = $('.rl-wheel');
     if (rs2) { rs2.innerHTML = `<b>${pz.t}</b>`; rs2.classList.add('show', 'win'); }
     wfHistR(); wfBtn();
-    if (pz.k === 'j') { if (wr2) wr2.classList.add('jp'); fx.siren(); setTimeout(fx.fanfare, 1100); toast('💎 JACKPOT! +5,000 🪙'); }
+    if (pz.k === 'j') { if (wr2) wr2.classList.add('jp'); fx.siren(); setTimeout(fx.fanfare, 1100); toast('💎 JACKPOT! +50,000 🪙'); }
     else if (pz.free) { jingle(3); toast('🔁 Free spin! Spin again now'); }
     else { fx.cash(); toast(`You won ${pz.t}${pz.d ? ' dirty cash' : ' coins'}!`); }
   }, 5200);
@@ -10482,6 +10804,7 @@ ${inp('reason', 'Reason (optional)', '', 'maxlength="120"')}
 <div class="sx-g2"><button onclick="DBG.tool('copy')"><i>📋</i>Copy save</button><button onclick="DBG.tool('dl')"><i>⬇️</i>Download</button></div>
 <textarea class="dbg-ta" placeholder="Paste a save JSON here to load it" oninput="DBG.set('imp',this.value)">${escHTML(st.f.imp || '')}</textarea>
 <div class="row" style="margin-top:8px">${cbtn('imp', '⬆️ Load pasted save', 'Tap again to replace save', 'chip')}${cbtn('wipe', '💣 Wipe all data', 'Tap again to wipe')}</div></div>
+<div class="ch"><div class="or-h"><h4>🚨 Robbery</h4></div><button class="chip" onclick="DBG.close();simRobbery()">Simulate robbery</button></div>
 <div class="ch"><div class="or-h"><h4>🧪 Diagnostics</h4></div>
 <button class="sx-row" onclick="DBG.tool('fps')"><em>📈</em><span><b>FPS meter</b><small>Small counter in the corner</small></span><i class="sw2 ${st.fps ? 'on' : ''}"></i></button>
 <button class="sx-row" onclick="DBG.tool('bot')"><em>🤖</em><span><b>Local test partner</b><small>${testBotEnabled ? 'On' : 'Off'} · test multiplayer alone</small></span><i class="sw2 ${testBotEnabled ? 'on' : ''}"></i></button>
@@ -10605,6 +10928,158 @@ ${roomPin ? '<div class="row" style="margin-top:10px"><button class="chip danger
   }
   DBG.roomCmd = handleCmd;
   presOpen();
+})();
+</script>
+<style>
+.qzh{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px;font-size:18px}.qzh small{font-size:12px;opacity:.6}
+.qzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:10px}
+.qzg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;border:1px solid hsl(var(--h) 50% 45%/.45);background:transparent;color:var(--tx);font:inherit;font-size:12px;cursor:pointer}
+.qzg i{font-style:normal;font-size:22px}
+.jbx{display:grid;place-items:center;font-size:42px;background:linear-gradient(#3b1a7a,#111)}
+.pz-t,.pz-g{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0;font-size:30px}.pz-g button{font-size:30px;padding:10px 14px}.pz-t .ok{opacity:.25}
+.fu{text-align:center}.fu>b{display:block;font-size:28px}.fu-v{font-size:52px;font-weight:900;margin:10px}#fp{touch-action:none;user-select:none;padding:18px 32px}
+#rbn{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:99990;width:min(92vw,380px);padding:12px;border-radius:14px;border:2px solid #ff4d6d;background:#2a0710;color:#fff;font:700 14px system-ui;cursor:pointer}
+#rbo{position:fixed;inset:0;z-index:99991;background:#000d;display:grid;place-items:center;color:#fff;text-align:center}
+.rbc{width:min(92vw,360px,calc((100dvh - 130px)*.8));padding:12px;border-radius:20px;background:#141018;border:2px solid #ff4d6d;box-shadow:0 0 40px #ff2a4a66}
+.rbc h3{margin:2px 0}.rbc p{margin:4px 0 8px;font-size:13px;opacity:.85}.rbc canvas{display:block;width:100%;border-radius:12px;touch-action:none;user-select:none}
+.rbc.w{border-color:#4ade80;box-shadow:0 0 40px #4ade8066}.rbe{font-size:64px;margin:12px}
+.cxtop{text-align:center;padding:14px;border-radius:20px;background:linear-gradient(135deg,#14532d,#1e1b4b);color:#fff;margin:4px 0 10px}.cxtop small{display:block;opacity:.7}.cxtop>b{display:block;font-size:32px}.cxtop span{font-size:12px;opacity:.9}
+.cxco{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}.cxco button{flex:0 0 88px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:16px;border:2px solid hsl(var(--h) 70% 45%/.4);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.cxco button.on{border-color:hsl(var(--h) 90% 60%);background:hsl(var(--h) 60% 18%);box-shadow:0 0 14px hsl(var(--h) 90% 55%/.5);color:#fff}.cxco i{font-style:normal;font-size:26px}.cxco b{font-size:12px}.cxco em{font-style:normal;font-size:11px}
+.cxpr{display:flex;align-items:baseline;justify-content:center;gap:10px}.cxpr b{font-size:28px}#cxch svg{display:block;width:100%;margin:6px 0}
+.cxrow{display:flex;gap:6px;margin:8px 0}.cxrow>button{flex:1;padding:9px 4px;border-radius:20px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;font-weight:700;cursor:pointer}.cxrow>button.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#000}
+.cxtr{text-align:center}.cxtr p{margin:0}.cxbs{display:flex;gap:10px}.cxbs button{flex:1;padding:12px;border:0;border-radius:16px;font:inherit;font-size:20px;font-weight:900;color:#04120a;background:#46e07a;box-shadow:0 5px 0 #1f8f48;margin-bottom:5px;cursor:pointer}.cxbs button+button{background:#ff5d6c;box-shadow:0 5px 0 #a8303c}.cxbs button:active{transform:translateY(4px);box-shadow:none}.cxbs button:disabled{opacity:.35;cursor:default}.cxbs small{display:block;font-size:12px}
+.cxau{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.cxau button{padding:10px 6px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;font-size:12px;cursor:pointer}
+.cxver{text-align:center;padding:16px;border-radius:20px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card));box-shadow:0 0 22px color-mix(in srgb,var(--c) 35%,transparent)}.cxver i{display:block;font-style:normal;font-size:40px}.cxver span{display:block;font-weight:800}.cxver b{display:block;font-size:34px;color:var(--c)}.cxver small{opacity:.65}
+.cxpos>div:not(.cxrow){display:flex;justify-content:space-between;gap:8px;margin:3px 0}.cxh{display:flex;justify-content:space-between;align-items:center;gap:8px}.cxh small{display:block;opacity:.6;font-size:11px}
+.cxx{border:0;background:none;color:#ff5d6c;cursor:pointer}
+.jcv{display:block;width:100%;max-width:360px;margin:8px auto;border-radius:14px;touch-action:none;user-select:none}
+#subnav{display:flex;gap:6px;margin:8px 0;padding:5px;border-radius:18px;background:var(--card);border:1px solid var(--gl)}#subnav[hidden]{display:none}
+#subnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:6px 2px;border:0;border-radius:13px;background:none;color:var(--tx);font:700 11px system-ui;opacity:.65;cursor:pointer}
+#subnav b{font-size:20px}#subnav span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#subnav button.on{opacity:1;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#000}
+</style>
+<script>
+/* ---------- BUSINESS ROBBERIES ---------- */
+(function () {
+  const CHANCE = .04, EVERY = 30000, WAIT = 45000; /* about one robbery per 12 min */
+  let live = null;
+  const el = (id, html) => { const e = document.createElement('div'); e.id = id; e.innerHTML = html; document.body.appendChild(e); return e; };
+  function finish(win) {
+    const r = live; if (!r) return; live = null;
+    clearTimeout(r.to); clearInterval(r.iv); r.note.remove();
+    const p = r.p, o = (p.biz || {})[r.b.id] || { lv: 1 };
+    let msg;
+    if (win) {
+      const bonus = Math.random() < .45 ? bIncome(r.b, o.lv) * (1 + (Math.random() * 4 | 0)) : 0;
+      p.clean += bonus;
+      msg = bonus ? `Robbers stopped! They dropped +${bonus.toLocaleString()} 🪙` : 'Robbers stopped! Your money is safe.';
+    } else { o.t = Date.now(); msg = `The robbers emptied ${r.b.n}'s vault.`; }
+    save(); refresh();
+    if (!r.box) return toast(msg);
+    r.box.innerHTML = `<div class="rbc ${win ? 'w' : ''}"><div class="rbe">${win ? '🛡️' : '💸'}</div><h3>${win ? 'Vault secured' : 'They got away'}</h3><p>${msg}</p><button class="b">Continue</button></div>`;
+    r.box.querySelector('button').onclick = () => r.box.remove();
+  }
+  function fight() {
+    const r = live; if (!r || r.box) return;
+    clearTimeout(r.to); r.note.style.display = 'none';
+    r.box = el('rbo', `<div class="rbc"><h3 id="rbh">Stop the break-in</h3><p id="rbp"></p><canvas id="rbv" width="320" height="400"></canvas></div>`);
+    const c = r.box.querySelector('canvas'), g = c.getContext('2d'), info = r.box.querySelector('#rbp');
+    let stage = 1, t = 0, last = performance.now(), spawn = 0, caught = 0, breach = 0, locks = 0, miss = 0, ang = 0, zone = 4, dir = 1, pause = 1.2, flash = 0, shake = 0;
+    const thieves = [], bits = [];
+    const C = (x, y, rad, f) => { g.fillStyle = f; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill(); };
+    const R = (x, y, w, h, f, rad = 0) => { g.fillStyle = f; g.beginPath(); g.roundRect(x, y, w, h, rad); g.fill(); };
+    const txt = (s, x, y, size, f = '#fff') => { g.fillStyle = f; g.font = `900 ${size}px system-ui`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); };
+    const burst = (x, y, col) => { for (let i = 0; i < 16; i++) bits.push({ x, y, vx: Math.random() * 260 - 130, vy: Math.random() * -200, l: .7, col }); };
+    function thief(o) {
+      const bob = Math.sin(t * 12 + o.p) * 3, leg = Math.sin(t * 12 + o.p) * 7;
+      g.save(); g.translate(o.x, o.y + bob);
+      C(0, 26 - bob, 18, '#0006');
+      R(-10 + leg / 2, 12, 7, 16, '#111', 3); R(3 - leg / 2, 12, 7, 16, '#111', 3);
+      R(-15, -8, 30, 24, o.boss ? '#7f1d1d' : '#e5e7eb', 8);
+      for (let k = -4; k < 14; k += 8) R(-15, k, 30, 4, '#1f2937');
+      C(0, -19, 13, '#f1c9a0'); R(-13, -24, 26, 9, '#111', 4); C(-5, -20, 2.5, '#fff'); C(5, -20, 2.5, '#fff');
+      g.fillStyle = '#111'; g.beginPath(); g.arc(0, -23, 13, Math.PI, 0); g.fill();
+      C(o.x < 160 ? -18 : 18, 4, 11, '#a16207'); txt('$', o.x < 160 ? -18 : 18, 5, 12, '#fde047');
+      if (o.boss) for (let i = 0; i < o.hp; i++) C(-6 + i * 12, -40, 4, '#ff4d6d');
+      g.restore();
+    }
+    function room(dt) {
+      const bg = g.createRadialGradient(160, 200, 20, 160, 200, 260); bg.addColorStop(0, '#2b2350'); bg.addColorStop(1, '#07060f'); g.fillStyle = bg; g.fillRect(0, 0, 320, 400);
+      g.strokeStyle = '#ffffff0d'; g.lineWidth = 1; for (let i = 0; i <= 400; i += 40) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 400); g.moveTo(0, i); g.lineTo(320, i); g.stroke(); }
+      g.save(); g.translate(160, 200); g.rotate(t * 1.3); const beam = g.createLinearGradient(0, 0, 230, 0); beam.addColorStop(0, '#ff2a4a55'); beam.addColorStop(1, '#ff2a4a00');
+      g.fillStyle = beam; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 230, -.3, .3); g.fill(); g.restore();
+      R(128, 168, 64, 64, '#64748b', 10); C(160, 200, 22, '#cbd5e1'); C(160, 200, 8, '#334155'); txt(`${3 - breach}❤`, 160, 244, 14, '#ff8fa3');
+      if (pause <= 0 && (spawn -= dt) <= 0) {
+        const left = Math.random() < .5, boss = Math.random() < .2;
+        thieves.push({ x: left ? -24 : 344, y: 40 + Math.random() * 320, hp: boss ? 2 : 1, boss, p: Math.random() * 6, v: (boss ? 42 : 62) + caught * 4 });
+        spawn = Math.max(.45, 1 - caught * .05);
+      }
+      for (let i = thieves.length - 1; i >= 0; i--) {
+        const o = thieves[i], dx = 160 - o.x, dy = 200 - o.y, d = Math.hypot(dx, dy);
+        o.x += dx / d * o.v * dt; o.y += dy / d * o.v * dt;
+        if (d < 34) { thieves.splice(i, 1); breach++; shake = .4; burst(160, 200, '#ff4d6d'); snd(120, .3, 'sawtooth', .15); if (breach >= 3) return finish(false); }
+      }
+      thieves.forEach(thief);
+      info.textContent = `Tap the robbers: ${caught}/10`;
+    }
+    function vault(dt) {
+      g.fillStyle = '#0b0a14'; g.fillRect(0, 0, 320, 400);
+      C(160, 200, 150, '#475569'); C(160, 200, 136, '#94a3b8'); C(160, 200, 124, '#334155');
+      for (let i = 0; i < 12; i++) C(160 + Math.cos(i * .524) * 143, 200 + Math.sin(i * .524) * 143, 5, '#e2e8f0');
+      ang += dt * dir * (2.3 + locks * .7);
+      g.lineCap = 'round'; g.lineWidth = 18; g.strokeStyle = '#111827'; g.beginPath(); g.arc(160, 200, 96, 0, 7); g.stroke();
+      g.strokeStyle = '#4ade80'; g.shadowColor = '#4ade80'; g.shadowBlur = 16; g.beginPath(); g.arc(160, 200, 96, zone - .3, zone + .3); g.stroke(); g.shadowBlur = 0;
+      C(160 + Math.cos(ang) * 96, 200 + Math.sin(ang) * 96, 13, '#fde047');
+      C(160, 200, 58, '#cbd5e1'); g.strokeStyle = '#475569'; g.lineWidth = 10;
+      for (let i = 0; i < 3; i++) { const a = locks * 1.1 + i * 2.094; g.beginPath(); g.moveTo(160, 200); g.lineTo(160 + Math.cos(a) * 50, 200 + Math.sin(a) * 50); g.stroke(); }
+      C(160, 200, 18, '#f59e0b');
+      for (let i = 0; i < 3; i++) C(130 + i * 30, 374, 9, i < locks ? '#4ade80' : '#374151');
+      info.textContent = `Tap when the dot is on green. Misses left: ${3 - miss}`;
+    }
+    c.onpointerdown = e => {
+      if (live !== r || pause > 0) return;
+      const b = c.getBoundingClientRect(), x = (e.clientX - b.left) * 320 / b.width, y = (e.clientY - b.top) * 400 / b.height;
+      if (stage === 1) {
+        for (let i = thieves.length - 1; i >= 0; i--) {
+          const o = thieves[i];
+          if (Math.hypot(x - o.x, y - o.y) > 34) continue;
+          flash = .1; snd(500 + caught * 40, .08, 'square', .12); burst(o.x, o.y, '#fde047');
+          if (--o.hp <= 0) { thieves.splice(i, 1); caught++; }
+          if (caught >= 10) { stage = 2; pause = 1.4; bits.length = 0; r.box.querySelector('#rbh').textContent = 'Seal the vault'; }
+          break;
+        }
+      } else if (Math.abs(Math.atan2(Math.sin(ang - zone), Math.cos(ang - zone))) < .38) {
+        locks++; dir = -dir; zone = ang + 2 + Math.random() * 2.2; flash = .12; burst(160 + Math.cos(ang) * 96, 200 + Math.sin(ang) * 96, '#4ade80'); snd(600 + locks * 150, .15, 'triangle', .16);
+        if (locks >= 3) finish(true);
+      } else { miss++; shake = .35; snd(140, .2, 'sawtooth', .14); if (miss >= 3) finish(false); }
+    };
+    const loop = now => {
+      if (live !== r) return;
+      const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; pause -= dt; flash -= dt; shake -= dt;
+      g.save(); if (shake > 0) g.translate(Math.random() * 10 - 5, Math.random() * 10 - 5);
+      (stage === 1 ? room : vault)(dt);
+      if (live !== r) return;
+      for (let i = bits.length - 1; i >= 0; i--) { const q = bits[i]; q.l -= dt; q.vy += 500 * dt; q.x += q.vx * dt; q.y += q.vy * dt; if (q.l <= 0) bits.splice(i, 1); else R(q.x, q.y, 5, 5, q.col); }
+      if (flash > 0) R(0, 0, 320, 400, '#ffffff22');
+      if (pause > 0) { R(0, 165, 320, 70, '#000c'); txt(stage === 1 ? '🚨 Get ready!' : '🔒 Lock them out!', 160, 200, 24); }
+      g.restore();
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+  function start(sim) {
+    if (live) return;
+    const p = P(), own = BIZ.filter(b => p.biz && p.biz[b.id]);
+    if (!own.length && !sim) return;
+    const b = own.length ? own[Math.random() * own.length | 0] : BIZ[0];
+    const note = el('rbn', `🚨 ${b.n} is being robbed! Tap to stop them`);
+    live = { p, b, note, to: setTimeout(() => finish(false), WAIT) };
+    note.onclick = fight;
+    try { snd(880, .3, 'sawtooth', .15); } catch (e) {}
+  }
+  window.simRobbery = () => start(true);
+  setInterval(() => { if (!document.hidden && Math.random() <= CHANCE) start(false); }, EVERY);
 })();
 </script>
 </body>
