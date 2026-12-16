@@ -57,7 +57,6 @@ select,input{background:var(--inp);color:var(--tx);border:1px solid var(--bd);bo
 textarea{background:var(--inp);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px;font:12px monospace;color:var(--tx)}
 
 .card{background:var(--card);border-radius:16px;padding:14px;margin:10px 0;border:1px solid var(--gl);box-shadow:0 0 0 1px var(--gl),0 8px 24px var(--sh)}
-#main>*{animation:dl .25s ease-out}
 h3{margin:0 0 6px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;justify-content:center;align-items:center}
 
@@ -691,7 +690,7 @@ header .hname{min-width:0}
 .cas-flip{animation:casFlip 2.4s ease-in-out infinite}.cas-toss{animation:casHop 1.2s ease-in-out infinite}.cas-hop{animation:casHop 1.4s ease-in-out infinite}.cas-drop{animation:casDrop 1.8s cubic-bezier(.5,0,1,1) infinite}.cas-reel{animation:casReel .8s linear infinite}
 @keyframes casSpin{to{transform:rotate(360deg)}}@keyframes casBlink{50%{opacity:.2}}@keyframes casNeon{50%{opacity:.7}}@keyframes casFlip{0%,60%,100%{transform:scaleX(1)}80%{transform:scaleX(.08)}}@keyframes casHop{50%{transform:translateY(-7px)}}@keyframes casDrop{0%{transform:translate(0,0)}25%{transform:translate(6px,11px)}50%{transform:translate(-2px,21px)}75%{transform:translate(8px,31px)}100%{transform:translate(1px,44px);opacity:0}}@keyframes casReel{to{transform:translateY(-78px)}}@keyframes casSweep{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
 .mc{position:relative;overflow:hidden;border-radius:18px;padding:14px 16px;color:var(--c);background:linear-gradient(135deg,var(--a),var(--b) 55%,var(--a));box-shadow:0 10px 24px #0008,inset 0 0 0 1px #fff5}
-.mc::after{content:'';position:absolute;top:-50%;bottom:-50%;width:35%;left:-60%;transform:rotate(20deg);background:linear-gradient(90deg,#fff0,#fff7,#fff0);animation:mcShine 3.5s ease-in-out infinite;pointer-events:none}@keyframes mcShine{60%,100%{left:140%}}
+.mc::after{content:'';position:absolute;top:-50%;bottom:-50%;width:35%;left:-60%;transform:rotate(20deg);will-change:transform;background:linear-gradient(90deg,#fff0,#fff7,#fff0);animation:mcShine 3.5s ease-in-out infinite;pointer-events:none}@keyframes mcShine{60%,100%{transform:translateX(571%) rotate(20deg)}}
 .mc4,.mc5{box-shadow:0 0 24px var(--b),inset 0 0 0 1px #fff8}.mc5{box-shadow:0 0 26px #ffd86b88,inset 0 0 0 2px #ffd86b}
 .mc-top{display:flex;justify-content:space-between;gap:8px;font-weight:900;font-size:15px}.mc-mid{display:flex;align-items:center;gap:12px;margin:12px 0 4px}.mc-mid em{font:700 14px monospace;letter-spacing:.08em}.mc-chip{width:36px;height:27px;border-radius:6px;background:repeating-linear-gradient(90deg,#0000 0 11px,#0005 11px 12px),linear-gradient(135deg,#ffe9a0,#b8860b)}
 .mc-name{font-size:20px;font-weight:900}.mc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.mc-stats small{display:block;font-size:10px;opacity:.75}.mc-stats b{font-size:14px}
@@ -699,6 +698,10 @@ header .hname{min-width:0}
 .mc-road{display:flex;justify-content:space-between;margin:8px 0 4px;font-size:10px}.mc-road span{display:flex;flex-direction:column;align-items:center;opacity:.35}.mc-road span.got{opacity:1}.mc-road b{font-size:20px}
 @media (prefers-reduced-motion:reduce){.cas-svg *,.mc::after{animation:none!important}}
 .cas-st.on>rect{stroke:#ffd86b;stroke-width:3;fill:#4a1668}
+/* pause decorative animations when off-screen or while scrolling */
+.anim-off,.anim-off *,.anim-off::after,html.scrolling .cas-svg *,html.scrolling svg.cv *,html.scrolling .mc::after{animation-play-state:paused!important}
+/* picker scenes: only the game tiles animate */
+.cas-svg *:not(.cas-st):not(.cas-st *){animation:none!important}
 .cas-pulse{animation:casPulse 1.2s ease-in-out infinite}.cas-swing{animation:casSwing 1.8s ease-in-out infinite alternate}@keyframes casPulse{50%{transform:scale(1.18)}}@keyframes casSwing{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
 .cl-lab{display:block;margin:10px 0 2px;font:800 10px system-ui;letter-spacing:.18em;opacity:.65}
 .rl-betsel{display:contents}
@@ -11294,6 +11297,28 @@ ${roomPin ? '<div class="row" style="margin-top:10px"><button class="chip danger
   }
   window.simRobbery = () => start(true);
   setInterval(() => { if (!document.hidden && Math.random() <= CHANCE) start(false); }, EVERY);
+})();
+</script>
+<script>
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const sel = '.cas-svg, svg.cv, .mc, .hh-char', seen = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('anim-off', !e.isIntersecting)));
+  let queued = 0;
+  const scan = () => {
+    queued = 0;
+    seen.forEach(e => { if (!e.isConnected) { io.unobserve(e); seen.delete(e); } });
+    document.querySelectorAll(sel).forEach(e => { if (!seen.has(e)) { seen.add(e); io.observe(e); } });
+  };
+  new MutationObserver(() => { if (!queued) queued = setTimeout(scan, 200); }).observe(document.body, { childList: true, subtree: true });
+  scan();
+  let t = 0;
+  const root = document.documentElement;
+  addEventListener('scroll', () => {
+    if (!t) root.classList.add('scrolling');
+    clearTimeout(t);
+    t = setTimeout(() => { t = 0; root.classList.remove('scrolling'); }, 160);
+  }, { capture: true, passive: true });
 })();
 </script>
 </body>
