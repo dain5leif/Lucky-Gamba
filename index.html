@@ -1024,7 +1024,7 @@ svg.cv.em_lol .cv-head,svg.cv.em_rage .cv-head,svg.cv.em_love .cv-head,svg.cv.em
 .pr-card{position:relative;width:190px;margin:0 auto 12px;padding:44px 10px 8px;display:grid;place-items:center;border-radius:18px;border:3px solid #e9c46a;background:radial-gradient(70% 55% at 50% 40%,#b3263e,#3d0914);box-shadow:0 12px 24px #000a}
 .pr-pip{position:absolute;top:8px;left:12px;font:900 20px/1 Georgia,serif;color:#f6d77f}.pr-pip.end{left:auto;right:11px}
 .pr-hero .pf-name input{flex:1;min-width:0;text-align:center;font-weight:800;border:2px solid #e9c46a;border-radius:11px}.pr-hero .pf-name button{border:0;border-radius:11px;padding:0 18px;font-weight:900;color:#241204;background:linear-gradient(#ffe39a,#d9a632)}
-.pr-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.pr-tiles div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:18px;border:2px solid var(--bd2);background:var(--card);font-size:12px}.pr-tiles i{font-style:normal;font-size:26px}.pr-tiles b{font-size:17px;overflow-wrap:anywhere}
+.pr-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.pr-tiles div,.pr-tiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:112px;padding:12px 4px;border-radius:18px;border:2px solid var(--bd2);background:var(--card);color:var(--tx);font:inherit;font-size:12px;text-align:center;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}.pr-tiles button:active{transform:scale(.97)}.pr-tiles button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}.pr-tiles i{font-style:normal;font-size:30px;line-height:1.2}.pr-tiles b{font-size:17px;overflow-wrap:anywhere}
 .pr-stat{padding:10px 12px;margin-top:8px;border-radius:16px;background:var(--gl)}.pr-stat>div:first-child{display:flex;justify-content:space-between;gap:8px}.pr-stat .pbar{margin:6px 0 0}
 .card.set{border-radius:20px;border:1px solid var(--gl);padding:14px;margin-top:12px}.set h3{padding-bottom:8px;border-bottom:1px solid var(--gl)}
 .set .row .b,.set .row .chip{border-radius:14px;padding:10px 14px}
@@ -1179,6 +1179,30 @@ body.dbg-open #toast{z-index:900}
 @keyframes bzElev{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px)}}
 @keyframes bzSpotlight{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
 @media (prefers-reduced-motion:reduce){.bz-banner *{animation:none!important}}
+
+/* Membership card v2 */
+.mc-v2{padding:15px 16px 13px;border:1px solid #ffffff65;border-radius:20px;background:radial-gradient(ellipse at 85% 5%,#ffffff22,transparent 42%),linear-gradient(125deg,var(--a),color-mix(in srgb,var(--a) 48%,#111) 52%,var(--b));color:var(--c);min-height:250px}
+.mc-v2::before{content:'';position:absolute;inset:7px;border:1px solid #ffffff30;border-radius:14px;pointer-events:none}
+.mc-v2 .mc-top{position:relative;z-index:1;align-items:center;font-size:12px;letter-spacing:.13em}
+.mc-v2 .mc-top b{display:flex;align-items:center;gap:7px}.mc-v2 .mc-top b small{font-size:8px;opacity:.7;letter-spacing:.18em}
+.mc-mark{display:grid;place-items:center;width:25px;height:25px;border:1px solid currentColor;border-radius:8px;font-size:18px}
+.mc-tier{padding:5px 9px;border:1px solid #ffffff65;border-radius:99px;background:#0002;font-size:10px;letter-spacing:.04em}
+.mc-hero{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;min-height:120px;margin:4px 0 2px}
+.mc-copy{min-width:0;flex:1}.mc-kicker{font-size:8px;font-weight:900;letter-spacing:.22em;opacity:.7}
+.mc-v2 .mc-name{font-size:clamp(19px,5vw,25px);line-height:1.15;margin:5px 0 8px;overflow-wrap:anywhere}
+.mc-number{font:700 10px monospace;letter-spacing:.16em;opacity:.85}
+.mc-level{margin-top:11px;font-size:8px;letter-spacing:.16em;opacity:.8}.mc-level b{font-size:11px}
+.mc-avatar{width:116px;height:116px;flex:none;display:grid;place-items:end center;overflow:hidden;border-radius:18px 18px 12px 12px;background:radial-gradient(ellipse at 50% 30%,#ffffff38,#0002 72%);border:1px solid #ffffff45}
+.mc-avatar svg{width:112px;height:112px;max-width:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #0008)}
+.mc-v2 .mc-stats{position:relative;z-index:1;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+.mc-v2 .mc-stats>div{padding:7px 5px;border-radius:9px;background:#0002;border:1px solid #ffffff24}
+.mc-v2 .mc-stats small{font-size:8px;letter-spacing:.06em}.mc-v2 .mc-stats b{font-size:12px;overflow-wrap:anywhere}
+.mc-xp-head,.mc-xp-foot{position:relative;z-index:1;display:flex;justify-content:space-between;gap:8px;font-size:9px;font-weight:900;letter-spacing:.1em}
+.mc-xp-head{margin-top:12px}.mc-xp-head b{font-size:10px}
+.mc-v2 .mc-prog{position:relative;z-index:1;height:7px;margin:6px 0 4px;background:#0005;border:1px solid #ffffff38}
+.mc-xp-foot{font-size:8px;opacity:.85}
+.mc-road{gap:5px}.mc-road span{flex:1;text-align:center;font-size:8px}.mc-road b{font-size:16px}
+@media(max-width:370px){.mc-v2{padding:13px}.mc-avatar{width:94px;height:104px}.mc-avatar svg{width:100px;height:100px}.mc-v2 .mc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style id="chip-ui">
 .cz-bet.chipbox{display:block;position:relative;padding:12px 8px;border-radius:22px;text-align:center}
@@ -3396,7 +3420,7 @@ const cxTabs = () => `<div class="cxrow">${[['market', '📈 Market'], ['inv', '
 function cxInvest() {
   const x = cxS(), rows = Object.entries(x.h).map(([id, o]) => ({ id, o, w: o.q * cxP(id) })).sort((a, b) => b.w - a.w);
   const put = rows.reduce((s, r) => s + r.o.c, 0), worth = rows.reduce((s, r) => s + r.w, 0), open = worth - put, total = Math.round(open);
-  const verdict = !total ? ['#8892a6', '➖', 'You’re even'] : total > 0 ? [cxCol(1), '🤑', 'You MADE money'] : [cxCol(-1), '📉', 'You LOST money'];
+  const verdict = !total ? ['#8892a6', '➖', 'You’re even'] : total > 0 ? [cxCol(1), '🤑', 'You MADE money'] : [cxCol(-1), '😭', 'You LOST money'];
   const cell = (l, v, c = '') => `<div><small>${l}</small><b style="color:${c}">${v}</b></div>`;
   $('#cxinv').innerHTML = `<div class="cxver" style="--c:${verdict[0]}"><i>${verdict[1]}</i><span>${verdict[2]}</span><b>${total ? cxSign(total) : cxF(0)}</b><small>Only coins you still hold</small></div>
     <div class="jb-info">${cell('YOU PUT IN', cxF(Math.round(put)))}${cell('WORTH NOW', cxF(Math.round(worth)))}${cell('IF YOU SELL ALL', cxSign(worth * .995 - put), cxCol(worth * .995 - put))}${cell('ALREADY CASHED', cxSign(x.r), cxCol(x.r))}</div>
@@ -4068,30 +4092,34 @@ const CAS_TIERS = [ /* name, games needed, colours, text colour, badge */
   ['Black VIP', 1000, '#050505', '#3a2d55', '#ffd86b', '👑']
 ];
 function casStats(p) {
-  let plays = 0, wins = 0, net = 0, fav = '—', top = 0, tried = 0;
+  let plays = 0, xp = 0, wins = 0, net = 0, fav = '—', top = 0, tried = 0;
   Object.values(CG).forEach(([, n]) => {
     const s = p.st && p.st[n];
     if (!s || !s.plays) return;
-    plays += s.plays; wins += s.wins; net += s.net; tried++;
+    plays += s.plays;
+    // Plinko is repeatable with almost no interaction: each ball earns only 0.1 card XP.
+    xp += s.plays * (n === 'Plinko' ? 0.1 : 1);
+    wins += s.wins; net += s.net; tried++;
     if (s.plays > top) { top = s.plays; fav = n; }
   });
-  return { plays, wins, net, fav, tried, rate: plays ? Math.round(wins / plays * 100) : 0 };
+  return { plays, xp, wins, net, fav, tried, rate: plays ? Math.round(wins / plays * 100) : 0 };
 }
-const casTier = plays => CAS_TIERS.reduce((t, x, i) => plays >= x[1] ? i : t, 0);
+const casTier = xp => CAS_TIERS.reduce((t, x, i) => xp >= x[1] ? i : t, 0);
 function casCardHTML() {
-  const s = casStats(P()), i = casTier(s.plays), t = CAS_TIERS[i], nx = CAS_TIERS[i + 1];
-  const pct = nx ? (s.plays - t[1]) / (nx[1] - t[1]) * 100 : 100;
+  const s = casStats(P()), i = casTier(s.xp), t = CAS_TIERS[i], nx = CAS_TIERS[i + 1];
+  const pct = nx ? Math.max(0, Math.min(100, (s.xp - t[1]) / (nx[1] - t[1]) * 100)) : 100;
   const num = String([...S.c].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 100000000, 7)).padStart(8, '0');
   const cell = (l, v) => `<div><small>${l}</small><b>${v}</b></div>`;
-  return `<div class="mc mc${i}" style="--a:${t[2]};--b:${t[3]};--c:${t[4]}">
-      <div class="mc-top"><b>♠ Casino Club</b><span>${t[5]} ${t[0]}</span></div>
-      <div class="mc-mid"><i class="mc-chip"></i><em>•••• ${num.slice(0, 4)} ${num.slice(4)}</em></div>
-      <div class="mc-name">${escHTML(S.c)}</div>
-      <div class="mc-stats">${cell('Played', s.plays.toLocaleString())}${cell('Won', s.wins.toLocaleString())}${cell('Win rate', s.rate + '%')}${cell('Net', (s.net < 0 ? '−' : '+') + fmtK(Math.abs(s.net)))}${cell('Favourite', s.fav)}${cell('Games tried', s.tried + '/' + Object.keys(CG).length)}</div>
+  const avatar = charSVG(P(), 112, true, true);
+  return `<div class="mc mc${i} mc-v2" style="--a:${t[2]};--b:${t[3]};--c:${t[4]}">
+      <div class="mc-top"><b><span class="mc-mark">♠</span> CASINO CLUB <small>MEMBERSHIP</small></b><span class="mc-tier">${t[5]} ${t[0]}</span></div>
+      <div class="mc-hero"><div class="mc-copy"><div class="mc-kicker">PLAYER PROFILE</div><div class="mc-name">${escHTML(S.c)}</div><div class="mc-number">MEMBER · ${num.slice(0,4)} ${num.slice(4)}</div><div class="mc-level">${t[5]} <b>${t[0].toUpperCase()}</b> STATUS</div></div><div class="mc-avatar">${avatar}</div></div>
+      <div class="mc-stats">${cell('GAMES PLAYED', s.plays.toLocaleString())}${cell('WINS', s.wins.toLocaleString())}${cell('WIN RATE', s.rate + '%')}${cell('NET RESULT', (s.net < 0 ? '−' : '+') + fmtK(Math.abs(s.net)))}</div>
+      <div class="mc-xp-head"><span>MEMBERSHIP XP</span><b>${s.xp.toFixed(1).replace(/\.0$/,'')} XP</b></div>
+      <div class="mc-prog"><i style="width:${pct}%;background:linear-gradient(90deg,${t[2]},${t[3]})"></i></div>
+      <div class="mc-xp-foot"><span>${nx ? `${Math.max(0,nx[1]-s.xp).toFixed(1).replace(/\.0$/,'')} XP TO ${nx[0].toUpperCase()}` : 'MAXIMUM TIER'}</span><span>${Math.floor(pct)}%</span></div>
     </div>
-    <div class="mc-prog"><i style="width:${pct}%;background:linear-gradient(90deg,${t[2]},${t[3]})"></i></div>
-    <small class="mc-next">${nx ? `${nx[1] - s.plays} more games to reach ${nx[5]} ${nx[0]}` : '👑 Top tier reached'}</small>
-    <div class="mc-road">${CAS_TIERS.map((x, k) => `<span class="${k <= i ? 'got' : ''}"><b>${x[5]}</b>${x[1]}</span>`).join('')}</div>`;
+    <div class="mc-road">${CAS_TIERS.map((x, k) => `<span class="${k <= i ? 'got' : ''}"><b>${x[5]}</b>${x[0]}</span>`).join('')}</div>`;
 }
 function casFloorSVG() {
   const R = (x, y, w, h, f, r = 0, ex = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${ex}/>`;
@@ -9715,6 +9743,15 @@ function setZoom(z) {
   if (m) m.disabled = z <= ZMIN;
   if (p) p.disabled = z >= ZMAX;
 }
+let settingsThemeOpen = false;
+let settingsZoomOpen = false;
+let settingsLanguageOpen = false;
+function toggleSettingsZoom() { settingsZoomOpen = !settingsZoomOpen; tSettings(); }
+function toggleSettingsLanguage() { settingsLanguageOpen = !settingsLanguageOpen; tSettings(); }
+function toggleSettingsTheme() {
+  settingsThemeOpen = !settingsThemeOpen;
+  tSettings();
+}
 function tSettings() {
   const isGyro = isCheatUser(), connected = isRoomTransportOpen(), sym = cheatCurrency === 'dirty' ? '💵' : '🪙', p = P();
   if (connected) selectedGiftTarget = '__PEER__';
@@ -9735,17 +9772,22 @@ function tSettings() {
 </div>`;
   $('#main').innerHTML = `
 <div class="sx-hero"><div class="sx-ava">${charSVG(p, 92)}</div><h2>Settings</h2><small>${escHTML(S.c)} · ${th} theme</small></div>
-<div class="pr-tiles"><div><i>🎨</i><b>${th}</b>Theme</div><div><i>${S.muted ? '🔇' : '🔊'}</i><b>${S.muted ? 'Muted' : 'On'}</b>Effects</div><div><i>🎵</i><b>${S.music ? 'On' : 'Off'}</b>Music</div></div>
+<div class="pr-tiles">
+  <button type="button" aria-expanded="${settingsThemeOpen}" aria-controls="settingsThemePanel" onclick="toggleSettingsTheme()"><i>🎨</i><b>${th}</b>Theme <small>${settingsThemeOpen ? 'Tap to close' : 'Change theme'}</small></button>
+  <button type="button" aria-pressed="${!S.muted}" onclick="toggleMute();tSettings()"><i>${S.muted ? '🔇' : '🔊'}</i><b>${S.muted ? 'Muted' : 'On'}</b>Effects <small>${S.muted ? 'Tap to unmute' : 'Tap to mute'}</small></button>
+  <button type="button" aria-pressed="${!!S.music}" onclick="toggleMusic();tSettings()"><i>${S.music ? '🎵' : '🔕'}</i><b>${S.music ? 'On' : 'Off'}</b>Music <small>${S.music ? 'Tap to pause' : 'Tap to play'}</small></button>
+</div>
 ${cheat}
-<div class="ch"><div class="or-h"><h4>🎨 Appearance</h4><span>${th}</span></div>
-  <div class="sx-th-grid">${THEMES.map(([k, l]) => `<button class="sx-th ${S.t === k ? 'on' : ''}" data-t="${k}" onclick="setTheme('${k}')"><span class="pv"><i></i><u></u></span>${l}</button>`).join('')}</div></div>
-<div class="ch"><div class="or-h"><h4>🔍 Display zoom</h4><span>Saved on this device</span></div>
-  <div class="zm-row"><button class="zm-btn" id="zoomMinus" aria-label="Zoom out" onclick="setZoom(getZoom()-ZSTEP)" ${z <= ZMIN ? 'disabled' : ''}>−</button><span class="zm-val" id="zoomVal">${z}%</span><button class="zm-btn" id="zoomPlus" aria-label="Zoom in" onclick="setZoom(getZoom()+ZSTEP)" ${z >= ZMAX ? 'disabled' : ''}>+</button></div>
-  <div class="row"><button class="chip" onclick="setZoom(100)">Reset to 100%</button></div>
-  <small class="sx-note">Makes the whole interface bigger or smaller.</small></div>
-<div class="ch"><div class="or-h"><h4>🎧 Sound</h4><span>${S.muted ? 'Effects muted' : 'Effects on'}</span></div>
-  ${row('🔊', 'Sound effects', 'Clicks, wins, shots and coins', !S.muted, 'toggleMute();tSettings()')}
-  ${row('🎵', 'Lucky Lofi music', 'Chill background music', !!S.music, 'toggleMusic();tSettings()')}</div>
+${settingsThemeOpen ? `<div class="ch" id="settingsThemePanel"><div class="or-h"><h4>🎨 Appearance</h4><span>${th}</span></div>
+  <div class="sx-th-grid">${THEMES.map(([k, l]) => `<button class="sx-th ${S.t === k ? 'on' : ''}" data-t="${k}" onclick="setTheme('${k}')"><span class="pv"><i></i><u></u></span>${l}</button>`).join('')}</div></div>` : ''}
+<div class="ch">
+  <div class="or-h"><h4>🔍 Display zoom</h4><button class="chip" type="button" aria-expanded="${settingsZoomOpen}" onclick="toggleSettingsZoom()">${settingsZoomOpen ? 'Hide' : 'Show'}</button></div>
+  ${settingsZoomOpen ? `<div id="settingsZoomPanel">
+    <div class="zm-row"><button class="zm-btn" id="zoomMinus" aria-label="Zoom out" onclick="setZoom(getZoom()-ZSTEP)" ${z <= ZMIN ? 'disabled' : ''}>−</button><span class="zm-val" id="zoomVal">${z}%</span><button class="zm-btn" id="zoomPlus" aria-label="Zoom in" onclick="setZoom(getZoom()+ZSTEP)" ${z >= ZMAX ? 'disabled' : ''}>+</button></div>
+    <div class="row"><button class="chip" onclick="setZoom(100)">Reset to 100%</button></div>
+    <small class="sx-note">Makes the whole interface bigger or smaller.</small>
+  </div>` : ''}
+</div>
 <div class="ch"><div class="or-h"><h4>💾 Data</h4><span>This device</span></div>
   <button class="sx-reset ${confirmResetFlag ? 'confirming' : ''}" onclick="resetCurrentPlayer()"><i>🗑️</i><span>${confirmResetFlag ? 'Tap again to erase everything' : 'Reset my progress'}</span></button>
   <small class="sx-note">Install: browser menu, then Add to Home screen.</small></div>`;
@@ -10538,8 +10580,8 @@ Which scientist formulated the laws of motion and gravity?|Isaac Newton|Albert E
   const _ts = tSettings;
   tSettings = function () {
     _ts();
-    const langCard = `<div class="ch"><div class="or-h"><h4>🌐 Language</h4></div><div class="row"><button class="chip lang-b ${lang === 'en' ? 'on' : ''}" data-l="en" onclick="setLang('en')">English</button><button class="chip lang-b ${lang === 'es' ? 'on' : ''}" data-l="es" onclick="setLang('es')">Español</button><button class="chip lang-b ${lang === 'ar' ? 'on' : ''}" data-l="ar" onclick="setLang('ar')">العربية</button></div></div>`;
-    const zoomCard = $('#zoomMinus') && $('#zoomMinus').closest('.ch');
+    const langCard = `<div class="ch"><div class="or-h"><h4>🌐 Language</h4><button class="chip" type="button" aria-expanded="${settingsLanguageOpen}" onclick="toggleSettingsLanguage()">${settingsLanguageOpen ? 'Hide' : 'Show'}</button></div>${settingsLanguageOpen ? `<div class="row" id="settingsLanguagePanel"><button class="chip lang-b ${lang === 'en' ? 'on' : ''}" data-l="en" onclick="setLang('en')">English</button><button class="chip lang-b ${lang === 'es' ? 'on' : ''}" data-l="es" onclick="setLang('es')">Español</button><button class="chip lang-b ${lang === 'ar' ? 'on' : ''}" data-l="ar" onclick="setLang('ar')">العربية</button></div>` : ''}</div>`;
+    const zoomCard = Array.from($('#main').querySelectorAll('.ch')).find(c => c.textContent.includes('Display zoom'));
     if (zoomCard) zoomCard.insertAdjacentHTML('beforebegin', langCard);
     else $('#main').insertAdjacentHTML('beforeend', langCard);
   };
