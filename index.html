@@ -290,16 +290,12 @@ nav b{display:block;font-size:19px;margin-bottom:1px}
 .hx-stage .row{margin:0}
 
 /* gear strip (same shape as the casino bet strip) */
-.hx-gear{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--gl);border-radius:18px;padding:8px 12px;margin:10px 0;transition:opacity .2s}
-.hx-gear>small{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.2em;font-size:10px;opacity:.55;font-weight:700}
-.hx-gin{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:center}
-.hx-chips{display:flex;gap:12px;justify-content:center}
-.hx-gw{display:flex;flex-direction:column;align-items:center;gap:3px}
-.hx-gw small{font-size:10px;font-weight:700;opacity:.7}
-.hx-gw small.poor{color:var(--bad);opacity:1}
-.hx-gc{position:relative;width:54px;height:54px;border-radius:50%;border:0;font-size:22px;cursor:pointer;color:#fff;background:radial-gradient(circle,var(--cc) 52%,#fff 53% 57%,var(--cc) 58% 72%,#fff 73% 77%,var(--cc) 78%);box-shadow:0 4px 10px var(--sh),inset 0 -3px 0 #0004;transition:transform .15s,box-shadow .15s}
-.hx-gc.on{transform:translateY(-4px) scale(1.08);box-shadow:0 8px 16px var(--sh),0 0 14px var(--ac)}
-.hx-cap{margin:0;font-size:12px;text-align:center;opacity:.85;min-height:30px;line-height:1.25}
+.hx-gear{margin:4px 0 12px;transition:opacity .2s}
+.hx-kit{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hx-tier.hx-gc{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;min-width:0}
+.hx-gc span{font-size:24px;line-height:1.2}.hx-tier.hx-gc small{font-size:10px;line-height:1.15;min-height:23px;display:flex;align-items:center}
+.hx-tier.hx-gc i{opacity:1;font-weight:800;color:var(--ac)}.hx-tier.hx-gc i.poor{color:var(--bad)}
+.hx-cap{margin:8px 0 0;font-size:11px;text-align:center;opacity:.65;min-height:14px}
 .hx-gear.lock,#hxtiles.lock{pointer-events:none;opacity:.45}
 
 /* phase 1: circuit pad */
@@ -635,6 +631,30 @@ header .hname{flex:1;min-width:0;font-weight:800;font-size:14px;white-space:nowr
 .rl-bar:has(#wfb){justify-content:center}
 .rl-spin:disabled{opacity:.5;filter:grayscale(.6);box-shadow:none;cursor:not-allowed}
 
+/* ===== daily reward ===== */
+.dr-week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.dr-t{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;text-align:center;border-radius:14px;background:var(--card);border:1px solid var(--bd)}
+.dr-t small{font-size:11px;opacity:.7}.dr-t i{font:900 24px/30px system-ui;font-style:normal}.dr-t b{font-size:10px}
+.dr-t.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,var(--card))}.dr-t.on i{color:var(--ac)}
+.dr-t.now{border:2px solid #ffd24a;animation:drg 1.6s ease-in-out infinite}
+.dr-t.big{grid-column:1/-1;flex-direction:row;justify-content:space-between;padding:10px 16px;border-color:#ffd24a;background:repeating-linear-gradient(115deg,#ffd24a18 0 12px,#0000 12px 24px),var(--card)}
+.dr-t.big i{font-size:30px}.dr-t.big b{font-size:12px}
+@keyframes drg{50%{box-shadow:0 0 18px #ffd24aaa}}
+.dr-prize{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 14px;border-radius:16px;border:2px solid #ffd24a;background:radial-gradient(90% 120% at 15% 50%,#ffd24a33,var(--card) 70%)}
+.dr-prize p{margin:3px 0 6px;font-size:12px;opacity:.75}.dr-art{flex:0 0 84px;text-align:center;font-size:48px}
+.dr-prize.pop{animation:drp .6s cubic-bezier(.2,1.7,.4,1)}@keyframes drp{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.daily .dr-go{display:block;width:100%;max-width:260px;margin:12px auto 6px;font-variant-numeric:tabular-nums}
+.dr-note{margin:0;text-align:center;font-size:11px;opacity:.65}
+@media (prefers-reduced-motion:reduce){.dr-t.now,.dr-prize.pop{animation:none}}
+
+.jbar{display:flex;justify-content:space-between;align-items:center;width:100%;margin:6px 0;padding:10px 14px;border-radius:14px;border:2px solid #ffd86b;background:linear-gradient(90deg,#123a63,#c2410c);color:#fff;font:800 15px system-ui;cursor:pointer}
+.jbar[hidden]{display:none}.jbar small{font-weight:700;background:#0006;border-radius:20px;padding:4px 10px}
+
+.bw{display:flex;flex-direction:column;gap:6px}.bw>small{font-size:11px;opacity:.75}
+.bw-btns{display:flex;gap:6px}.bw-btns button{flex:1}.bw-btns button small{display:block;font-size:10px;font-weight:600;opacity:.8}.bw-btns button:disabled{opacity:.5}
+.bw-head{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;text-align:center}.bw-head small{display:block;font-size:11px;opacity:.65}.bw-head b{font-size:18px;color:var(--ac)}
+.bw-all{width:100%;margin-bottom:8px}
+
 /* hero fix */
 .logo{flex-direction:column;flex-wrap:nowrap}.lg-row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;white-space:nowrap}.lg-suits{flex-basis:auto}
 .home-hero{flex-wrap:nowrap;align-items:stretch;justify-content:space-between;gap:8px}
@@ -693,7 +713,7 @@ header .hname{min-width:0}
 @keyframes meqb{0%,100%{height:4px}50%{height:16px}}
 .colsec{border:1px solid color-mix(in srgb,var(--tx) 18%,transparent);border-radius:12px;margin:8px 0;padding:0 10px}.colsec summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}.colsec summary::after{content:'▾';opacity:.6}.colsec[open] summary::after{content:'▴'}.colsec summary i{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid #fff8}.colsec .skins{padding-bottom:8px}
 .slotgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0}
-.cas-floor{border-radius:18px;overflow:hidden;border:2px solid #ffd86b;box-shadow:0 0 22px #ff3d9a55;margin:6px 0 12px}.cas-svg{display:block;width:100%}.cas-st{cursor:pointer}.cas-st:active{opacity:.7}
+.cas-floor{margin:6px 0 12px}.cas-svg{display:block;width:100%}.cas-st{cursor:pointer}.cas-st:active{opacity:.7}
 .cas-svg g[class],.cas-beam{transform-box:fill-box;transform-origin:center}.cas-svg .cas-beam{transform-box:view-box;animation:casSweep 4s ease-in-out infinite alternate}
 .cas-blink{animation:casBlink 1s steps(2,jump-none) infinite}.cas-neon{animation:casNeon 2.5s ease-in-out infinite}.cas-spin{animation:casSpin 6s linear infinite}.cas-svg .cas-orbit{transform-box:view-box;transform-origin:0 0;animation:casSpin 1.6s linear infinite reverse}
 .cas-flip{animation:casFlip 2.4s ease-in-out infinite}.cas-toss{animation:casHop 1.2s ease-in-out infinite}.cas-hop{animation:casHop 1.4s ease-in-out infinite}.cas-drop{animation:casDrop 1.8s cubic-bezier(.5,0,1,1) infinite}.cas-reel{animation:casReel .8s linear infinite}
@@ -2492,6 +2512,8 @@ const cleanCos = v => {
     ec: Math.min(EYEC.length - 1, Math.max(0, Number(v.ec) | 0)),
     ecx: HEX.test(v.ecx || '') ? v.ecx.toLowerCase() : '',
     wf: Math.min(Date.now(), Math.max(0, Number(v.wf) || 0)),
+    fs: Math.min(99, Math.max(0, Math.floor(Number(v.fs) || 0))),
+    dr: { d: Math.max(0, Math.floor(Number(v.dr && v.dr.d) || 0)), n: Math.max(0, Math.floor(Number(v.dr && v.dr.n) || 0)) },
     own,
     eq,
     sk: Math.min(SKINS.length - 1, Math.max(0, Number(v.sk) | 0))
@@ -2509,7 +2531,7 @@ const THEMES = [
   ['white', 'White']
 ];
 const AVATARS = ['😎', '🤠', '🦊', '👑', '🐺', '🎩', '🤖', '👻', '😀', '😂', '🥳', '😴', '🤔', '😡', '😭', '🥶', '🥵', '🤑', '😈', '💀', '🔥', '💯', '💎', '🍀', '🎰', '🎲', '🃏', '🕵️', '🧺', '🎯', '🏆', '🚀', '⚡', '🌙', '☀️', '🌸', '🍜', '🍣', '🧋', '🎧', '🎮', '🎵', '❤️', '💜', '🐱', '🐉', '🦈', '🦁', '🐸'];
-const mk = () => ({ clean: 500, dirty: 0, laundered: 0, st: {}, wl: 0, em: '😎', av: null, job: null, qp: {}, qc: {}, sk: 0, own: { h_bob: 1, t_hoodie: 1, h_crop: 1 }, eq: {}, wf: 0, bt: 'm', hc: 0, hcx: '', biz: {}, jb: {} });
+const mk = () => ({ clean: 500, dirty: 0, laundered: 0, st: {}, wl: 0, em: '😎', av: null, job: null, qp: {}, qc: {}, sk: 0, own: { h_bob: 1, t_hoodie: 1, h_crop: 1 }, eq: {}, wf: 0, fs: 0, dr: { d: 0, n: 0 }, bt: 'm', hc: 0, hcx: '', biz: {}, jb: {} });
 const freshState = () => ({ p: { Player: mk() }, c: 'Player', t: 'amoled', bet: 10, cg: 'blackjack', wmsg: '', muted: false, vol: .8, jp: 2500 });
 
 function cleanWork(v) {
@@ -2518,6 +2540,8 @@ function cleanWork(v) {
     const o = v.biz[id];
     if (o && Number.isFinite(Number(o.lv))) biz[id] = { lv: Math.min(5, Math.max(1, Math.floor(Number(o.lv)))), t: Number.isFinite(Number(o.t)) ? Math.min(Date.now(), Number(o.t)) : Date.now() };
     const n = o && o.ins;
+    const w = o && o.w;
+    if (biz[id] && w && [w.a, w.s, w.e, w.f, w.r].every(Number.isFinite)) biz[id].w = { a: Math.max(0, Math.floor(w.a)), s: Math.min(Date.now(), w.s), e: Math.min(w.e, Date.now() + 18e4), f: Math.min(.5, Math.max(0, w.f)), r: Math.min(.5, Math.max(0, w.r)) };
     if (biz[id] && n && [0, 1, 2].includes(n.k) && Number.isFinite(n.x) && n.x > Date.now()) biz[id].ins = { k: n.k, x: n.x };
   }
   if (v.jb && typeof v.jb === 'object' && !Array.isArray(v.jb)) for (const id of jobs) {
@@ -2560,13 +2584,13 @@ function normalizeState(raw) {
       : null;
     base.p[name] = {
       ...mk(),
-      clean: money(value.clean),
-      dirty: money(value.dirty),
+      clean: money(value.clean) + 250 * (2 ** Math.min(8, money(value.wl)) - 1),
+      dirty: money(value.dirty) + (job ? job.a : 0),
       laundered: money(value.laundered),
-      wl: Math.min(8, money(value.wl)),
+      wl: 0,
       em: typeof value.em === 'string' && value.em.length <= 8 ? value.em : '😎',
       av: typeof value.av === 'string' && value.av.startsWith('data:image/') ? value.av : null,
-      job,
+      job: null,
       st,
       qp,
       qc,
@@ -3255,13 +3279,12 @@ const TABS = [
   ['quiz', '🧠', 'Quiz'],
   ['jobs', '🧑‍🍳', 'Civilian'],
   ['biz', '🏢', 'Businesses'],
-  ['laundry', '🧺', 'Laundry'],
   ['style', '🕺', 'Cosmetics'],
   ['connect', '🌐', 'Connect'],
   ['profile', '👤', 'Profile'],
   ['settings', '⚙️', 'Settings']
 ];
-const NAVG = [['🏠', 'Home', ['home']], ['🎮', 'Games', ['casino', 'board', 'skill', 'aim', 'quiz']], ['💰', 'Money', ['crypto', 'heist', 'jobs', 'biz', 'laundry']], ['🌐', 'Friends', ['connect']], ['👤', 'Me', ['settings', 'style', 'profile']]];
+const NAVG = [['🏠', 'Home', ['home']], ['🎮', 'Games', ['casino', 'board', 'skill', 'aim', 'quiz']], ['💰', 'Money', ['crypto', 'heist', 'jobs', 'biz']], ['🌐', 'Friends', ['connect']], ['👤', 'Me', ['settings', 'style', 'profile']]];
 const NAVLAST = {};
 function go(t) {
   abortRound();
@@ -3287,7 +3310,6 @@ function go(t) {
     heist: tHeist,
     jobs: tJobs,
     biz: tBiz,
-    laundry: tLaundry,
     connect: tConnect,
     profile: tProfile,
     settings: tSettings
@@ -3480,8 +3502,16 @@ const jmult = n => 1 + Math.min(.4, n * .01);
 const JPAY = 6;                                         // every shift's pay is multiplied by this (raise it for more, lower it for less)
 const jname = () => JOBS.find(x => x[0] === jobCur)[2];
 
+/* Downtown folds into a slim bar once a job is picked, so the game sits higher on screen */
+function jMin(min) {
+  const bar = $('#jbar'), pick = $('#jpick'); if (!bar || !pick) return;
+  const J = JOBS.find(j => j[0] === jobCur);
+  if (min && J) bar.innerHTML = `<span>${J[1]} <b>${J[2]}</b></span><small>All jobs ▾</small>`;
+  bar.hidden = !min; pick.hidden = min;
+}
+function jPick(k) { jMode(k); jMin(true); scrollTo({ top: 0, behavior: 'smooth' }); }
 function tJobs() {
-  $('#main').innerHTML = `${sceneSVG('jobs', JOBS.map(([k, i, n]) => [k, i, n]), jobCur)}<div class="card gm" id="ja"></div>`;
+  $('#main').innerHTML = `<button class="jbar" id="jbar" onclick="jMin(false)" hidden></button><div id="jpick">${sceneSVG('jobs', JOBS.map(([k, i, n]) => [k, i, n]), jobCur)}</div><div class="card gm" id="ja"></div>`;
   jMode(jobCur);
 }
 function jMode(m) {
@@ -3849,7 +3879,9 @@ function tBiz() {
       <div><small>INCOME / HR</small><b>+${inc.toLocaleString()}</b></div>
       <div><small>READY</small><b id="bzr">0</b></div>
     </div>
-    <small class="bz-note">Each business stores up to ${BCAP}h of earnings. Upgrade levels to boost hourly profit and production speed.</small>
+    <div class="bw-head"><div><small>Dirty cash</small><b id="bwd"></b></div><div><small>Laundered all-time</small><b id="bwl"></b></div></div>
+    <button class="b bw-all" onclick="bwAll()">🧺 Launder all</button>
+    <small class="bz-note">Each business stores up to ${BCAP}h of earnings. Each one also launders dirty cash: bigger businesses take bigger loads for a lower fee.</small>
   </div>`
     + '<div class="bx-grid">' + BIZ.map((b, i) => {
       const o = p.biz[b.id], open = i === 0 || p.biz[BIZ[i - 1].id];
@@ -3863,6 +3895,7 @@ function tBiz() {
           `<div class="bx-pips">${Array.from({ length: BMAX }, (_, x) => `<i class="${x < o.lv ? 'on' : ''}"></i>`).join('')}</div>
           ${stats('INCOME / HR', `+${inc.toLocaleString()} 🪙`, 'Capacity', `${(inc * BCAP).toLocaleString()} 🪙`)}
           <div><div class="bx-meter"><span>Stored Vault</span><b id="bzp_${b.id}">0 🪙</b></div><div class="bz-bar"><i id="bzb_${b.id}"></i></div></div>
+          <div class="bw" id="bzw_${b.id}"></div>
           <div class="bx-act"><button class="bx-main" onclick="bCollect('${b.id}')">Collect</button>${o.lv < BMAX
             ? `<button class="bx-alt" onclick="bUp('${b.id}')">Upgrade 🪙 ${up.toLocaleString()} (+${Math.round(b.inc * .35).toLocaleString()}/hr)</button>`
             : '<span>★ MAX LEVEL</span>'}</div>
@@ -3888,10 +3921,13 @@ function bTick() {
     tot += v;
     T('bzp_' + b.id, v.toLocaleString() + ' 🪙');
     T('bzi_' + b.id, bInsText(o));
+    bwPaint(b.id);
     const bar = $('#bzb_' + b.id);
     if (bar) { bar.style.width = Math.min(100, v / cap * 100) + '%'; bar.parentNode.classList.toggle('full', v >= cap); }
   });
   T('bzr', tot.toLocaleString() + ' 🪙');
+  T('bwd', p.dirty.toLocaleString() + ' 💵');
+  T('bwl', (p.laundered || 0).toLocaleString() + ' 💵');
 }
 function bBuy(id) {
   const p = P(), b = BIZ.find(x => x.id === id), i = BIZ.indexOf(b);
@@ -4060,17 +4096,7 @@ function casFloorSVG() {
       ${R(x - 41, y - 41, 82, 88, on ? '#3a1150' : '#1a0b26', 14, `stroke="${on ? '#ffd86b' : '#6d3a8c'}" stroke-width="${on ? 3 : 1.5}"`)}
       <g transform="translate(${x} ${y - 7})">${art[k]}</g>${T(x, y + 39, name, 11)}</g>`;
   };
-  return `<svg viewBox="0 0 360 332" class="cas-svg">
-    <defs><linearGradient id="cas-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070522"/><stop offset="1" stop-color="#4a1260"/></linearGradient></defs>
-    ${R(0, 0, 360, 332, 'url(#cas-sky)')}
-    ${many(18, i => `<g class="cas-blink" ${d(-i * .23)}>${C((i * 83) % 360, 5 + (i * 29) % 50, 1.3, '#fff')}</g>`)}
-    ${[55, 305].map((x, i) => `<path class="cas-beam" style="transform-origin:${x}px 120px;animation-delay:${-i * 2}s" d="M${x} 120L${x - 26} -10H${x + 26}Z" fill="#ffe9a0" opacity=".13"/>`).join('')}
-    ${R(30, 58, 300, 66, '#2a1038')}${R(66, 20, 228, 66, '#b3122f', 14, 'stroke="#ffd86b" stroke-width="3"')}
-    ${many(34, i => { const top = i < 17, k = i % 17; return `<g class="cas-blink" ${d(i % 2 ? -.5 : 0)}>${C(78 + k * 12.75, top ? 27 : 79, 2.8, '#fff3a0')}</g>`; })}
-    ${T(180, 65, 'CASINO', 34, '#ffe27a', 'letter-spacing="5" class="cas-neon"')}
-    ${[44, 76, 262, 294].map(x => R(x, 92, 22, 24, '#ffd97a', 3)).join('')}
-    ${R(146, 90, 68, 34, '#ffd97a', 16)}${R(179, 90, 2, 34, '#7a5a10')}
-    ${R(0, 124, 360, 208, '#12081c')}${R(0, 122, 360, 5, '#ffd86b')}
+  return `<svg viewBox="0 138 360 192" class="cas-svg">
     ${Object.entries(CG).map(station).join('')}
   </svg>`;
 }
@@ -4087,24 +4113,15 @@ const SCENES = { /* sign, sky top, sky bottom, sign colour, floating bits, stati
 ,
   crypto: ['CRYPTO MARKET', '#031b16', '#0d4a3a', '#1d4ed8', ['📈', '🚀', '💹', '🪙'], 'cas-hop', k => `scPick('cxPick','${k}','.cz-table')`],
   heist: ['HEIST HQ', '#08080f', '#2a1030', '#3f3f46', ['🚨', '💰', '🔦', '💎'], 'cas-swing', k => `scPick('hxPick',${k},'.cz-table')`],
-  jobs: ['DOWNTOWN', '#123a63', '#e08a4a', '#c2410c', ['☀️', '☁️', '🕘', '💵'], 'cas-toss', k => `scPick('jMode','${k}','#ja')`],
+  jobs: ['DOWNTOWN', '#123a63', '#e08a4a', '#c2410c', ['☀️', '☁️', '🕘', '💵'], 'cas-toss', k => `jPick('${k}')`],
   biz: ['YOUR EMPIRE', '#0b1030', '#3d2a68', '#7a5a10', ['💰', '🏙️', '🪙', '📊'], 'cas-pulse', k => `scPick('scGo','.bx-${k}')`],
-  laundry: ['LAUNDROMAT', '#06324a', '#2a8fb0', '#0f766e', ['🫧', '🧼', '🫧', '💦'], 'cas-swing', k => `scPick('scGo','${k}')`]
 };
 function scGo(sel) { $('#main ' + sel)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 function sceneSVG(id, items, cur) {
   const [sign, a, b, col, bits, anim, act] = SCENES[id];
-  const n = items.length, per = n === 4 ? 2 : n === 7 || n === 8 ? 4 : 3, w = 352 / per, H = 108 + Math.ceil(n / per) * 92;
+  const n = items.length, per = n === 4 && id !== 'heist' ? 2 : id === 'heist' || n === 7 || n === 8 ? 4 : id === 'jobs' ? 5 : 3, w = 352 / per, H = 108 + Math.ceil(n / per) * 92;
   const many = (c, f) => Array.from({ length: c }, (_, i) => f(i)).join('');
-  return `<div class="cas-floor"><svg viewBox="0 0 360 ${H}" class="cas-svg">
-    <defs><linearGradient id="sc-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
-    <rect width="360" height="${H}" fill="url(#sc-${id})"/>
-    ${[55, 305].map((x, i) => `<path class="cas-beam" style="transform-origin:${x}px 104px;animation-delay:${-i * 2}s" d="M${x} 104L${x - 26} -10H${x + 26}Z" fill="#fff" opacity=".1"/>`).join('')}
-    <rect x="62" y="18" width="236" height="62" rx="14" fill="${col}" stroke="#ffd86b" stroke-width="3"/>
-    ${many(34, i => `<g class="cas-blink" style="animation-delay:${i % 2 ? -.5 : 0}s"><circle cx="${74 + i % 17 * 13.25}" cy="${i < 17 ? 25 : 73}" r="2.6" fill="#fff3a0"/></g>`)}
-    <text class="cas-neon" x="180" y="58" text-anchor="middle" font-size="${sign.length > 11 ? 20 : 25}" font-weight="900" letter-spacing="2" fill="#fff">${sign}</text>
-    ${bits.map((e, i) => `<g class="cas-hop" style="animation-delay:${i * -.4}s"><text x="${[30, 330, 26, 334][i]}" y="${i < 2 ? 38 : 82}" text-anchor="middle" font-size="22">${e}</text></g>`).join('')}
-    <rect y="96" width="360" height="4" fill="#ffd86b"/>
+  return `<div class="cas-floor"><svg viewBox="0 105 360 ${H - 108}" class="cas-svg">
     ${items.map(([k, icon, name, sub, subId], i) => {
       const inRow = Math.min(per, n - Math.floor(i / per) * per);
       const x = 4 + (per - inRow) * w / 2 + (i % per) * w, y = 108 + Math.floor(i / per) * 92;
@@ -4112,7 +4129,7 @@ function sceneSVG(id, items, cur) {
         <rect x="${x + 3}" y="${y}" width="${w - 6}" height="84" rx="14" fill="#0b0716cc" stroke="#ffffff44" stroke-width="1.5"/>
         <ellipse class="cas-blink" cx="${x + w / 2}" cy="${y + 54}" rx="22" ry="4" fill="#ffd86b55"/>
         <g class="${anim}" style="animation-delay:${i * -.23}s">${icon === '\u20bf' ? `<circle cx="${x + w / 2}" cy="${y + 32}" r="18" fill="#f7931a" stroke="#ffd08a" stroke-width="2"/><text x="${x + w / 2}" y="${y + 33}" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="900" fill="#fff" font-family="system-ui,sans-serif">\u20bf</text>` : icon === '\u2660\ufe0f' ? `<path transform="translate(${x + w / 2 - 18} ${y + 14}) scale(1.5)" d="${SPADE_D}" fill="#0a0a0a" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>` : `<text x="${x + w / 2}" y="${y + 47}" text-anchor="middle" font-size="34">${icon}</text>`}</g>
-        <text x="${x + w / 2}" y="${y + (sub != null ? 66 : 74)}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${name}</text>${sub != null ? `<text ${subId ? `id="${subId}"` : ''} x="${x + w / 2}" y="${y + 79}" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe9a0">${sub}</text>` : ''}</g>`;
+        <text x="${x + w / 2}" y="${y + (sub != null ? 66 : 74)}" text-anchor="middle" font-size="${per === 5 ? 9.5 : 11}" font-weight="900" fill="#fff">${per === 5 && name.includes(' ') ? name.split(' ').map((t, j) => `<tspan x="${x + w / 2}" dy="${j ? 10 : -5}">${t}</tspan>`).join('') : name}</text>${sub != null ? `<text ${subId ? `id="${subId}"` : ''} x="${x + w / 2}" y="${y + 79}" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe9a0">${sub}</text>` : ''}</g>`;
     }).join('')}
   </svg></div>`;
 }
@@ -6368,6 +6385,7 @@ function hxPlanHTML() {
       </div>
       <div class="hx-route">${hxRoute(t)}</div>
       <p class="hx-note">${t.steps.length} phases</p>
+      <div class="hx-gear" id="hxg">${hxGearHTML()}</div>
       <div class="row" style="margin:0"><button class="hx-go" data-h="${hsel}" data-go="Start heist" onclick="heist()">Start heist</button></div>
     </div>`;
 }
@@ -6375,17 +6393,12 @@ function hxPlanHTML() {
 function hxGearHTML() {
   const g = HGEAR[hgear] || HGEAR.none, coins = P().clean;
   return `
-    <small>GEAR</small>
-    <div class="hx-gin">
-      <div class="hx-chips">
-        ${Object.entries(HGEAR).map(([k, v]) => `
-          <div class="hx-gw">
-            <button class="hx-gc ${hgear === k ? 'on' : ''}" style="--cc:${v[4]}" onclick="hxSet('g','${k}')" aria-label="${escHTML(v[1])}">${v[0]}</button>
-            <small class="${v[2] > coins ? 'poor' : ''}">${v[2] ? '🪙 ' + v[2] : 'Free'}</small>
-          </div>`).join('')}
-      </div>
-      <p class="hx-cap"><b>${g[1]}</b> · ${g[3]}</p>
-    </div>`;
+    <div class="hx-kit">${Object.entries(HGEAR).map(([k, v]) => `
+      <button class="hx-tier hx-gc ${hgear === k ? 'on' : ''}" onclick="hxSet('g','${k}')" aria-pressed="${hgear === k}">
+        <span>${v[0]}</span><small>${escHTML(v[1])}</small>
+        <i class="${v[2] > coins ? 'poor' : ''}">${v[2] ? '🪙 ' + v[2] : 'Free'}</i>
+      </button>`).join('')}</div>
+    <p class="hx-cap">${g[3]}</p>`;
 }
 
 function hxSet(kind, k) {
@@ -6411,8 +6424,7 @@ function tHeist() {
       <div class="cz-title"><span>${t.ic} ${escHTML(t.name)}</span><small>${'⭐'.repeat(t.stars)}</small></div>
       <div id="hxs" class="hxs">${hxScene()}</div>
       <div class="card" id="hv">${hxPlanHTML()}</div>
-    </div>
-    <div class="hx-gear" id="hxg">${hxGearHTML()}</div>`;
+    </div>`;
   const on = $('#hxtiles .tl.on');
   if (on && on.scrollIntoView) on.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
@@ -7025,216 +7037,84 @@ async function heist() {
       <div class="row" style="margin:0"><button class="hx-go" data-h="${hsel}" data-go="Run it again" onclick="heist()">Run it again</button></div>
       <div class="row" style="margin:0">
         <button class="chip" onclick="tHeist()">Change plan</button>
-        ${loot ? `<button class="chip" onclick="go('laundry')">Launder cash</button>` : ''}
+        ${loot ? `<button class="chip" onclick="go('biz')">Launder cash</button>` : ''}
       </div>
     </div>`;
 }
 
-/* ---------- LAUNDRY TAB ---------- */
-const wdur = p => Math.round(45000 * Math.pow(.72, p.wl || 0));
-const wcost = p => 250 * Math.pow(2, p.wl || 0);
-
-/* Laundromat - drum physics, cycles and upgrades */
-const LM = { std: ['🧼', 'Standard', 1, .2, .12, 2.6], rush: ['⚡', 'Rush', .5, .3, .2, 3.8], deep: ['🫧', 'Deep Clean', 1.5, .15, .06, 1.9] };
-let lmode = 'std', lfrac = .5;
-const LP = { ps: [], bub: [], a: 0, t: 0, wl: 0, pop: 0, run: false };
-const LZ = 260, LC = LZ / 2, LR = LZ / 2 - 8;
-const lmix = (a, b, f) => { const x = [1, 3, 5].map(i => parseInt(a.substr(i, 2), 16)), y = [1, 3, 5].map(i => parseInt(b.substr(i, 2), 16)); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * f)).join(',')})`; };
-const lmN = a => a < 1 ? 0 : Math.min(30, Math.max(5, Math.round(Math.sqrt(a) / 1.5)));
-function lmStep(dt) {
-  const p = P(), job = p.job, md = job ? (LM[job.m] || LM.std) : LM[lmode], w = job ? md[5] : 0, n = lmN(job ? job.a : p.dirty);
-  while (LP.ps.length < n) { const k = LP.ps.length; LP.ps.push({ x: LC + (Math.random() - .5) * 90, y: LC - 70 + Math.random() * 30, vx: 0, vy: 0, r: k % 4 === 0 ? 8 : 10, rot: Math.random() * 6, vr: 0, c: k % 4 === 0 }); }
-  LP.ps.length = Math.min(LP.ps.length, n);
-  LP.a += w * dt;
-  const obs = [0, 1, 2].map(k => { const a = LP.a + k * 2.0944, x = LC + Math.cos(a) * (LR - 9), y = LC + Math.sin(a) * (LR - 9); return { x, y, vx: -Math.sin(a) * w * (LR - 9), vy: Math.cos(a) * w * (LR - 9) }; });
-  for (let s = 0; s < 2; s++) {
-    const h = dt / 2;
-    LP.ps.forEach(q => {
-      q.vy += 900 * h; q.x += q.vx * h; q.y += q.vy * h; q.rot += q.vr * h; q.vr *= .995;
-      const dx = q.x - LC, dy = q.y - LC, d = Math.hypot(dx, dy) || 1, lim = LR - q.r;
-      if (d > lim) {
-        const nx = dx / d, ny = dy / d;
-        q.x = LC + nx * lim; q.y = LC + ny * lim;
-        const vn = q.vx * nx + q.vy * ny;
-        if (vn > 0) { q.vx -= 1.25 * vn * nx; q.vy -= 1.25 * vn * ny; }
-        const tx = -ny, ty = nx, vt = q.vx * tx + q.vy * ty, dv = (w * LR - vt) * .1;
-        q.vx += tx * dv; q.vy += ty * dv; q.vr += dv * .04;
-      }
-      obs.forEach(o => {
-        const ox = q.x - o.x, oy = q.y - o.y, od = Math.hypot(ox, oy) || 1, mn = q.r + 9;
-        if (od < mn) {
-          const nx = ox / od, ny = oy / od;
-          q.x = o.x + nx * mn; q.y = o.y + ny * mn;
-          const vr = (q.vx - o.vx) * nx + (q.vy - o.vy) * ny;
-          if (vr < 0) { q.vx -= 1.3 * vr * nx; q.vy -= 1.3 * vr * ny; q.vr += (Math.random() - .5) * 6; }
-        }
-      });
-    });
-    for (let i = 0; i < LP.ps.length; i++) for (let j = i + 1; j < LP.ps.length; j++) {
-      const a = LP.ps[i], b = LP.ps[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, mn = a.r + b.r - 3;
-      if (d < mn) {
-        const nx = dx / d, ny = dy / d, ov = (mn - d) / 2;
-        a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
-        const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
-        if (rv < 0) { a.vx += rv * nx * .5; a.vy += rv * ny * .5; b.vx -= rv * nx * .5; b.vy -= rv * ny * .5; }
-      }
-    }
-  }
+/* ---------- LAUNDERING THROUGH BUSINESSES ---------- */
+/* per business at level 1: [load size, seconds, fee, raid risk on a full load] */
+const BWASH = { lemon: [500, 30, .2, .12], truck: [2000, 45, .18, .1], wash: [6000, 60, .15, .09], arcade: [15000, 90, .13, .08], deal: [40000, 120, .1, .06], hotel: [120000, 180, .08, .05] };
+const bwLast = {};
+function bwStats(id, o) {
+  const [cap, sec, fee, risk] = BWASH[id], up = o.lv - 1;
+  return { cap: Math.round(cap * (1 + .35 * up)), sec: Math.round(sec * (1 - .08 * up)), fee: Math.round((fee - .01 * up) * 100) / 100, risk };
 }
-function lmDraw(c) {
-  const dpr = window.devicePixelRatio || 1, now = performance.now(), p = P(), job = p.job;
-  if (c.width !== LZ * dpr) { c.width = LZ * dpr; c.height = LZ * dpr; }
-  const g = c.getContext('2d');
-  g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.clearRect(0, 0, LZ, LZ);
-  const prog = job ? Math.min(1, Math.max(0, (Date.now() - job.s) / (job.e - job.s))) : 0;
-  g.save();
-  g.beginPath(); g.arc(LC, LC, LR, 0, 7); g.clip();
-  let gr = g.createRadialGradient(LC, LC, 10, LC, LC, LR);
-  gr.addColorStop(0, '#16283d'); gr.addColorStop(1, '#070d16');
-  g.fillStyle = gr; g.fillRect(0, 0, LZ, LZ);
-  g.strokeStyle = '#ffffff10'; g.lineWidth = 1;
-  for (let k = 0; k < 12; k++) { const a = LP.a * .3 + k * Math.PI / 6; g.beginPath(); g.moveTo(LC + Math.cos(a) * 20, LC + Math.sin(a) * 20); g.lineTo(LC + Math.cos(a) * LR, LC + Math.sin(a) * LR); g.stroke(); }
-  for (let k = 0; k < 3; k++) {
-    const a = LP.a + k * 2.0944, x = LC + Math.cos(a) * (LR - 9), y = LC + Math.sin(a) * (LR - 9);
-    g.fillStyle = '#9aa3b5'; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill();
-    g.fillStyle = '#e8ecf5'; g.beginPath(); g.arc(x - 2, y - 2, 4, 0, 7); g.fill();
-  }
-  LP.ps.forEach(q => {
-    g.save(); g.translate(q.x, q.y); g.rotate(q.rot);
-    if (q.c) {
-      g.fillStyle = lmix('#8a7a3a', '#ffd24a', prog); g.beginPath(); g.arc(0, 0, q.r, 0, 7); g.fill();
-      g.strokeStyle = '#fff6'; g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, q.r - 3, 0, 7); g.stroke();
-    } else {
-      g.fillStyle = lmix('#7d6a35', '#3fbf6f', prog); g.beginPath(); g.roundRect(-14, -8, 28, 16, 3); g.fill();
-      g.strokeStyle = '#ffffff55'; g.lineWidth = 1.2; g.strokeRect(-11, -5, 22, 10);
-      g.fillStyle = '#ffffffcc'; g.font = 'bold 9px system-ui'; g.textAlign = 'center'; g.fillText('$', 0, 3.5);
-    }
-    g.restore();
-  });
-  const tg = job ? (prog < .12 ? prog / .12 * .4 : prog > .9 ? (1 - prog) / .1 * .4 : .4) : 0;
-  LP.wl += (tg - LP.wl) * .08;
-  if (LP.wl > .01) {
-    const y0 = LC + LR - LP.wl * 2 * LR;
-    g.beginPath(); g.moveTo(0, LZ);
-    for (let x = 0; x <= LZ; x += 6) g.lineTo(x, y0 + Math.sin(x * .05 + now * .004) * 3.5);
-    g.lineTo(LZ, LZ); g.closePath();
-    g.fillStyle = 'rgba(70,170,255,.38)'; g.fill();
-    g.strokeStyle = 'rgba(190,230,255,.6)'; g.lineWidth = 2; g.stroke();
-    if (job && Math.random() < .4) LP.bub.push({ x: LC + (Math.random() - .5) * 150, y: LZ - 20, r: 2 + Math.random() * 4, v: 25 + Math.random() * 45 });
-    LP.bub = LP.bub.filter(b => { b.y -= b.v * .016; b.x += Math.sin(b.y * .1) * .4; if (b.y < y0) return false; g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1; g.beginPath(); g.arc(b.x, b.y, b.r, 0, 7); g.stroke(); return true; });
-  } else LP.bub = [];
-  if (LP.pop && now - LP.pop < 900) {
-    const t = (now - LP.pop) / 900;
-    g.strokeStyle = `rgba(255,210,74,${1 - t})`; g.lineWidth = 8 * (1 - t); g.beginPath(); g.arc(LC, LC, LR * t, 0, 7); g.stroke();
-  }
-  g.restore();
-}
-function lmLoop() {
-  const c = $('#lmc'); if (!c) return;
-  const now = performance.now(), dt = Math.min(.033, (now - (LP.t || now)) / 1000);
-  LP.t = now;
-  lmStep(dt); lmDraw(c);
-  const run = Boolean(P().job), d = $('#lmd');
-  if (d && run !== LP.run) { LP.run = run; d.classList.toggle('run', run); }
-  trackRAF(lmLoop);
-}
-function lmSum() {
-  const p = P(), a = Math.floor(p.dirty * lfrac), m = LM[lmode], sec = Math.round(wdur(p) * m[2] / 1000);
-  T('lmsum', a < 1 ? 'No dirty cash to wash.' : `${a.toLocaleString()} 💵 → about ${Math.floor(a * (1 - m[3])).toLocaleString()} 🪙 · ${sec}s · ${Math.round(m[4] * 100)}% raid risk`);
-  const b = $('#lmgo'); if (!b) return;
-  b.disabled = Boolean(p.job) || a < 1;
-  b.textContent = p.job ? '⏳ Machine running…' : a < 1 ? 'Nothing to wash' : `🌀 Start ${m[1]} wash`;
-  document.querySelectorAll('.lm-f').forEach(e => e.classList.toggle('on', +e.dataset.f === lfrac));
-  document.querySelectorAll('.lm-mode').forEach(e => e.classList.toggle('on', e.dataset.m === lmode));
-}
-function lsel(f) { lfrac = f; snd(520, .04, 'triangle', .08); lmSum(); }
-function lmsel(m) { lmode = m; snd(560, .04, 'triangle', .08); lmSum(); }
-function tLaundry() {
-  const p = P(), lv = p.wl || 0, mx = lv >= 8;
-  $('#main').innerHTML = `
-    ${sceneSVG('laundry', [['.lm-machine', '🌀', 'Washer', 'Level ' + lv], ['.card', '💵', 'Dirty cash', (p.dirty || 0).toLocaleString()]], '')}
-    <div class="lm-machine">
-      <div class="lm-top"><div class="lm-lcd"><small id="lmst">IDLE</small><b id="lmt">READY</b></div><div class="lm-lv"><small>MACHINE LV ${lv}</small><i>${'●'.repeat(lv)}${'○'.repeat(8 - lv)}</i></div></div>
-      <div class="lm-door" id="lmd"><canvas id="lmc"></canvas><div class="lm-glass"></div></div>
-      <div class="lm-bar"><i id="wp"></i></div>
-      <p id="wm" class="res"></p>
-    </div>
-    <div class="card"><h3>🧺 Dirty cash: <b id="ld"></b> 💵</h3>
-      <small class="lm-lab">HOW MUCH</small>
-      <div class="row" style="margin:4px 0 10px">${[25, 50, 75, 100].map(f => `<button class="chip lm-f" data-f="${f / 100}" onclick="lsel(${f / 100})">${f}%</button>`).join('')}</div>
-      <small class="lm-lab">CYCLE</small>
-      <div class="lm-modes">${Object.entries(LM).map(([k, v]) => `<button class="lm-mode" data-m="${k}" onclick="lmsel('${k}')"><b>${v[0]} ${v[1]}</b><small>${Math.round(wdur(p) * v[2] / 1000)}s · ${Math.round(v[3] * 100)}% fee · ${Math.round(v[4] * 100)}% raid</small></button>`).join('')}</div>
-      <p id="lmsum" class="lm-sum"></p>
-      <button class="b lm-go" id="lmgo" onclick="startWash()"></button>
-    </div>
-    <div class="card"><h3>⬆️ Machine upgrade</h3>
-      <p style="margin:4px 0">${mx ? 'Max level reached. Fastest cycles unlocked.' : `Standard cycle ${Math.round(wdur(p) / 1000)}s → <b>${Math.round(wdur({ wl: lv + 1 }) / 1000)}s</b> at level ${lv + 1}.`}</p>
-      ${mx ? '' : `<div class="row"><button class="b" onclick="wup()">Upgrade 🪙 ${wcost(p).toLocaleString()}</button></div>`}
-    </div>
-    <div class="card"><h3>📊 All-time money laundered</h3><div style="font-size:28px;font-weight:900;color:var(--ac);letter-spacing:.02em">${(p.laundered || 0).toLocaleString()} 💵</div><small style="opacity:.7">Total dirty cash successfully processed through the laundry.</small></div>`;
-  lmSum(); wtick();
-  trackRAF(lmLoop);
-}
-function startWash() {
-  const p = P(), m = LM[lmode];
-  if (p.job) return toast('Machine is busy');
-  const a = Math.floor(p.dirty * lfrac);
-  if (a < 1) return toast('No dirty cash');
+/* smaller loads and insurance both lower the chance of a raid */
+const bwRisk = (id, o, a) => bwStats(id, o).risk * (.5 + .5 * Math.min(1, a / bwStats(id, o).cap)) * (bInsured(o) ? .5 : 1);
+function bwStart(id, frac, quiet) {
+  const p = P(), o = p.biz && p.biz[id];
+  if (!o || o.w) return false;
+  const st = bwStats(id, o), a = Math.min(p.dirty, Math.round(st.cap * frac));
+  if (a < 1) { if (!quiet) toast('No dirty cash. Pull a heist first'); return false; }
   p.dirty -= a;
-  p.job = { a, s: Date.now(), e: Date.now() + Math.round(wdur(p) * m[2]), f: m[3], r: m[4], m: lmode };
-  save(); refresh(); snd(260, .2, 'sawtooth', .08); wtick(); lmSum();
+  o.w = { a, s: Date.now(), e: Date.now() + st.sec * 1000, f: st.fee, r: bwRisk(id, o, a) };
+  delete bwLast[id];
+  if (!quiet) { save(); refresh(); snd(260, .2, 'sawtooth', .08); bTick(); }
+  return true;
 }
-function wash(f) { lfrac = f; startWash(); }
-function wup() {
+function bwAll() {
+  let n = 0;
+  [...BIZ].reverse().forEach(b => { if (bwStart(b.id, 1, true)) n++; }); /* best fees first */
+  if (!n) return toast(P().dirty < 1 ? 'No dirty cash. Pull a heist first' : Object.keys(P().biz || {}).length ? 'Every business is busy' : 'Buy a business first');
+  save(); refresh(); snd(260, .2, 'sawtooth', .08); bTick();
+  toast('🧺 Laundering through ' + n + (n > 1 ? ' businesses' : ' business'));
+}
+function bwTick() {
   const p = P();
-  if (p.clean < wcost(p)) return toast('Not enough coins');
-  p.clean -= wcost(p);
-  p.wl = (p.wl || 0) + 1;
-  save(); refresh(); snd(400, .1, 'square'); jingle(4);
-  tLaundry();
-}
-function wtick() {
-  for (const n in S.p) {
-    const p = S.p[n];
-    if (p.job && Date.now() >= p.job.e) {
-      const a = p.job.a, fee = Number.isFinite(p.job.f) ? p.job.f : .2, risk = Number.isFinite(p.job.r) ? p.job.r : .12;
-      p.job = null;
-      if (n === S.c) LP.pop = performance.now();
-      if (Math.random() < risk) {
-        rec('Laundry', -a, 0, n);
-        S.wmsg = 'Raid! ' + n + ' lost ' + a + ' 💵';
-        snd(140, .4, 'sawtooth', .1);
-      } else {
-        const c = Math.floor(a * (1 - fee));
-        p.clean += c;
-        p.laundered = (p.laundered || 0) + a;
-        rec('Laundry', c, 1, n);
-        S.wmsg = n + ' washed +' + c + ' 🪙';
-        jingle(3);
-      }
-      toast(S.wmsg);
-      save();
-      refresh();
+  BIZ.forEach(b => {
+    const o = p.biz && p.biz[b.id], w = o && o.w;
+    if (!w || Date.now() < w.e) return;
+    delete o.w;
+    if (Math.random() < w.r) {
+      bwLast[b.id] = '🚨 Raided! Lost ' + w.a.toLocaleString() + ' 💵';
+      snd(140, .4, 'sawtooth', .1);
+      rec('Laundry', -w.a, 0);
+    } else {
+      const c = Math.floor(w.a * (1 - w.f));
+      p.clean += c;
+      p.laundered = (p.laundered || 0) + w.a;
+      bwLast[b.id] = '✅ Washed into ' + c.toLocaleString() + ' 🪙';
+      jingle(3);
+      rec('Laundry', c, 1);
     }
-  }
-  const p = P();
-  if (!$('#lmc')) return;
-  T('ld', p.dirty.toLocaleString());
-  if (p.job) {
-    const left = Math.max(0, Math.ceil((p.job.e - Date.now()) / 1000)), m = LM[p.job.m] || LM.std;
-    $('#wp').style.width = Math.min(100, (Date.now() - p.job.s) / (p.job.e - p.job.s) * 100) + '%';
-    T('lmst', m[1].toUpperCase() + ' CYCLE');
-    T('lmt', Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'));
-    T('wm', 'Washing ' + p.job.a.toLocaleString() + ' 💵…');
-  } else {
-    $('#wp').style.width = '0';
-    T('lmst', 'IDLE'); T('lmt', 'READY');
-    T('wm', S.wmsg || 'Machine idle');
-  }
-  lmSum();
+    toast(b.ic + ' ' + bwLast[b.id]);
+    save(); refresh();
+  });
+  if ($('#bzr')) bTick();
 }
-setInterval(wtick, 500);
+setInterval(bwTick, 500);
+function bwHTML(id) {
+  const p = P(), o = p.biz[id], st = bwStats(id, o), w = o.w;
+  if (w) return `<div class="bx-meter"><span>🧺 Washing ${w.a.toLocaleString()} 💵</span><b id="bwt_${id}"></b></div><div class="bz-bar"><i id="bwb_${id}"></i></div>
+    <small>You get ${Math.floor(w.a * (1 - w.f)).toLocaleString()} 🪙 · ${Math.round(w.r * 100)}% raid risk</small>`;
+  const full = Math.min(p.dirty, st.cap), half = Math.min(p.dirty, Math.round(st.cap / 2));
+  const btn = (frac, a, label, cls) => `<button class="${cls}" onclick="bwStart('${id}',${frac})">${label} ${a.toLocaleString()} 💵<small>${Math.round(bwRisk(id, o, a) * 100)}% raid risk</small></button>`;
+  return `<div class="bx-meter"><span>🧺 Launder</span><b>${Math.round(st.fee * 100)}% fee · ${st.sec}s</b></div>
+    ${bwLast[id] ? `<small>${bwLast[id]}</small>` : ''}
+    <div class="bw-btns">${!full ? '<button class="bx-alt" disabled>No dirty cash</button>' : (full > half ? btn(.5, half, 'Wash', 'bx-alt') : '') + btn(1, full, 'Wash', 'bx-main')}</div>
+    <small>Holds up to ${st.cap.toLocaleString()} 💵 per load${bInsured(o) ? ' · insurance halves raid risk' : ''}</small>`;
+}
+function bwPaint(id) {
+  const box = $('#bzw_' + id), p = P(), o = p.biz[id]; if (!box) return;
+  const sig = [o.w ? o.w.s : 'idle', o.w ? 0 : p.dirty, o.lv, bInsured(o), bwLast[id]].join('|');
+  if (box.dataset.sig !== sig) { box.dataset.sig = sig; box.innerHTML = bwHTML(id); }
+  if (!o.w) return;
+  const left = Math.max(0, Math.ceil((o.w.e - Date.now()) / 1000));
+  T('bwt_' + id, Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'));
+  const bar = $('#bwb_' + id);
+  if (bar) bar.style.width = Math.min(100, (Date.now() - o.w.s) / (o.w.e - o.w.s) * 100) + '%';
+}
 
 /* ---------- CONNECT TAB (LAN + Online Room Signaling + WebRTC + All Games Hub) ---------- */
 let pc, dc, peer = '', chat = [], duel = null, pend = null, bcRoom = null, roomPin = '', savedHostPin = '', roomRole = '';
@@ -9746,13 +9626,6 @@ function cheatClaimAllCosmetics() {
   toast('👗 All ' + ITEMS.length + ' cosmetics claimed');
   tSettings();
 }
-function cheatMaxLaundry() {
-  if (!isCheatUser() || !gyroCheatUnlocked) return toast('Enter password first');
-  P().wl = 8;
-  save(); refresh(); fx.cash();
-  toast('🧺 Laundry machine maxed (Lv 8)');
-  tSettings();
-}
 function cheatCustomGive() {
   const inp = $('#cheatCustomAmt');
   if (!inp) return;
@@ -9837,7 +9710,7 @@ function tSettings() {
   <div class="cm-top" style="margin-top:10px"><div class="sx-tabs"><button class="${cheatCurrency === 'clean' ? 'on' : ''}" onclick="setCheatCurrency('clean')">🪙 Coins</button><button class="${cheatCurrency === 'dirty' ? 'on' : ''}" onclick="setCheatCurrency('dirty')">💵 Dirty</button></div><small style="opacity:.6">give to yourself</small></div>
   <div class="sx-amts">${[500, 2500, 10000, 100000].map(v => `<button onclick="cheatGiveCoins(${v})"><b>+${fmtK(v)}</b></button>`).join('')}</div>
   <div class="sx-custom"><input id="cheatCustomAmt" type="number" min="1" inputmode="numeric" placeholder="Custom amount" onkeydown="if(event.key==='Enter')cheatCustomGive()"><button class="b" onclick="cheatCustomGive()">Give</button></div>
-  <div class="sx-g2"><button onclick="DBG.open()"><i>🛠</i>Debug menu</button><button class="${testBotEnabled ? 'on' : ''}" onclick="toggleTestBot()"><i>🤖</i>Test partner ${testBotEnabled ? '· on' : '· off'}</button><button onclick="cheatClaimAllCosmetics()"><i>👗</i>All cosmetics</button><button onclick="cheatMaxLaundry()"><i>🧺</i>Max laundry</button></div>
+  <div class="sx-g2"><button onclick="DBG.open()"><i>🛠</i>Debug menu</button><button class="${testBotEnabled ? 'on' : ''}" onclick="toggleTestBot()"><i>🤖</i>Test partner ${testBotEnabled ? '· on' : '· off'}</button><button onclick="cheatClaimAllCosmetics()"><i>👗</i>All cosmetics</button></div>
   <div class="sx-sub">FRIEND <span class="sx-st ${connected ? 'ok' : ''}">${connected ? '● ' + escHTML(peer || 'friend') : '○ offline'}</span></div>
   <div class="sx-g2"><button ${rem} onclick="giftCoinsToPlayer(1000)"><i>🎁</i>+1K ${giftCurrency === 'dirty' ? '💵' : '🪙'}</button><button ${rem} onclick="cheatRemoteAction('cosmetics')"><i>💄</i>All cosmetics</button><button class="x" ${rem} onclick="cheatRemoteAction('coins')"><i>🪙</i>Reset coins</button><button class="x" ${rem} onclick="cheatRemoteAction('all')"><i>⚠️</i>Reset all</button></div>
 </div>`;
@@ -9904,8 +9777,9 @@ function wfLeft() { return Math.max(0, (P().wf || 0) + WF_CD - Date.now()); }
 function wfBtn() {
   const b = $('#wfb'); if (!b) return;
   const l = wfLeft(), n = $('#wfn'), s = Math.ceil(l / 1000), f = x => String(x).padStart(2, '0');
-  b.disabled = wfSpinning || l > 0;
-  b.innerHTML = wfSpinning ? '…' : l > 0 ? `<small style="display:block;font-size:10px;letter-spacing:.12em;opacity:.8;line-height:1.1">NEXT SPIN</small>${f(s / 3600 | 0)}:${f(s % 3600 / 60 | 0)}:${f(s % 60)}` : 'SPIN';
+  const bank = P().fs || 0;
+  b.disabled = wfSpinning || (l > 0 && !bank);
+  b.innerHTML = wfSpinning ? '…' : l > 0 && bank ? `FREE SPIN ×${bank}` : l > 0 ? `<small style="display:block;font-size:10px;letter-spacing:.12em;opacity:.8;line-height:1.1">NEXT SPIN</small>${f(s / 3600 | 0)}:${f(s % 3600 / 60 | 0)}:${f(s % 60)}` : 'SPIN';
   if (n) n.textContent = wfSpinning ? 'Spinning…' : l > 0 ? `${f(s / 3600 | 0)}:${f(s % 3600 / 60 | 0)}:${f(s % 60)}` : 'Ready!';
 }
 function wfHistR() {
@@ -9914,14 +9788,16 @@ function wfHistR() {
 }
 function spinWheel() {
   const p = P();
-  if (wfSpinning || wfLeft() > 0) return;
+  const banked = wfLeft() > 0;
+  if (wfSpinning || (banked && !(p.fs > 0))) return;
   wfSpinning = true;
   let r = Math.random() * WF.reduce((a, w) => a + w.w, 0), k = 0;
   for (; k < WF.length - 1; k++) { r -= WF[k].w; if (r < 0) break; }
   const pz = WF[k], step = 360 / WF.length, off = (Math.random() - .5) * wfW(pz) * .7;
   const target = ((360 - wfAt(k) + off) % 360 + 360) % 360;
   wheelRot += 2160 + (((target - wheelRot % 360) % 360) + 360) % 360;
-  p.wf = pz.free ? 0 : Date.now();
+  if (banked) p.fs--;
+  if (pz.free) p.wf = 0; else if (!banked) p.wf = Date.now();
   if (pz.c) p.clean += pz.c; else if (pz.d) p.dirty += pz.d;
   save();
   const g = $('#wfg'), rs = $('#wfres'), wr = $('.rl-wheel');
@@ -9952,12 +9828,83 @@ function spinWheel() {
   }, 5200);
 }
 
+/* ---------- DAILY REWARD ---------- */
+const drDay = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+/* per streak day: [cosmetic chance, free spins, share of the catalog (cheapest first) a drop can come from] */
+const DR = [[.3, 1, .4], [.35, 1, .4], [.4, 2, .7], [.45, 2, .7], [.5, 3, 1], [.6, 3, 1], [1, 3, 1]];
+let drWon = null;
+function drState() {
+  const r = P().dr || { d: 0, n: 0 }, today = drDay(), done = r.d >= today, alive = done || r.d === today - 1;
+  const streak = alive ? r.n : 0, n = done ? streak : streak + 1, day = (Math.max(1, n) - 1) % 7 + 1;
+  return { today, done, streak, n, day, lost: !alive && r.n > 1 };
+}
+function drItem(day) {
+  const all = ITEMS.filter(i => i.p > 0).sort((a, b) => a.p - b.p), own = P().own || {};
+  const band = day === 7 ? all.slice(Math.floor(all.length * .7)) : all.slice(0, Math.ceil(all.length * DR[day - 1][2]));
+  let pool = band.filter(i => !own[i.id]);
+  if (!pool.length) pool = all.filter(i => !own[i.id]);
+  return pool[Math.random() * pool.length | 0];
+}
+function drClaim() {
+  const st = drState(), p = P();
+  if (st.done) return;
+  const [chance, spins] = DR[st.day - 1], item = Math.random() < chance ? drItem(st.day) : null;
+  /* day 7 gives both; if every cosmetic is owned, spins are paid instead */
+  const got = st.day === 7 || !item ? spins : 0;
+  p.dr = { d: st.today, n: st.n };
+  p.fs = Math.min(99, (p.fs || 0) + got);
+  if (item) { p.own = p.own || {}; p.own[item.id] = 1; }
+  drWon = { d: st.today, who: S.c, id: item && item.id, spins: got };
+  save(); refresh(); wfBtn();
+  $('#drw').innerHTML = drHTML(true);
+  if (st.day === 7) { fx.fanfare(); } else { jingle(item ? 6 : 4); }
+}
+function drWear(id) {
+  const i = itemById(id), p = P();
+  p.eq = p.eq || {}; p.eq[i.s] = id; save(); refresh();
+  const h = $('.hh-char'); if (h) h.innerHTML = charSVG(p, 150);
+  $('#drw').innerHTML = drHTML();
+  toast('Wearing ' + i.n);
+}
+function drLeft() {
+  const d = new Date(), s = Math.max(0, Math.ceil((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d) / 1000));
+  return [s / 3600 | 0, s % 3600 / 60 | 0, s % 60].map(x => String(x).padStart(2, '0')).join(':');
+}
+function drHTML(pop) {
+  const st = drState(), claimed = st.done ? st.day : st.day - 1;
+  const tiles = DR.map(([, spins], k) => {
+    const d = k + 1, on = d <= claimed, now = !st.done && d === st.day;
+    const ic = on ? '✓' : d === 7 ? '👑' : d % 2 ? '🎡' : '🎁';
+    return `<li class="dr-t ${on ? 'on' : ''} ${now ? 'now' : ''} ${d === 7 ? 'big' : ''}"><small>Day ${d}</small><i>${ic}</i>${d === 7 ? '<b>Rare cosmetic + 3 spins</b>' : `<b>${spins} spin${spins > 1 ? 's' : ''} or 🎁</b>`}</li>`;
+  }).join('');
+  let prize = '';
+  const w = drWon && drWon.d === st.today && drWon.who === S.c ? drWon : null;
+  if (w) {
+    const i = w.id && itemById(w.id), p = P(), worn = i && p.eq && p.eq[i.s] === i.id;
+    prize = `<div class="dr-prize ${pop ? 'pop' : ''}" role="status">
+      <div class="dr-art">${i ? charSVG(Object.assign({}, p, { eq: Object.assign({}, p.eq, { [i.s]: i.id }) }), 84, false, true) : '🎡'}</div>
+      <div><b>${i ? escHTML(i.n) : `${w.spins} free spin${w.spins > 1 ? 's' : ''}`}</b>
+      <p>${i ? 'New cosmetic added to your wardrobe' + (w.spins ? `, plus ${w.spins} free spins` : '') : 'Saved up for the wheel above'}</p>
+      ${i ? `<button class="chip" ${worn ? 'disabled' : ''} onclick="drWear('${i.id}')">${worn ? 'Wearing' : 'Wear it'}</button>` : ''}</div></div>`;
+  }
+  return `<div class="cz-table daily" style="--h:265"><div class="cz-title"><span>🎁 Daily Reward</span><small>🔥 ${st.streak} day streak</small></div>
+    <ol class="dr-week">${tiles}</ol>${prize}
+    <button class="rl-spin dr-go" onclick="drClaim()" ${st.done ? 'disabled' : ''}>${st.done ? `Next reward in <span id="drt">${drLeft()}</span>` : `Claim day ${st.day}`}</button>
+    <p class="dr-note">${st.lost ? 'Your streak reset. Claim today to start a new one.' : 'Come back every day. Missing a day resets your streak.'}</p></div>`;
+}
+function drTick() {
+  const box = $('#drw'); if (!box) return;
+  const t = $('#drt'), done = drState().done;
+  if (done && t) t.textContent = drLeft();
+  else if (!done && t) box.innerHTML = drHTML(); /* midnight passed */
+}
+
 /* ---------- HOME & STYLE ---------- */
 let styleSlot = 'hat';
 function dainClick(){P().dirty+=1;save();refresh();try{snd(988,.06,'square',.1)}catch(e){}}
 function tHome() {
   const p = P();
-  const steps = [['🎯', 'Earn', 'Skill & Aim games pay out clean coins.'], ['🎰', 'Play', 'Risk them on blackjack, slots, roulette and more.'], ['🕵️', 'Heist', 'Pull jobs for dirty cash, then launder it in the Laundry.'], ['🕺', 'Cosmetics', 'Spend coins dressing your character in the Style tab.']];
+  const steps = [['🎯', 'Earn', 'Skill & Aim games pay out clean coins.'], ['🎰', 'Play', 'Risk them on blackjack, slots, roulette and more.'], ['🕵️', 'Heist', 'Pull jobs for dirty cash, then launder it through your businesses.'], ['🕺', 'Cosmetics', 'Spend coins dressing your character in the Style tab.']];
   $('#main').innerHTML = `
     <div class="card home-hero">
       <div class="hh-txt">
@@ -9975,6 +9922,7 @@ function tHome() {
         <div class="rl-bar"><button class="rl-spin" id="wfb" onclick="spinWheel()">SPIN</button></div>
         <div class="wf-pay">${Object.entries(WFT).map(([k, [n, , c]]) => `<span style="--pc:${c}">${n} ${WF.filter(w => w.k === k).reduce((a, w) => a + w.w, 0)}%</span>`).join('')}</div>
       </div></div>
+    <div id="drw">${drHTML()}</div>
     <div class="card"><h3>How it works</h3>
       <div class="steps">${steps.map((s, i) => `<div class="stp"><span class="sn">${i + 1}</span><span class="si">${s[0]}</span><div><b>${s[1]}</b><br><small>${s[2]}</small></div></div>`).join('')}</div>
     </div>
@@ -10100,7 +10048,7 @@ function suHex(v, commit) {
   const sw = $('#suhair .cpk-sw'); if (sw) sw.style.background = v;
   if (commit) suDraw();
 }
-function _wfInit() { wfBtn(); wfHistR(); trackInterval(wfBtn, 1000); }
+function _wfInit() { wfBtn(); wfHistR(); trackInterval(wfBtn, 1000); trackInterval(drTick, 1000); }
 function setSkin(i) { P().sk = i; save(); tStyle(); }
 function wear(id, on) {
   const i = itemById(id), p = P();
@@ -10894,7 +10842,7 @@ ${inp('reason', 'Reason (optional)', '', 'maxlength="120"')}
 <div class="sx-custom">${inp('ms', 'Set exact ' + (st.meCur === 'dirty' ? 'dirty cash' : 'coins'), 'number', 'min="0"')}<button class="chip" onclick="DBG.meSet()">Set</button></div></div>
 <div class="ch"><div class="or-h"><h4>🔓 Unlocks & resets</h4></div><div class="sx-g2">
 <button onclick="DBG.me('cosAll')"><i>👗</i>All cosmetics</button><button onclick="DBG.me('cosNone')"><i>🧼</i>Default cosmetics</button>
-<button onclick="DBG.me('laundry')"><i>🧺</i>Max laundry</button><button onclick="DBG.me('finish')"><i>⏩</i>Finish wash now</button>
+<button onclick="DBG.me('finish')"><i>⏩</i>Finish wash now</button>
 <button onclick="DBG.me('wheel')"><i>🎡</i>Free wheel spin</button><button onclick="DBG.me('jp')"><i>💎</i>Reset jackpot</button></div>
 <div class="row" style="margin-top:10px">${cbtn('stats', '🗑 Clear game stats', 'Tap again to clear')}${cbtn('quests', '🗑 Reset quests', 'Tap again to reset')}</div></div>`;
   }
@@ -11003,8 +10951,7 @@ ${roomPin ? '<div class="row" style="margin-top:10px"><button class="chip danger
       const p = P();
       if (k === 'cosAll') { p.own = p.own || {}; ITEMS.forEach(i => { p.own[i.id] = 1; }); fx.cash(); meUpdate('👗 All ' + ITEMS.length + ' cosmetics'); }
       else if (k === 'cosNone') { p.own = { h_bob: 1, t_hoodie: 1, h_crop: 1 }; p.eq = {}; meUpdate('Cosmetics set to default'); }
-      else if (k === 'laundry') { p.wl = 8; meUpdate('🧺 Laundry maxed (Lv 8)'); }
-      else if (k === 'finish') { if (!p.job) return toast('No wash running'); p.job.e = Date.now(); meUpdate('⏩ Finishing wash'); }
+      else if (k === 'finish') { const run = Object.values(p.biz || {}).filter(o => o.w); if (!run.length) return toast('No wash running'); run.forEach(o => { o.w.e = Date.now(); }); meUpdate('⏩ Finishing wash'); }
       else if (k === 'wheel') { p.wf = 0; meUpdate('🎡 Wheel is ready'); }
       else if (k === 'jp') { S.jp = 2500; meUpdate('Jackpot reset to 2,500'); }
     },
