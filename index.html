@@ -3395,10 +3395,10 @@ const cxSign = v => (v < 0 ? '−' : '+') + cxF(Math.abs(Math.round(v)));
 const cxTabs = () => `<div class="cxrow">${[['market', '📈 Market'], ['inv', '💼 My investments']].map(([k, n]) => `<button class="${cxView === k ? 'on' : ''}" onclick="cxView='${k}';cxRedraw()">${n}</button>`).join('')}</div>`;
 function cxInvest() {
   const x = cxS(), rows = Object.entries(x.h).map(([id, o]) => ({ id, o, w: o.q * cxP(id) })).sort((a, b) => b.w - a.w);
-  const put = rows.reduce((s, r) => s + r.o.c, 0), worth = rows.reduce((s, r) => s + r.w, 0), open = worth - put, total = Math.round(open + x.r);
+  const put = rows.reduce((s, r) => s + r.o.c, 0), worth = rows.reduce((s, r) => s + r.w, 0), open = worth - put, total = Math.round(open);
   const verdict = !total ? ['#8892a6', '➖', 'You’re even'] : total > 0 ? [cxCol(1), '🤑', 'You MADE money'] : [cxCol(-1), '📉', 'You LOST money'];
   const cell = (l, v, c = '') => `<div><small>${l}</small><b style="color:${c}">${v}</b></div>`;
-  $('#cxinv').innerHTML = `<div class="cxver" style="--c:${verdict[0]}"><i>${verdict[1]}</i><span>${verdict[2]}</span><b>${total ? cxSign(total) : cxF(0)}</b><small>Sold coins and coins you still hold, together</small></div>
+  $('#cxinv').innerHTML = `<div class="cxver" style="--c:${verdict[0]}"><i>${verdict[1]}</i><span>${verdict[2]}</span><b>${total ? cxSign(total) : cxF(0)}</b><small>Only coins you still hold</small></div>
     <div class="jb-info">${cell('YOU PUT IN', cxF(Math.round(put)))}${cell('WORTH NOW', cxF(Math.round(worth)))}${cell('IF YOU SELL ALL', cxSign(worth * .995 - put), cxCol(worth * .995 - put))}${cell('ALREADY CASHED', cxSign(x.r), cxCol(x.r))}</div>
     <div class="jb-info">${cell('WINNING SALES', x.w || 0)}${cell('LOSING SALES', x.l || 0)}${cell('BEST SALE', cxSign(x.best || 0))}${cell('WORST SALE', cxSign(x.worst || 0))}</div>
     ${rows.map(({ id, o, w }) => { const c = cxInfo(id), d = w - o.c, pc = d / (o.c || 1) * 100; return `<div class="card cxpos" style="border-left:5px solid ${cxCol(d)}">
@@ -3424,6 +3424,23 @@ function cxSpark(id, w, h, ms, n = 48) {
   const pts = v.map((y, i) => `${(i * (w - 6) / (n - 1)).toFixed(1)},${Y(y)}`).join(' L');
   return `<svg viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g${id}${w}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".45"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="M${pts} L${w - 6},${h} L0,${h}Z" fill="url(#g${id}${w})"/><path d="M${pts}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${w - 6}" cy="${Y(v[n - 1])}" r="4" fill="${col}"/></svg>`;
 }
+let cxStyle = (() => { try { return localStorage.getItem('lg_cx_style') === 'candle' ? 'candle' : 'line'; } catch (e) { return 'line'; } })();
+function cxSetStyle(k) { cxStyle = k; try { localStorage.setItem('lg_cx_style', k); } catch (e) {} cxRedraw(); }
+function cxCandles(id, ms, w = 340, h = 210, n = 48) {
+  const now = Date.now(), step = ms / n, end = Math.floor(now / step) * step;
+  const cs = Array.from({ length: n }, (_, i) => {
+    const a = end - (n - 1 - i) * step, b = Math.min(a + step, now);
+    const v = Array.from({ length: 16 }, (_, k) => cxP(id, a + (b - a) * k / 15));
+    return { o: v[0], c: v[15], hi: Math.max(...v), lo: Math.min(...v) };
+  });
+  const lo = Math.min(...cs.map(k => k.lo)), d = Math.max(...cs.map(k => k.hi)) - lo || 1;
+  const Y = v => h - 12 - (v - lo) / d * (h - 24), cw = w / n, bw = cw * .72, F = x => x.toFixed(1);
+  const grid = [1, 2, 3, 4].map(i => `<line x1="0" x2="${w}" y1="${F(h * i / 5)}" y2="${F(h * i / 5)}" stroke="#ffffff" stroke-opacity=".07"/>`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" style="background:#0e1117;border-radius:12px">${grid}${cs.map((k, i) => {
+    const x = (i + .5) * cw, col = k.c < k.o ? '#ff5f5f' : '#5fcf8c', top = Y(Math.max(k.o, k.c));
+    return `<line x1="${F(x)}" x2="${F(x)}" y1="${F(Y(k.hi))}" y2="${F(Y(k.lo))}" stroke="${col}" stroke-width="1.2"/><rect x="${F(x - bw / 2)}" y="${F(top)}" width="${F(bw)}" height="${F(Math.max(1.5, Y(Math.min(k.o, k.c)) - top))}" rx=".6" fill="${col}"/>`;
+  }).join('')}</svg>`;
+}
 const cxBuyAmt = () => Math.floor(P().clean * cxPart / 100);
 const cxWorth = id => Math.floor((cxS().h[id]?.q || 0) * cxP(id));
 function cxLive() {
@@ -3438,7 +3455,7 @@ function cxLive() {
   CXC.forEach(([id]) => { const v = cxChg(id, 864e5), e = $('#cxv_' + id); e.textContent = cxPct(v).replace(/<[^>]*>/g, ''); e.style.fill = v < 0 ? '#ff8a95' : '#7dffaa'; });
   $('#cxpx').textContent = cxF(cxP(cxSel));
   $('#cxdl').innerHTML = cxPct(cxChg(cxSel, CXR[cxRg]));
-  $('#cxch').innerHTML = cxSpark(cxSel, 340, 150, CXR[cxRg]);
+  $('#cxch').innerHTML = cxStyle === 'candle' ? cxCandles(cxSel, CXR[cxRg]) : cxSpark(cxSel, 340, 150, CXR[cxRg]);
   const own = x.h[cxSel], w = cxWorth(cxSel), pl = own ? w - Math.round(own.c) : 0;
   $('#cxown').innerHTML = own ? `You own <b>${cxF(w)}</b> <span style="color:${pl < 0 ? '#ff5d6c' : '#46e07a'}">(${pl < 0 ? 'down' : 'up'} ${cxF(Math.abs(pl))})</span>` : `You don’t own this yet`;
   $('#cxbuy').innerHTML = `Buy<small>${cxF(cxBuyAmt())}</small>`;
@@ -3457,7 +3474,9 @@ function tCrypto() {
   $('#main').innerHTML = `${sceneSVG('crypto', CXC.map(([id, ic, n]) => [id, ic, n, '', 'cxv_' + id]), cxSel)}
     <div class="cxtop"><small>Your money</small><b id="cxtot"></b><span id="cxsub"></span></div>${cxTabs()}
     <div class="cz-table" style="--h:${c[6]}"><div class="cz-title"><span>${cxIc(c)} ${c[2]}</span><small>${c[5]}</small></div>
-      <div class="cxpr"><b id="cxpx"></b><span id="cxdl"></span></div><div id="cxch"></div>
+      <div class="cxpr"><b id="cxpx"></b><span id="cxdl"></span></div>
+      <div class="cxrow">${[['line', '📈 Line'], ['candle', '🕯️ Candles']].map(([k, l]) => `<button class="${k === cxStyle ? 'on' : ''}" aria-pressed="${k === cxStyle}" onclick="cxSetStyle('${k}')">${l}</button>`).join('')}</div>
+      <div id="cxch"></div>
       <div class="cxrow">${Object.keys(CXR).map(r => `<button class="${r === cxRg ? 'on' : ''}" onclick="cxRg='${r}';cxRedraw()">${r}</button>`).join('')}</div></div>
     <div class="card cxtr"><p id="cxown"></p>
       <div class="cxrow">${[10, 25, 50, 100].map(n => `<button class="${n === cxPart ? 'on' : ''}" onclick="cxPart=${n};cxRedraw()">${n === 100 ? 'All' : n + '%'}</button>`).join('')}</div>
