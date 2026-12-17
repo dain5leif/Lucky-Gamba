@@ -1193,7 +1193,7 @@ body.dbg-open #toast{z-index:900}
 .mc-number{font:700 10px monospace;letter-spacing:.16em;opacity:.85}
 .mc-level{margin-top:11px;font-size:8px;letter-spacing:.16em;opacity:.8}.mc-level b{font-size:11px}
 .mc-avatar{width:116px;height:116px;flex:none;display:grid;place-items:end center;overflow:hidden;border-radius:18px 18px 12px 12px;background:radial-gradient(ellipse at 50% 30%,#ffffff38,#0002 72%);border:1px solid #ffffff45}
-.mc-avatar svg{width:112px;height:112px;max-width:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #0008)}
+.mc-avatar{contain:layout paint}.mc-avatar svg{width:112px;height:112px;max-width:100%;object-fit:contain}
 .mc-v2 .mc-stats{position:relative;z-index:1;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
 .mc-v2 .mc-stats>div{padding:7px 5px;border-radius:9px;background:#0002;border:1px solid #ffffff24}
 .mc-v2 .mc-stats small{font-size:8px;letter-spacing:.06em}.mc-v2 .mc-stats b{font-size:12px;overflow-wrap:anywhere}
@@ -1203,6 +1203,29 @@ body.dbg-open #toast{z-index:900}
 .mc-xp-foot{font-size:8px;opacity:.85}
 .mc-road{gap:5px}.mc-road span{flex:1;text-align:center;font-size:8px}.mc-road b{font-size:16px}
 @media(max-width:370px){.mc-v2{padding:13px}.mc-avatar{width:94px;height:104px}.mc-avatar svg{width:100px;height:100px}.mc-v2 .mc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* minimal cheat + debug menus */
+.mn,.dbg-panel{font-family:system-ui,sans-serif}
+.mn-h{display:flex;justify-content:space-between;align-items:center}.mn-h h4{margin:0}
+.mn p{margin:14px 0 0;font-size:12px;opacity:.6}
+.mn-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin-top:8px}
+.mn-seg{display:flex;gap:4px;margin-top:10px;border-bottom:1px solid var(--bd2)}
+.mn-seg button{flex:1}
+.mn button,.mn-seg button,.dbg-body .ch button:not(.dbg-row):not(.sx-row),.dbg-top button{background:transparent;color:var(--tx);border:1px solid var(--bd2);border-radius:8px;padding:10px 8px;font:500 13px system-ui;box-shadow:none;cursor:pointer}
+.mn .mn-seg button,.dbg-body .mn-seg button,.dbg-body .sx-tabs button{border:0;border-bottom:2px solid transparent;border-radius:0}
+.mn .mn-seg button.on,.dbg-body .ch .mn-seg button.on,.dbg-body .ch .sx-tabs button.on{border-bottom-color:var(--ac);color:var(--ac);background:transparent}
+.mn button.on{border-color:var(--ac);color:var(--ac)}
+.mn button.x,.dbg-body .ch button.x,.dbg-body .ch button.danger{color:var(--bad)}
+.mn button:disabled{opacity:.35}
+.mn input,.dbg-body input,.dbg-body .dbg-sel,.dbg-body .dbg-ta{border-radius:8px;border-color:var(--bd2);background:transparent}
+.dbg-body .ch{background:none;border:0;border-bottom:1px solid var(--bd2);border-radius:0;box-shadow:none;padding:16px 2px;margin:0}
+.dbg-body h4{font-size:13px;font-weight:600}
+.dbg-body .dbg-row,.dbg-body .sx-row{border:0;border-radius:0;background:none;padding:10px 0}
+.dbg-body .dbg-row em,.dbg-who em{width:30px;height:30px;font-size:12px}
+.dbg-tabs{display:flex;gap:0;padding:0 12px}
+.dbg-tabs button,.dbg-tabs button.on{flex:1;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 4px;font-weight:500;opacity:.55}
+.dbg-tabs button.on,[data-t=white] .dbg-tabs button.on,[data-t=crimson] .dbg-tabs button.on{background:none;color:var(--tx);border-bottom-color:var(--ac);opacity:1}
+.dbg-top b{font-weight:600}.dbg-pill{background:none;font-weight:500}
 </style>
 <style id="chip-ui">
 .cz-bet.chipbox{display:block;position:relative;padding:12px 8px;border-radius:22px;text-align:center}
@@ -1719,6 +1742,29 @@ const noise = (d = .15, v = .3, hp = 800) => {
     const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
     s.buffer = b; f.type = 'highpass'; f.frequency.value = hp; g.gain.value = v * VOL();
     s.connect(f); f.connect(g); g.connect(AC.destination); s.start();
+  } catch (e) {}
+};
+/* card sounds: a short paper swish as the card slides, then a soft snap as it lands */
+const cardSnd = (at = 0, flip = false) => {
+  if (S && S.muted) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const t0 = AC.currentTime + at;
+    const burst = (start, len, type, f0, f1, v, attack) => {
+      const n = AC.sampleRate * len | 0, b = AC.createBuffer(1, n, AC.sampleRate), a = b.getChannelData(0);
+      for (let i = 0; i < n; i++) a[i] = Math.random() * 2 - 1;
+      const src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+      src.buffer = b; f.type = type; f.Q.value = .8;
+      f.frequency.setValueAtTime(f0, start); f.frequency.exponentialRampToValueAtTime(f1, start + len);
+      g.gain.setValueAtTime(.0001, start);
+      g.gain.exponentialRampToValueAtTime(Math.max(.0002, v * VOL()), start + attack);
+      g.gain.exponentialRampToValueAtTime(.0001, start + len);
+      src.connect(f); f.connect(g); g.connect(AC.destination); src.start(start);
+    };
+    const r = .9 + Math.random() * .2;
+    if (flip) { burst(t0, .06, 'bandpass', 1800 * r, 3200 * r, .35, .01); burst(t0 + .07, .045, 'lowpass', 2600 * r, 700, .5, .002); }
+    else { burst(t0, .11, 'bandpass', 4200 * r, 1600 * r, .4, .035); burst(t0 + .095, .04, 'lowpass', 2200 * r, 500, .55, .002); }
   } catch (e) {}
 };
 const fx = {
@@ -2238,6 +2284,7 @@ C('hold', 'd_diamond', 'Stolen Diamond', 1600, pa('M82 116L90 106H104L112 116L97
 C('aura', 'e_rain', 'Money Rain', 700, [[14, 24, -25], [104, 18, 20], [8, 74, 15], [110, 68, -18], [16, 122, -10], [106, 118, 24]].map(a => BILL(...a)).join(''));
 C('aura', 'e_laser', 'Laser Tripwires', 850, ln('M0 30L120 66M0 104L120 46M0 132L120 96', '#ff2b4f55', 7) + ln('M0 30L120 66M0 104L120 46M0 132L120 96', '#ff5a72', 2));
 
+let CVUID = 0;
 function charChibi(p, sz = 120, head = false, still = false) {
   const eq = p.eq || {};
   const g = s => {
@@ -2247,7 +2294,7 @@ function charChibi(p, sz = 120, head = false, still = false) {
   const sv = s => { const i = g(s); return i ? i.svg || '' : ''; };
   const hi = g('hair');
   const hat = g('hat'), cut = hat && hat.hc, hx = hat && hat.hx;
-  const clipId = hx ? 'hcx' + hat.id : cut ? 'hcl' + cut : '';
+  const clipId = hx ? 'hcx' + hat.id + '_' + (++CVUID) : cut ? 'hcl' + cut + '_' + (++CVUID) : '';
   const wrapH = x => (clipId && x) ? `<g clip-path="url(#${clipId})">${x}</g>` : x;
   const hc = hairCol(p), skin = SKINS[p.sk || 0] || SKINS[0];
   const ex = exOf(p.ex), eyes = eyesSVG(p, ex[2]);
@@ -2261,7 +2308,9 @@ function charChibi(p, sz = 120, head = false, still = false) {
     <g class="cv-head">${wrapH(hi ? hi.b : '')}</g><g class="cv-body">${sv('top')}</g>
     <g class="cv-head">${ci(26, 66, 5, '@SK')}${ci(94, 66, 5, '@SK')}${face}<g class="cv-eyes">${eyes}</g>${(g('face') && g('face').mv) ? `<g transform=\"translate(0 ${g('face').mv})\">${ex[4]}</g>` : ex[4]}${wrapH(hi ? hi.f : '')}${sv('face')}${sv('hat')}</g>
     <g class="cv-hold">${sv('hold')}</g></g>${emOn ? emI.ef : ''}</svg>`;
-  return out.replace(/@HC/g, hc).replace(/@SK/g, skin);
+  /* Avatars (header, membership card, profile pics) are static: SMIL back/aura animations kept the page repainting forever */
+  const res = out.replace(/@HC/g, hc).replace(/@SK/g, skin);
+  return head ? res.replace(/<animate(?:Transform|Motion)?\b[^>]*?\/>/g, '').replace(/<animate(?:Transform|Motion)?\b[^>]*>[\s\S]*?<\/animate(?:Transform|Motion)?>/g, '') : res;
 }
 
 /* casino print shirt */
@@ -2633,7 +2682,7 @@ function normalizeState(raw) {
   base.npHide = Boolean(raw.npHide);
   base.track = Number.isInteger(raw.track) ? Math.min(2, Math.max(0, raw.track)) : 0;
   base.t = THEMES.some(x => x[0] === raw.t) ? raw.t : 'amoled';
-  base.bet = Number.isFinite(Number(raw.bet)) && Math.floor(Number(raw.bet)) >= 1 ? Math.floor(Number(raw.bet)) : 10;
+  base.bet = Number.isFinite(Number(raw.bet)) && Math.floor(Number(raw.bet)) >= 1 ? Math.floor(Number(raw.bet)) : 100;
   base.cg = ['blackjack', 'slots', 'roulette', 'coin', 'plinko', 'keno', 'poker'].includes(raw.cg) ? raw.cg : 'blackjack';
   base.wmsg = typeof raw.wmsg === 'string' ? raw.wmsg.slice(0, 80) : '';
   base.muted = Boolean(raw.muted);
@@ -2648,9 +2697,20 @@ try { S = normalizeState(JSON.parse(localStorage.getItem('lv1'))); } catch (e) {
 S.npHide = true; /* music player always starts minimized (🎵 button in the header) */
 const P = () => S.p[S.c];
 lfLoad(S.track | 0);
-const avh = p => charSVG(p, 100, true, true).replace('width="100" height="100"', 'width="100%" height="100%"');
+let _avK = '', _avV = '';
+const avh = p => {
+  const k = JSON.stringify([p.bt, p.sk, p.hc, p.hcx, p.es, p.ec, p.ecx, p.ex, p.nb, p.eq]);
+  if (k !== _avK) { _avK = k; _avV = charSVG(p, 100, true, true).replace('width="100" height="100"', 'width="100%" height="100%"'); }
+  return _avV;
+};
 
-function save() { try { localStorage.setItem('lv1', JSON.stringify(S)); } catch (e) {} }
+let plBatch = false, plSaveT = 0, plRefT = 0;      // true while a Plinko ball is being paid out
+function save() {
+  if (plBatch) { if (!plSaveT) plSaveT = setTimeout(save, 700); return; }
+  clearTimeout(plSaveT); plSaveT = 0;
+  try { localStorage.setItem('lv1', JSON.stringify(S)); } catch (e) {}
+}
+addEventListener('pagehide', () => { if (plSaveT) save(); });
 function toast(t) {
   const e = $('#toast');
   e.textContent = t;
@@ -2673,11 +2733,13 @@ function walSet(id, box, n) {
   }
 }
 function refresh() {
+  if (plBatch) { if (!plRefT) plRefT = setTimeout(refresh, 200); return; }
+  clearTimeout(plRefT); plRefT = 0;
   walSet('bc', 'wc', P().clean - (rlHeld && !mpSession && $('#rw') ? rtot() : 0));
   document.querySelectorAll('.mx-coins').forEach(e => { e.textContent = '🪙 ' + mxCoins(); });
   walSet('bd', 'wd', P().dirty);
   const hav = $('#hav');
-  if (hav) hav.innerHTML = avh(P());
+  if (hav) { const av = avh(P()); if (hav.__av !== av) { hav.innerHTML = av; hav.__av = av; } }
   const sb = $('#sndBtn');
   if (sb) sb.textContent = S.muted ? '🔇' : '🔊';
   const hn = $('#hname');
@@ -2694,8 +2756,8 @@ function rec(g, net, win, who) {
   if (win) s.wins++;
   s.net += net;
   if (Object.values(CG).some(c => c[1] === g)) {
-    const all = casStats(p).plays, t = casTier(all);
-    if (t > casTier(all - 1)) setTimeout(() => toast(`${CAS_TIERS[t][5]} Casino card upgraded to ${CAS_TIERS[t][0]}!`), 1200);
+    const xp = casStats(p).xp, t = casTier(xp), gained = g === 'Plinko' ? (s.plays % 50 ? 0 : 1) : 1;
+    if (t > casTier(xp - gained)) setTimeout(() => toast(`${CAS_TIERS[t][5]} Casino card upgraded to ${CAS_TIERS[t][0]}!`), 1200);
     if ($('#mcard') && p === P()) $('#mcard').innerHTML = casCardHTML();
   }
   save();
@@ -3306,9 +3368,10 @@ const TABS = [
   ['style', '🕺', 'Cosmetics'],
   ['connect', '🌐', 'Connect'],
   ['profile', '👤', 'Profile'],
+  ['achieve', '🏆', 'Achievements'],
   ['settings', '⚙️', 'Settings']
 ];
-const NAVG = [['🏠', 'Home', ['home']], ['🎮', 'Games', ['casino', 'board', 'skill', 'aim', 'quiz']], ['💰', 'Money', ['crypto', 'heist', 'jobs', 'biz']], ['🌐', 'Friends', ['connect']], ['👤', 'Me', ['settings', 'style', 'profile']]];
+const NAVG = [['🏠', 'Home', ['home']], ['🎮', 'Games', ['casino', 'board', 'skill', 'aim', 'quiz']], ['💰', 'Money', ['crypto', 'heist', 'jobs', 'biz']], ['🌐', 'Friends', ['connect']], ['👤', 'Me', ['settings', 'style', 'profile', 'achieve']]];
 const NAVLAST = {};
 function go(t) {
   abortRound();
@@ -3336,6 +3399,7 @@ function go(t) {
     biz: tBiz,
     connect: tConnect,
     profile: tProfile,
+    achieve: tAchieve,
     settings: tSettings
   })[t]();
 }
@@ -3366,7 +3430,19 @@ const CXM = {
 const CX_SWING = [604800, 86400, 14400, 1800, 300, 30];      // seconds each layer of movement lasts
 function cxHash(n, seed) { let x = Math.imul(n ^ Math.imul(seed, 0x9E3779B1), 0x85EBCA6B); x ^= x >>> 15; x = Math.imul(x, 0xC2B2AE35); x ^= x >>> 13; return (x >>> 0) / 4294967296; }
 function cxNoise(x, seed) { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return (cxHash(i, seed) * (1 - u) + cxHash(i + 1, seed) * u) * 2 - 1; }
+// market clock: segments of [real time, market time, speed], so past chart history never changes
+let cxW = []; try { cxW = JSON.parse(localStorage.getItem('lg_cx_clock')) || []; } catch (e) {}
+function cxT(t) { for (let i = cxW.length - 1; i >= 0; i--) { const [r, v, x] = cxW[i]; if (t >= r) return v + (t - r) * x; } return t; }
+const cxSpeed = () => cxW.length ? cxW[cxW.length - 1][2] : 1;
+const cxMs = () => cxSpeed() > 1 ? 500 : 3000;
+function cxSetSpeed(x) {      // 0 = back to live prices
+  const now = Date.now();
+  if (x) cxW = [...cxW, [now, cxT(now), x]].slice(-60); else cxW = [];
+  try { localStorage.setItem('lg_cx_clock', JSON.stringify(cxW)); } catch (e) {}
+  if (tab === 'crypto') cxRedraw();
+}
 function cxP(id, t = Date.now()) {
+  t = cxT(t);
   const c = cxInfo(id);
   if (id === 'btc') { const h = t / 36e5; return Math.round(c[3] * (1 + .18 * Math.sin(h * .07 + 4.35) + .07 * Math.sin(h * .23 + 3.5) + .004 * Math.sin(h * 23 + 2))); }
   const m = CXM[id], s = t / 1000; let lp = 0;
@@ -3399,7 +3475,7 @@ function cxTrade(side, id, amt, price = cxP(id)) { /* amt: coins to spend (buy) 
 function cxCheck() {
   const x = P().cx; if (!x) return;
   if (x.mdl !== 2) { x.mdl = 2; x.o = []; x.al = []; }      // prices now follow the Aim Trainer's market, so prices set under the old one no longer apply
-  const now = Date.now(), from = Math.max(x.ck || now, now - 6048e5), step = Math.max(3000, (now - from) / 3000);
+  const now = Date.now(), from = Math.max(x.ck || now, now - 6048e5), step = Math.max(3000 / cxSpeed(), (now - from) / 3000);
   let changed = 0;
   if (x.o.length) for (let t = from; t <= now; t += step) x.o.slice().forEach(o => {
     const v = cxP(o.id, t);
@@ -3417,20 +3493,25 @@ let cxView = 'market';
 const cxCol = v => v < 0 ? '#ff5d6c' : '#46e07a';
 const cxSign = v => (v < 0 ? '−' : '+') + cxF(Math.abs(Math.round(v)));
 const cxTabs = () => `<div class="cxrow">${[['market', '📈 Market'], ['inv', '💼 My investments']].map(([k, n]) => `<button class="${cxView === k ? 'on' : ''}" onclick="cxView='${k}';cxRedraw()">${n}</button>`).join('')}</div>`;
+let cxAll = false;
 function cxInvest() {
-  const x = cxS(), rows = Object.entries(x.h).map(([id, o]) => ({ id, o, w: o.q * cxP(id) })).sort((a, b) => b.w - a.w);
-  const put = rows.reduce((s, r) => s + r.o.c, 0), worth = rows.reduce((s, r) => s + r.w, 0), open = worth - put, total = Math.round(open);
-  const verdict = !total ? ['#8892a6', '➖', 'You’re even'] : total > 0 ? [cxCol(1), '🤑', 'You MADE money'] : [cxCol(-1), '😭', 'You LOST money'];
-  const cell = (l, v, c = '') => `<div><small>${l}</small><b style="color:${c}">${v}</b></div>`;
-  $('#cxinv').innerHTML = `<div class="cxver" style="--c:${verdict[0]}"><i>${verdict[1]}</i><span>${verdict[2]}</span><b>${total ? cxSign(total) : cxF(0)}</b><small>Only coins you still hold</small></div>
-    <div class="jb-info">${cell('YOU PUT IN', cxF(Math.round(put)))}${cell('WORTH NOW', cxF(Math.round(worth)))}${cell('IF YOU SELL ALL', cxSign(worth * .995 - put), cxCol(worth * .995 - put))}${cell('ALREADY CASHED', cxSign(x.r), cxCol(x.r))}</div>
-    <div class="jb-info">${cell('WINNING SALES', x.w || 0)}${cell('LOSING SALES', x.l || 0)}${cell('BEST SALE', cxSign(x.best || 0))}${cell('WORST SALE', cxSign(x.worst || 0))}</div>
-    ${rows.map(({ id, o, w }) => { const c = cxInfo(id), d = w - o.c, pc = d / (o.c || 1) * 100; return `<div class="card cxpos" style="border-left:5px solid ${cxCol(d)}">
-      <div><b>${cxIc(c)} ${c[2]}</b><b style="color:${cxCol(d)}">${d < 0 ? '▼ Losing' : '▲ Winning'} ${cxSign(d)} (${pc.toFixed(1)}%)</b></div>
-      <div><small>Paid ${cxF(Math.round(o.c))}</small><small>Now ${cxF(Math.round(w))}</small></div>
-      <div><small>Bought at ${cxF(o.c * .995 / o.q)}</small><small>Price ${cxF(cxP(id))}</small></div>
-      <div class="cxrow"><button onclick="cxView='market';cxPick('${id}')">View chart</button><button onclick="cxSellAll('${id}')">Sell all</button></div></div>`; }).join('') || '<div class="card">You have no coins yet. Buy one on the Market page.</div>'}
-    <div class="card"><b>🧾 History</b>${x.log.map(l => typeof l === 'string' ? `<p>${l}</p>` : `<p class="cxh"><span>${l.s === 'buy' ? '🛒 Bought' : '💰 Sold'} ${cxInfo(l.id)[2]}<small>${new Date(l.t).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })} · ${cxF(l.v)}</small></span>${l.s === 'sell' ? `<b style="color:${cxCol(l.pl)}">${l.pl < 0 ? 'Lost' : 'Made'} ${cxF(Math.abs(l.pl))}</b>` : ''}</p>`).join('') || '<p>No trades yet.</p>'}</div>`;
+  const x = cxS(), cash = P().clean, rows = Object.entries(x.h).map(([id, o]) => ({ id, o, w: o.q * cxP(id) })).sort((a, b) => b.w - a.w);
+  const put = rows.reduce((s, r) => s + r.o.c, 0), worth = rows.reduce((s, r) => s + r.w, 0), open = Math.round(worth - put), total = cash + worth;
+  const parts = [...rows.map(r => [cxInfo(r.id)[2], r.w, `hsl(${cxInfo(r.id)[6]} 85% 58%)`]), ['Cash', cash, '#7b8496']];
+  let at = 0; const ring = parts.map(([, v, c]) => { const a = at; at += v / (total || 1) * 100; return `${c} ${a}% ${at}%`; }).join(',');
+  const stat = (l, v, n) => `<div><small>${l}</small><b style="color:${n === undefined ? '' : cxCol(n)}">${v}</b></div>`;
+  const log = x.log.filter(l => typeof l !== 'string');
+  $('#cxinv').innerHTML = `<div class="pf-hero">
+      <small>Total money</small><b>${cxF(Math.round(total))}</b>
+      <span class="pf-pill" style="color:${open ? cxCol(open) : '#aab'}">${open ? (open > 0 ? '▲ Up ' : '▼ Down ') + cxF(Math.abs(open)) : 'Even'}</span>
+      <div class="pf-mix"><div class="pf-ring" style="background:conic-gradient(${total ? ring : '#333 0 100%'})"><i>${rows.length}<small>coin${rows.length === 1 ? '' : 's'}</small></i></div>
+        <ul>${parts.map(([n, v, c]) => `<li><em style="background:${c}"></em><span>${n}</span><b>${Math.round(v / (total || 1) * 100)}%</b></li>`).join('')}</ul></div></div>
+    <div class="pf-stats">${stat('Put in', cxF(Math.round(put)))}${stat('Worth now', cxF(Math.round(worth)))}${stat('Cashed profit', cxSign(x.r), x.r)}${stat('Wins / losses', (x.w || 0) + ' / ' + (x.l || 0))}${stat('Best sale', cxSign(x.best || 0), x.best || 0)}${stat('Worst sale', cxSign(x.worst || 0), x.worst || 0)}</div>
+    ${rows.map(({ id, o, w }) => { const c = cxInfo(id), d = w - o.c; return `<div class="pf-coin" style="--h:${c[6]}">
+      <div class="pf-row"><i>${cxIc(c)}</i><div><b>${c[2]}</b><small>Paid ${cxF(Math.round(o.c))}</small></div>${cxSpark(id, 120, 44, 36e5, 24)}<div class="pf-val"><b>${cxF(Math.round(w))}</b><small style="color:${cxCol(d)}">${d < 0 ? '' : '+'}${(d / (o.c || 1) * 100).toFixed(1)}%</small></div></div>
+      <div class="pf-btns"><button onclick="cxView='market';cxPick('${id}')">Chart</button><button class="sell" onclick="cxSellAll('${id}')">Sell all</button></div></div>`; }).join('') || `<div class="pf-coin pf-empty">No coins yet.<button onclick="cxView='market';cxRedraw()">Go to market</button></div>`}
+    <div class="pf-log"><h4>History</h4>${log.slice(0, cxAll ? 20 : 4).map(l => `<p><em class="${l.s}">${l.s === 'buy' ? '↓' : '↑'}</em><span>${l.s === 'buy' ? 'Bought' : 'Sold'} ${cxInfo(l.id)[2]}<small>${new Date(l.t).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</small></span><b style="color:${l.s === 'sell' ? cxCol(l.pl) : ''}">${l.s === 'sell' ? cxSign(l.pl) : cxF(l.v)}</b></p>`).join('') || '<p>No trades yet.</p>'}
+      ${log.length > 4 ? `<button onclick="cxAll=!cxAll;cxInvest()">${cxAll ? 'Show less' : 'Show all'}</button>` : ''}</div>`;
 }
 function cxSellAll(id) { const o = cxS().h[id]; if (o && cxTrade('sell', id, o.q)) { fx.coin(); cxRedraw(); } }
 function cxExtra() {
@@ -3442,16 +3523,16 @@ function cxExtra() {
     <div class="cxau">${[['🚀 Top riser', mv[0]], ['🧊 Top faller', mv[mv.length - 1]]].map(([l, [c, p]]) => `<button onclick="cxPick('${c[0]}')">${l} (1h)<br><b>${cxIc(c)} ${c[2]}</b> ${cxPct(p)}</button>`).join('')}</div>`;
 }
 let cxPart = 25, cxOpen = false;
-function cxSpark(id, w, h, ms, n = 48) {
-  const now = Date.now(), v = Array.from({ length: n }, (_, i) => cxP(id, now - ms + i * ms / (n - 1))), lo = Math.min(...v), d = Math.max(...v) - lo || 1;
+function cxSpark(id, w, h, ms, n = 48, end = Date.now()) {
+  const now = end, v = Array.from({ length: n }, (_, i) => cxP(id, now - ms + i * ms / (n - 1))), lo = Math.min(...v), d = Math.max(...v) - lo || 1;
   const col = v[n - 1] < v[0] ? '#ff5d6c' : '#46e07a', Y = y => (h - 8 - (y - lo) / d * (h - 16)).toFixed(1);
   const pts = v.map((y, i) => `${(i * (w - 6) / (n - 1)).toFixed(1)},${Y(y)}`).join(' L');
   return `<svg viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g${id}${w}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".45"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="M${pts} L${w - 6},${h} L0,${h}Z" fill="url(#g${id}${w})"/><path d="M${pts}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${w - 6}" cy="${Y(v[n - 1])}" r="4" fill="${col}"/></svg>`;
 }
 let cxStyle = (() => { try { return localStorage.getItem('lg_cx_style') === 'candle' ? 'candle' : 'line'; } catch (e) { return 'line'; } })();
 function cxSetStyle(k) { cxStyle = k; try { localStorage.setItem('lg_cx_style', k); } catch (e) {} cxRedraw(); }
-function cxCandles(id, ms, w = 340, h = 210, n = 48) {
-  const now = Date.now(), step = ms / n, end = Math.floor(now / step) * step;
+function cxCandles(id, ms, w = 340, h = 150, n = 48, at = Date.now()) {
+  const now = at, step = ms / n, end = Math.floor(now / step) * step;
   const cs = Array.from({ length: n }, (_, i) => {
     const a = end - (n - 1 - i) * step, b = Math.min(a + step, now);
     const v = Array.from({ length: 16 }, (_, k) => cxP(id, a + (b - a) * k / 15));
@@ -3467,19 +3548,43 @@ function cxCandles(id, ms, w = 340, h = 210, n = 48) {
 }
 const cxBuyAmt = () => Math.floor(P().clean * cxPart / 100);
 const cxWorth = id => Math.floor((cxS().h[id]?.q || 0) * cxP(id));
+let cxZ = 1, cxOff = 0;      // zoom level and how far back the chart is panned (ms)
+function cxDraw() {
+  const el = $('#cxch'); if (!el) return;
+  const ms = CXR[cxRg] / cxZ, end = Date.now() - cxOff;
+  el.innerHTML = cxStyle === 'candle' ? cxCandles(cxSel, ms, 340, 150, 48, end) : cxSpark(cxSel, 340, 150, ms, 48, end);
+  $('#cxzl').textContent = cxZ > 1.01 ? cxZ.toFixed(1) + '×' : '';
+}
+function cxZoom(f) {
+  cxZ = Math.min(20, Math.max(1, cxZ * f));
+  cxOff = Math.min(cxOff, CXR[cxRg] * (1 - 1 / cxZ));
+  cxDraw();
+}
+function cxReset() { cxZ = 1; cxOff = 0; cxDraw(); }
+function cxGestures() {
+  const el = $('#cxch'), pts = new Map();
+  const gap = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+  el.onpointerdown = e => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); el.setPointerCapture(e.pointerId); };
+  el.onpointermove = e => {
+    const p = pts.get(e.pointerId); if (!p) return;
+    const before = pts.size === 2 ? gap() : 0, dx = e.clientX - p.x;
+    p.x = e.clientX; p.y = e.clientY;
+    if (before) return cxZoom(gap() / before);
+    cxOff = Math.max(0, Math.min(CXR[cxRg] * (1 - 1 / cxZ), cxOff + dx / el.clientWidth * CXR[cxRg] / cxZ));
+    cxDraw();
+  };
+  el.onpointerup = el.onpointercancel = e => pts.delete(e.pointerId);
+  el.onwheel = e => { e.preventDefault(); cxZoom(e.deltaY < 0 ? 1.2 : 1 / 1.2); };
+  el.ondblclick = cxReset;
+}
 function cxLive() {
   const x = cxS();
-  let held = 0, cost = 0;
-  for (const id in x.h) { held += x.h[id].q * cxP(id); cost += x.h[id].c; }
-  const up = Math.round(held - cost);
-  $('#cxtot').textContent = cxF(Math.round(P().clean + held));
-  $('#cxsub').innerHTML = `Cash ${cxF(P().clean)} · Coins ${cxF(Math.round(held))}${held ? ` · <b style="color:${up < 0 ? '#ff5d6c' : '#46e07a'}">${up < 0 ? '▼' : '▲'} ${cxF(Math.abs(up))}</b>` : ''}`;
   if (cxView === 'inv') return cxInvest();
-  cxExtra();
-  CXC.forEach(([id]) => { const v = cxChg(id, 864e5), e = $('#cxv_' + id); e.textContent = cxPct(v).replace(/<[^>]*>/g, ''); e.style.fill = v < 0 ? '#ff8a95' : '#7dffaa'; });
+  $('#cxcash').textContent = cxF(P().clean);
+  CXC.forEach(([id]) => { const v = cxChg(id, 864e5), e = $('#cxv_' + id); e.innerHTML = cxPct(v); });
   $('#cxpx').textContent = cxF(cxP(cxSel));
   $('#cxdl').innerHTML = cxPct(cxChg(cxSel, CXR[cxRg]));
-  $('#cxch').innerHTML = cxStyle === 'candle' ? cxCandles(cxSel, CXR[cxRg]) : cxSpark(cxSel, 340, 150, CXR[cxRg]);
+  cxDraw();
   const own = x.h[cxSel], w = cxWorth(cxSel), pl = own ? w - Math.round(own.c) : 0;
   $('#cxown').innerHTML = own ? `You own <b>${cxF(w)}</b> <span style="color:${pl < 0 ? '#ff5d6c' : '#46e07a'}">(${pl < 0 ? 'down' : 'up'} ${cxF(Math.abs(pl))})</span>` : `You don’t own this yet`;
   $('#cxbuy').innerHTML = `Buy<small>${cxF(cxBuyAmt())}</small>`;
@@ -3487,32 +3592,48 @@ function cxLive() {
   $('#cxbuy').disabled = cxBuyAmt() < 1;
   $('#cxsell').disabled = !own;
 }
+let cxMode = 'sl', cxCustom = false;
+const CXM_AUTO = { sl: ['Stop loss', 'Sell if it drops', -1, [5, 10, 25]], ls: ['Take profit', 'Sell if it rises', 1, [10, 25, 50]], lb: ['Buy dip', 'Buy if it drops', -1, [5, 10, 25]], al: ['Alert', 'Tell me when it moves', 0, [-5, 5, 10]] };
+function cxSet(n) {      // n is a percent; negative means a drop
+  if (!Number.isFinite(n) || !n || n <= -100 || n > 1000) return toast('Enter a valid %');
+  cxCustom = false;
+  if (cxMode === 'al') { cxAlert(n); cxRedraw(); } else cxAuto(cxMode, (100 + n) / 100);
+}
+function cxTyped(dir) { cxSet(Math.abs(parseFloat($('#cxpct').value)) * dir); }
+function cxAutoHTML() {
+  const x = cxS(), [, hint, dir, list] = CXM_AUTO[cxMode];
+  const sign = n => (n < 0 ? '−' : '+') + Math.abs(n) + '%';
+  const rows = [
+    ...x.o.map((o, i) => [`${{ lb: 'Buy', ls: 'Sell', sl: 'Sell' }[o.type]} ${cxInfo(o.id)[2]} at ${cxF(o.px)}`, `cxS().o.splice(${i},1)`]),
+    ...x.al.map((a, i) => [`Alert: ${cxInfo(a.id)[2]} ${a.up ? 'above' : 'below'} ${cxF(a.px)}`, `cxS().al.splice(${i},1)`])];
+  return `<div class="at-tabs">${Object.entries(CXM_AUTO).map(([k, v]) => `<button class="${k === cxMode ? 'on' : ''}" onclick="cxMode='${k}';cxCustom=false;cxRedraw()">${v[0]}</button>`).join('')}</div>
+    <p class="at-hint">${hint}</p>
+    <div class="at-row">${list.map(n => { const v = dir ? n * dir : n; return `<button onclick="cxSet(${v})">${sign(v)}</button>`; }).join('')}<button class="${cxCustom ? 'on' : ''}" onclick="cxCustom=!cxCustom;cxRedraw()">Custom</button></div>
+    ${cxCustom ? `<div class="at-row"><input id="cxpct" type="number" min="0.1" step="any" inputmode="decimal" placeholder="%">${dir ? `<button class="go" onclick="cxTyped(${dir})">Set</button>` : '<button class="go" onclick="cxTyped(-1)">Drops</button><button class="go" onclick="cxTyped(1)">Rises</button>'}</div>` : ''}
+    ${rows.map(([t, rm]) => `<div class="at-item"><span>${t}</span><button aria-label="Remove" onclick="${rm};save();cxRedraw()">✕</button></div>`).join('')}`;
+}
 function tCrypto() {
   cxCheckSafe();
   const x = cxS(), c = cxInfo(cxSel);
-  const auto = [['sl', -1, '🛡️ Sell if it drops', [5, 10, 25, 50]], ['ls', 1, '🎯 Sell if it rises', [10, 20, 50, 100]], ['lb', -1, '🛒 Buy if it drops', [5, 10, 25, 50]]];
   if (cxView === 'inv') {
-    $('#main').innerHTML = `<div class="cxtop"><small>Your money</small><b id="cxtot"></b><span id="cxsub"></span></div>${cxTabs()}<div id="cxinv"></div>`;
-    cxLive(); trackInterval(cxLive, 3000); return;
+    $('#main').innerHTML = `${cxTabs()}<div id="cxinv"></div>`;
+    cxLive(); trackInterval(cxLive, cxMs()); return;
   }
-  $('#main').innerHTML = `${sceneSVG('crypto', CXC.map(([id, ic, n]) => [id, ic, n, '', 'cxv_' + id]), cxSel)}
-    <div class="cxtop"><small>Your money</small><b id="cxtot"></b><span id="cxsub"></span></div>${cxTabs()}
-    <div class="cz-table" style="--h:${c[6]}"><div class="cz-title"><span>${cxIc(c)} ${c[2]}</span><small>${c[5]}</small></div>
+  $('#main').innerHTML = `${cxTabs()}
+    <div class="cxco">${CXC.map(([id, ic, n]) => `<button class="${id === cxSel ? 'on' : ''}" style="--h:${cxInfo(id)[6]}" onclick="cxZ=1;cxOff=0;cxPick('${id}')"><i>${cxIc(cxInfo(id))}</i><b>${n}</b><em id="cxv_${id}"></em></button>`).join('')}</div>
+    <div class="cxbox">
       <div class="cxpr"><b id="cxpx"></b><span id="cxdl"></span></div>
-      <div class="cxrow">${[['line', '📈 Line'], ['candle', '🕯️ Candles']].map(([k, l]) => `<button class="${k === cxStyle ? 'on' : ''}" aria-pressed="${k === cxStyle}" onclick="cxSetStyle('${k}')">${l}</button>`).join('')}</div>
       <div id="cxch"></div>
-      <div class="cxrow">${Object.keys(CXR).map(r => `<button class="${r === cxRg ? 'on' : ''}" onclick="cxRg='${r}';cxRedraw()">${r}</button>`).join('')}</div></div>
-    <div class="card cxtr"><p id="cxown"></p>
+      <div class="cxtools"><button onclick="cxSetStyle('${cxStyle === 'line' ? 'candle' : 'line'}')">${cxStyle === 'line' ? 'Candles' : 'Line'}</button><span id="cxzl"></span><button onclick="cxZoom(1/1.5)" aria-label="Zoom out">−</button><button onclick="cxZoom(1.5)" aria-label="Zoom in">+</button><button onclick="cxReset()">Reset</button></div>
+      <div class="cxrow">${Object.keys(CXR).map(r => `<button class="${r === cxRg ? 'on' : ''}" onclick="cxRg='${r}';cxZ=1;cxOff=0;cxRedraw()">${r}</button>`).join('')}</div></div>
+    <div class="cxbox cxtr"><p id="cxown"></p>
       <div class="cxrow">${[10, 25, 50, 100].map(n => `<button class="${n === cxPart ? 'on' : ''}" onclick="cxPart=${n};cxRedraw()">${n === 100 ? 'All' : n + '%'}</button>`).join('')}</div>
-      <div class="cxbs"><button id="cxbuy" onclick="cxGo('buy')"></button><button id="cxsell" onclick="cxGo('sell')"></button></div></div>
-    <div class="card" id="cxex"></div>
-    <details class="card" ${cxOpen ? 'open' : ''} ontoggle="cxOpen=this.open"><summary>⚙️ Auto trade and history</summary>
-      ${auto.map(([t, d, l, list]) => `<p class="cxal">${l}</p><div class="cxrow">${list.map(n => `<button onclick="cxAuto('${t}',${(100 + d * n) / 100})">${d < 0 ? '−' : '+'}${n}%</button>`).join('')}</div>`).join('')}
-      <p class="cxal">🔔 Alert me at</p><div class="cxrow">${[-10, -5, 5, 10, 25].map(n => `<button onclick="cxAlert(${n})">${n < 0 ? '−' : '+'}${Math.abs(n)}%</button>`).join('')}</div>
-      ${x.o.map((o, i) => `<p>⏳ ${{ lb: 'Buy', ls: 'Sell', sl: 'Sell' }[o.type]} ${cxInfo(o.id)[2]} at ${cxF(o.px)} <button class="cxx" onclick="cxS().o.splice(${i},1);save();cxRedraw()">✕</button></p>`).join('')}
-      </details>`;
+      <div class="cxbs"><button id="cxbuy" onclick="cxGo('buy')"></button><button id="cxsell" onclick="cxGo('sell')"></button></div>
+      <p class="cxcash">Cash <span id="cxcash"></span></p></div>
+    <details class="cxbox" ${cxOpen ? 'open' : ''} ontoggle="cxOpen=this.open"><summary>Auto trade and alerts</summary>${cxAutoHTML()}</details>`;
+  cxGestures();
   cxLive();
-  trackInterval(cxLive, 3000);
+  trackInterval(cxLive, cxMs());
 }
 let cxBusy = 0;
 function cxCheckSafe() { if (cxBusy) return; cxBusy = 1; const t = tab; tab = ''; cxCheck(); tab = t; cxBusy = 0; }
@@ -3571,8 +3692,8 @@ function jMode(m) {
 function jStart() {
   ({ cash: jCash, ride: jRide, fire: jFire, crane: jCrane })[jobCur]();
 }
-const JART = {fire: '<svg viewBox="0 0 320 128" width="100%" preserveAspectRatio="xMidYMid slice"><rect width="320" height="128" fill="#0b1026"/><rect x="90" y="18" width="140" height="92" fill="#6b2c2c"/><rect x="100" y="34" width="32" height="28" fill="#ffb347"/><rect x="144" y="34" width="32" height="28" fill="#8fd3ff"/><rect x="188" y="34" width="32" height="28" fill="#ffb347"/><path d="M100 62q8-44 16-18q8-22 16 18ZM188 62q8-44 16-18q8-22 16 18Z" fill="#ff4d1a"><animate attributeName="opacity" values="1;.6;1" dur=".4s" repeatCount="indefinite"/></path><rect y="110" width="320" height="18" fill="#222"/><text x="36" y="116" font-size="34">🚒</text></svg>',crane: '<svg viewBox="0 0 320 128" width="100%" preserveAspectRatio="xMidYMid slice"><rect width="320" height="128" fill="#3b1d55"/><path d="M50 128V16H250" stroke="#ffd24a" stroke-width="7" fill="none"/><g><path d="M190 16V46" stroke="#ffd24a" stroke-width="2"/><rect x="160" y="46" width="60" height="18" fill="#38bdf8"/><animateTransform attributeName="transform" type="translate" values="-30 0;30 0;-30 0" dur="3s" repeatCount="indefinite"/></g><rect x="150" y="108" width="80" height="20" fill="#e0567a"/><rect x="158" y="88" width="70" height="20" fill="#f59e0b"/></svg>'};
-const jBan = (m, c = '') => m === 'fire' || m === 'crane' ? `<div class="bz-banner jbn ${c}">${JART[m]}</div>` : `<div class="bz-banner jbn ${c}">${bBannerSVG('j_' + m, false, 1)}</div>`;
+const JART = {cash: '<svg viewBox="0 0 320 128" width="100%" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="320" height="128" rx="0" fill="#2a1548"></rect><rect x="0" y="0" width="320" height="44" rx="0" fill="#35205a"></rect><g><rect x="0" y="62" width="26" height="28" rx="3" fill="#f59e0b"></rect><rect x="4" y="70" width="18" height="9" rx="2" fill="#fff7e6"></rect><animateTransform attributeName="transform" type="translate" values="-40 0;340 0" dur="4.5s" repeatCount="indefinite" begin="-0.0s"/></g><g><rect x="4" y="58" width="16" height="32" rx="5" fill="#38bdf8"></rect><rect x="8" y="52" width="8" height="8" rx="2" fill="#e2e8f0"></rect><animateTransform attributeName="transform" type="translate" values="-40 0;340 0" dur="4.5s" repeatCount="indefinite" begin="-1.5s"/></g><g><circle cx="13" cy="77" r="13" fill="#ef4444"></circle><rect x="12" y="58" width="3" height="8" rx="1" fill="#65a30d"></rect><animateTransform attributeName="transform" type="translate" values="-40 0;340 0" dur="4.5s" repeatCount="indefinite" begin="-3.0s"/></g><rect x="0" y="90" width="320" height="12" rx="0" fill="#475569"></rect><path d="M0 96H320" stroke="#94a3b8" stroke-width="3" stroke-dasharray="10 10"><animate attributeName="stroke-dashoffset" values="20;0" dur="0.5s" repeatCount="indefinite" /></path><rect x="0" y="102" width="320" height="26" rx="0" fill="#1e1b2e"></rect><rect x="146" y="22" width="42" height="26" rx="6" fill="#cbd5e1"></rect><rect x="152" y="28" width="30" height="14" rx="3" fill="#0f172a"></rect><path d="M156 48L146 90H188L178 48Z" fill="#f43f5e" opacity=".12"><animate attributeName="opacity" values=".05;.35;.05" dur="0.75s" repeatCount="indefinite" /></path><rect x="146" y="74" width="42" height="2" rx="1" fill="#ff3b5c"><animate attributeName="y" values="52;86;52" dur="0.75s" repeatCount="indefinite" /></rect><text x="244" y="34" font-size="16" font-weight="bold" fill="#4ade80">+🪙<animate attributeName="y" values="40;18" dur="1.5s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite" /></text></svg>', ride: '<svg viewBox="0 0 320 128" width="100%" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="320" height="128" rx="0" fill="#101736"></rect><circle cx="276" cy="24" r="12" fill="#fde68a"></circle><g><rect x="0" y="50" width="34" height="46" rx="2" fill="#1e2a52"></rect><rect x="7" y="58" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="21" y="72" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="46" y="34" width="34" height="62" rx="2" fill="#1e2a52"></rect><rect x="53" y="42" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="67" y="56" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="92" y="58" width="34" height="38" rx="2" fill="#1e2a52"></rect><rect x="99" y="66" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="113" y="80" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="138" y="26" width="34" height="70" rx="2" fill="#1e2a52"></rect><rect x="145" y="34" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="159" y="48" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="184" y="44" width="34" height="52" rx="2" fill="#1e2a52"></rect><rect x="191" y="52" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="205" y="66" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="230" y="62" width="34" height="34" rx="2" fill="#1e2a52"></rect><rect x="237" y="70" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="251" y="84" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="276" y="38" width="34" height="58" rx="2" fill="#1e2a52"></rect><rect x="283" y="46" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="297" y="60" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="322" y="50" width="34" height="46" rx="2" fill="#1e2a52"></rect><rect x="329" y="58" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="343" y="72" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="368" y="34" width="34" height="62" rx="2" fill="#1e2a52"></rect><rect x="375" y="42" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="389" y="56" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="414" y="58" width="34" height="38" rx="2" fill="#1e2a52"></rect><rect x="421" y="66" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="435" y="80" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="460" y="26" width="34" height="70" rx="2" fill="#1e2a52"></rect><rect x="467" y="34" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="481" y="48" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="506" y="44" width="34" height="52" rx="2" fill="#1e2a52"></rect><rect x="513" y="52" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="527" y="66" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="552" y="62" width="34" height="34" rx="2" fill="#1e2a52"></rect><rect x="559" y="70" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="573" y="84" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="598" y="38" width="34" height="58" rx="2" fill="#1e2a52"></rect><rect x="605" y="46" width="6" height="7" rx="0" fill="#ffd86b"></rect><rect x="619" y="60" width="6" height="7" rx="0" fill="#ffd86b"></rect><animateTransform attributeName="transform" type="translate" values="0 0;-322 0" dur="7s" repeatCount="indefinite" /></g><rect x="0" y="96" width="320" height="32" rx="0" fill="#23232f"></rect><path d="M0 116H320" stroke="#fde047" stroke-width="3" stroke-dasharray="22 20"><animate attributeName="stroke-dashoffset" values="0;42" dur="0.35s" repeatCount="indefinite" /></path><g><path d="M118 98Q118 76 144 78L158 92H178L188 60H196L204 98H190Q186 90 178 100H136Q134 88 118 98Z" fill="#facc15"/><rect x="112" y="56" width="30" height="24" rx="4" fill="#ef4444"></rect><rect x="112" y="66" width="30" height="4" rx="0" fill="#fff"></rect><path d="M150 78L158 54L176 66L188 62" stroke="#38bdf8" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="162" cy="42" r="11" fill="#f1f5f9"></circle><rect x="164" y="39" width="10" height="6" rx="3" fill="#0f172a"></rect><circle cx="128" cy="100" r="11" fill="#0b0b12"></circle><circle cx="128" cy="100" r="4" fill="#cbd5e1"></circle><path d="M120 100H136M128 92V108" stroke="#64748b" stroke-width="2"><animateTransform attributeName="transform" type="rotate" from="0 128 100" to="360 128 100" dur=".5s" repeatCount="indefinite"/></path><circle cx="194" cy="100" r="11" fill="#0b0b12"></circle><circle cx="194" cy="100" r="4" fill="#cbd5e1"></circle><path d="M186 100H202M194 92V108" stroke="#64748b" stroke-width="2"><animateTransform attributeName="transform" type="rotate" from="0 194 100" to="360 194 100" dur=".5s" repeatCount="indefinite"/></path><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="0.4s" repeatCount="indefinite" /></g><path d="M60 70H96M44 84H90M70 98H100" stroke="#fff" stroke-width="2" opacity=".4" stroke-dasharray="18 30"><animate attributeName="stroke-dashoffset" values="0;48" dur="0.4s" repeatCount="indefinite" /></path></svg>', fire: '<svg viewBox="0 0 320 128" width="100%" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="320" height="128" rx="0" fill="#0b1026"></rect><rect x="166" y="12" width="128" height="98" rx="3" fill="#7c2d2d"></rect><rect x="178" y="24" width="26" height="24" rx="2" fill="#1a0d12"></rect><rect x="178" y="62" width="26" height="24" rx="2" fill="#1a0d12"></rect><rect x="216" y="24" width="26" height="24" rx="2" fill="#1a0d12"></rect><rect x="216" y="62" width="26" height="24" rx="2" fill="#1a0d12"></rect><rect x="254" y="24" width="26" height="24" rx="2" fill="#1a0d12"></rect><rect x="254" y="62" width="26" height="24" rx="2" fill="#1a0d12"></rect><g transform="translate(191 36)"><g><path d="M-11 12Q-14 0 -4 -8Q-4 -1 1 -3Q-1 -12 6 -18Q5 -7 11 -2Q15 6 9 12Z" fill="#ff5a1f"/><path d="M-5 12Q-6 4 1 -2Q7 5 5 12Z" fill="#ffd24a"/><animateTransform attributeName="transform" type="scale" values="1 1;.9 1.2;1.05 .9;1 1" dur="0.5s" repeatCount="indefinite"/></g></g><g transform="translate(267 36)"><g><path d="M-11 12Q-14 0 -4 -8Q-4 -1 1 -3Q-1 -12 6 -18Q5 -7 11 -2Q15 6 9 12Z" fill="#ff5a1f"/><path d="M-5 12Q-6 4 1 -2Q7 5 5 12Z" fill="#ffd24a"/><animateTransform attributeName="transform" type="scale" values="1 1;.9 1.2;1.05 .9;1 1" dur="0.65s" repeatCount="indefinite"/></g></g><g transform="translate(229 74)"><g><path d="M-11 12Q-14 0 -4 -8Q-4 -1 1 -3Q-1 -12 6 -18Q5 -7 11 -2Q15 6 9 12Z" fill="#ff5a1f"/><path d="M-5 12Q-6 4 1 -2Q7 5 5 12Z" fill="#ffd24a"/><animateTransform attributeName="transform" type="scale" values="1 1;.9 1.2;1.05 .9;1 1" dur="0.55s" repeatCount="indefinite"/></g></g><g transform="translate(267 74)"><g><path d="M-11 12Q-14 0 -4 -8Q-4 -1 1 -3Q-1 -12 6 -18Q5 -7 11 -2Q15 6 9 12Z" fill="#ff5a1f"/><path d="M-5 12Q-6 4 1 -2Q7 5 5 12Z" fill="#ffd24a"/><animateTransform attributeName="transform" type="scale" values="1 1;.9 1.2;1.05 .9;1 1" dur="0.45s" repeatCount="indefinite"/></g></g><circle cx="190" cy="20" r="9" fill="#94a3b8"><animate attributeName="cy" values="22;-14" dur="2.4s" repeatCount="indefinite" begin="-0.0s"/><animate attributeName="opacity" values=".5;0" dur="2.4s" repeatCount="indefinite" begin="-0.0s"/><animate attributeName="r" values="6;18" dur="2.4s" repeatCount="indefinite" begin="-0.0s"/></circle><circle cx="232" cy="20" r="9" fill="#94a3b8"><animate attributeName="cy" values="22;-14" dur="2.4s" repeatCount="indefinite" begin="-0.8s"/><animate attributeName="opacity" values=".5;0" dur="2.4s" repeatCount="indefinite" begin="-0.8s"/><animate attributeName="r" values="6;18" dur="2.4s" repeatCount="indefinite" begin="-0.8s"/></circle><circle cx="272" cy="20" r="9" fill="#94a3b8"><animate attributeName="cy" values="22;-14" dur="2.4s" repeatCount="indefinite" begin="-1.6s"/><animate attributeName="opacity" values=".5;0" dur="2.4s" repeatCount="indefinite" begin="-1.6s"/><animate attributeName="r" values="6;18" dur="2.4s" repeatCount="indefinite" begin="-1.6s"/></circle><rect x="0" y="110" width="320" height="18" rx="0" fill="#23232f"></rect><rect x="14" y="78" width="66" height="30" rx="5" fill="#dc2626"></rect><rect x="54" y="66" width="26" height="16" rx="4" fill="#dc2626"></rect><rect x="60" y="70" width="16" height="10" rx="2" fill="#bae6fd"></rect><rect x="16" y="70" width="36" height="4" rx="0" fill="#cbd5e1"></rect><rect x="20" y="90" width="48" height="3" rx="0" fill="#fff"></rect><circle cx="30" cy="108" r="8" fill="#0b0b12"></circle><circle cx="66" cy="108" r="8" fill="#0b0b12"></circle><circle cx="46" cy="64" r="5" fill="#3b82f6"><animate attributeName="fill" values="#3b82f6;#ef4444;#3b82f6" dur="0.6s" repeatCount="indefinite" /></circle><path d="M88 92Q140 20 192 40" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 5"><animate attributeName="stroke-dashoffset" values="38;0" dur="0.5s" repeatCount="indefinite" /><animate attributeName="d" values="M88 92Q140 20 192 40;M88 92Q160 30 230 76;M88 92Q140 20 192 40" dur="4s" repeatCount="indefinite" /></path></svg>', crane: '<svg viewBox="0 0 320 128" width="100%" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="320" height="128" rx="0" fill="#3b1d55"></rect><circle cx="286" cy="26" r="13" fill="#fbcfe8"></circle><rect x="0" y="116" width="320" height="12" rx="0" fill="#1f1030"></rect><rect x="52" y="14" width="10" height="102" rx="0" fill="#ffd24a"></rect><path d="M52 30L62 46L52 62L62 78L52 94L62 110" stroke="#a16207" stroke-width="2" fill="none"/><rect x="30" y="14" width="222" height="8" rx="2" fill="#ffd24a"></rect><rect x="30" y="22" width="22" height="16" rx="2" fill="#64748b"></rect><rect x="154" y="98" width="86" height="18" rx="2" fill="#e0567a"></rect><rect x="162" y="80" width="70" height="18" rx="2" fill="#f59e0b"></rect><rect x="170" y="85" width="8" height="8" rx="0" fill="#fff3c4"></rect><rect x="186" y="85" width="8" height="8" rx="0" fill="#fff3c4"></rect><rect x="202" y="85" width="8" height="8" rx="0" fill="#fff3c4"></rect><rect x="218" y="85" width="8" height="8" rx="0" fill="#fff3c4"></rect><rect x="170" y="103" width="8" height="8" rx="0" fill="#fff3c4"></rect><rect x="186" y="103" width="8" height="8" rx="0" fill="#fff3c4"></rect><rect x="202" y="103" width="8" height="8" rx="0" fill="#fff3c4"></rect><rect x="218" y="103" width="8" height="8" rx="0" fill="#fff3c4"></rect><path d="M197 22V34" stroke="#ffd24a" stroke-width="2"><animate attributeName="d" values="M197 22V30;M197 22V58;M197 22V58;M197 22V30;M197 22V30" dur="4s" repeatCount="indefinite" keyTimes="0;.45;.6;.85;1"/></path><g><rect x="166" y="30" width="62" height="18" rx="2" fill="#38bdf8"></rect><rect x="174" y="35" width="8" height="8" rx="0" fill="#e0f2fe"></rect><rect x="192" y="35" width="8" height="8" rx="0" fill="#e0f2fe"></rect><rect x="210" y="35" width="8" height="8" rx="0" fill="#e0f2fe"></rect><animateTransform attributeName="transform" type="translate" values="-44 0;0 32;0 32;0 32;-44 0" dur="4s" repeatCount="indefinite" keyTimes="0;.45;.6;.9;1"/><animate attributeName="opacity" values="1;1;1;0;1" dur="4s" repeatCount="indefinite" keyTimes="0;.45;.85;.9;1"/></g></svg>'};
+const jBan = (m, c = '') => JART[m] ? `<div class="bz-banner jbn ${c}">${JART[m]}</div>` : `<div class="bz-banner jbn ${c}">${bBannerSVG('j_' + m, false, 1)}</div>`;
 /* ---------- CIVILIAN SCENES ---------- */
 function jResult(o) {
   document.querySelectorAll('.jres').forEach(e => e.remove());
@@ -3607,30 +3728,94 @@ function jStage(hint) {
 }
 function jCash() {
   if (busy) return;
-  const rid = startRound(), S = jStage('Tap notes to build the change, then tap GIVE.');
+  const rid = startRound(), S = jStage('Tap each item to scan it, then count out the change.');
   const { c, g, at, box, dot, txt, grad, burst, pop } = S;
-  const GOODS = [['🥛',3],['🍞',4],['🧃',2],['🍎',2],['🧀',6],['🍫',3],['🥩',9],['🧴',7]], NOTE = [[1,'#64748b'],[2,'#0d9488'],[5,'#2563eb'],[10,'#d97706'],[20,'#be185d']];
-  let sc=0, served=0, streak=0, best=0, cu, give=0, age=0, shake=0;
-  const next = () => { const it = Array.from({length:2+(Math.random()*3|0)},() => GOODS[Math.random()*GOODS.length|0]), total = it.reduce((s,x) => s+x[1],0), paid=[10,20,50].find(v => v>=total)||100;
-    cu={it,total,paid,change:paid-total,face:['🧑','👩','👵','👴','🧔'][Math.random()*5|0]}; give=0; age=0; };
+  const GOODS = [['🥛',3],['🍞',4],['🧃',2],['🍎',1],['🧀',6],['🍫',2],['🥩',9],['🧴',7],['🍌',1],['🍕',8]];
+  const BILL = [[1,'#64748b'],[2,'#0d9488'],[5,'#2563eb'],[10,'#d97706'],[20,'#be185d']];
+  const pick = a => a[Math.random() * a.length | 0];
+  let sc = 0, served = 0, streak = 0, best = 0, cu, given = [], shake = 0;
+  const sum = () => given.reduce((s, n) => s + n, 0);
+  const total = () => cu.it.reduce((s, x) => s + (x.done ? x.p : 0), 0);
+  const next = () => {
+    const it = Array.from({ length: 2 + (Math.random() * (served > 2 ? 3 : 2) | 0) }, () => { const [e, p] = pick(GOODS); return { e, p, done: 0 }; });
+    const max = Math.max(9, 16 - served * .7);
+    cu = { it, paid: 0, age: 0, left: max, max, face: pick(['🧑','👩','👵','👴','🧔','👱']) };
+    given = [];
+  };
+  const lose = msg => { pop(msg, 160, 150, '#fb7185'); streak = 0; shake = .35; snd(150, .25, 'sawtooth', .1); next(); };
+  const serve = () => {
+    const due = cu.paid - total();
+    if (sum() !== due) return lose('Change was $' + due);
+    const p = 8 + Math.min(5, streak) + Math.round(3 * cu.left / cu.max);
+    sc += p; served++; best = Math.max(best, ++streak);
+    pop('+' + p + (streak > 1 ? '  🔥' + streak : ''), 160, 150);
+    burst(250, 345, '#fde047', 26); fx.cash(); next();
+  };
   next();
-  c.onpointerdown = e => { const [x,y] = at(e);
-    if (y>318) { const n=NOTE[Math.max(0,Math.min(4,x/64|0))]; give+=n[0]; burst(x,340,n[1],6); snd(520,.05,'square',.07); }
-    else if (y>262 && x<100) { give=0; snd(260,.05); }
-    else if (y>262) { if (give===cu.change) { const p=5+Math.min(5,streak); sc+=p; served++; best=Math.max(best,++streak); pop('+'+p,160,200); burst(220,285,'#fde047',24); snd(700,.1,'triangle',.14); next(); }
-      else { pop('Change was $'+cu.change,160,200,'#fb7185'); sc=Math.max(0,sc-2); streak=0; shake=.35; snd(150,.2,'sawtooth',.1); next(); } T('js',sc); T('jx','🧾 '+served); } };
-  S.run(rid, JSHIFT.cash, (dt,t) => { age+=dt; shake=Math.max(0,shake-dt);
-    const s = 1-(1-Math.min(1,age/.35))**3; g.save(); g.translate(Math.sin(t*60)*shake*14,0);
-    box(-10,0,340,380,grad(0,380,'#3b0764','#7c2d12'),0);
-    for (let i=0;i<8;i++) dot(20+i*40,14+Math.sin(t*3+i)*2,4,(i+(t*3|0))%2?'#fde047':'#fca5a5');
-    g.save(); g.translate((s-1)*200,Math.sin(t*4)*2); txt(cu.face,48,78,58); box(92,32,214,92,'#fffbeb',16);
-    cu.it.forEach((x,i) => { txt(x[0],118+i*52,64,30); txt('$'+x[1],118+i*52,100,13,'#444'); }); g.restore();
-    box(14,138,292,58,'#052e2b',12); txt('TOTAL $'+cu.total,88,157,16,'#5eead4'); txt('PAID $'+cu.paid,232,157,16,'#fde047'); txt('Change given $'+give,160,181,17);
-    box(0,210,320,170,grad(210,380,'#92400e','#451a03'),0); box(0,210,320,6,'#fbbf24',0);
-    for (let i=0;i<Math.min(14,Math.ceil(give/3));i++) box(125+Math.sin(i*9)*18,238-i*3,70,18,'#4ade80',3);
-    box(14,266,82,40,'#ffffff25',12); txt('CLEAR',55,286); box(108,266,198,40,grad(266,306,'#4ade80','#15803d'),12); txt('GIVE ✔',207,286,18);
-    NOTE.forEach(([v,col],i) => { box(i*64+4,322,56,50,col,10); box(i*64+9,327,46,40,'#ffffff20',6); txt('$'+v,i*64+32,347,18); });
-    g.restore(); }, () => jEnd(sc,[`🧾 Customers served: ${served}`,`🔥 Best streak: ${best}`]));
+  c.onpointerdown = e => {
+    const [x, y] = at(e);
+    if (!cu.paid) {
+      const i = Math.floor((x - 160 + cu.it.length * 36) / 72), item = cu.it[i];
+      if (y < 160 || y > 250 || !item || item.done) return;
+      item.done = 1; snd(1250, .09, 'square', .08); pop('$' + item.p, x, 165);
+      if (cu.it.every(v => v.done)) {
+        const t = total(), notes = [5, 10, 20, 50].filter(v => v > t);
+        cu.paid = notes.length ? pick(notes.slice(0, 2)) : Math.ceil(t / 10) * 10 + 10;
+        cardSnd(.15);
+      }
+    } else if (y >= 264 && y < 322) {
+      const n = BILL[Math.max(0, Math.min(4, x / 64 | 0))][0];
+      given.push(n); cardSnd();
+    } else if (y >= 328) {
+      if (x < 110) { if (given.pop()) cardSnd(0, true); }
+      else serve();
+    }
+    T('js', sc); T('jx', '🧾 ' + served);
+  };
+  S.run(rid, JSHIFT.cash, (dt, t) => {
+    cu.age += dt; cu.left -= dt; shake = Math.max(0, shake - dt);
+    if (cu.left <= 0) lose('Customer left!');
+    const slide = (1 - Math.min(1, cu.age / .3)) ** 3 * -220, mood = cu.left / cu.max;
+    g.save(); g.translate(Math.sin(t * 60) * shake * 14, 0);
+    box(-10, 0, 340, 380, grad(0, 380, '#312e81', '#1e1b2e'), 0);
+    // customer, patience and receipt
+    g.save(); g.translate(slide, 0);
+    txt(cu.face, 46, 58 + Math.sin(t * 4) * 2, 54);
+    txt(mood > .6 ? '🙂' : mood > .3 ? '😐' : '😠', 74, 88, 20);
+    box(14, 108, 66, 8, '#0006', 4);
+    box(14, 108, 66 * Math.max(0, mood), 8, mood > .6 ? '#4ade80' : mood > .3 ? '#facc15' : '#fb7185', 4);
+    g.restore();
+    // register screen
+    box(100, 14, 206, 108, '#0f172a', 14); box(106, 20, 194, 96, '#052e1b', 10);
+    txt('TOTAL $' + total(), 203, 40, 22, '#4ade80');
+    if (cu.paid) {
+      txt('CASH $' + cu.paid, 203, 68, 17, '#fde047');
+      txt('CHANGE $' + (cu.paid - total()), 203, 96, 19, '#fff');
+    } else txt('SCAN THE ITEMS', 203, 82, 14, '#86efac');
+    // counter and items
+    box(0, 215, 320, 36, '#475569', 0);
+    for (let x = (t * 30) % 24 - 24; x < 320; x += 24) box(x, 231, 12, 4, '#94a3b8', 2);
+    const x0 = 160 - cu.it.length * 36;
+    cu.it.forEach((v, i) => {
+      const x = x0 + i * 72 + 36 + slide;
+      g.globalAlpha = v.done ? .35 : 1;
+      txt(v.e, x, 201 + (v.done ? 0 : Math.sin(t * 5 + i) * 3), 40);
+      g.globalAlpha = 1;
+      if (v.done) txt('✅', x + 18, 180, 18);
+    });
+    if (!cu.paid) box(x0, 164, cu.it.length * 72, 2, `rgba(255,59,92,${.4 + .4 * Math.sin(t * 8)})`, 1);
+    // drawer
+    box(0, 256, 320, 124, '#111827', 0);
+    g.globalAlpha = cu.paid ? 1 : .35;
+    BILL.forEach(([n, col], i) => {
+      box(i * 64 + 4, 266, 56, 52, col, 8); box(i * 64 + 9, 271, 46, 42, '#ffffff22', 6);
+      txt('$' + n, i * 64 + 32, 292, 18);
+    });
+    box(8, 332, 96, 40, '#7f1d1d', 12); txt('↩ UNDO', 56, 352, 15);
+    box(114, 332, 198, 40, '#15803d', 12); txt('GIVE $' + sum(), 213, 352, 18);
+    g.globalAlpha = 1;
+    g.restore();
+  }, () => jEnd(sc, [`🧾 Customers served: ${served}`, `🔥 Best streak: ${best}`]));
 }
 function jRide() {
   if (busy) return;
@@ -4026,7 +4211,7 @@ const CG = {
 };
 const G = {};
 
-const CHIPS = [10, 25, 50, 100, 250, 500, 1000];
+const CHIPS = [100, 250, 500, 1000, 5000, 10000];
 function fmtK(n) {
   n = Math.round(Number(n) || 0);
   const f = (v, u) => String(Math.round(v * 100) / 100).replace(/\.0+$/, '') + u;
@@ -4037,7 +4222,8 @@ function fmtK(n) {
 }
 const chipTier = n => CHIPS.filter(v => v <= n).pop() || 10;
 function chipsHTML(attr, cur, fn) {
-  return `<div class="pchips">${CHIPS.map(v => `<button type="button" class="pchip${cur === v ? ' on' : ''}" ${attr}="${v}" aria-label="${v} coins" onclick="${fn}(${v})"><span>${v < 1000 ? v : v / 1000 + 'K'}</span></button>`).join('')}</div>`;
+  const now = attr === 'data-mpg' ? 'mpStakeAmount' : 'S.bet';
+  return `<div class="betrow"><div class="pchips">${CHIPS.map(v => `<button type="button" class="pchip${cur === v ? ' on' : ''}" ${attr}="${v}" aria-label="${v} coins" onclick="${fn}(${v})"><span>${v < 1000 ? v : v / 1000 + 'K'}</span></button>`).join('')}</div><div class="bfrac">${[[2, '½'], [3, '⅓']].map(([d, l]) => `<button type="button" aria-label="Bet divided by ${d}" onclick="${fn}(Math.max(1,Math.floor(${now}/${d})))">${l}</button>`).join('')}</div></div>`;
 }
 function betBoxHTML() {
   return `<div class="cz-bet chipbox"><small>BET</small>${chipsHTML('data-b', S.bet, 'setBet')}<div class="bet-custom"><input id="customBetIn" class="chip-custom" type="number" min="1" step="1" inputmode="numeric" aria-label="Custom bet amount" placeholder="Custom amount" value="${CHIPS.includes(S.bet) ? '' : S.bet}" onkeydown="if(event.key==='Enter'){applyCustomBet(this.value,true);this.blur()}"><button type="button" class="bet-ok" onclick="applyCustomBet($('#customBetIn').value,true)">✓ Confirm</button></div></div>`;
@@ -4098,7 +4284,7 @@ function casStats(p) {
     if (!s || !s.plays) return;
     plays += s.plays;
     // Plinko is repeatable with almost no interaction: each ball earns only 0.1 card XP.
-    xp += s.plays * (n === 'Plinko' ? 0.1 : 1);
+    xp += n === 'Plinko' ? Math.floor(s.plays / 50) : s.plays;      // Plinko: 1 XP per 50 balls
     wins += s.wins; net += s.net; tried++;
     if (s.plays > top) { top = s.plays; fav = n; }
   });
@@ -4185,12 +4371,10 @@ function scPick(fn, k, target) {
   if (target) $('#main ' + target)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function aimPick(k) { abortRound(); aimM = k; tAim(); }
-let mcOpen = false;
 function tCasino() {
   const gi = Object.keys(CG).indexOf(S.cg), cg = CG[S.cg];
   $('#main').innerHTML = `
     <div class="cas-floor">${casFloorSVG()}</div>
-    <details class="colsec" ${mcOpen ? 'open' : ''} ontoggle="mcOpen=this.open"><summary>💳 Membership card</summary><div id="mcard">${casCardHTML()}</div></details>
         <div class="cz-table" style="--h:${gi * 50}"><div class="cz-title"><span>${cg[0]} ${cg[1]}</span><small id="czbet">Bet 🪙 ${fmtK(S.bet)}</small></div><div class="card" id="gv"></div></div>
     ${betBoxHTML()}`;
   G[S.cg]($('#gv'));
@@ -4225,6 +4409,8 @@ function bjCard(c, hide, di) {
   const dl = bj && bj.init ? di * .14 : 0, st = dl ? ` style="animation-delay:${dl}s"` : '';
   const deal = c.seen ? '' : ' deal';
   c.seen = 1;
+  if (deal) cardSnd(dl);
+  else if (!hide && c.bk) cardSnd(0, true);
   if (hide) { c.bk = 1; return `<div class="pc back${deal}"${st}></div>`; }
   const flip = c.bk ? ' flip' : '';
   delete c.bk;
@@ -4242,6 +4428,9 @@ G.blackjack = el => {
     if (Array.isArray(dq) && dq.length >= 8) bjDQ = dq.slice(0, 16).filter(c => Array.isArray(c) && Number.isInteger(c[0]) && c[0] >= 1 && c[0] <= 13 && '♠♥♦♣'.includes(c[1]) && String(c[1]).length === 1);
     mpHook(d => {
       if (d.g !== 'bj' || !Array.isArray(d.hs)) return;
+      const nCards = hs => hs.reduce((n, h) => n + (Array.isArray(h.c) ? h.c.length : 0), 0);
+      const added = Math.min(6, nCards(d.hs) - (bjOpp ? nCards(bjOpp.hs) : 0));
+      for (let i = 0; i < added; i++) cardSnd(i * .14);
       bjOpp = { done: d.done || d.over ? 1 : 0, over: d.over ? 1 : 0, hs: d.hs.slice(0, 4).map(h => ({ res: String(h.res || '').slice(0, 20), c: (Array.isArray(h.c) ? h.c : []).slice(0, 12).filter(c => Array.isArray(c) && Number.isInteger(c[0]) && c[0] >= 1 && c[0] <= 13 && '♠♥♦♣'.includes(c[1]) && String(c[1]).length === 1).map(c => ({ r: c[0], s: c[1], dn: c[2] ? 1 : 0 })) })) };
       bjUI();
     });
@@ -4289,7 +4478,7 @@ function bjUI() {
     <div class="bj-zone"><small>DEALER</small>${dl}</div>
     ${seats}${ban}</div>`;
   if (mpLive && bj) mpSendLive({ g: 'bj', done: bj.dt ? 1 : 0, over: bj.over ? 1 : 0, hs: bj.hands.map(hd => ({ res: hd.res || '', c: hd.c.map(c => [c.r, c.s, c.id === hd.down ? 1 : 0]) })) });
-  if (bj) { bj.init = 0; snd(700, .05, 'triangle', .1); }
+  if (bj) bj.init = 0;
   const b = $('#bjb');
   if (!live) { b.innerHTML = `<button class="bj-deal" onclick="bjD()">🃏 DEAL <small>🪙 ${fmtK(S.bet)}</small></button>`; return; }
   const cur = bj.hands[bj.cur], off = bj.dt ? 'disabled' : '';
@@ -4981,9 +5170,12 @@ function ploop() {
   };
   praf = trackRAF(f);
 }
+let plSndAt = 0, plAc = '', plAcAt = 0;
+function plSnd(...a) { const t = performance.now(); if (t - plSndAt < 60) return; plSndAt = t; snd(...a); }
 function pdraw2(c) {
-  const d = window.devicePixelRatio || 1, now = performance.now();
-  const ac = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim() || '#00ffa3';
+  const d = Math.min(2, window.devicePixelRatio || 1), now = performance.now(), busyBoard = pbs.length > 10;
+  if (!plAc || now - plAcAt > 1000) { plAc = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim() || '#00ffa3'; plAcAt = now; }
+  const ac = plAc;
   if (c.width !== 300 * d || c.height !== 312 * d) { c.width = 300 * d; c.height = 312 * d; }
   const g = c.getContext('2d');
   g.setTransform(d, 0, 0, d, 0, 0);
@@ -4992,7 +5184,7 @@ function pdraw2(c) {
   for (let r = 0; r < 8; r++) {
     for (let i = 0; i <= r; i++) {
       const a = now - (pfl[r + ',' + i] || -1e9), gl = a < 450 ? 1 - a / 450 : 0;
-      g.shadowColor = ac; g.shadowBlur = gl * 16;
+      g.shadowColor = ac; g.shadowBlur = busyBoard ? 0 : gl * 16;
       g.fillStyle = gl ? '#fff' : '#cfe8d8';
       g.beginPath(); g.arc(150 + (i - r / 2) * 32, 60 + r * 30, 4 + gl * 3, 0, 7); g.fill();
     }
@@ -5005,12 +5197,12 @@ function pdraw2(c) {
       if (t >= PC[j] && b.h < j) {
         b.h = j;
         pfl[j + ',' + b.ks[j]] = now;
-        snd(380 + j * 55, .05, 'triangle', .08);
+        plSnd(380 + j * 55, .05, 'triangle', .08);
       }
     }
     const [x, y] = bpos(b, t);
     b.tr.push([x, y]);
-    if (b.tr.length > 12) b.tr.shift();
+    while (b.tr.length > (busyBoard ? 0 : 8)) b.tr.shift();
     const bc = b.opp ? '#ff2bd6' : ac;
     b.tr.forEach(([tx, ty], i) => {
       g.globalAlpha = i / b.tr.length * .4;
@@ -5018,18 +5210,16 @@ function pdraw2(c) {
       g.beginPath(); g.arc(tx, ty, 6 * i / b.tr.length, 0, 7); g.fill();
     });
     g.globalAlpha = 1;
-    const gr = g.createRadialGradient(x - 2, y - 2, 1, x, y, 8);
-    gr.addColorStop(0, '#fff'); gr.addColorStop(1, bc);
-    g.fillStyle = gr;
-    g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill();
+    g.fillStyle = bc; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(x - 2, y - 2, 2.5, 0, 7); g.fill();
 
     if (t >= PC[8]) {
       pbf[b.ks[8]] = now;
       { const bx = $('#plpt') && $('#plpt').children[b.ks[8]]; if (bx) { bx.classList.add('hit'); setTimeout(() => bx.classList.remove('hit'), 650); } }
       if (b.opp) { plOppN++; plOppNet = plR(plOppNet + (b.dn || 0)); plScore(); }
       const m = PM[b.ks[8]];
-      snd(m >= 1 ? 220 : 120, .12, 'square', .12);
-      for (let i = 0; i < (m >= 3 ? 60 : m >= 1 ? 25 : 8); i++) {
+      plSnd(m >= 1 ? 220 : 120, .12, 'square', .12);
+      for (let i = 0; i < (m >= 3 ? 30 : m >= 1 ? 12 : 4) && pps.length < 120; i++) {
         pps.push({ x, y: 292, vx: (Math.random() - .5) * 6, vy: -Math.random() * 6 - 1, l: 50, c: m >= 1 ? ['#ffd24a', '#00ffa3', '#ff2bd6', '#2bb8ff'][i % 4] : '#ff4d6d' });
       }
       return false;
@@ -5047,7 +5237,7 @@ function pdraw2(c) {
   });
 }
 let plN = 0, plTot = 0, plDone = 0, plOppN = 0;
-const PL_BALLS = 10, plR = v => Math.round(v * 100) / 100;
+const PL_MAX = 30, PL_BALLS = 10, plR = v => Math.round(v * 100) / 100;
 function mpDrop(n) {
   if (!mpSession || mpSession.myMetric != null) return;
   const rid = roundId, k0 = Math.min(n, PL_BALLS - plN);
@@ -5073,7 +5263,9 @@ function drop(n) {
   if (plSh) return mpDrop(n);
   const rid = roundId, who = S.c;
   const batch = { count: 0, returned: 0, spent: 0 };
-  for (let q = 0; q < n; q++) {
+  const room = PL_MAX - pbs.length;
+  if (room <= 0) return toast('Let some balls land first');
+  for (let q = 0; q < Math.min(n, room); q++) {
     const b = stake();
     if (!b) break;
     batch.count++;
@@ -5088,7 +5280,9 @@ function drop(n) {
       if (rid !== roundId) return;
       batch.returned += Math.round(b * mult); plh(mult);
       if (plSh) { plMyNet += Math.round(b * mult) - b; plScore(); }
-      done('Plinko', b, mult, n > 1 ? `${batch.count} balls · returned ${batch.returned}/${batch.spent} 🪙` : 'x' + mult, who);
+      plBatch = true;
+      try { done('Plinko', b, mult, n > 1 ? `${batch.count} balls · returned ${batch.returned}/${batch.spent} 🪙` : 'x' + mult, who); }
+      finally { plBatch = false; }
     }, q * 260 + PC[8] * 1000);
   }
   ploop();
@@ -5287,7 +5481,7 @@ function pkUI() {
   c.innerHTML = pk
     ? pk.h.map((x, i) => `<div class="pkw" onclick="pkh(${i})"><div class="pc2 ${'♥♦'.includes(x.s) ? 'rd' : ''} ${pk.hold[i] && !pk.over ? 'hold' : ''} ${win[i] ? 'winc' : ''} ${pk.fresh[i] ? 'deal' : ''}" style="animation-delay:${i * 80}ms"><i>${rk(x.r)}</i><b>${x.s}</b></div><small>${pk.hold[i] && !pk.over ? 'HELD' : '&nbsp;'}</small></div>`).join('')
     : [0, 1, 2, 3, 4].map(() => '<div class="pkw"><div class="pc2 bk"><b>★</b></div><small>&nbsp;</small></div>').join('');
-  if (pk) pk.fresh = [];
+  if (pk) { (pk.fresh || []).forEach((f, i) => { if (f) cardSnd(i * .08); }); pk.fresh = []; }
   T('pkn', pk ? (pk.over ? nm : 'Best cards are held for you. Tap to change, then Draw') : 'Press Deal');
   const hb = $('#pkhint');
   if (hb) hb.innerHTML = pk && !pk.over ? `<span class="hint-pill">${escHTML(pkHint(pk.h))}</span>` : '';
@@ -5309,7 +5503,7 @@ function pkD() {
 function pkh(i) {
   if (!pk || pk.over) return;
   pk.hold[i] = !pk.hold[i];
-  snd(620, .03, 'triangle', .08);
+  cardSnd(0, true);
   pkUI();
 }
 function pkDraw() {
@@ -7142,15 +7336,16 @@ function bwTick() {
 }
 setInterval(bwTick, 500);
 function bwHTML(id) {
-  const p = P(), o = p.biz[id], st = bwStats(id, o), w = o.w;
-  if (w) return `<div class="bx-meter"><span>🧺 Washing ${w.a.toLocaleString()} 💵</span><b id="bwt_${id}"></b></div><div class="bz-bar"><i id="bwb_${id}"></i></div>
-    <small>You get ${Math.floor(w.a * (1 - w.f)).toLocaleString()} 🪙 · ${Math.round(w.r * 100)}% raid risk</small>`;
+  const p = P(), o = p.biz[id], st = bwStats(id, o), w = o.w, n = v => v.toLocaleString();
+  const head = (title, sub) => `<div class="lw-top"><div class="lw-drum${w ? ' spin' : ''}"><span>💵</span><span>${w ? '🫧' : ''}</span></div><div><b>${title}</b><small>${sub}</small></div></div>`;
+  if (w) return `<div class="lw">${head('Washing ' + n(w.a) + ' 💵', `<em id="bwt_${id}"></em>`)}<div class="bz-bar"><i id="bwb_${id}"></i></div>
+    <div class="lw-info"><span>You get <b>${n(Math.floor(w.a * (1 - w.f)))} 🪙</b></span><span>${Math.round(w.r * 100)}% raid risk</span></div></div>`;
   const full = Math.min(p.dirty, st.cap), half = Math.min(p.dirty, Math.round(st.cap / 2));
-  const btn = (frac, a, label, cls) => `<button class="${cls}" onclick="bwStart('${id}',${frac})">${label} ${a.toLocaleString()} 💵<small>${Math.round(bwRisk(id, o, a) * 100)}% raid risk</small></button>`;
-  return `<div class="bx-meter"><span>🧺 Launder</span><b>${Math.round(st.fee * 100)}% fee · ${st.sec}s</b></div>
-    ${bwLast[id] ? `<small>${bwLast[id]}</small>` : ''}
-    <div class="bw-btns">${!full ? '<button class="bx-alt" disabled>No dirty cash</button>' : (full > half ? btn(.5, half, 'Wash', 'bx-alt') : '') + btn(1, full, 'Wash', 'bx-main')}</div>
-    <small>Holds up to ${st.cap.toLocaleString()} 💵 per load${bInsured(o) ? ' · insurance halves raid risk' : ''}</small>`;
+  const btn = (frac, a, label) => `<button onclick="bwStart('${id}',${frac})"><small>${label}</small><b>${n(a)} 💵</b><span>get ${n(Math.floor(a * (1 - st.fee)))} 🪙</span><i>${Math.round(bwRisk(id, o, a) * 100)}% raid risk</i></button>`;
+  return `<div class="lw">${head('Laundry', `${Math.round(st.fee * 100)}% fee, ${st.sec}s per load`)}
+    ${bwLast[id] ? `<p>${bwLast[id]}</p>` : ''}
+    ${!full ? '<p>No dirty cash yet. Pull a heist to get some.</p>' : `<div class="lw-btns">${full > half ? btn(.5, half, 'Half load') + btn(1, full, 'Full load') : btn(1, full, 'Wash it all')}</div>`}
+    <div class="lw-info"><span>Max ${n(st.cap)} 💵 per load</span>${bInsured(o) ? '<span>Insured: half risk</span>' : ''}</div></div>`;
 }
 function bwPaint(id) {
   const box = $('#bzw_' + id), p = P(), o = p.biz[id]; if (!box) return;
@@ -8590,7 +8785,7 @@ function mpGateSet(v) {
   if (!Number.isSafeInteger(n) || n < 1 || n > 100000000) return toast('Choose a whole coin amount');
   mpStakeAmount = n; mpGateCustomMode = false;
   document.querySelectorAll('[data-mpg]').forEach(b => b.classList.toggle('on', Number(b.dataset.mpg) === n));
-  const c = $('#mpgCustom'); if (c) c.value = '';
+  const c = $('#mpgCustom'); if (c) c.value = CHIPS.includes(n) ? '' : String(n);
   T('mxAmt', fmtK(n));
   snd(520, .04, 'triangle', .08);
 }
@@ -8988,7 +9183,7 @@ function launchMpGame(sess) {
       $('#mpHit').onclick = () => {
         if (rid !== roundId) return;
         h.push(card());
-        snd(700, .05, 'triangle', .1);
+        cardSnd();
         if (val(h) >= 21) finishBj();
         else renderBj();
       };
@@ -8998,6 +9193,7 @@ function launchMpGame(sess) {
       };
     };
     renderBj();
+    h.forEach((c, i) => cardSnd(i * .14));
   } else if (sess.game === 'slots') {
     area.innerHTML = `<div class="sm"><div class="bn">MP SLOTS</div><div class="reels">${[0, 1, 2].map(i => `<div class="rl" id="mpr${i}"><i>🍒</i><i>🍋</i><i>🔔</i></div>`).join('')}<div class="pl"></div></div></div><p id="mpSlotTxt" class="res">Spinning...</p>`;
     (async () => {
@@ -9098,17 +9294,20 @@ function launchMpGame(sess) {
         elCd.onclick = () => {
           const i = +elCd.dataset.i;
           held[i] = !held[i];
+          cardSnd(0, true);
           renderMpPoker();
         };
       });
       $('#mpPkDraw').onclick = () => {
         if (rid !== roundId) return;
         h = h.map((c, i) => held[i] ? c : d.pop());
+        held.filter(k => !k).forEach((k, i) => cardSnd(i * .08));
         const [handName, mult] = pe(h);
         submitMpScore(mult, handName + ' (x' + mult + ')');
       };
     };
     renderMpPoker();
+    h.forEach((c, i) => cardSnd(i * .08));
   } else if (sess.game === 'reaction') {
     (async () => {
       const ms = await react(area, 5000, rid);
@@ -9493,6 +9692,52 @@ function setAvatarEmoji(e) {
   refresh();
   emPickClose();
 }
+/* ---------- ACHIEVEMENTS ---------- */
+let achOpen = 'General';
+function achList() {
+  const p = P(), st = p.st || {}, out = [];
+  const stat = n => [st[n], st['MP ' + n]].reduce((a, x) => ({ plays: a.plays + (x?.plays || 0), wins: a.wins + (x?.wins || 0) }), { plays: 0, wins: 0 });
+  const add = (group, id, title, need, have, pay) => out.push({ group, id, title, need, have: Math.min(need, Math.max(0, Math.floor(have))), pay });
+  const all = Object.values(st), sum = k => all.reduce((a, x) => a + x[k], 0), cx = p.cx || {};
+  [[1, 100], [100, 1000], [500, 5000], [2000, 20000]].forEach(([n, r]) => add('General', 'plays' + n, `Play ${n.toLocaleString()} rounds`, n, sum('plays'), r));
+  [[10, 250], [100, 2000], [500, 10000]].forEach(([n, r]) => add('General', 'wins' + n, `Win ${n} times`, n, sum('wins'), r));
+  [[10000, 1000], [100000, 5000], [1000000, 25000]].forEach(([n, r]) => add('General', 'rich' + n, `Hold ${n.toLocaleString()} coins`, n, p.clean, r));
+  [[1, 500], [3, 2000], [6, 15000]].forEach(([n, r]) => add('Money', 'biz' + n, `Own ${n} business${n > 1 ? 'es' : ''}`, n, Object.keys(p.biz || {}).length, r));
+  [[1000, 250], [100000, 5000]].forEach(([n, r]) => add('Money', 'wash' + n, `Launder ${n.toLocaleString()} dirty cash`, n, p.laundered || 0, r));
+  [[1, 250], [25, 3000]].forEach(([n, r]) => add('Money', 'cxw' + n, `Make ${n} winning crypto sale${n > 1 ? 's' : ''}`, n, cx.w || 0, r));
+  const games = [
+    ['Casino', Object.values(CG).map(x => x[1])], ['Board', Object.values(BG).map(x => x[1])],
+    ['Skill', SKG.map(x => x[2])], ['Aim', [...Object.values(AIMX).map(x => x[1]), 'Shooter']],
+    ['Quiz', [...new Set([...Object.values(QM).map(x => x[1]), 'Millionaire'])]],
+    ['Jobs', JOBS.map(x => x[2])], ['Heists', ['Heist']]];
+  games.forEach(([group, names]) => names.forEach(n => {
+    const { plays, wins } = stat(n);
+    add(group, n + ':play', `${n}: first game`, 1, plays, 100);
+    add(group, n + ':w10', `${n}: win 10 times`, 10, wins, 500);
+    add(group, n + ':w50', `${n}: win 50 times`, 50, wins, 2500);
+  }));
+  return out;
+}
+function achClaim(id) {      // no id = claim everything that is ready
+  const p = P(); p.ach = p.ach || {};
+  const got = achList().filter(a => a.have >= a.need && !p.ach[a.id] && (!id || a.id === id));
+  if (!got.length) return;
+  const total = got.reduce((s, a) => s + a.pay, 0);
+  got.forEach(a => p.ach[a.id] = 1); p.clean += total;
+  save(); refresh(); jingle(3); toast('🏆 +' + total.toLocaleString() + ' 🪙'); tAchieve();
+}
+function tAchieve() {
+  const p = P(), done = p.ach || {}, list = achList(), ready = list.filter(a => a.have >= a.need && !done[a.id]);
+  const claimed = list.filter(a => done[a.id]).length, groups = [...new Set(list.map(a => a.group))];
+  const rank = a => done[a.id] ? 2 : a.have >= a.need ? 0 : 1;
+  const row = a => `<div class="ac-row ${done[a.id] ? 'done' : ''}"><div><b>${a.title}</b><div class="pbar"><i style="width:${a.have / a.need * 100}%"></i></div><small>${a.have.toLocaleString()} / ${a.need.toLocaleString()}</small></div>
+    ${done[a.id] ? '<span>✓</span>' : a.have >= a.need ? `<button onclick="achClaim('${a.id}')">Claim ${a.pay.toLocaleString()}</button>` : `<span>🪙 ${a.pay.toLocaleString()}</span>`}</div>`;
+  $('#main').innerHTML = `<div class="pf-hero"><small>Achievements</small><b>${claimed} / ${list.length}</b><div class="pbar"><i style="width:${claimed / list.length * 100}%"></i></div>
+      ${ready.length ? `<button class="ac-all" onclick="achClaim()">Claim all: 🪙 ${ready.reduce((s, a) => s + a.pay, 0).toLocaleString()}</button>` : ''}</div>
+    <div class="ac-tabs">${groups.map(g => `<button class="${g === achOpen ? 'on' : ''}" onclick="achOpen='${g}';tAchieve()">${g}${ready.some(a => a.group === g) ? ' •' : ''}</button>`).join('')}</div>
+    ${list.filter(a => a.group === achOpen).sort((a, b) => rank(a) - rank(b)).map(row).join('')}`;
+}
+
 function tProfile() {
   const p = P(), s = p.st, k = Object.keys(s);
   let n = 0, w = 0, nt = 0;
@@ -9507,6 +9752,7 @@ function tProfile() {
 </div>
 
 <div class="pr-tiles"><div><i>🪙</i><b>${p.clean.toLocaleString()}</b>Coins</div><div><i>💵</i><b>${p.dirty.toLocaleString()}</b>Dirty</div><div><i>🏆</i><b>${n ? Math.round(w / n * 100) : 0}%</b>Win rate</div></div>
+<div id="mcard" style="margin:10px 0">${casCardHTML()}</div>
 <div class="ch"><div class="or-h"><h4>📊 Game stats</h4><span>${n} plays</span></div>${k.map(g => { const r = s[g].plays ? Math.round(s[g].wins / s[g].plays * 100) : 0; return `<div class="pr-stat"><div><b>${escHTML(g)}</b><b style="color:var(--${s[g].net < 0 ? 'bad' : 'ok'})">${s[g].net > 0 ? '+' : ''}${s[g].net.toLocaleString()}</b></div><small>${s[g].plays} plays · ${r}%</small><div class="pbar"><i style="width:${r}%"></i></div></div>`; }).join('') || '<div class="or-none"><i>🎲</i>Nothing played yet.</div>'}</div>`;
 
 }
@@ -9759,16 +10005,16 @@ function tSettings() {
   const row = (ic, t, d, on, fn) => `<button class="sx-row" onclick="${fn}"><em>${ic}</em><span><b>${t}</b><small>${d}</small></span><i class="sw2 ${on ? 'on' : ''}"></i></button>`;
   const rem = !connected ? 'disabled' : '';
   const cheat = !isGyro ? '' : !gyroCheatUnlocked ? `
-<div class="ch sx-cheat"><div class="cm-top"><h4>🔐 Cheat menu</h4><button class="chip" onclick="openGyroPassPrompt()">🔑 Unlock</button></div>
+<div class="ch sx-cheat mn"><div class="mn-h"><h4>Cheats</h4><button onclick="openGyroPassPrompt()">Unlock</button></div>
   ${gyroPassPromptOpen ? pinPad() : ''}
 </div>` : `
-<div class="ch sx-cheat"><div class="cm-top"><h4>⚡ Cheat menu</h4><button class="chip" onclick="lockGyroCheat()">🔒 Lock</button></div>
-  <div class="cm-top" style="margin-top:10px"><div class="sx-tabs"><button class="${cheatCurrency === 'clean' ? 'on' : ''}" onclick="setCheatCurrency('clean')">🪙 Coins</button><button class="${cheatCurrency === 'dirty' ? 'on' : ''}" onclick="setCheatCurrency('dirty')">💵 Dirty</button></div><small style="opacity:.6">give to yourself</small></div>
-  <div class="sx-amts">${[500, 2500, 10000, 100000].map(v => `<button onclick="cheatGiveCoins(${v})"><b>+${fmtK(v)}</b></button>`).join('')}</div>
-  <div class="sx-custom"><input id="cheatCustomAmt" type="number" min="1" inputmode="numeric" placeholder="Custom amount" onkeydown="if(event.key==='Enter')cheatCustomGive()"><button class="b" onclick="cheatCustomGive()">Give</button></div>
-  <div class="sx-g2"><button onclick="DBG.open()"><i>🛠</i>Debug menu</button><button class="${testBotEnabled ? 'on' : ''}" onclick="toggleTestBot()"><i>🤖</i>Test partner ${testBotEnabled ? '· on' : '· off'}</button><button onclick="cheatClaimAllCosmetics()"><i>👗</i>All cosmetics</button></div>
-  <div class="sx-sub">FRIEND <span class="sx-st ${connected ? 'ok' : ''}">${connected ? '● ' + escHTML(peer || 'friend') : '○ offline'}</span></div>
-  <div class="sx-g2"><button ${rem} onclick="giftCoinsToPlayer(1000)"><i>🎁</i>+1K ${giftCurrency === 'dirty' ? '💵' : '🪙'}</button><button ${rem} onclick="cheatRemoteAction('cosmetics')"><i>💄</i>All cosmetics</button><button class="x" ${rem} onclick="cheatRemoteAction('coins')"><i>🪙</i>Reset coins</button><button class="x" ${rem} onclick="cheatRemoteAction('all')"><i>⚠️</i>Reset all</button></div>
+<div class="ch sx-cheat mn"><div class="mn-h"><h4>Cheats</h4><button onclick="lockGyroCheat()">Lock</button></div>
+  <div class="mn-seg"><button class="${cheatCurrency === 'clean' ? 'on' : ''}" onclick="setCheatCurrency('clean')">Coins</button><button class="${cheatCurrency === 'dirty' ? 'on' : ''}" onclick="setCheatCurrency('dirty')">Dirty cash</button></div>
+  <div class="mn-g">${[500, 2500, 10000, 100000].map(v => `<button onclick="cheatGiveCoins(${v})">+${fmtK(v)}</button>`).join('')}</div>
+  <div class="sx-custom"><input id="cheatCustomAmt" type="number" min="1" inputmode="numeric" placeholder="Custom amount" onkeydown="if(event.key==='Enter')cheatCustomGive()"><button onclick="cheatCustomGive()">Give</button></div>
+  <div class="mn-g"><button onclick="cheatClaimAllCosmetics()">All cosmetics</button><button class="${testBotEnabled ? 'on' : ''}" onclick="toggleTestBot()">Test partner</button><button onclick="DBG.open()">Debug menu</button></div>
+  <p>Friend: ${connected ? escHTML(peer || 'friend') : 'offline'}</p>
+  <div class="mn-g"><button ${rem} onclick="giftCoinsToPlayer(1000)">Gift 1K</button><button ${rem} onclick="cheatRemoteAction('cosmetics')">Cosmetics</button><button class="x" ${rem} onclick="cheatRemoteAction('coins')">Reset coins</button><button class="x" ${rem} onclick="cheatRemoteAction('all')">Reset all</button></div>
 </div>`;
   $('#main').innerHTML = `
 <div class="sx-hero"><div class="sx-ava">${charSVG(p, 92)}</div><h2>Settings</h2><small>${escHTML(S.c)} · ${th} theme</small></div>
@@ -10507,6 +10753,20 @@ Which scientist formulated the laws of motion and gravity?|Isaac Newton|Albert E
     [/^Peer signaling detected — establishing WebRTC link\.\.\.$/, 'Señal de par detectada — estableciendo enlace WebRTC...']
   );
   Object.assign(ES, {"BONEYARD": "POZO", "PASS": "PASAR", "POWER": "POTENCIA", "SHOOT": "DISPARAR", "No win": "Sin premio", "Watch...": "Mira...", "Done": "Hecho", "Score": "Puntos", "Kills": "Bajas", "Headshots": "Tiros a la cabeza", "Accuracy": "Precisión", "Best combo": "Mejor combo", "Best streak": "Mejor racha", "Earned": "Ganado", "Watch the lights…": "Mira las luces…", "Reverse": "Invertir", "Lock pin": "Fijar pin", "Vault door": "Puerta de la bóveda", "Dash": "Correr", "Last stretch": "Tramo final", "Play safe": "Ir a lo seguro", "Keep what you have": "Quédate con lo que tienes", "Push the vault": "Forzar la bóveda", "+20% trace": "+20% de rastreo", "Run it again": "Repetirlo", "Change plan": "Cambiar de plan", "Launder cash": "Lavar dinero", "Match economy": "Economía de la partida", "local simulator": "simulador local", "Enter your friend's 6-character room code (LAN or Online):": "Introduce el código de 6 caracteres de la sala de tu amigo (LAN o en línea):", "Join": "Unirse", "Reconnect P2P": "Reconectar P2P", "Cancel Match": "Cancelar partida", "Play Same Game Again": "Jugar el mismo juego otra vez", "Play Another Game": "Jugar otro juego", "Change game": "Cambiar de juego", "Wheel result": "Resultado de la rueda", "Shared wheel result appears here": "El resultado compartido de la rueda aparece aquí", "Tap the table to stack chips. Both players use the same result.": "Toca la mesa para apilar fichas. Ambos jugadores usan el mismo resultado.", "Your multiplayer match stake is already reserved above. Table chips set your round score and do not charge extra coins.": "La apuesta de tu partida multijugador ya está reservada arriba. Las fichas de la mesa fijan tu puntuación de ronda y no cobran monedas extra.", "LIVE BLACKJACK · TARGET ≤ 21": "BLACKJACK EN VIVO · OBJETIVO ≤ 21", "Hit": "Pedir", "Stand": "Plantarse", "MP SLOTS": "TRAGAMONEDAS MP", "Drop your Plinko ball!": "¡Suelta tu bola de Plinko!", "Drop Ball": "Soltar bola", "Lock In": "Confirmar", "Draw Hand": "Sacar mano", "Tap 1 → 9 fast!": "¡Toca del 1 al 9 rápido!", "Watch sequence...": "Mira la secuencia...", "Waiting for opponent": "Esperando al oponente", "Your move": "Tu jugada", "Your turn": "Tu turno", "Both players stake the same amount. The winner takes the pot. Ties refund both players.": "Ambos jugadores apuestan lo mismo. El ganador se lleva el bote. Los empates devuelven la apuesta a ambos.", "Room chat": "Chat de la sala", "Choose game": "Elegir juego", "Leave room": "Salir de la sala", "Joining room…": "Uniéndote a la sala…", "Status emoji": "Emoji de estado", "Stake per player": "Apuesta por jugador", "Challenge": "Desafiar", "Set": "Fijar", "Locked": "Bloqueado", "Enter the password to unlock the developer tools.": "Introduce la contraseña para desbloquear las herramientas de desarrollo.", "Enter password": "Introducir contraseña", "Lock": "Bloquear", "GIVE YOURSELF": "DÁTE A TI MISMO", "Dirty cash": "Dinero sucio", "UNLOCKS": "DESBLOQUEOS", "All cosmetics": "Todos los cosméticos", "Max laundry": "Lavandería al máximo", "FRIEND TOOLS": "HERRAMIENTAS DE AMIGO", "Reset everything": "Reiniciar todo", "Take off": "Quitar", "Prize": "Premio", "Repeat it!": "¡Repítelo!", "Miss!": "¡Fallo!", "Too early! Round restarts": "¡Demasiado pronto! La ronda se reinicia", "Washing": "Lavando", "Wheel": "Rueda", "● Waiting for a player": "● Esperando a un jugador", "YOU WIN!": "¡HAS GANADO!", "TIE GAME!": "¡EMPATE!", "YOU LOSE!": "¡HAS PERDIDO!", "Stake refunded": "Apuesta reembolsada", "Opponent went out": "El oponente se quedó sin cartas", "Dealer cleared their hand": "El crupier vació su mano", "Domino! Hand empty": "¡Dominó! Mano vacía", "Off target": "Fuera del objetivo", "You got out, but with nothing.": "Escapaste, pero sin nada.", "BUST": "SE PASÓ", "Finished": "Terminó", "Connected": "Conectado", "Playing": "Jugando", "Loss": "Derrota", "Match": "Combinar", "Win": "Victoria", "Tie": "Empate", "Stake:": "Apuesta:", "Hostile": "Hostil", "Wild": "Comodín", "GOT IT": "ENTENDIDO", "Play": "Jugar", "Reset": "Reiniciar", "Game Over": "Fin del juego", "Opponent": "Oponente"});
+  /* quiz translations */
+  Object.assign(AR, {"Who is the three-sword swordsman of the Straw Hat crew?":"من هو المبارز بثلاثة سيوف في طاقم قبعة القش؟","Which jutsu lets Naruto create many copies of himself?":"ما التقنية التي تتيح لناروتو صنع نسخ كثيرة من نفسه؟","Who is Goku's first son?":"من هو الابن الأول لغوكو؟","Which breathing style does Tanjiro mainly use?":"ما أسلوب التنفس الذي يستخدمه تانجيرو غالبًا؟","Who is called humanity's strongest soldier in Attack on Titan?":"من يُلقب بأقوى جندي للبشرية في هجوم العمالقة؟","What is the hero school in My Hero Academia called?":"ما اسم مدرسة الأبطال في أكاديمية بطلي؟","Which anime features the Phantom Troupe?":"في أي أنمي تظهر عصابة الأشباح؟","Who is Light Yagami's genius detective rival?":"من هو المحقق العبقري منافس لايت ياغامي؟","What name is Chihiro given in Spirited Away?":"ما الاسم الذي يُعطى لتشيهيرو في المخطوفة؟","What type of magic does Natsu use in Fairy Tail?":"ما نوع السحر الذي يستخدمه ناتسو في فيري تيل؟","Who is the bounty hunter hero of Cowboy Bebop?":"من هو صائد الجوائز بطل كاوبوي بيبوب؟","What hero rank does Saitama start with?":"بأي رتبة بطولة يبدأ سايتاما؟","Which Ghibli film features a giant cat bus?":"أي فيلم من جيبلي تظهر فيه حافلة قطة عملاقة؟","Who is Yuji Itadori's blindfolded teacher in Jujutsu Kaisen?":"من هو معلم يوجي إيتادوري معصوب العينين في جوجوتسو كايسن؟","Which Pokémon does Ash start his journey with?":"مع أي بوكيمون يبدأ آش رحلته؟","Who gave Luffy his straw hat?":"من أعطى لوفي قبعة القش؟","What is the name of Vegeta's home planet?":"ما اسم كوكب فيجيتا الأم؟","Who is the main demon villain of Demon Slayer?":"من هو الشيطان الشرير الرئيسي في قاتل الشياطين؟","What are Edward and Alphonse searching for?":"عمّ يبحث إدوارد وألفونس؟","Which anime is set in the Hidden Leaf Village?":"أي أنمي تدور أحداثه في قرية الورق المخفية؟","What is Walter White's job at the start of Breaking Bad?":"ما وظيفة والتر وايت في بداية بريكنغ باد؟","Who plays Eleven in Stranger Things?":"من تؤدي دور إيليفن في سترينجر ثينغز؟","Who is Sheldon's roommate in The Big Bang Theory?":"من هو شريك شيلدون في السكن في نظرية الانفجار العظيم؟","Which Game of Thrones prequel follows House Targaryen?":"أي مسلسل يسبق صراع العروش يتتبع عائلة تارغاريان؟","What is the Child called in The Mandalorian?":"ما اسم الطفل في الماندالوريان؟","In which city is Cheers set?":"في أي مدينة تدور أحداث تشيرز؟","Who plays Sherlock Holmes in the BBC series Sherlock?":"من يؤدي دور شيرلوك هولمز في مسلسل شيرلوك من بي بي سي؟","What is Dexter Morgan's job?":"ما وظيفة ديكستر مورغان؟","Who is Morty's scientist grandfather?":"من هو جد مورتي العالِم؟","Who is the captain of the precinct in Brooklyn Nine-Nine?":"من هو قائد المركز في بروكلين تسعة تسعة؟","Which continent holds the Seven Kingdoms in Game of Thrones?":"أي قارة تضم الممالك السبع في صراع العروش؟","Who plays Joel in HBO's The Last of Us?":"من يؤدي دور جويل في ذا لاست أوف أس من HBO؟","What is the bar called in How I Met Your Mother?":"ما اسم الحانة في كيف قابلت أمكم؟","Who is the Regional Manager in The Office (US)?":"من هو المدير الإقليمي في ذا أوفيس (الأمريكي)؟","Which Netflix show follows chess prodigy Beth Harmon?":"أي مسلسل على نتفليكس يتتبع عبقرية الشطرنج بيث هارمون؟","Which series follows the Roy family and their media empire?":"أي مسلسل يتتبع عائلة روي وإمبراطوريتها الإعلامية؟","In which US state is South Park set?":"في أي ولاية أمريكية تدور أحداث ساوث بارك؟","Which element is Aang born able to bend?":"ما العنصر الذي وُلد آنغ قادرًا على تسخيره؟","What is Joey's famous pick-up line in Friends?":"ما عبارة المغازلة الشهيرة لجوي في فريندز؟","Who created The Simpsons?":"من ابتكر عائلة سمبسون؟","Who is known as the Queen of Pop?":"من تُعرف بملكة البوب؟","Which band sang Bohemian Rhapsody?":"أي فرقة غنت بوهيميان رابسودي؟","Which plumber is Nintendo's mascot?":"من هو السبّاك الذي يُعد تميمة نينتندو؟","In Minecraft, which green mob explodes near you?":"في ماينكرافت، أي مخلوق أخضر ينفجر قربك؟","Which app is best known for short dance videos?":"أي تطبيق يشتهر بفيديوهات الرقص القصيرة؟","Which singer released the album Midnights?":"من المغنية التي أصدرت ألبوم ميدنايتس؟","Which K-pop group includes Jin, Suga and Jungkook?":"أي فرقة كيبوب تضم جين وشوغا وجونغكوك؟","Which superhero is the king of Wakanda?":"أي بطل خارق هو ملك واكاندا؟","Which game series stars Link and Princess Zelda?":"أي سلسلة ألعاب بطلاها لينك والأميرة زيلدا؟","Which battle royale game awards a Victory Royale?":"أي لعبة باتل رويال تمنح \"النصر الملكي\"؟","Who sang Shape of You?":"من غنى أغنية Shape of You؟","Which Pixar film stars Joy and Sadness?":"أي فيلم من بيكسار يضم فرح وحزن؟","Which rapper's real name is Marshall Mathers?":"أي مغني راب اسمه الحقيقي مارشال ماذرز؟","Which Disney princess has long magical golden hair?":"أي أميرة من ديزني لها شعر ذهبي سحري طويل؟","Who is the lead singer of Coldplay?":"من هو المغني الرئيسي لفرقة كولدبلاي؟","Which movie franchise features the Infinity Stones?":"أي سلسلة أفلام تظهر فيها أحجار اللانهاية؟","Who directed the 2023 film Barbie?":"من أخرج فيلم باربي عام 2023؟","Which film won Best Picture at the 2023 Oscars?":"أي فيلم فاز بأوسكار أفضل فيلم عام 2023؟","Which artist released the album Thriller?":"من الفنان الذي أصدر ألبوم ثريلر؟","What type is Pikachu?":"ما نوع بيكاتشو؟","What is the capital of Canada?":"ما عاصمة كندا؟","Who wrote the novel 1984?":"من كتب رواية 1984؟","What is the largest desert in the world by area?":"ما أكبر صحراء في العالم من حيث المساحة؟","How many strings does a standard violin have?":"كم وترًا في الكمان العادي؟","Which element has atomic number 1?":"ما العنصر الذي عدده الذري 1؟","What is the capital of Brazil?":"ما عاصمة البرازيل؟","Which of the Seven Wonders of the Ancient World still stands?":"أي من عجائب الدنيا السبع القديمة ما زالت قائمة؟","Who composed The Four Seasons?":"من ألّف الفصول الأربعة؟","Which blood cells carry oxygen?":"أي خلايا الدم تنقل الأكسجين؟","What is the longest bone in the human body?":"ما أطول عظمة في جسم الإنسان؟","In which year did the Titanic sink?":"في أي عام غرقت تيتانيك؟","Who was the first person to walk on the Moon?":"من أول إنسان مشى على القمر؟","Which language has the most native speakers?":"ما اللغة الأكثر من حيث المتحدثين الأصليين؟","What is the currency of the United Kingdom?":"ما عملة المملكة المتحدة؟","Which country gave the Statue of Liberty to the USA?":"أي دولة أهدت تمثال الحرية لأمريكا؟","What is the square root of 144?":"ما الجذر التربيعي لـ 144؟","Who discovered penicillin?":"من اكتشف البنسلين؟","Which planet is known for its Great Red Spot?":"أي كوكب يشتهر ببقعته الحمراء العظيمة؟","What is the highest mountain above sea level?":"ما أعلى جبل فوق مستوى سطح البحر؟","Which scientist formulated the laws of motion and gravity?":"أي عالم صاغ قوانين الحركة والجاذبية؟","Iron oxide (rust) on Mars gives it its reddish appearance.":"أكسيد الحديد يمنح المريخ لونه المحمر.","Canberra was chosen as a compromise between rivals Sydney and Melbourne.":"اختيرت كانبرا حلًا وسطًا بين سيدني وملبورن.","Asia, Africa, North America, South America, Antarctica, Europe, and Australia.":"آسيا وأفريقيا وأمريكا الشمالية والجنوبية وأنتاركتيكا وأوروبا وأستراليا.","Da Vinci painted it in Florence during the Italian Renaissance.":"رسمها دافنشي في فلورنسا خلال عصر النهضة الإيطالية.","Each water molecule has two hydrogen atoms bonded to one oxygen atom.":"كل جزيء ماء فيه ذرتا هيدروجين وذرة أكسجين.","The Pacific covers more than 30% of Earth’s surface.":"يغطي المحيط الهادئ أكثر من 30% من سطح الأرض.","10 outfield players plus 1 goalkeeper per side.":"10 لاعبين وحارس مرمى واحد لكل فريق.","Plants use CO₂ and sunlight during photosynthesis.":"تستخدم النباتات CO₂ وضوء الشمس في البناء الضوئي.","Cheetahs can sprint up to 110–120 km/h (70–75 mph).":"تبلغ سرعة الفهد 110–120 كم/س.","William Shakespeare wrote the tragedy in the 1590s.":"كتب شكسبير المأساة في تسعينيات القرن السادس عشر.","2 is the smallest and only even prime number.":"العدد 2 هو أصغر عدد أولي والزوجي الوحيد.","Diamond scores 10 on the Mohs hardness scale.":"درجة الألماس 10 على مقياس موس للصلادة.","Tokyo became Japan’s capital in 1868.":"أصبحت طوكيو عاصمة اليابان عام 1868.","Hexa- is Greek for six.":"البادئة Hexa تعني ستة باليونانية.","Au comes from the Latin word for gold, aurum.":"الرمز Au من الكلمة اللاتينية للذهب aurum.","The Nile flows roughly 6,650 km north to the Mediterranean.":"يجري النيل نحو 6650 كم شمالًا إلى المتوسط.","Standard modern pianos have 52 white keys and 36 black keys.":"للبيانو الحديث 52 مفتاحًا أبيض و36 أسود.","At standard sea-level atmospheric pressure, water boils at 100°C.":"عند الضغط الجوي بمستوى البحر يغلي الماء عند 100°م.","WWII ended in 1945 following surrenders in May and September.":"انتهت الحرب العالمية الثانية عام 1945.","Blue whales can reach nearly 30 meters (98 feet) long.":"يصل طول الحوت الأزرق إلى نحو 30 مترًا.","Saturn’s bright rings are made mostly of ice and rock particles.":"حلقات زحل معظمها جليد وصخور.","Silkworms spin cocoons made of raw silk thread.":"دود القز ينسج شرانق من خيوط الحرير.","February gets a 29th day every 4 years (with century rules).":"يزيد فبراير يومًا كل 4 سنوات (مع قواعد القرون).","Light travels at ~299,792 km per second in a vacuum.":"ينتقل الضوء بنحو 299,792 كم/ث في الفراغ.","Over 80% of Algeria’s land area lies within the Sahara.":"أكثر من 80% من مساحة الجزائر في الصحراء الكبرى.","Fe comes from ferrum, the Latin word for iron.":"الرمز Fe من ferrum، أي الحديد باللاتينية.","Babies are born with ~270 bones that fuse into 206 by adulthood.":"يولد الأطفال بنحو 270 عظمة تلتحم لتصبح 206.","Mercury orbits the Sun in just 88 Earth days.":"يدور عطارد حول الشمس في 88 يومًا أرضيًا.","The Japanese Yen (¥) is the third most traded currency globally.":"الين الياباني ثالث أكثر العملات تداولًا.","The human heart beats roughly 100,000 times a day.":"ينبض قلب الإنسان نحو 100 ألف مرة يوميًا.","High school chemistry teacher":"معلم كيمياء","Lawyer":"محامٍ","Doctor":"طبيب","Mechanic":"ميكانيكي","Blood spatter analyst":"محلل بقع الدم","Homicide detective":"محقق جرائم قتل","Medical examiner":"طبيب شرعي","Crime reporter":"مراسل جرائم","Air":"الهواء","Fire":"النار","Electric":"كهربائي","Grass":"عشبي","Colorado":"كولورادو","Texas":"تكساس","Oregon":"أوريغون","Montana":"مونتانا","Boston":"بوسطن","Chicago":"شيكاغو","New York":"نيويورك","Philadelphia":"فيلادلفيا","Ottawa":"أوتاوا","Toronto":"تورنتو","Vancouver":"فانكوفر","Montreal":"مونتريال","Brasília":"برازيليا","Rio de Janeiro":"ريو دي جانيرو","São Paulo":"ساو باولو","Salvador":"سلفادور","Antarctic Desert":"الصحراء القطبية الجنوبية","Sahara":"الصحراء الكبرى","Arabian":"الصحراء العربية","Gobi":"غوبي","Lithium":"الليثيوم","Great Pyramid of Giza":"هرم الجيزة الأكبر","Colossus of Rhodes":"تمثال رودس","Hanging Gardens":"الحدائق المعلقة","Lighthouse of Alexandria":"منارة الإسكندرية","Red blood cells":"خلايا الدم الحمراء","White blood cells":"خلايا الدم البيضاء","Platelets":"الصفائح الدموية","Plasma":"البلازما","Femur":"عظم الفخذ","Tibia":"الظنبوب","Humerus":"العضد","Spine":"العمود الفقري","Mandarin Chinese":"الصينية الماندرينية","English":"الإنجليزية","Spanish":"الإسبانية","Hindi":"الهندية","Pound sterling":"الجنيه الإسترليني","Euro":"اليورو","Dollar":"الدولار","Krone":"الكرونة","England":"إنجلترا","Mount Everest":"جبل إيفرست","Neptune":"نبتون"});
+  Object.assign(ES, {"Who is the three-sword swordsman of the Straw Hat crew?":"¿Quién es el espadachín de tres espadas de los Sombrero de Paja?","Which jutsu lets Naruto create many copies of himself?":"¿Qué jutsu permite a Naruto crear muchas copias de sí mismo?","Who is Goku's first son?":"¿Quién es el primer hijo de Goku?","Which breathing style does Tanjiro mainly use?":"¿Qué estilo de respiración usa principalmente Tanjiro?","Who is called humanity's strongest soldier in Attack on Titan?":"¿A quién llaman el soldado más fuerte de la humanidad en Attack on Titan?","What is the hero school in My Hero Academia called?":"¿Cómo se llama la escuela de héroes de My Hero Academia?","Which anime features the Phantom Troupe?":"¿En qué anime aparece la Brigada Fantasma?","Who is Light Yagami's genius detective rival?":"¿Quién es el genial detective rival de Light Yagami?","What name is Chihiro given in Spirited Away?":"¿Qué nombre recibe Chihiro en El viaje de Chihiro?","What type of magic does Natsu use in Fairy Tail?":"¿Qué tipo de magia usa Natsu en Fairy Tail?","Who is the bounty hunter hero of Cowboy Bebop?":"¿Quién es el héroe cazarrecompensas de Cowboy Bebop?","What hero rank does Saitama start with?":"¿Con qué rango de héroe empieza Saitama?","Which Ghibli film features a giant cat bus?":"¿En qué película de Ghibli aparece un gatobús gigante?","Who is Yuji Itadori's blindfolded teacher in Jujutsu Kaisen?":"¿Quién es el maestro con los ojos vendados de Yuji Itadori en Jujutsu Kaisen?","Which Pokémon does Ash start his journey with?":"¿Con qué Pokémon empieza Ash su viaje?","Who gave Luffy his straw hat?":"¿Quién le dio a Luffy su sombrero de paja?","What is the name of Vegeta's home planet?":"¿Cómo se llama el planeta natal de Vegeta?","Who is the main demon villain of Demon Slayer?":"¿Quién es el principal demonio villano de Demon Slayer?","What are Edward and Alphonse searching for?":"¿Qué buscan Edward y Alphonse?","Which anime is set in the Hidden Leaf Village?":"¿Qué anime se ambienta en la Aldea Oculta de la Hoja?","What is Walter White's job at the start of Breaking Bad?":"¿Cuál es el trabajo de Walter White al inicio de Breaking Bad?","Who plays Eleven in Stranger Things?":"¿Quién interpreta a Eleven en Stranger Things?","Who is Sheldon's roommate in The Big Bang Theory?":"¿Quién es el compañero de piso de Sheldon en The Big Bang Theory?","Which Game of Thrones prequel follows House Targaryen?":"¿Qué precuela de Juego de tronos sigue a la Casa Targaryen?","What is the Child called in The Mandalorian?":"¿Cómo llaman al Niño en The Mandalorian?","In which city is Cheers set?":"¿En qué ciudad se ambienta Cheers?","Who plays Sherlock Holmes in the BBC series Sherlock?":"¿Quién interpreta a Sherlock Holmes en la serie Sherlock de la BBC?","What is Dexter Morgan's job?":"¿En qué trabaja Dexter Morgan?","Who is Morty's scientist grandfather?":"¿Quién es el abuelo científico de Morty?","Who is the captain of the precinct in Brooklyn Nine-Nine?":"¿Quién es el capitán de la comisaría en Brooklyn Nine-Nine?","Which continent holds the Seven Kingdoms in Game of Thrones?":"¿Qué continente alberga los Siete Reinos en Juego de tronos?","Who plays Joel in HBO's The Last of Us?":"¿Quién interpreta a Joel en The Last of Us de HBO?","What is the bar called in How I Met Your Mother?":"¿Cómo se llama el bar de Cómo conocí a vuestra madre?","Who is the Regional Manager in The Office (US)?":"¿Quién es el gerente regional en The Office (EE. UU.)?","Which Netflix show follows chess prodigy Beth Harmon?":"¿Qué serie de Netflix sigue a la prodigio del ajedrez Beth Harmon?","Which series follows the Roy family and their media empire?":"¿Qué serie sigue a la familia Roy y su imperio mediático?","In which US state is South Park set?":"¿En qué estado de EE. UU. se ambienta South Park?","Which element is Aang born able to bend?":"¿Qué elemento puede controlar Aang desde que nace?","What is Joey's famous pick-up line in Friends?":"¿Cuál es la famosa frase para ligar de Joey en Friends?","Who created The Simpsons?":"¿Quién creó Los Simpson?","Who is known as the Queen of Pop?":"¿A quién se conoce como la reina del pop?","Which band sang Bohemian Rhapsody?":"¿Qué banda cantó Bohemian Rhapsody?","Which plumber is Nintendo's mascot?":"¿Qué fontanero es la mascota de Nintendo?","In Minecraft, which green mob explodes near you?":"En Minecraft, ¿qué criatura verde explota cerca de ti?","Which app is best known for short dance videos?":"¿Qué aplicación es más conocida por los videos cortos de baile?","Which singer released the album Midnights?":"¿Qué cantante lanzó el álbum Midnights?","Which K-pop group includes Jin, Suga and Jungkook?":"¿Qué grupo de K-pop incluye a Jin, Suga y Jungkook?","Which superhero is the king of Wakanda?":"¿Qué superhéroe es el rey de Wakanda?","Which game series stars Link and Princess Zelda?":"¿Qué saga de videojuegos protagonizan Link y la princesa Zelda?","Which battle royale game awards a Victory Royale?":"¿Qué juego battle royale otorga una Victoria magistral?","Who sang Shape of You?":"¿Quién cantó Shape of You?","Which Pixar film stars Joy and Sadness?":"¿En qué película de Pixar aparecen Alegría y Tristeza?","Which rapper's real name is Marshall Mathers?":"¿El nombre real de qué rapero es Marshall Mathers?","Which Disney princess has long magical golden hair?":"¿Qué princesa Disney tiene un largo cabello dorado mágico?","Who is the lead singer of Coldplay?":"¿Quién es el vocalista de Coldplay?","Which movie franchise features the Infinity Stones?":"¿En qué saga de películas aparecen las Gemas del Infinito?","Who directed the 2023 film Barbie?":"¿Quién dirigió la película Barbie de 2023?","Which film won Best Picture at the 2023 Oscars?":"¿Qué película ganó el Óscar a la mejor película en 2023?","Which artist released the album Thriller?":"¿Qué artista lanzó el álbum Thriller?","What type is Pikachu?":"¿De qué tipo es Pikachu?","What is the capital of Canada?":"¿Cuál es la capital de Canadá?","Who wrote the novel 1984?":"¿Quién escribió la novela 1984?","What is the largest desert in the world by area?":"¿Cuál es el desierto más grande del mundo por superficie?","How many strings does a standard violin have?":"¿Cuántas cuerdas tiene un violín estándar?","Which element has atomic number 1?":"¿Qué elemento tiene el número atómico 1?","What is the capital of Brazil?":"¿Cuál es la capital de Brasil?","Which of the Seven Wonders of the Ancient World still stands?":"¿Cuál de las siete maravillas del mundo antiguo sigue en pie?","Who composed The Four Seasons?":"¿Quién compuso Las cuatro estaciones?","Which blood cells carry oxygen?":"¿Qué células sanguíneas transportan el oxígeno?","What is the longest bone in the human body?":"¿Cuál es el hueso más largo del cuerpo humano?","In which year did the Titanic sink?":"¿En qué año se hundió el Titanic?","Who was the first person to walk on the Moon?":"¿Quién fue la primera persona en caminar sobre la Luna?","Which language has the most native speakers?":"¿Qué idioma tiene más hablantes nativos?","What is the currency of the United Kingdom?":"¿Cuál es la moneda del Reino Unido?","Which country gave the Statue of Liberty to the USA?":"¿Qué país regaló la Estatua de la Libertad a EE. UU.?","What is the square root of 144?":"¿Cuál es la raíz cuadrada de 144?","Who discovered penicillin?":"¿Quién descubrió la penicilina?","Which planet is known for its Great Red Spot?":"¿Qué planeta es conocido por su Gran Mancha Roja?","What is the highest mountain above sea level?":"¿Cuál es la montaña más alta sobre el nivel del mar?","Which scientist formulated the laws of motion and gravity?":"¿Qué científico formuló las leyes del movimiento y la gravedad?","Iron oxide (rust) on Mars gives it its reddish appearance.":"El óxido de hierro da a Marte su color rojizo.","Canberra was chosen as a compromise between rivals Sydney and Melbourne.":"Canberra se eligió como punto medio entre Sídney y Melbourne.","Asia, Africa, North America, South America, Antarctica, Europe, and Australia.":"Asia, África, Norteamérica, Sudamérica, Antártida, Europa y Australia.","Da Vinci painted it in Florence during the Italian Renaissance.":"Da Vinci la pintó en Florencia durante el Renacimiento italiano.","Each water molecule has two hydrogen atoms bonded to one oxygen atom.":"Cada molécula de agua tiene dos átomos de hidrógeno y uno de oxígeno.","The Pacific covers more than 30% of Earth’s surface.":"El Pacífico cubre más del 30 % de la superficie terrestre.","10 outfield players plus 1 goalkeeper per side.":"10 jugadores de campo y 1 portero por equipo.","Plants use CO₂ and sunlight during photosynthesis.":"Las plantas usan CO₂ y luz solar en la fotosíntesis.","Cheetahs can sprint up to 110–120 km/h (70–75 mph).":"Los guepardos alcanzan 110–120 km/h.","William Shakespeare wrote the tragedy in the 1590s.":"William Shakespeare escribió la tragedia en la década de 1590.","2 is the smallest and only even prime number.":"El 2 es el único número primo par y el menor.","Diamond scores 10 on the Mohs hardness scale.":"El diamante marca 10 en la escala de Mohs.","Tokyo became Japan’s capital in 1868.":"Tokio es la capital de Japón desde 1868.","Hexa- is Greek for six.":"Hexa- significa seis en griego.","Au comes from the Latin word for gold, aurum.":"Au viene de aurum, oro en latín.","The Nile flows roughly 6,650 km north to the Mediterranean.":"El Nilo recorre unos 6650 km hasta el Mediterráneo.","Standard modern pianos have 52 white keys and 36 black keys.":"Los pianos modernos tienen 52 teclas blancas y 36 negras.","At standard sea-level atmospheric pressure, water boils at 100°C.":"A presión normal al nivel del mar, el agua hierve a 100 °C.","WWII ended in 1945 following surrenders in May and September.":"La Segunda Guerra Mundial terminó en 1945.","Blue whales can reach nearly 30 meters (98 feet) long.":"Las ballenas azules llegan a casi 30 metros.","Saturn’s bright rings are made mostly of ice and rock particles.":"Los anillos de Saturno son sobre todo hielo y roca.","Silkworms spin cocoons made of raw silk thread.":"Los gusanos de seda tejen capullos de seda cruda.","February gets a 29th day every 4 years (with century rules).":"Febrero gana un día 29 cada 4 años (con reglas seculares).","Light travels at ~299,792 km per second in a vacuum.":"La luz viaja a unos 299 792 km/s en el vacío.","Over 80% of Algeria’s land area lies within the Sahara.":"Más del 80 % de Argelia está en el Sáhara.","Fe comes from ferrum, the Latin word for iron.":"Fe viene de ferrum, hierro en latín.","Babies are born with ~270 bones that fuse into 206 by adulthood.":"Los bebés nacen con unos 270 huesos que se fusionan en 206.","Mercury orbits the Sun in just 88 Earth days.":"Mercurio orbita el Sol en solo 88 días terrestres.","The Japanese Yen (¥) is the third most traded currency globally.":"El yen japonés es la tercera divisa más negociada.","The human heart beats roughly 100,000 times a day.":"El corazón humano late unas 100 000 veces al día.","High school chemistry teacher":"Profesor de química","Lawyer":"Abogado","Doctor":"Médico","Mechanic":"Mecánico","Blood spatter analyst":"Analista de salpicaduras de sangre","Homicide detective":"Detective de homicidios","Medical examiner":"Médico forense","Crime reporter":"Reportero de sucesos","Air":"Aire","Fire":"Fuego","Electric":"Eléctrico","Grass":"Planta","Colorado":"Colorado","Texas":"Texas","Oregon":"Oregón","Montana":"Montana","Boston":"Boston","Chicago":"Chicago","New York":"Nueva York","Philadelphia":"Filadelfia","Ottawa":"Ottawa","Toronto":"Toronto","Vancouver":"Vancouver","Montreal":"Montreal","Brasília":"Brasilia","Rio de Janeiro":"Río de Janeiro","São Paulo":"São Paulo","Salvador":"Salvador","Antarctic Desert":"Desierto antártico","Sahara":"Sáhara","Arabian":"Arábigo","Gobi":"Gobi","Lithium":"Litio","Great Pyramid of Giza":"Gran Pirámide de Guiza","Colossus of Rhodes":"Coloso de Rodas","Hanging Gardens":"Jardines colgantes","Lighthouse of Alexandria":"Faro de Alejandría","Red blood cells":"Glóbulos rojos","White blood cells":"Glóbulos blancos","Platelets":"Plaquetas","Plasma":"Plasma","Femur":"Fémur","Tibia":"Tibia","Humerus":"Húmero","Spine":"Columna","Mandarin Chinese":"Chino mandarín","English":"Inglés","Spanish":"Español","Hindi":"Hindi","Pound sterling":"Libra esterlina","Euro":"Euro","Dollar":"Dólar","Krone":"Corona","England":"Inglaterra","Mount Everest":"Monte Everest","Neptune":"Neptuno"});
+  /* football quiz translations */
+  Object.assign(AR, {"How many players per team start a match?":"كم لاعبًا يبدأ المباراة في كل فريق؟","Which country has won the most men's World Cups?":"أي دولة فازت بأكبر عدد من كؤوس العالم للرجال؟","How long is a standard match without stoppage time?":"كم مدة المباراة دون الوقت بدل الضائع؟","Which card sends a player off?":"أي بطاقة تطرد اللاعب؟","Who may handle the ball in their own penalty area?":"من يحق له لمس الكرة بيده في منطقة جزائه؟","Which country is Lionel Messi from?":"من أي دولة ليونيل ميسي؟","Which country is Cristiano Ronaldo from?":"من أي دولة كريستيانو رونالدو؟","Which club plays at Old Trafford?":"أي نادٍ يلعب في أولد ترافورد؟","What is three goals by one player in a match called?":"ماذا يسمى تسجيل لاعب ثلاثة أهداف في مباراة؟","Which club plays at Anfield?":"أي نادٍ يلعب في أنفيلد؟","Where does a penalty kick's spot sit from goal?":"كم تبعد علامة الجزاء عن المرمى؟","Which country hosted the 2022 World Cup?":"أي دولة استضافت كأس العالم 2022؟","El Clásico is Real Madrid against which club?":"الكلاسيكو بين ريال مدريد وأي نادٍ؟","How is play restarted after the ball crosses the touchline?":"كيف يُستأنف اللعب بعد خروج الكرة من خط التماس؟","Mohamed Salah plays internationally for which country?":"لأي منتخب يلعب محمد صلاح؟","Which country does Neymar play for?":"لأي دولة يلعب نيمار؟","How many points is a league win worth?":"كم نقطة يمنح الفوز في الدوري؟","Which part of the body can outfield players not use to play the ball?":"أي جزء من الجسم لا يجوز للاعبي الميدان استخدامه؟","How long is each half?":"كم مدة كل شوط؟","What is it called when you score into your own net?":"ماذا يسمى التسجيل في مرماك؟","Which club plays at Camp Nou?":"أي نادٍ يلعب في كامب نو؟","Which club plays at the Santiago Bernabéu?":"أي نادٍ يلعب في سانتياغو برنابيو؟","Which country is Kylian Mbappé from?":"من أي دولة كيليان مبابي؟","Which country does Harry Kane captain?":"أي منتخب يقوده هاري كين؟","How often is the men's World Cup held?":"كل كم تقام كأس العالم للرجال؟","What is awarded when a defender puts the ball over their own goal line?":"ماذا يُحتسب عندما يخرج المدافع الكرة من خط مرماه؟","How many points is a draw worth in a league?":"كم نقطة يمنح التعادل في الدوري؟","Which colour card is a caution?":"ما لون بطاقة الإنذار؟","Which area lets the goalkeeper use their hands?":"في أي منطقة يحق للحارس استخدام يديه؟","Where is the kick-off taken from?":"من أين تنفذ ركلة البداية؟","Which country is Luka Modrić from?":"من أي دولة لوكا مودريتش؟","Which player is nicknamed CR7?":"أي لاعب يلقب بـ CR7؟","Who won the 2022 World Cup?":"من فاز بكأس العالم 2022؟","Who won the 2018 World Cup?":"من فاز بكأس العالم 2018؟","Who won the 2014 World Cup?":"من فاز بكأس العالم 2014؟","Who won the 2010 World Cup?":"من فاز بكأس العالم 2010؟","Which club has won the most European Cup / Champions League titles?":"أي نادٍ فاز بأكبر عدد من ألقاب دوري أبطال أوروبا؟","Who won Euro 2024?":"من فاز بيورو 2024؟","Who won Euro 2016?":"من فاز بيورو 2016؟","Which club went unbeaten in the 2003–04 Premier League?":"أي نادٍ أنهى الدوري الإنجليزي 2003–04 دون هزيمة؟","Who won the Premier League in 2015–16?":"من فاز بالدوري الإنجليزي 2015–16؟","Who is nicknamed “The Egyptian King”?":"من يلقب بالملك المصري؟","Which club does the nickname “The Old Lady” belong to?":"لأي نادٍ يعود لقب «السيدة العجوز»؟","Who scored the “Hand of God” goal?":"من سجل هدف «يد الله»؟","Which country did Zinedine Zidane play for?":"لأي دولة لعب زين الدين زيدان؟","Which club plays at San Siro along with Inter?":"أي نادٍ يشارك إنتر ملعب سان سيرو؟","Which African nation reached the 2022 World Cup semi-final?":"أي منتخب أفريقي بلغ نصف نهائي مونديال 2022؟","Who was Manchester United's manager for the 1999 treble?":"من كان مدرب مانشستر يونايتد في ثلاثية 1999؟","Borussia Dortmund's rivals in the Revierderby are?":"من منافس بوروسيا دورتموند في ديربي الرور؟","Who won the 2023 Champions League?":"من فاز بدوري الأبطال 2023؟","Which club is known as the Gunners?":"أي نادٍ يعرف بالمدفعجية؟","Which country won the first World Cup in 1930?":"أي دولة فازت بأول مونديال عام 1930؟","Which country does Erling Haaland play for?":"لأي دولة يلعب إرلينغ هالاند؟","Which country does Kevin De Bruyne play for?":"لأي دولة يلعب كيفين دي بروين؟","Which club is nicknamed “The Blues” and plays at Stamford Bridge?":"أي نادٍ يلقب بالبلوز ويلعب في ستامفورد بريدج؟","Which German club has the most league titles?":"أي نادٍ ألماني يملك أكثر ألقاب الدوري؟","Who won Euro 2020, played in 2021?":"من فاز بيورو 2020 التي لعبت في 2021؟","Who won the 2006 World Cup?":"من فاز بكأس العالم 2006؟","Who won the 2002 World Cup?":"من فاز بكأس العالم 2002؟","Which country is Robert Lewandowski from?":"من أي دولة روبرت ليفاندوفسكي؟","Which club did Pelé spend most of his career at?":"في أي نادٍ قضى بيليه معظم مسيرته؟","Which Dutch club is famous for its De Toekomst academy?":"أي نادٍ هولندي يشتهر بأكاديمية دي توكومست؟","Who won the 2022 Ballon d'Or?":"من فاز بالكرة الذهبية 2022؟","Which country won the 2019 Women's World Cup?":"أي دولة فازت بمونديال السيدات 2019؟","Which club plays at the Allianz Arena?":"أي نادٍ يلعب في أليانز أرينا؟","Which Premier League club is nicknamed the Toffees?":"أي نادٍ إنجليزي يلقب بالتوفيز؟","Who was top scorer at the 2022 World Cup?":"من كان هداف مونديال 2022؟","Which country won Euro 2012?":"أي دولة فازت بيورو 2012؟","Who scored the winning goal in the 2010 World Cup final?":"من سجل هدف الفوز في نهائي مونديال 2010؟","Who scored a hat-trick in the 1966 World Cup final?":"من سجل ثلاثية في نهائي مونديال 1966؟","Who scored 13 goals at the 1958 World Cup?":"من سجل 13 هدفًا في مونديال 1958؟","Which is the only goalkeeper to win the Ballon d'Or?":"من الحارس الوحيد الفائز بالكرة الذهبية؟","Who won Euro 2004?":"من فاز بيورو 2004؟","Which club won the first European Cup in 1956?":"أي نادٍ فاز بأول كأس أوروبية عام 1956؟","Who is the Premier League's all-time top scorer?":"من الهداف التاريخي للدوري الإنجليزي؟","Which club did Porto beat in the 2004 Champions League final?":"من هزم بورتو في نهائي دوري الأبطال 2004؟","Who scored the golden goal in the Euro 2000 final?":"من سجل الهدف الذهبي في نهائي يورو 2000؟","Which country won Euro 1992 after a late call-up?":"أي دولة فازت بيورو 1992 بعد دعوة متأخرة؟","Who captained Italy to the 2006 World Cup?":"من كان قائد إيطاليا في مونديال 2006؟","Which nation won the first Africa Cup of Nations in 1957?":"أي دولة فازت بأول كأس أمم أفريقية عام 1957؟","Where was the 1950 World Cup held?":"أين أقيم مونديال 1950؟","Which club did Brian Clough lead to two European Cups?":"أي نادٍ قاده براين كلوف لكأسين أوروبيتين؟","Who won the 1998 World Cup Golden Boot?":"من فاز بالحذاء الذهبي في مونديال 1998؟","Which club did Alex Ferguson manage before Manchester United?":"أي نادٍ درب أليكس فيرغسون قبل مانشستر يونايتد؟","Who scored two headers in the 1998 World Cup final?":"من سجل هدفين برأسه في نهائي مونديال 1998؟","Who did Liverpool beat on penalties in the 2005 Champions League final?":"من هزم ليفربول بركلات الترجيح في نهائي 2005؟","Who won the first Premier League title in 1992–93?":"من فاز بأول دوري إنجليزي ممتاز 1992–93؟","Which country did George Weah represent?":"أي دولة مثّل جورج وياه؟","Who was the first Asian team to reach a World Cup semi-final?":"ما أول منتخب آسيوي يبلغ نصف نهائي المونديال؟","Which club won the 1995 Champions League with a young squad?":"أي نادٍ فاز بدوري الأبطال 1995 بتشكيلة شابة؟","Who won the 1970 World Cup?":"من فاز بكأس العالم 1970؟","Who is the all-time top scorer in World Cup history?":"من الهداف التاريخي لكأس العالم؟","Which club did Diego Maradona lead to Serie A titles?":"أي نادٍ قاده مارادونا للقب الدوري الإيطالي؟","Which country won the first Women's World Cup in 1991?":"أي دولة فازت بأول مونديال للسيدات 1991؟","Which stadium hosted the 1966 World Cup final?":"أي ملعب استضاف نهائي مونديال 1966؟","Who won the 2012 Champions League final on penalties?":"من فاز بنهائي دوري الأبطال 2012 بركلات الترجيح؟","90 minutes":"90 دقيقة","80 minutes":"80 دقيقة","100 minutes":"100 دقيقة","120 minutes":"120 دقيقة","45 minutes":"45 دقيقة","40 minutes":"40 دقيقة","30 minutes":"30 دقيقة","50 minutes":"50 دقيقة","11 metres":"11 مترًا","9 metres":"9 أمتار","13 metres":"13 مترًا","16 metres":"16 مترًا","Goalkeeper":"حارس المرمى","Captain":"القائد","Defender":"المدافع","Striker":"المهاجم","Manchester United":"مانشستر يونايتد","Manchester City":"مانشستر سيتي","Arsenal":"أرسنال","Hat-trick":"هاتريك","Brace":"ثنائية","Treble":"ثلاثية","Triple":"ثلاثي","Everton":"إيفرتون","Chelsea":"تشيلسي","Leeds":"ليدز","UAE":"الإمارات","Barcelona":"برشلونة","Atlético Madrid":"أتلتيكو مدريد","Valencia":"فالنسيا","Sevilla":"إشبيلية","Throw-in":"رمية تماس","Corner":"ركلة ركنية","Goal kick":"ركلة مرمى","Drop ball":"إسقاط الكرة","Arm and hand":"الذراع واليد","Head":"الرأس","Chest":"الصدر","Thigh":"الفخذ","Own goal":"هدف عكسي","Back pass":"تمريرة للخلف","Offside":"تسلل","Foul":"خطأ","Real Madrid":"ريال مدريد","Villarreal":"فياريال","Scotland":"اسكتلندا","Wales":"ويلز","Every 4 years":"كل 4 سنوات","Every 2 years":"كل سنتين","Every 3 years":"كل 3 سنوات","Every 5 years":"كل 5 سنوات","Penalty":"ركلة جزاء","Penalty area":"منطقة الجزاء","Centre circle":"دائرة المنتصف","Technical area":"المنطقة الفنية","Halfway line":"خط المنتصف","Centre spot":"نقطة المنتصف","Penalty spot":"علامة الجزاء","Corner flag":"راية الركنية","Goal line":"خط المرمى","Bosnia":"البوسنة","Cristiano Ronaldo":"كريستيانو رونالدو","Casemiro":"كاسيميرو","AC Milan":"ميلان","Bayern Munich":"بايرن ميونخ","Leicester City":"ليستر سيتي","Tottenham":"توتنهام","Mohamed Salah":"محمد صلاح","Riyad Mahrez":"رياض محرز","Omar Marmoush":"عمر مرموش","Mohamed Elneny":"محمد النني","Juventus":"يوفنتوس","Inter":"إنتر","Roma":"روما","Benfica":"بنفيكا","Diego Maradona":"دييغو مارادونا","Pelé":"بيليه","Messi":"ميسي","Napoli":"نابولي","Lazio":"لاتسيو","Alex Ferguson":"أليكس فيرغسون","José Mourinho":"جوزيه مورينيو","Arsène Wenger":"أرسين فينغر","West Ham":"وست هام","Newcastle":"نيوكاسل","Aston Villa":"أستون فيلا","Leicester":"ليستر","Dortmund":"دورتموند","Santos":"سانتوس","Ajax":"أياكس","Karim Benzema":"كريم بنزيما","Lionel Messi":"ليونيل ميسي","Kylian Mbappé":"كيليان مبابي","Robert Lewandowski":"روبرت ليفاندوفسكي","USA":"أمريكا","Andrés Iniesta":"أندريس إنييستا","Geoff Hurst":"جيف هيرست","Just Fontaine":"جوست فونتين","Gerd Müller":"غيرد مولر","Lev Yashin":"ليف ياشين","Gianluigi Buffon":"جانلويجي بوفون","Alan Shearer":"آلان شيرر","Harry Kane":"هاري كين","Wayne Rooney":"واين روني","Thierry Henry":"تييري هنري","Czech Republic":"التشيك","David Trezeguet":"دافيد تريزيغيه","Zidane":"زيدان","Henry":"هنري","Ronaldo":"رونالدو","Fabio Cannavaro":"فابيو كانافارو","Nottingham Forest":"نوتنغهام فورست","Davor Šuker":"دافور شوكر","Aberdeen":"أبردين","Porto":"بورتو","Blackburn":"بلاكبيرن","Liberia":"ليبيريا","West Germany":"ألمانيا الغربية","Miroslav Klose":"ميروسلاف كلوزه","Wembley":"ويمبلي","Old Trafford":"أولد ترافورد"});
+  Object.assign(ES, {"How many players per team start a match?":"¿Cuántos jugadores por equipo empiezan un partido?","Which country has won the most men's World Cups?":"¿Qué país ha ganado más Mundiales masculinos?","How long is a standard match without stoppage time?":"¿Cuánto dura un partido sin contar el descuento?","Which card sends a player off?":"¿Qué tarjeta expulsa a un jugador?","Who may handle the ball in their own penalty area?":"¿Quién puede tocar el balón con la mano en su propia área?","Which country is Lionel Messi from?":"¿De qué país es Lionel Messi?","Which country is Cristiano Ronaldo from?":"¿De qué país es Cristiano Ronaldo?","Which club plays at Old Trafford?":"¿Qué club juega en Old Trafford?","What is three goals by one player in a match called?":"¿Cómo se llama marcar tres goles en un partido?","Which club plays at Anfield?":"¿Qué club juega en Anfield?","Where does a penalty kick's spot sit from goal?":"¿A qué distancia de la portería está el punto de penalti?","Which country hosted the 2022 World Cup?":"¿Qué país organizó el Mundial 2022?","El Clásico is Real Madrid against which club?":"El Clásico enfrenta al Real Madrid con...","How is play restarted after the ball crosses the touchline?":"¿Cómo se reanuda el juego si el balón sale por la banda?","Mohamed Salah plays internationally for which country?":"¿Con qué selección juega Mohamed Salah?","Which country does Neymar play for?":"¿Con qué país juega Neymar?","How many points is a league win worth?":"¿Cuántos puntos da una victoria en liga?","Which part of the body can outfield players not use to play the ball?":"¿Qué parte del cuerpo no pueden usar los jugadores de campo?","How long is each half?":"¿Cuánto dura cada tiempo?","What is it called when you score into your own net?":"¿Cómo se llama marcar en tu propia portería?","Which club plays at Camp Nou?":"¿Qué club juega en el Camp Nou?","Which club plays at the Santiago Bernabéu?":"¿Qué club juega en el Santiago Bernabéu?","Which country is Kylian Mbappé from?":"¿De qué país es Kylian Mbappé?","Which country does Harry Kane captain?":"¿De qué selección es capitán Harry Kane?","How often is the men's World Cup held?":"¿Cada cuánto se celebra el Mundial masculino?","What is awarded when a defender puts the ball over their own goal line?":"¿Qué se señala cuando un defensa saca el balón por su línea de fondo?","How many points is a draw worth in a league?":"¿Cuántos puntos vale un empate en liga?","Which colour card is a caution?":"¿De qué color es la tarjeta de amonestación?","Which area lets the goalkeeper use their hands?":"¿En qué zona puede el portero usar las manos?","Where is the kick-off taken from?":"¿Desde dónde se hace el saque inicial?","Which country is Luka Modrić from?":"¿De qué país es Luka Modrić?","Which player is nicknamed CR7?":"¿Qué jugador es apodado CR7?","Who won the 2022 World Cup?":"¿Quién ganó el Mundial 2022?","Who won the 2018 World Cup?":"¿Quién ganó el Mundial 2018?","Who won the 2014 World Cup?":"¿Quién ganó el Mundial 2014?","Who won the 2010 World Cup?":"¿Quién ganó el Mundial 2010?","Which club has won the most European Cup / Champions League titles?":"¿Qué club ha ganado más Copas de Europa / Champions?","Who won Euro 2024?":"¿Quién ganó la Eurocopa 2024?","Who won Euro 2016?":"¿Quién ganó la Eurocopa 2016?","Which club went unbeaten in the 2003–04 Premier League?":"¿Qué club quedó invicto en la Premier League 2003–04?","Who won the Premier League in 2015–16?":"¿Quién ganó la Premier League 2015–16?","Who is nicknamed “The Egyptian King”?":"¿A quién apodan «el Rey Egipcio»?","Which club does the nickname “The Old Lady” belong to?":"¿A qué club pertenece el apodo «La Vecchia Signora»?","Who scored the “Hand of God” goal?":"¿Quién marcó el gol de «la Mano de Dios»?","Which country did Zinedine Zidane play for?":"¿Con qué país jugó Zinedine Zidane?","Which club plays at San Siro along with Inter?":"¿Qué club comparte San Siro con el Inter?","Which African nation reached the 2022 World Cup semi-final?":"¿Qué país africano llegó a semifinales en el Mundial 2022?","Who was Manchester United's manager for the 1999 treble?":"¿Quién entrenaba al Manchester United en el triplete de 1999?","Borussia Dortmund's rivals in the Revierderby are?":"El rival del Borussia Dortmund en el derbi del Ruhr es...","Who won the 2023 Champions League?":"¿Quién ganó la Champions 2023?","Which club is known as the Gunners?":"¿A qué club se le conoce como los Gunners?","Which country won the first World Cup in 1930?":"¿Qué país ganó el primer Mundial en 1930?","Which country does Erling Haaland play for?":"¿Con qué país juega Erling Haaland?","Which country does Kevin De Bruyne play for?":"¿Con qué país juega Kevin De Bruyne?","Which club is nicknamed “The Blues” and plays at Stamford Bridge?":"¿Qué club apodado «The Blues» juega en Stamford Bridge?","Which German club has the most league titles?":"¿Qué club alemán tiene más ligas?","Who won Euro 2020, played in 2021?":"¿Quién ganó la Eurocopa 2020, jugada en 2021?","Who won the 2006 World Cup?":"¿Quién ganó el Mundial 2006?","Who won the 2002 World Cup?":"¿Quién ganó el Mundial 2002?","Which country is Robert Lewandowski from?":"¿De qué país es Robert Lewandowski?","Which club did Pelé spend most of his career at?":"¿En qué club pasó Pelé casi toda su carrera?","Which Dutch club is famous for its De Toekomst academy?":"¿Qué club neerlandés es famoso por su cantera De Toekomst?","Who won the 2022 Ballon d'Or?":"¿Quién ganó el Balón de Oro 2022?","Which country won the 2019 Women's World Cup?":"¿Qué país ganó el Mundial femenino 2019?","Which club plays at the Allianz Arena?":"¿Qué club juega en el Allianz Arena?","Which Premier League club is nicknamed the Toffees?":"¿Qué club de la Premier es apodado los Toffees?","Who was top scorer at the 2022 World Cup?":"¿Quién fue el máximo goleador del Mundial 2022?","Which country won Euro 2012?":"¿Qué país ganó la Eurocopa 2012?","Who scored the winning goal in the 2010 World Cup final?":"¿Quién marcó el gol del triunfo en la final del Mundial 2010?","Who scored a hat-trick in the 1966 World Cup final?":"¿Quién marcó un triplete en la final del Mundial 1966?","Who scored 13 goals at the 1958 World Cup?":"¿Quién marcó 13 goles en el Mundial 1958?","Which is the only goalkeeper to win the Ballon d'Or?":"¿Cuál es el único portero que ha ganado el Balón de Oro?","Who won Euro 2004?":"¿Quién ganó la Eurocopa 2004?","Which club won the first European Cup in 1956?":"¿Qué club ganó la primera Copa de Europa en 1956?","Who is the Premier League's all-time top scorer?":"¿Quién es el máximo goleador histórico de la Premier?","Which club did Porto beat in the 2004 Champions League final?":"¿A qué club venció el Porto en la final de Champions 2004?","Who scored the golden goal in the Euro 2000 final?":"¿Quién marcó el gol de oro en la final de la Eurocopa 2000?","Which country won Euro 1992 after a late call-up?":"¿Qué país ganó la Eurocopa 1992 tras ser convocado a última hora?","Who captained Italy to the 2006 World Cup?":"¿Quién fue el capitán de Italia en el Mundial 2006?","Which nation won the first Africa Cup of Nations in 1957?":"¿Qué nación ganó la primera Copa África en 1957?","Where was the 1950 World Cup held?":"¿Dónde se celebró el Mundial 1950?","Which club did Brian Clough lead to two European Cups?":"¿A qué club llevó Brian Clough a dos Copas de Europa?","Who won the 1998 World Cup Golden Boot?":"¿Quién ganó la Bota de Oro del Mundial 1998?","Which club did Alex Ferguson manage before Manchester United?":"¿Qué club dirigió Alex Ferguson antes del Manchester United?","Who scored two headers in the 1998 World Cup final?":"¿Quién marcó dos cabezazos en la final del Mundial 1998?","Who did Liverpool beat on penalties in the 2005 Champions League final?":"¿A quién venció el Liverpool por penaltis en la final de 2005?","Who won the first Premier League title in 1992–93?":"¿Quién ganó la primera Premier League, 1992–93?","Which country did George Weah represent?":"¿A qué país representó George Weah?","Who was the first Asian team to reach a World Cup semi-final?":"¿Cuál fue el primer equipo asiático en semifinales de un Mundial?","Which club won the 1995 Champions League with a young squad?":"¿Qué club ganó la Champions 1995 con una plantilla joven?","Who won the 1970 World Cup?":"¿Quién ganó el Mundial 1970?","Who is the all-time top scorer in World Cup history?":"¿Quién es el máximo goleador de la historia de los Mundiales?","Which club did Diego Maradona lead to Serie A titles?":"¿A qué club llevó Maradona a ganar la Serie A?","Which country won the first Women's World Cup in 1991?":"¿Qué país ganó el primer Mundial femenino en 1991?","Which stadium hosted the 1966 World Cup final?":"¿Qué estadio acogió la final del Mundial 1966?","Who won the 2012 Champions League final on penalties?":"¿Quién ganó la final de Champions 2012 por penaltis?","90 minutes":"90 minutos","80 minutes":"80 minutos","100 minutes":"100 minutos","120 minutes":"120 minutos","45 minutes":"45 minutos","40 minutes":"40 minutos","30 minutes":"30 minutos","50 minutes":"50 minutos","11 metres":"11 metros","9 metres":"9 metros","13 metres":"13 metros","16 metres":"16 metros","Goalkeeper":"Portero","Captain":"Capitán","Defender":"Defensa","Striker":"Delantero","Brace":"Doblete","Treble":"Triplete","Triple":"Triple","UAE":"EAU","Throw-in":"Saque de banda","Corner":"Córner","Goal kick":"Saque de puerta","Drop ball":"Balón a tierra","Arm and hand":"Brazo y mano","Head":"Cabeza","Chest":"Pecho","Thigh":"Muslo","Own goal":"Autogol","Back pass":"Cesión","Offside":"Fuera de juego","Foul":"Falta","Scotland":"Escocia","Wales":"Gales","Every 4 years":"Cada 4 años","Every 2 years":"Cada 2 años","Every 3 years":"Cada 3 años","Every 5 years":"Cada 5 años","Penalty":"Penalti","Penalty area":"Área de penalti","Centre circle":"Círculo central","Technical area":"Área técnica","Halfway line":"Línea de medio campo","Centre spot":"Punto central","Penalty spot":"Punto de penalti","Corner flag":"Banderín de córner","Goal line":"Línea de gol","USA":"EE. UU.","Czech Republic":"República Checa","West Germany":"Alemania Occidental","Bayern Munich":"Bayern de Múnich"});
+  /* market + remaining football names */
+  Object.assign(AR, {"Cesc Fàbregas":"سيسك فابريغاس","Carlos Tevez":"كارلوس تيفيز","Romário":"روماريو","Matt Busby":"مات بازبي","Schalke 04":"شالكه 04","Leverkusen":"ليفركوزن","Köln":"كولن","Hamburg":"هامبورغ","Flamengo":"فلامنغو","Palmeiras":"بالميراس","PSV":"آيندهوفن","Feyenoord":"فاينورد","AZ":"ألكمار","Schalke":"شالكه","Burnley":"بيرنلي","Brighton":"برايتون","Southampton":"ساوثهامبتون","Olivier Giroud":"أوليفييه جيرو","Julián Álvarez":"خوليان ألفاريز","David Villa":"دافيد فيا","Xavi":"تشافي","Fernando Torres":"فرناندو توريس","Bobby Charlton":"بوبي تشارلتون","Martin Peters":"مارتن بيترز","Eusébio":"أوزيبيو","Puskás":"بوشكاش","Manuel Neuer":"مانويل نوير","Iker Casillas":"إيكر كاسياس","Reims":"ريمس","Deportivo":"ديبورتيفو","Lyon":"ليون","Sylvain Wiltord":"سيلفان ويلتورد","Paolo Maldini":"باولو مالديني","Francesco Totti":"فرانشيسكو توتي","Derby County":"ديربي كاونتي","Batistuta":"باتيستوتا","Celtic":"سلتيك","Rangers":"رينجرز","Dundee United":"دندي يونايتد","Petit":"بيتي","Boca Juniors":"بوكا جونيورز","Villa Park":"فيلا بارك","Goodison Park":"غوديسون بارك","Market":"السوق","My investments":"استثماراتي","Total money":"إجمالي المال","Even":"متعادل","coin":"عملة","coins":"عملات","Put in":"المبلغ المستثمر","Worth now":"القيمة الآن","Cashed profit":"الربح المحصّل","Wins / losses":"ربح / خسارة","Best sale":"أفضل بيع","Worst sale":"أسوأ بيع","Chart":"الرسم البياني","Sell all":"بيع الكل","No coins yet.":"لا توجد عملات بعد.","Go to market":"اذهب إلى السوق","History":"السجل","Show less":"عرض أقل","Show all":"عرض الكل","24H HIGH":"أعلى 24 ساعة","24H LOW":"أدنى 24 ساعة","LAST HOUR":"آخر ساعة","7 DAYS":"7 أيام","Risk":"المخاطرة","Top riser":"الأكثر ارتفاعًا","Top faller":"الأكثر هبوطًا","Candles":"الشموع","Line":"خطي","Reset":"إعادة ضبط","All":"الكل","Cash":"النقد","Buy":"شراء","Sell":"بيع","You own":"تملك","You don’t own this yet":"لا تملك هذه العملة بعد","Auto trade and alerts":"التداول التلقائي والتنبيهات","Stop loss":"وقف الخسارة","Sell if it drops":"بع إذا انخفض","Take profit":"جني الأرباح","Buy dip":"الشراء عند الهبوط","Alert":"تنبيه","Custom":"مخصص","Set":"تعيين","Drops":"ينخفض","Rises":"يرتفع","Bought!":"تم الشراء!","Not enough coins":"العملات غير كافية","Nothing to sell":"لا شيء للبيع","Buy this coin first":"اشترِ هذه العملة أولًا","8 orders max":"8 أوامر كحد أقصى","Auto order set":"تم ضبط الأمر التلقائي","Alert set":"تم ضبط التنبيه","Enter a valid %":"أدخل نسبة صحيحة","High risk":"مخاطرة عالية"});
+  Object.assign(ES, {"Market":"Mercado","My investments":"Mis inversiones","Total money":"Dinero total","Even":"Sin cambios","coin":"moneda","coins":"monedas","Put in":"Invertido","Worth now":"Valor actual","Cashed profit":"Ganancia cobrada","Wins / losses":"Ganadas / perdidas","Best sale":"Mejor venta","Worst sale":"Peor venta","Chart":"Gráfico","Sell all":"Vender todo","No coins yet.":"Aún no tienes monedas.","Go to market":"Ir al mercado","History":"Historial","Show less":"Ver menos","Show all":"Ver todo","24H HIGH":"MÁX. 24 H","24H LOW":"MÍN. 24 H","LAST HOUR":"ÚLTIMA HORA","7 DAYS":"7 DÍAS","Risk":"Riesgo","Top riser":"Mayor subida","Top faller":"Mayor caída","Candles":"Velas","Line":"Línea","Reset":"Reiniciar","All":"Todo","Cash":"Efectivo","Buy":"Comprar","Sell":"Vender","You own":"Tienes","You don’t own this yet":"Aún no la tienes","Auto trade and alerts":"Órdenes automáticas y alertas","Stop loss":"Limitar pérdidas","Sell if it drops":"Vender si baja","Take profit":"Recoger ganancias","Buy dip":"Comprar en la caída","Alert":"Alerta","Custom":"Personalizado","Set":"Fijar","Drops":"Baja","Rises":"Sube","Bought!":"¡Comprado!","Not enough coins":"Monedas insuficientes","Nothing to sell":"Nada que vender","Buy this coin first":"Primero compra esta moneda","8 orders max":"Máximo 8 órdenes","Auto order set":"Orden automática creada","Alert set":"Alerta creada","Enter a valid %":"Introduce un % válido","High risk":"Alto riesgo"});
+  RULES.push([/^Paid (.*)$/, 'المدفوع $1'], [/^Bought (.*)$/, 'اشتريت $1'], [/^Sold (.*)$/, 'بعت $1'], [/^\((up|down) (.*)\)$/, (m, d, v) => '(' + (d === 'up' ? 'ربح ' : 'خسارة ') + v + ')']);
+  ES_RULES.push([/^Paid (.*)$/, 'Pagado $1'], [/^Bought (.*)$/, 'Comprado: $1'], [/^Sold (.*)$/, 'Vendido: $1'], [/^\((up|down) (.*)\)$/, (m, d, v) => '(' + (d === 'up' ? 'ganas ' : 'pierdes ') + v + ')']);
+  AR['No trades yet.'] = 'لا توجد صفقات بعد.'; ES['No trades yet.'] = 'Aún no hay operaciones.';
+  Object.assign(AR, {Firefighter:'رجل الإطفاء','Crane Operator':'مشغّل الرافعة'}); Object.assign(ES, {Firefighter:'Bombero','Crane Operator':'Operador de grúa'});
+  AR['Tap each item to scan it, then count out the change.'] = 'اضغط على كل سلعة لمسحها، ثم أعطِ الباقي.'; ES['Tap each item to scan it, then count out the change.'] = 'Toca cada artículo para escanearlo y luego da el cambio.';
   delete ES.English;
   const DICT = { ar: AR, es: ES }, RULESET = { ar: RULES, es: ES_RULES };
   const orig = new Map(); let lang = 'en';
@@ -10807,7 +11067,7 @@ document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-
     let ov = document.getElementById('dbgOv');
     if (!ov) {
       ov = document.createElement('div'); ov.id = 'dbgOv';
-      ov.innerHTML = '<div class="dbg-panel"><div class="dbg-top"><b>🛠 Debug menu</b><span id="dbgLive" class="dbg-pill"></span><button class="chip" onclick="DBG.close()">✕ Close</button></div><div class="dbg-tabs" id="dbgTabs"></div><div id="dbgBody" class="dbg-body"></div></div>';
+      ov.innerHTML = '<div class="dbg-panel"><div class="dbg-top"><b>Debug</b><span id="dbgLive" class="dbg-pill"></span><button class="chip" onclick="DBG.close()">Close</button></div><div class="dbg-tabs" id="dbgTabs"></div><div id="dbgBody" class="dbg-body"></div></div>';
       document.body.appendChild(ov);
     }
     st.open = true; ov.hidden = false; document.body.classList.add('dbg-open'); adminOn(); render();
@@ -10818,8 +11078,8 @@ document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-
   }
   function renderTabs() {
     const el = document.getElementById('dbgTabs'); if (!el) return;
-    el.innerHTML = [['players', '👥', 'Players (' + live().length + ')'], ['me', '💰', 'Me'], ['tools', '🧰', 'Tools'], ['net', '📡', 'Network']].map(([k, i, l]) => `<button class="${st.tab === k ? 'on' : ''}" onclick="DBG.tab('${k}')">${i} ${l}</button>`).join('');
-    const lv = document.getElementById('dbgLive'); if (lv) { const r = socks.filter(e => e.ready).length; lv.textContent = '● ' + r + '/' + socks.length + ' brokers'; lv.className = 'dbg-pill' + (r ? ' ok' : ''); }
+    el.innerHTML = [['players', 'Players ' + live().length], ['me', 'Me'], ['tools', 'Tools'], ['net', 'Network']].map(([k, l]) => `<button class="${st.tab === k ? 'on' : ''}" onclick="DBG.tab('${k}')">${l}</button>`).join('');
+    const lv = document.getElementById('dbgLive'); if (lv) { const r = socks.filter(e => e.ready).length; lv.textContent = r + '/' + socks.length + ' online'; lv.className = 'dbg-pill' + (r ? ' ok' : ''); }
   }
   function render() {
     if (!st.open) return;
@@ -10850,10 +11110,10 @@ document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-
   function renderList() { const l = document.getElementById('dbgList'); if (l) l.innerHTML = listRows(); const c = document.getElementById('dbgCount'); if (c) c.textContent = live().length; }
   function vPlayers() {
     if (st.sel) return vSheet();
-    return `<div class="ch"><div class="or-h"><h4>👥 Online players</h4><span id="dbgCount">${live().length}</span></div>
+    return `<div class="ch"><div class="or-h"><h4>Online players</h4><span id="dbgCount">${live().length}</span></div>
 <div class="sx-custom"><input id="dbgQ" placeholder="Search username…" value="${escHTML(st.q)}" oninput="DBG.search(this.value)"><button class="b" onclick="DBG.refresh()">⟳</button></div>
 <div id="dbgList">${listRows()}</div></div>
-<div class="ch"><div class="or-h"><h4>📢 Message everyone</h4></div><div class="sx-custom">${inp('bc', 'Announcement…', '', 'maxlength="200"')}<button class="b" onclick="DBG.broadcast()">Send</button></div></div>`;
+<div class="ch"><div class="or-h"><h4>Message everyone</h4></div><div class="sx-custom">${inp('bc', 'Announcement…', '', 'maxlength="200"')}<button class="b" onclick="DBG.broadcast()">Send</button></div></div>`;
   }
   function selState() {
     const el = document.getElementById('dbgSelState'); if (!el) return;
@@ -10870,24 +11130,24 @@ document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-
     const sl = {}; ITEMS.forEach(i => (sl[i.s] = sl[i.s] || []).push(i));
     const item = st.f.item || (ITEMS[0] && ITEMS[0].id);
     const iO = Object.keys(sl).map(s => `<optgroup label="${escHTML(s)}">${sl[s].map(i => `<option value="${escHTML(i.id)}" ${item === i.id ? 'selected' : ''}>${escHTML(i.n)}</option>`).join('')}</optgroup>`).join('');
-    return `<div class="dbg-who"><button class="chip" onclick="DBG.back()">← Back</button><em style="--h:${h53(p.n, 3) % 360}">${escHTML(p.n.slice(0, 1).toUpperCase())}</em><span><b>${escHTML(p.n)}</b><small id="dbgSelState"></small></span></div>
-<div class="ch"><div class="or-h"><h4>💰 Money</h4></div>
-<div class="sx-tabs"><button class="${st.cur === 'clean' ? 'on' : ''}" onclick="DBG.setv('cur','clean')">🪙 Coins</button><button class="${st.cur === 'dirty' ? 'on' : ''}" onclick="DBG.setv('cur','dirty')">💵 Dirty cash</button></div>
+    return `<div class="dbg-who"><button class="chip" onclick="DBG.back()">Back</button><em style="--h:${h53(p.n, 3) % 360}">${escHTML(p.n.slice(0, 1).toUpperCase())}</em><span><b>${escHTML(p.n)}</b><small id="dbgSelState"></small></span></div>
+<div class="ch"><div class="or-h"><h4>Money</h4></div>
+<div class="sx-tabs"><button class="${st.cur === 'clean' ? 'on' : ''}" onclick="DBG.setv('cur','clean')">Coins</button><button class="${st.cur === 'dirty' ? 'on' : ''}" onclick="DBG.setv('cur','dirty')">Dirty cash</button></div>
 <div class="sx-tabs" style="margin-top:6px"><button class="${st.mode === 'give' ? 'on' : ''}" onclick="DBG.setv('mode','give')">Give</button><button class="${st.mode === 'take' ? 'on' : ''}" onclick="DBG.setv('mode','take')">Take</button></div>
 <div class="sx-amts">${[500, 2500, 10000, 100000].map(v => `<button onclick="DBG.money(${v})"><b>${st.mode === 'take' ? '−' : '+'}${fmt(v)}</b><small>${sym}</small></button>`).join('')}</div>
 <div class="sx-custom">${inp('amt', 'Custom amount', 'number', 'min="1" inputmode="numeric"')}<button class="b" onclick="DBG.money()">${st.mode === 'take' ? 'Take' : 'Give'}</button></div></div>
-<div class="ch"><div class="or-h"><h4>💄 Cosmetics</h4></div>
-<button class="sx-key" onclick="DBG.cos('all')"><i>👗</i>Give ALL cosmetics</button>
+<div class="ch"><div class="or-h"><h4>Cosmetics</h4></div>
+<button class="sx-key" onclick="DBG.cos('all')">Give ALL cosmetics</button>
 <div class="sx-custom"><select class="dbg-sel" onchange="DBG.set('item',this.value)">${iO}</select><button class="b" onclick="DBG.cos('one')">Give</button></div></div>
-<div class="ch"><div class="or-h"><h4>⚔️ Invite to a game</h4></div>
+<div class="ch"><div class="or-h"><h4>Invite to a game</h4></div>
 <select class="dbg-sel" onchange="DBG.setv('game',this.value)">${gO}</select>
 <div class="sx-sub">STAKE PER PLAYER (🪙)</div>
 <div class="dbg-chips">${[100, 500, 1000, 5000].map(v => `<button class="chip ${st.stake === v ? 'on' : ''}" onclick="DBG.setv('stake',${v})">${fmt(v)}</button>`).join('')}</div>
 <div class="sx-custom">${inp('stk', 'Custom stake', 'number', 'min="1" inputmode="numeric"')}<button class="chip" onclick="DBG.stakeCustom()">Set</button></div>
-<button class="sx-key" onclick="DBG.invite()"><i>📨</i>Send invite (${fmt(st.stake)} 🪙)</button>
+<button class="sx-key" onclick="DBG.invite()">Send invite (${fmt(st.stake)} 🪙)</button>
 <small class="sx-note">Opens your private room, they get a popup, and the game starts when they accept.</small></div>
-<div class="ch"><div class="or-h"><h4>✉️ Message</h4></div><div class="sx-custom">${inp('dm', 'Message to this player…', '', 'maxlength="200"')}<button class="b" onclick="DBG.dm()">Send</button></div></div>
-<div class="ch"><div class="or-h"><h4>🥾 Kick</h4></div>
+<div class="ch"><div class="or-h"><h4>Message</h4></div><div class="sx-custom">${inp('dm', 'Message to this player…', '', 'maxlength="200"')}<button class="b" onclick="DBG.dm()">Send</button></div></div>
+<div class="ch"><div class="or-h"><h4>Kick</h4></div>
 ${inp('reason', 'Reason (optional)', '', 'maxlength="120"')}
 <select class="dbg-sel" style="margin-top:8px" onchange="DBG.set('mins',this.value)">${[[0, 'No timeout'], [5, 'Lock Connect 5 min'], [30, 'Lock Connect 30 min'], [60, 'Lock Connect 1 hour']].map(([v, l]) => `<option value="${v}" ${String(st.f.mins || 0) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select>
 <div class="row" style="margin-top:8px">${cbtn('kick', '🥾 Kick player', 'Tap again to kick')}</div>
@@ -10896,44 +11156,47 @@ ${inp('reason', 'Reason (optional)', '', 'maxlength="120"')}
 
   function vMe() {
     const p = P(), sym = st.meCur === 'dirty' ? '💵' : '🪙';
-    return `<div class="ch"><div class="or-h"><h4>💰 Wallet · ${escHTML(S.c)}</h4><span>🪙 ${fmt(p.clean)} · 💵 ${fmt(p.dirty)}</span></div>
-<div class="sx-tabs"><button class="${st.meCur === 'clean' ? 'on' : ''}" onclick="DBG.setv('meCur','clean')">🪙 Coins</button><button class="${st.meCur === 'dirty' ? 'on' : ''}" onclick="DBG.setv('meCur','dirty')">💵 Dirty cash</button></div>
+    return `<div class="ch"><div class="or-h"><h4>Wallet · ${escHTML(S.c)}</h4><span>🪙 ${fmt(p.clean)} · 💵 ${fmt(p.dirty)}</span></div>
+<div class="sx-tabs"><button class="${st.meCur === 'clean' ? 'on' : ''}" onclick="DBG.setv('meCur','clean')">Coins</button><button class="${st.meCur === 'dirty' ? 'on' : ''}" onclick="DBG.setv('meCur','dirty')">Dirty cash</button></div>
 <div class="sx-amts">${[500, 2500, 10000, 1000000].map(v => `<button onclick="DBG.meGive(${v})"><b>+${fmt(v)}</b><small>${sym}</small></button>`).join('')}</div>
 <div class="sx-custom">${inp('mg', 'Give custom', 'number', 'min="1"')}<button class="b" onclick="DBG.meGive()">Give</button></div>
 <div class="sx-custom">${inp('ms', 'Set exact ' + (st.meCur === 'dirty' ? 'dirty cash' : 'coins'), 'number', 'min="0"')}<button class="chip" onclick="DBG.meSet()">Set</button></div></div>
-<div class="ch"><div class="or-h"><h4>🔓 Unlocks & resets</h4></div><div class="sx-g2">
-<button onclick="DBG.me('cosAll')"><i>👗</i>All cosmetics</button><button onclick="DBG.me('cosNone')"><i>🧼</i>Default cosmetics</button>
-<button onclick="DBG.me('finish')"><i>⏩</i>Finish wash now</button>
-<button onclick="DBG.me('wheel')"><i>🎡</i>Free wheel spin</button><button onclick="DBG.me('jp')"><i>💎</i>Reset jackpot</button></div>
+<div class="ch"><div class="or-h"><h4>Unlocks & resets</h4></div><div class="sx-g2">
+<button onclick="DBG.me('cosAll')">All cosmetics</button><button onclick="DBG.me('cosNone')">Default cosmetics</button>
+<button onclick="DBG.me('finish')">Finish wash now</button>
+<button onclick="DBG.me('wheel')">Free wheel spin</button><button onclick="DBG.me('jp')">Reset jackpot</button></div>
 <div class="row" style="margin-top:10px">${cbtn('stats', '🗑 Clear game stats', 'Tap again to clear')}${cbtn('quests', '🗑 Reset quests', 'Tap again to reset')}</div></div>`;
   }
 
   function vTools() {
     let kb = '?'; try { let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += k.length + (localStorage.getItem(k) || '').length; } kb = (n / 1024).toFixed(1) + ' KB'; } catch (e) {}
     const errs = errLog.slice().reverse().map(e => `<div class="dbg-err"><b>${escHTML(e.k)}</b> <small>${new Date(e.t).toLocaleTimeString()}</small><br>${escHTML(e.m)}</div>`).join('') || '<div class="or-none">No errors captured.</div>';
-    return `<div class="ch"><div class="or-h"><h4>💾 Save data</h4><span>${kb}</span></div>
-<div class="sx-g2"><button onclick="DBG.tool('copy')"><i>📋</i>Copy save</button><button onclick="DBG.tool('dl')"><i>⬇️</i>Download</button></div>
+    return `<div class="ch"><div class="or-h"><h4>Crypto market speed</h4><span>${cxSpeed()}×</span></div>
+<div class="mn-seg">${[1, 5, 20, 60, 300].map(x => `<button class="${cxSpeed() === x ? 'on' : ''}" onclick="cxSetSpeed(${x});DBG.render()">${x}×</button>`).join('')}</div>
+<button class="chip" onclick="cxSetSpeed(0);DBG.render()">Reset to live prices</button></div>
+<div class="ch"><div class="or-h"><h4>Save data</h4><span>${kb}</span></div>
+<div class="sx-g2"><button onclick="DBG.tool('copy')">Copy save</button><button onclick="DBG.tool('dl')">Download</button></div>
 <textarea class="dbg-ta" placeholder="Paste a save JSON here to load it" oninput="DBG.set('imp',this.value)">${escHTML(st.f.imp || '')}</textarea>
 <div class="row" style="margin-top:8px">${cbtn('imp', '⬆️ Load pasted save', 'Tap again to replace save', 'chip')}${cbtn('wipe', '💣 Wipe all data', 'Tap again to wipe')}</div></div>
-<div class="ch"><div class="or-h"><h4>🚨 Robbery</h4></div><button class="chip" onclick="DBG.close();simRobbery()">Simulate robbery</button></div>
-<div class="ch"><div class="or-h"><h4>🧪 Diagnostics</h4></div>
-<button class="sx-row" onclick="DBG.tool('fps')"><em>📈</em><span><b>FPS meter</b><small>Small counter in the corner</small></span><i class="sw2 ${st.fps ? 'on' : ''}"></i></button>
-<button class="sx-row" onclick="DBG.tool('bot')"><em>🤖</em><span><b>Local test partner</b><small>${testBotEnabled ? 'On' : 'Off'} · test multiplayer alone</small></span><i class="sw2 ${testBotEnabled ? 'on' : ''}"></i></button>
-<div class="sx-g2"><button onclick="toast('🔔 Test toast')"><i>🔔</i>Test toast</button><button onclick="jingle(4)"><i>🔊</i>Test sound</button><button onclick="DBG.tool('reload')"><i>🔄</i>Reload site</button><button onclick="setZoom(100)"><i>🔍</i>Reset zoom</button></div>
+<div class="ch"><div class="or-h"><h4>Robbery</h4></div><button class="chip" onclick="DBG.close();simRobbery()">Simulate robbery</button></div>
+<div class="ch"><div class="or-h"><h4>Diagnostics</h4></div>
+<button class="sx-row" onclick="DBG.tool('fps')"><span><b>FPS meter</b><small>Small counter in the corner</small></span><i class="sw2 ${st.fps ? 'on' : ''}"></i></button>
+<button class="sx-row" onclick="DBG.tool('bot')"><span><b>Local test partner</b><small>${testBotEnabled ? 'On' : 'Off'} · test multiplayer alone</small></span><i class="sw2 ${testBotEnabled ? 'on' : ''}"></i></button>
+<div class="sx-g2"><button onclick="toast('🔔 Test toast')">Test toast</button><button onclick="jingle(4)">Test sound</button><button onclick="DBG.tool('reload')">Reload site</button><button onclick="setZoom(100)">Reset zoom</button></div>
 <small class="sx-note">${escHTML(navigator.userAgent.slice(0, 120))}<br>${innerWidth}×${innerHeight} · dpr ${devicePixelRatio} · profiles on this device: ${Object.keys(S.p).length}</small></div>
-<div class="ch"><div class="or-h"><h4>🐞 Error log</h4><button class="chip" onclick="DBG.tool('clrerr')">Clear</button></div>${errs}</div>`;
+<div class="ch"><div class="or-h"><h4>Error log</h4><button class="chip" onclick="DBG.tool('clrerr')">Clear</button></div>${errs}</div>`;
   }
 
   function vNet() {
     const tr = isTestBotConnected() ? 'Local test partner' : (dc && dc.readyState === 'open') ? 'P2P' : (roomRelayFallbackActive ? 'Online relay' : 'none');
     const row = (a, b) => `<div class="dbg-kv"><span>${a}</span><b>${b}</b></div>`;
-    return `<div class="ch"><div class="or-h"><h4>📡 Presence</h4><span>${live().length} online</span></div>
+    return `<div class="ch"><div class="or-h"><h4>Presence</h4><span>${live().length} online</span></div>
 ${socks.map(e => row(escHTML(e.host), e.ready ? '<i class="ok">● connected</i>' : '<i class="bad">○ down</i>')).join('')}
 ${row('My device id', escHTML(myId))}${row('Heartbeats sent', hbCount)}
-<div class="row" style="margin-top:10px"><button class="chip" onclick="DBG.tool('repres')">↻ Reconnect</button><button class="chip" onclick="DBG.refresh()">⟳ Ask who is online</button></div></div>
-<div class="ch"><div class="or-h"><h4>🏠 My room</h4></div>
+<div class="row" style="margin-top:10px"><button class="chip" onclick="DBG.tool('repres')">Reconnect</button><button class="chip" onclick="DBG.refresh()">⟳ Ask who is online</button></div></div>
+<div class="ch"><div class="or-h"><h4>My room</h4></div>
 ${row('Code', escHTML(roomPin || '—'))}${row('Role', escHTML(roomRole || '—'))}${row('Peer', escHTML(peer || '—'))}${row('Transport', tr)}${row('Lobby rooms seen', Object.keys(lobbyRooms).length)}${row('Listed in lobby', lobbyPublic ? 'yes' : 'no')}
-${roomPin ? '<div class="row" style="margin-top:10px"><button class="chip danger" onclick="disconnectRoom();DBG.render()">🚪 Leave room</button></div>' : ''}</div>`;
+${roomPin ? '<div class="row" style="margin-top:10px"><button class="chip danger" onclick="disconnectRoom();DBG.render()">Leave room</button></div>' : ''}</div>`;
   }
 
   /* ---- actions called from the UI ---- */
@@ -11055,7 +11318,7 @@ ${roomPin ? '<div class="row" style="margin-top:10px"><button class="chip danger
 .rbc.w{border-color:#4ade80;box-shadow:0 0 40px #4ade8066}.rbe{font-size:64px;margin:12px}
 .cxtop{text-align:center;padding:14px;border-radius:20px;background:linear-gradient(135deg,#14532d,#1e1b4b);color:#fff;margin:4px 0 10px}.cxtop small{display:block;opacity:.7}.cxtop>b{display:block;font-size:32px}.cxtop span{font-size:12px;opacity:.9}
 .cxco{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}.cxco button{flex:0 0 88px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:16px;border:2px solid hsl(var(--h) 70% 45%/.4);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
-.cxco button.on{border-color:hsl(var(--h) 90% 60%);background:hsl(var(--h) 60% 18%);box-shadow:0 0 14px hsl(var(--h) 90% 55%/.5);color:#fff}.cxco i{font-style:normal;font-size:26px}.cxco b{font-size:12px}.cxco em{font-style:normal;font-size:11px}
+.cxco button.on{border-color:hsl(var(--h) 90% 60%);background:hsl(var(--h) 60% 18%);box-shadow:0 0 14px hsl(var(--h) 90% 55%/.5);color:#fff}.cxco i{font-style:normal;font-size:26px}.cxco .btcic{width:40px;height:40px;box-sizing:border-box;border:2px solid #ffd08a;font-size:27px;vertical-align:middle}.cxco .aceic{width:40px;height:40px;vertical-align:middle}.cxco b{font-size:12px}.cxco em{font-style:normal;font-size:11px}
 .cxpr{display:flex;align-items:baseline;justify-content:center;gap:10px}.cxpr b{font-size:28px}#cxch svg{display:block;width:100%;margin:6px 0}
 .cxrow{display:flex;gap:6px;margin:8px 0}.cxrow>button{flex:1;padding:9px 4px;border-radius:20px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;font-weight:700;cursor:pointer}.cxrow>button.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#000}
 .cxtr{text-align:center}.cxtr p{margin:0}.cxbs{display:flex;gap:10px}.cxbs button{flex:1;padding:12px;border:0;border-radius:16px;font:inherit;font-size:20px;font-weight:900;color:#04120a;background:#46e07a;box-shadow:0 5px 0 #1f8f48;margin-bottom:5px;cursor:pointer}.cxbs button+button{background:#ff5d6c;box-shadow:0 5px 0 #a8303c}.cxbs button:active{transform:translateY(4px);box-shadow:none}.cxbs button:disabled{opacity:.35;cursor:default}.cxbs small{display:block;font-size:12px}
@@ -11063,6 +11326,57 @@ ${roomPin ? '<div class="row" style="margin-top:10px"><button class="chip danger
 .cxau{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.cxau button{padding:10px 6px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;font-size:12px;cursor:pointer}
 .cxver{text-align:center;padding:16px;border-radius:20px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card));box-shadow:0 0 22px color-mix(in srgb,var(--c) 35%,transparent)}.cxver i{display:block;font-style:normal;font-size:40px}.cxver span{display:block;font-weight:800}.cxver b{display:block;font-size:34px;color:var(--c)}.cxver small{opacity:.65}
 .cxpos>div:not(.cxrow){display:flex;justify-content:space-between;gap:8px;margin:3px 0}.cxh{display:flex;justify-content:space-between;align-items:center;gap:8px}.cxh small{display:block;opacity:.6;font-size:11px}
+#cxch{touch-action:pan-y;cursor:grab;user-select:none}
+.cxbox{border:1px solid var(--bd2);border-radius:14px;padding:12px;margin-top:10px}
+.cxtools{display:flex;gap:6px;align-items:center;justify-content:flex-end}.cxtools button{border:1px solid var(--bd2);border-radius:8px;background:none;color:var(--tx);font:inherit;min-width:40px;padding:6px 10px;cursor:pointer}.cxtools button:first-child{margin-right:auto}.cxtools span{font-size:12px;opacity:.6}
+.cxcash{font-size:12px;opacity:.6;margin-top:6px}
+/* laundry + auto trade */
+.lw{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:18px;background:#141a22;border:2px solid var(--a,#0891d1);color:#fff}
+.lw-top{display:flex;align-items:center;gap:12px}.lw-top b{display:block;font-size:17px}.lw-top small,.lw-top em{font-style:normal;font-size:12px;opacity:.75}
+.lw-drum{position:relative;flex:none;width:54px;height:54px;border-radius:50%;border:5px solid #cfd6dd;background:radial-gradient(circle at 35% 30%,#bfe9ff,var(--a,#0891d1) 70%);box-shadow:inset 0 0 10px #0008;display:grid;place-items:center}
+.lw-drum span{grid-area:1/1;font-size:20px}.lw-drum span+span{font-size:13px;transform:translate(10px,-10px)}
+.lw-drum.spin span{animation:lwspin 1.1s linear infinite}@keyframes lwspin{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.lw-drum.spin span{animation:none}}
+.lw p{margin:0;font-size:12px;opacity:.85}
+.lw-btns{display:flex;gap:8px}.lw-btns button{flex:1;display:flex;flex-direction:column;gap:2px;padding:10px 6px;border-radius:14px;border:1px solid #fff3;background:#ffffff14;color:#fff;font:inherit;cursor:pointer}
+.lw-btns button:active{transform:scale(.97)}.lw-btns b{font-size:19px}.lw-btns small{font-size:11px;opacity:.7}.lw-btns span{font-size:12px;color:#7dffaa}.lw-btns i{font-style:normal;font-size:11px;color:#ffc46b}
+.lw-info{display:flex;justify-content:space-between;gap:8px;font-size:11px;opacity:.8}
+.at-tabs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;border-bottom:1px solid var(--bd2)}
+.at-tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--tx);font:inherit;font-size:12px;padding:8px 2px;opacity:.55;cursor:pointer}.at-tabs button.on{opacity:1;border-bottom-color:var(--ac)}
+.at-hint{margin:10px 0 0;font-size:12px;opacity:.6}
+.at-row{display:flex;gap:6px;margin-top:8px}.at-row button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--bd2);background:none;color:var(--tx);font:inherit;cursor:pointer}.at-row button.on,.at-row button.go{border-color:var(--ac);color:var(--ac)}
+.at-row input{flex:2;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--bd2);background:var(--inp);color:var(--tx);font:inherit}
+.at-item{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd2);font-size:13px}.at-item button{background:none;border:0;color:var(--bad);cursor:pointer;padding:4px 8px}
+/* portfolio */
+.pf-hero{margin-top:10px;padding:18px 16px;border-radius:22px;color:#fff;background:radial-gradient(120% 90% at 0 0,#1f6f4a,transparent 60%),radial-gradient(120% 90% at 100% 100%,#4b2a8a,transparent 60%),#10131c;border:1px solid #ffffff1f}
+.pf-hero>small{display:block;opacity:.7;font-size:12px}.pf-hero>b{display:block;font-size:34px;line-height:1.2}
+.pf-pill{display:inline-block;margin-top:4px;padding:4px 10px;border-radius:99px;background:#0006;font-size:12px;font-weight:700}
+.pf-mix{display:flex;align-items:center;gap:16px;margin-top:14px}
+.pf-ring{flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center}.pf-ring i{width:74px;height:74px;border-radius:50%;background:#10131c;display:grid;place-content:center;text-align:center;font:800 22px system-ui}.pf-ring small{display:block;font-size:10px;font-weight:500;opacity:.6}
+.pf-mix ul{flex:1;min-width:0;list-style:none;margin:0;padding:0;font-size:12px}.pf-mix li{display:flex;align-items:center;gap:7px;padding:2px 0}.pf-mix li em{width:8px;height:8px;border-radius:50%}.pf-mix li span{flex:1}
+.pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:10px;border-radius:16px;overflow:hidden;background:var(--bd2)}.pf-stats div{background:var(--card);padding:10px 6px;text-align:center}.pf-stats small{display:block;font-size:11px;opacity:.6}.pf-stats b{font-size:13px;overflow-wrap:anywhere}
+.pf-coin{margin-top:10px;padding:12px;border-radius:18px;border:1px solid hsl(var(--h,0) 70% 50%/.45);background:linear-gradient(120deg,hsl(var(--h,0) 75% 50%/.18),transparent 60%),var(--card)}
+.pf-row{display:flex;align-items:center;gap:10px}.pf-row>i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:20px;background:hsl(var(--h) 70% 45%/.35)}.pf-row small{display:block;font-size:11px;opacity:.65}.pf-row svg{flex:1;min-width:0;height:34px}.pf-val{text-align:right}
+.pf-val small{opacity:1;font-weight:700}
+.pf-btns{display:flex;gap:8px;margin-top:10px}.pf-btns button,.pf-empty button,.pf-log button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--bd2);background:none;color:var(--tx);font:inherit;cursor:pointer}.pf-btns .sell{color:var(--bad);border-color:currentColor}
+.pf-empty{text-align:center}.pf-empty button{display:block;width:100%;margin-top:10px}
+.pf-log{margin-top:14px}.pf-log h4{margin:0 0 4px}.pf-log p{display:flex;align-items:center;gap:10px;margin:0;padding:9px 0;border-bottom:1px solid var(--bd2);font-size:13px}.pf-log p span{flex:1}.pf-log p small{display:block;font-size:11px;opacity:.55}.pf-log em{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--gl)}.pf-log button{width:100%;margin-top:8px}
+/* achievements */
+.ac-all{width:100%;margin-top:12px;padding:11px;border:0;border-radius:12px;background:#ffd45c;color:#211800;font:inherit;font-weight:800;cursor:pointer}
+.ac-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}.ac-tabs button{padding:7px 12px;border-radius:99px;border:1px solid var(--bd2);background:none;color:var(--tx);font:inherit;font-size:13px;cursor:pointer}.ac-tabs button.on{border-color:var(--ac);color:var(--ac)}
+.ac-row{display:flex;align-items:center;gap:12px;margin-top:8px;padding:12px;border-radius:14px;border:1px solid var(--bd2);background:var(--card)}.ac-row>div{flex:1;min-width:0}.ac-row b{font-size:14px}.ac-row small{font-size:11px;opacity:.6}.ac-row .pbar{margin:6px 0 3px}.ac-row>span{font-size:13px;font-weight:700}.ac-row>button{padding:9px 12px;border:0;border-radius:10px;background:#ffd45c;color:#211800;font:inherit;font-weight:800;cursor:pointer}.ac-row.done{opacity:.5}
+/* half / third bet buttons */
+.bfrac{display:flex;justify-content:center;gap:10px;margin:8px 0 4px;direction:ltr}
+.bfrac button{width:56px;height:48px;border-radius:14px;border:2px solid #5b6b8c;background:#1c2a47;color:#fff;font:800 20px system-ui,sans-serif;box-shadow:inset 0 1px 0 #fff2,0 3px 0 #0006;cursor:pointer;touch-action:manipulation}
+.bfrac button:active{transform:translateY(2px);box-shadow:none}
+.pchip[data-b="5000"],.pchip[data-mp-casino-bet="5000"],.pchip[data-mp-stake="5000"],.pchip[data-mpg="5000"],.rt[data-t="5000"]{--c:#d6204b}
+.pchip[data-b="10000"],.pchip[data-mp-casino-bet="10000"],.pchip[data-mp-stake="10000"],.pchip[data-mpg="10000"],.rt[data-t="10000"]{--c:#0e8f8a}
+/* bet picker on one small row */
+.betrow{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;direction:ltr}
+.betrow .pchips{flex:1 1 0;min-width:0;max-width:250px;display:flex;flex-wrap:nowrap!important;gap:3px!important;margin:0;padding:6px 0;overflow:visible!important}
+.betrow .pchips .pchip{flex:1 1 0!important;width:auto!important;height:auto!important;min-width:0;max-width:38px;aspect-ratio:1/1;margin:0!important}
+.betrow .pchips .pchip::before{inset:10%}.betrow .pchips .pchip span{inset:18%;font-size:clamp(8px,2.4vw,11px)}
+.betrow .bfrac{flex:none;gap:4px;margin:0}.betrow .bfrac button{width:30px;height:30px;padding:0;border-radius:9px;border-width:1px;font-size:15px;box-shadow:0 2px 0 #0006}
 .cxx{border:0;background:none;color:#ff5d6c;cursor:pointer}
 .jcv{display:block;width:100%;max-width:360px;margin:8px auto;border-radius:14px;touch-action:none;user-select:none}
 #subnav{display:flex;gap:6px;margin:8px 0;padding:5px;border-radius:18px;background:var(--card);border:1px solid var(--gl)}#subnav[hidden]{display:none}
