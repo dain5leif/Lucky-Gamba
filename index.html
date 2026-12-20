@@ -15663,8 +15663,17 @@ header #hav{display:none}
       if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') say('Sign in failed: ' + (e.code || 'error'));
     });
   }
-  function signOutAsk(){
-    if (confirm('Log out of ' + (user.email || user.displayName) + '?\nYour progress stays on this device and in your account.')) { closeMenu(); auth.signOut(); }
+  async function signOutAsk(){
+    if (!user) return;
+    if (!confirm('Log out of ' + (user.email || user.displayName) + '?\nYour progress is saved to your account, and this device goes back to the welcome screen.')) return;
+    closeMenu();
+    say('☁️ Saving your progress…');
+    var ok = await push(true);
+    if (!ok && !confirm('Could not save your latest progress to the cloud.\nLog out anyway? Progress that was not synced will be lost on this device.')) return;
+    window.__lgNoSave = true;                           /* stop the game from re-saving over the wipe */
+    ['lv1', 'lg_cx_clock', 'lv_plrisk', 'lg_cloud_uid', 'lg_cloud_ts'].forEach(function(k){ ls(k, null); });
+    try { await auth.signOut(); } catch (e) {}
+    location.reload();                                  /* fresh state, so the welcome card appears */
   }
 
   var menu = document.createElement('div');
@@ -15684,7 +15693,7 @@ header #hav{display:none}
       if (ok) { closeMenu(); say('☁️ Progress synced'); } else { sy.firstChild.textContent = '☁️ Sync now'; say('Sync failed, try again'); }
     };
     var lo = document.createElement('button'); lo.type = 'button';
-    lo.innerHTML = '<span>🚪 Log out</span><small>Your progress stays saved</small>';
+    lo.innerHTML = '<span>🚪 Log out</span><small>Saves first, then returns to the welcome screen</small>';
     lo.onclick = signOutAsk;
     menu.appendChild(sy); menu.appendChild(lo);
     var r = btn.getBoundingClientRect();
