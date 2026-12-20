@@ -354,6 +354,29 @@ nav b{display:block;font-size:19px;margin-bottom:1px}
 .hx-pivot .hx-pay{grid-template-columns:1fr 1fr}
 .hx-pivot .hx-tier{padding:12px 6px}
 @media (prefers-reduced-motion:reduce){.hx-stop,.hx-tier,.hx-gc,.hx-key,.hx-loot{transition:none}}
+.hx2-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%;max-width:270px;margin:0 auto;padding:8px;border-radius:14px;background:radial-gradient(circle at 50% 0,#1d1d3a,#07070f);border:1px solid var(--gl)}
+.hx2-c{aspect-ratio:1.15;border-radius:8px;background:#ffffff0d;display:grid;place-items:center;font-style:normal;font-size:22px;transition:background .15s,box-shadow .15s}
+.hx2-c.goal{background:#22d37a22;box-shadow:inset 0 0 0 1px #22d37a66}
+.hx2-c.next{background:#ffd24a1f;box-shadow:inset 0 0 0 1px #ffd24a77}
+.hx2-c.guard{background:#ff2b6a33;box-shadow:0 0 12px #ff4d6d99,inset 0 0 0 1px #ff4d6d}
+.hx2-c.me{background:#38bdf822;box-shadow:0 0 12px #38bdf8}
+.hx2-pad{display:flex;gap:8px;justify-content:center}.hx2-pad .b{flex:1;max-width:90px;padding:10px 0;font-size:18px}
+.hx2-rule{text-align:center;font-size:13px;padding:8px 10px;border-radius:12px;background:#ffffff0d;border:1px solid var(--bd2)}
+.hx2-ord{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}.hx2-ord b{border:1.5px solid;border-radius:99px;padding:2px 9px;font-size:12px}
+.hx2-wires{display:flex;flex-direction:column;gap:7px}
+.hx2-wire{position:relative;height:36px;border-radius:10px;background:#0b0b18;border:1px solid #ffffff1a;cursor:pointer;display:flex;align-items:center;padding:0 10px;overflow:hidden;color:var(--tx)}
+.hx2-wire .ln{height:6px;border-radius:99px;transition:width .25s,opacity .25s}
+.hx2-wire em{margin-left:auto;font:800 11px system-ui;opacity:.7}
+.hx2-wire.cut{pointer-events:none;opacity:.5}.hx2-wire.cut .ln{width:6%!important;opacity:.25;box-shadow:none!important}
+.hx2-wire.bad{animation:hx2shake .3s}
+@keyframes hx2shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hx2-roof{position:relative;height:150px;border-radius:14px;overflow:hidden;background:linear-gradient(#0b0f2e,#2a1050 70%,#4a1d5e);border:1px solid var(--gl);touch-action:manipulation;cursor:pointer}
+.hx2-ground{position:absolute;left:0;right:0;bottom:0;height:26px;background:#14161d;border-top:2px solid #ffffff33}
+.hx2-run{position:absolute;left:46px;bottom:26px;font-size:30px;line-height:1;z-index:3;transform:scaleX(-1)}
+.hx2-run.hit{animation:hx2blink .25s 3}
+@keyframes hx2blink{50%{opacity:.2}}
+.hx2-ob{position:absolute;bottom:26px;font-size:26px;line-height:1;z-index:2}
+.hx2-pit{position:absolute;bottom:0;height:26px;z-index:2;background:linear-gradient(#000,#3a0a1a);border-left:2px solid #ff4d6d;border-right:2px solid #ff4d6d}
 
 .home-hero{display:flex;gap:10px;align-items:center;background:radial-gradient(120% 120% at 100% 0,color-mix(in srgb,var(--ac2) 28%,var(--card)),var(--card));overflow:hidden}
 .home-hero small{letter-spacing:.2em;opacity:.6;font-size:10px}.home-hero h2{margin:2px 0 6px;font-size:30px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1061,6 +1084,14 @@ svg.cv.em_lol .cv-head,svg.cv.em_rage .cv-head,svg.cv.em_love .cv-head,svg.cv.em
 .sx-th.on::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--ac);font-weight:900}
 [data-t=crimson].sx-th{--tx:#f2f2f5}
 .sx-note{display:block;margin-top:8px;font-size:12px;opacity:.65}
+.sx-io{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sx-io button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:14px;border:1px solid var(--bd2);background:var(--card);color:var(--tx);font:700 14px system-ui;cursor:pointer;text-align:left}
+.sx-io button small{font-weight:500;font-size:11px;opacity:.65}
+.sx-io button.go{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#000;border-color:transparent}
+.sx-io button.go small{opacity:.8}
+.sx-io button.confirming{background:#c1121f;color:#fff;border-color:#c1121f}
+.sx-ta{display:block;width:100%;box-sizing:border-box;margin-top:10px;min-height:70px;max-height:160px;resize:vertical;padding:10px;border-radius:12px;border:1px solid var(--bd2);background:var(--bg);color:var(--tx);font:12px ui-monospace,Menlo,Consolas,monospace}
+.sx-found{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--ac);background:var(--card);font-size:13px;line-height:1.4}
 .sx-row{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:10px 12px;border-radius:16px;border:2px solid var(--bd2);background:var(--gl);color:var(--tx);font:inherit;text-align:left;cursor:pointer}
 .sx-row em{font-style:normal;width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--card);font-size:20px;border:1px solid var(--bd2)}
 .sx-row span{flex:1;min-width:0;display:flex;flex-direction:column}.sx-row b{font-size:14px}.sx-row small{opacity:.65;font-size:11px}
@@ -1522,6 +1553,7 @@ body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;b
 .bx .bx-act button,.bx .bx-act span{flex:1 1 120px;min-height:46px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:calc(var(--r)*.55);font:700 13px system-ui;padding:8px 12px}
 .bx .bx-act .bx-main{background:var(--a);color:var(--on);border:0;box-shadow:0 4px 0 #0004}
 .bx .bx-act .bx-main:active{transform:translateY(3px);box-shadow:0 1px 0 #0004}
+.bx .bx-act .bx-main:disabled,.bz-collect-all:disabled{filter:grayscale(1);opacity:.45;box-shadow:none;transform:none;cursor:default}
 .bx .bx-act .bx-alt,.bx .bx-act span{background:transparent;color:inherit;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);box-shadow:none}
 .bx button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .bx.lock .bx-body{opacity:.6}
@@ -1631,6 +1663,7 @@ body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;b
   <span id="hname" class="hname"></span>
   <div id="empk" class="empk" hidden></div>
   <button id="musBtn" class="wal m mus-btn" onclick="npToggle()" title="Show music player" aria-label="Show music player" style="display:none"><i id="musIc">🎵</i><span class="meq"><span></span><span></span><span></span></span></button>
+  <button id="acctBtn" type="button" aria-label="Sign in with Google" title="Sign in to save your progress online" hidden></button>
   <div class="bal"><div class="wal c" id="wc"><i>🪙</i><b id="bc"></b></div><div class="wal d" id="wd"><i>💵</i><b id="bd"></b></div></div>
 <div id="np" class="np"></div>
 </header>
@@ -2958,8 +2991,8 @@ const ANIME_PACK = (() => {
     try { q = eqNow(); if (q) g = geom(q, ground, t); } catch (e) { q = null; }
     _drawMan(c, x, ground, t);
     if (!q) return;
-    const top = TOPS[q.top], hat = HATS[q.hat], face = FACES[q.face], nk = NECKS[q.neck], expr = q.expr && q.expr !== 'none' && FACE_OWN[q.expr] ? FACES[q.expr] : null;
-    if (!top && !hat && !face && !nk && !expr) return;
+    const top = TOPS[q.top], hat = HATS[q.hat], face = FACES[q.face], nk = NECKS[q.neck];
+    if (!top && !hat && !face && !nk) return;
     c.save();
     try {
       const gh = typeof GEARSHOW !== 'undefined' && GEARSHOW && HEADGEAR.includes(GEARSHOW.armor);
@@ -2969,10 +3002,9 @@ const ANIME_PACK = (() => {
         c.lineCap = 'round'; c.lineJoin = 'round'; top(c, o);
       }
       if (nk) { c.lineCap = 'round'; c.lineJoin = 'round'; nk(c, x, g.neck, t); }
-      if ((hat || face || expr) && !gh) {
+      if ((hat || face) && !gh) {
         c.save(); if (MANPOSE) { c.translate(x, g.neck); c.rotate(MANPOSE.tilt); c.translate(-x, -g.neck); }
         c.lineCap = 'round'; c.lineJoin = 'round';
-        if (expr) expr(c, x, g.headY, t);
         if (face) face(c, x, g.headY, t);
         if (hat) hat(c, x, g.headY - 15, { headY: g.headY, t });
         c.restore();
@@ -3305,6 +3337,7 @@ function drawMan(c, x, ground, t) {
   const exOn = !!FACE_OWN[e.expr] && !(GEARSHOW && HEADGEAR.includes(GEARSHOW.armor));   // an Expression design draws its own eyes, brows and mouth
   const blink = MANPOSE && MANPOSE.shut || t % 3.7 < .12;
   c.fillStyle = ink; c.strokeStyle = ink; c.lineWidth = 2.6;
+  if (exOn) { c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; ANIME_PACK.FACES[e.expr](c, x, headY, t); c.restore(); }
   if (e.face !== 'shades' && e.face !== 'visor' && !exOn) for (const s of [-1, 1]) {
     const ex = x + s * 8;
     c.beginPath(); c.moveTo(ex - s * 5.5, headY - 11.5); c.lineTo(ex + s * 4, headY - 9); c.stroke();                   // brows, set low: he means business
@@ -4280,6 +4313,7 @@ function openSetup() {
       </div>
     </div>
     <div id="suerr" class="su-err" role="alert"></div>
+    <div class="su-acct"><button id="suG" type="button" class="su-g" onclick="window.lgGoogle&&lgGoogle()"></button><small id="suGh"></small></div>
     <p>Meet your character. You can dress them up in the Cosmetics tab.</p>
     <div class="su-foot"><button class="su-go" onclick="suGo()">🎰 Enter Lucky Gamba</button></div></div>`;
   document.body.appendChild(d);
@@ -4826,6 +4860,7 @@ function normalizeState(raw) {
       clean: money(value.clean) + 250 * (2 ** Math.min(8, money(value.wl)) - 1),
       dirty: money(value.dirty) + (job ? job.a : 0),
       laundered: money(value.laundered),
+      al: value.al === 0 ? 0 : 1,
       wl: 0,
       em: typeof value.em === 'string' && value.em.length <= 8 ? value.em : '😎',
       av: typeof value.av === 'string' && value.av.startsWith('data:image/') ? value.av : null,
@@ -4872,6 +4907,7 @@ const avh = p => {
 
 let plBatch = false, plSaveT = 0, plRefT = 0;      // true while a Plinko ball is being paid out
 function save() {
+  if (window.__lgNoSave) return;
   if (plBatch) { if (!plSaveT) plSaveT = setTimeout(save, 700); return; }
   clearTimeout(plSaveT); plSaveT = 0;
   try { localStorage.setItem('lv1', JSON.stringify(S)); } catch (e) {}
@@ -4929,6 +4965,9 @@ function rec(g, net, win, who) {
   save();
   refresh();
 }
+/* skill & aim games pay this much more than their base amounts, to keep them level with jobs (see JPAY) */
+const SKPAY = 1.5;
+const sk = n => Math.round(n * SKPAY);
 function earn(g, n) {
   P().clean += n;
   rec(g, n, 1);
@@ -5829,7 +5868,7 @@ const JSHIFT = { burger: 45, wash: 50, stock: 45, cash: 45, ride: 40, fire: 45, 
 let jobCur = 'cash';
 const jrankOf = n => n >= 40 ? 'Veteran' : n >= 20 ? 'Pro' : n >= 8 ? 'Regular' : 'Rookie';
 const jmult = n => 1 + Math.min(.4, n * .01);
-const JPAY = 6;                                         // every shift's pay is multiplied by this (raise it for more, lower it for less)
+const JPAY = 4;                                         // every shift's pay is multiplied by this (raise it for more, lower it for less)
 const jname = () => JOBS.find(x => x[0] === jobCur)[2];
 
 /* Downtown folds into a slim bar once a job is picked, so the game sits higher on screen */
@@ -6126,9 +6165,9 @@ function grSizzle() {
 
 /* ---------- BUSINESSES ---------- */
 const BIZ = [
-  { id: 'lemon', ic: '🍋', n: 'Lemonade Stand', cost: 800, inc: 130, tag: 'Fresh Squeezed' },
-  { id: 'truck', ic: '🚚', n: 'Food Truck', cost: 4000, inc: 650, tag: 'Street Kitchen' },
-  { id: 'wash', ic: '🚿', n: 'Car Wash Co.', cost: 12000, inc: 2000, tag: 'Auto Spa' },
+  { id: 'lemon', ic: '🍋', n: 'Lemonade Stand', cost: 800, inc: 450, tag: 'Fresh Squeezed' },
+  { id: 'truck', ic: '🚚', n: 'Food Truck', cost: 4000, inc: 1800, tag: 'Street Kitchen' },
+  { id: 'wash', ic: '🚿', n: 'Car Wash Co.', cost: 12000, inc: 5000, tag: 'Auto Spa' },
   { id: 'arcade', ic: '🕹️', n: 'Arcade Hall', cost: 35000, inc: 5800, tag: 'Neon Tokens' },
   { id: 'deal', ic: '🚗', n: 'Car Dealership', cost: 100000, inc: 16500, tag: 'Luxury Motors' },
   { id: 'hotel', ic: '🏨', n: 'Grand Hotel', cost: 300000, inc: 50000, tag: '5-Star Resort' }
@@ -6267,7 +6306,7 @@ function tBiz() {
   const owned = BIZ.filter(b => p.biz[b.id]);
   const inc = owned.reduce((s, b) => s + bIncome(b, p.biz[b.id].lv), 0);
   $('#main').innerHTML = sceneSVG('biz', BIZ.map((b, i) => [b.id, b.ic, b.n, p.biz[b.id] ? 'Owned · LV ' + p.biz[b.id].lv : (i === 0 || p.biz[BIZ[i - 1].id]) ? 'For sale' : '🔒 Locked']), '') + `<div class="card bz-head">
-    <div class="bz-head-top"><h3>🏢 Your Businesses</h3><button class="b bz-collect-all" onclick="bCollect()">Collect All</button></div>
+    <div class="bz-head-top"><h3>🏢 Your Businesses</h3><button class="b bz-collect-all" id="bzca" onclick="bCollect()">Collect All</button></div>
     <div class="jb-info">
       <div><small>OWNED</small><b>${owned.length}/${BIZ.length}</b></div>
       <div><small>INCOME / HR</small><b>+${inc.toLocaleString()}</b></div>
@@ -6275,6 +6314,7 @@ function tBiz() {
     </div>
     <div class="bw-head"><div><small>Dirty cash</small><b id="bwd"></b></div><div><small>Laundered all-time</small><b id="bwl"></b></div></div>
     <button class="b bw-all" onclick="bwAll()">🧺 Launder all</button>
+    <button class="sx-row" onclick="bwToggleAuto()" style="margin-top:8px"><em>🤖</em><span><b>Auto launder</b><small>${bwOn() ? 'On: dirty cash is washed automatically' : 'Off: wash it yourself'}</small></span><i class="sw2 ${bwOn() ? 'on' : ''}"></i></button>
     <small class="bz-note">Each business stores up to ${BCAP}h of earnings. Each one also launders dirty cash: bigger businesses take bigger loads for a lower fee.</small>
   </div>`
     + '<div class="bx-grid">' + BIZ.map((b, i) => {
@@ -6290,7 +6330,7 @@ function tBiz() {
           ${stats('INCOME / HR', `+${inc.toLocaleString()} 🪙`, 'Capacity', `${(inc * BCAP).toLocaleString()} 🪙`)}
           <div><div class="bx-meter"><span>Stored Vault</span><b id="bzp_${b.id}">0 🪙</b></div><div class="bz-bar"><i id="bzb_${b.id}"></i></div></div>
           <div class="bw" id="bzw_${b.id}"></div>
-          <div class="bx-act"><button class="bx-main" onclick="bCollect('${b.id}')">Collect</button>${o.lv < BMAX
+          <div class="bx-act"><button class="bx-main" id="bzc_${b.id}" onclick="bCollect('${b.id}')">Collect</button>${o.lv < BMAX
             ? `<button class="bx-alt" onclick="bUp('${b.id}')">Upgrade 🪙 ${up.toLocaleString()} (+${Math.round(b.inc * .35).toLocaleString()}/hr)</button>`
             : '<span>★ MAX LEVEL</span>'}</div>
           <div class="bins"><b id="bzi_${b.id}">${bInsText(o)}</b><div>${BINS.map((t, k) => `<button onclick="bInsure('${b.id}',${k})">${t.ic} ${t.n}<small>${t.h}h · 🪙 ${bInsCost(b, o.lv, k).toLocaleString()}</small></button>`).join('')}</div></div>`);
@@ -6315,11 +6355,14 @@ function bTick() {
     tot += v;
     T('bzp_' + b.id, v.toLocaleString() + ' 🪙');
     T('bzi_' + b.id, bInsText(o));
+    const cb = $('#bzc_' + b.id);
+    if (cb) { cb.disabled = v < 1; const t = v < 1 ? 'Nothing to collect' : 'Collect'; if (cb.textContent !== t) cb.textContent = t; }
     bwPaint(b.id);
     const bar = $('#bzb_' + b.id);
     if (bar) { bar.style.width = Math.min(100, v / cap * 100) + '%'; bar.parentNode.classList.toggle('full', v >= cap); }
   });
   T('bzr', tot.toLocaleString() + ' 🪙');
+  const ca = $('#bzca'); if (ca) ca.disabled = tot < 1;
   T('bwd', p.dirty.toLocaleString() + ' 💵');
   T('bwl', (p.laundered || 0).toLocaleString() + ' 💵');
 }
@@ -6345,7 +6388,9 @@ function bCollect(id) {
   let tot = 0;
   BIZ.forEach(b => {
     if ((id && b.id !== id) || !p.biz[b.id]) return;
-    tot += bPending(p, b);
+    const v = bPending(p, b);
+    if (v < 1) return;
+    tot += v;
     p.biz[b.id].t = Date.now();
   });
   bPay(tot);
@@ -7769,7 +7814,7 @@ function snake() {
     const d = snDir.last = snDir.next, h = [s[0][0] + d[0], s[0][1] + d[1]];
     if (h[0] < 0 || h[0] > 15 || h[1] < 0 || h[1] > 15 || s.slice(0, -1).some(q => q[0] === h[0] && q[1] === h[1])) {
       dead = true; busy = 0; snd(140, .3, 'sawtooth', .1);
-      const c = n * 5;
+      const c = sk(n * 5);
       if (n > snBest) snBest = n;
       if (c) earn('Snake', c); else rec('Snake', 0, 0);
       T('snbs', snBest);
@@ -7941,7 +7986,7 @@ function untangle() {
   };
   const win = () => {
     solved = true; drag = -1; cleared++;
-    const base = 6 + level * 3 + Math.min(10, Math.floor(tLeft / 5)), gain = hint ? base : Math.round(base * 1.4);
+    const base = 6 + level * 3 + Math.min(10, Math.floor(tLeft / 5)), gain = sk(hint ? base : Math.round(base * 1.4));
     tot += gain;
     earn('Untangle', gain);
     questProgress('q_untangle', cleared, 'max');
@@ -8061,7 +8106,7 @@ async function flashGrid() {
       w.classList.add('lock'); w.classList.remove('go');
       if (res.ok) {
         cleared++;
-        const gain = 6 + lv * 3 + (res.mistakes ? 0 : 6);
+        const gain = sk(6 + lv * 3 + (res.mistakes ? 0 : 6));
         tot += gain;
         earn('Flash Grid', gain);
         T('fgc', tot);
@@ -8112,7 +8157,7 @@ function aimX(k) {
   const D = (x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
   const newWave = () => { wave++; tg = Array.from({ length: Math.min(8, 3 + wave) }, () => ({ x: 25 + Math.random() * 250, y: 25 + Math.random() * 220, vx: wave > 2 ? (Math.random() - .5) * 60 : 0 })); };
   const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
-  const end = () => { busy = 0; const pay = Math.min(120, sc); if (pay) { earn(AIMX[k][1], pay); jingle(3); } save(); refresh(); T('axm', `Game over. +${pay} 🪙`); };
+  const end = () => { busy = 0; const pay = sk(Math.min(120, sc)); if (pay) { earn(AIMX[k][1], pay); jingle(3); } save(); refresh(); T('axm', `Game over. +${pay} 🪙`); };
   let over = 0;
   if (k === 'r') newWave();
   cv.onpointerdown = e => { if (over) return; try { cv.setPointerCapture(e.pointerId); } catch (x) {} aim = pos(e); if (k === 'b') { trail = [aim]; combo = 0; } };
@@ -8194,7 +8239,7 @@ function typeRace(el = $('#sa2'), seed = Math.random() * 1e6 | 0, mp = false) {
     const sec = (performance.now() - t0) / 1000, wpm = Math.round(pr * text.length / 5 / (sec / 60));
     if (mp) { mpSendLive({ tr: pr }); submitMpScore(won ? 1000 + wpm : Math.round(pr * 100), won ? wpm + ' WPM' : Math.round(pr * 100) + '%'); return; }
     busy = 0;
-    const pay = won ? Math.min(50, Math.round(wpm / 2) + (opp < 1 ? 10 : 0)) : 0;
+    const pay = won ? sk(Math.min(50, Math.round(wpm / 2) + (opp < 1 ? 10 : 0))) : 0;
     if (pay) { earn('Type Race', pay); jingle(3); save(); refresh(); }
     T('trm', won ? `🏁 ${wpm} WPM${opp < 1 ? ', you won!' : ''} +${pay} 🪙` : 'Time is up. Try again!');
   };
@@ -8350,7 +8395,7 @@ async function skill() {
           questProgress('q_perfect', 1, 'add');
           renderQuestCard();
         }
-        const g = 8 + st * 3 + (perf ? 15 : 0);
+        const g = sk(8 + st * 3 + (perf ? 15 : 0));
         tot += g;
         earn('Skill Check', g);
         snd(600 + st * 40, .1, 'triangle', .15);
@@ -8383,7 +8428,7 @@ async function rtest() {
       if (ms == null) { T('rm', 'Too early! Round restarts'); snd(140, .2, 'square', .1); k--; await zz(900); if (rid !== roundId) return; continue; }
       rs.push(Math.round(ms)); snd(700, .08, 'triangle', .15); await zz(600);
     }
-    const avg = Math.round(rs.reduce((a, b) => a + b) / 3), c = Math.max(5, Math.round(90 - avg / 7));
+    const avg = Math.round(rs.reduce((a, b) => a + b) / 3), c = sk(Math.max(5, Math.round(90 - avg / 7)));
     if (avg < 260) { questProgress('q_react', 1, 'max'); renderQuestCard(); }
     earn('Reaction', c);
     el.innerHTML = '<div class="big">⚡</div>';
@@ -8421,8 +8466,8 @@ function stroop() {
       busy = 0;
       questProgress('q_stroop', sc, 'max');
       renderQuestCard();
-      if (sc) earn('Color Match', sc * 3);
-      el.innerHTML = `<div class="big">🎨</div><p class="res">Score ${sc} = ${sc * 3} coins</p>`;
+      if (sc) earn('Color Match', sk(sc * 3));
+      el.innerHTML = `<div class="big">🎨</div><p class="res">Score ${sc} = ${sk(sc * 3)} coins</p>`;
     }
   }, 1000);
 }
@@ -8454,7 +8499,7 @@ function nrush() {
         T('nrt', ((performance.now() - t0) / 1000 + pen).toFixed(1) + 's');
         busy = 0;
         const s = (performance.now() - t0) / 1000 + pen;
-        const c = Math.max(10, Math.round(100 - s * 7));
+        const c = sk(Math.max(10, Math.round(100 - s * 7)));
         if (s < 6.5) {
           questProgress('q_nrush', 1, 'max');
           renderQuestCard();
@@ -8516,7 +8561,7 @@ async function simon() {
       lv++;
       questProgress('q_simon', lv, 'max');
       renderQuestCard();
-      earn('Memory Pads', 10 + lv * 2);
+      earn('Memory Pads', sk(10 + lv * 2));
       await zz(400);
     }
   } finally {
@@ -8699,7 +8744,7 @@ function aim() {
   };
   const end = () => {
     busy = 0; questProgress('q_aim', mx, 'max');
-    const c = sc * 3 + mx * 2, acc = sc + miss ? Math.round(sc / (sc + miss) * 100) : 0;
+    const c = sk(sc * 3 + mx * 2), acc = sc + miss ? Math.round(sc / (sc + miss) * 100) : 0;
     c ? earn('Aim', c) : toast('No hits');
     T('aimt', `Done: ${sc} hits · ${acc}% accuracy · best combo ${mx} = ${c} 🪙`);
     ar.innerHTML = `<div style="text-align:center;padding-top:85px"><div class="big">🎯</div><button class="b" onclick="aim()">Play Again</button></div>`;
@@ -8809,7 +8854,7 @@ function shoot() {
     if (over) return;
     over = true; busy = 0; window.reloadG = null; down = false;
     questProgress('q_shoot', st.kills, 'max');
-    const c = Math.round(st.score / 6), acc = st.shots ? Math.round(st.hits / st.shots * 100) : 0;
+    const c = sk(Math.round(st.score / 6)), acc = st.shots ? Math.round(st.hits / st.shots * 100) : 0;
     c > 0 ? earn('Shooter', c) : rec('Shooter', 0, 0);
     if (st.hp <= 0) snd(100, .6, 'sawtooth', .2);
     const o = document.createElement('div');
@@ -9077,13 +9122,37 @@ const TG = [
 ];
 
 TG.forEach(t => t.steps.splice(1, 0, ['🔢', 'Vault Code', 'code']));
+
+/* more heists, with the new phases: sneak (guards), wires (defuse), roof (rooftop run) */
+TG.push(
+  {
+    ic: '🖼️', name: 'Midnight Art Museum', short: 'Museum', h: 285, stars: 2, base: 300, cap: 10,
+    steps: [['🥷', 'Slip Past Guards', 'sneak'], ['✂️', 'Cut Alarm Wires', 'wires'], ['🖼️', 'Lift the Paintings', 'bag'], ['🏃', 'Rooftop Escape', 'roof']]
+  },
+  {
+    ic: '🚂', name: 'Armored Cash Train', short: 'Train', h: 25, stars: 3, base: 580, cap: 12,
+    steps: [['🏃', 'Roof Run', 'roof'], ['✂️', 'Defuse the Lock', 'wires'], ['🔐', 'Crack the Cargo Safe', 'dial'], ['💰', 'Load the Cash', 'bag'], ['🚁', 'Chopper Pickup', 'drive']]
+  },
+  {
+    ic: '🎰', name: 'Neon High-Roller Casino', short: 'Casino', h: 320, stars: 4, base: 900, cap: 14,
+    steps: [['🥷', 'Dodge the Floor Guards', 'sneak'], ['🔢', 'Vault Code', 'code'], ['🚨', 'Laser Vents', 'laser'], ['✂️', 'Cut the Alarm', 'wires'], ['🎰', 'Empty the Cage', 'bag'], ['🏃', 'Skylight Getaway', 'roof']]
+  },
+  {
+    ic: '🛰️', name: 'Orbital Data Vault', short: 'Orbital', h: 195, stars: 5, base: 1400, cap: 16,
+    steps: [['🔌', 'Hack the Uplink', 'circuit'], ['🥷', 'Slip Past Drones', 'sneak'], ['🔢', 'Vault Code', 'code'], ['✂️', 'Defuse the Core', 'wires'], ['🚨', 'Laser Grid', 'laser'], ['💎', 'Grab the Data Cores', 'bag'], ['🏃', 'Rooftop Escape', 'roof']]
+  }
+);
+TG.sort((a, b) => a.stars - b.stars);
 const HHINT = {
   code: 'Memorize the number, then type it twice on the keypad.',
   circuit: 'Watch the lights, then repeat the order.',
   dial: 'Lock each pin when the dial glows green.',
   laser: 'Tap GO when the beam above you goes dark. Yellow means it is about to relight.',
   bag: 'Grab the best loot before time runs out.',
-  drive: 'Dodge the roadblocks. Tap either side to steer.'
+  drive: 'Dodge the roadblocks. Tap either side to steer.',
+  sneak: 'Reach the vault. Guards patrol each row, and yellow shows where they step next.',
+  wires: 'Read the rule card, then cut the wires in that order. One wrong cut and it blows.',
+  roof: 'Tap to jump over crates and gaps until you reach the next rooftop.'
 };
 
 const hxMult = (a = happroach, g = hgear) => HAPPROACH[a][3] * (g === 'armorcar' ? 1.35 : 1);
@@ -9587,6 +9656,172 @@ function heistDrive(el, df, rid) {
   });
 }
 
+/* Phase: sneak - slip past patrolling guards (yellow = where the guard steps next) */
+function heistSneak(el, df, rid) {
+  return new Promise(res => {
+    let done = 0;
+    const finish = ok => { if (!done) { done = 1; removeEventListener('keydown', onKey); res(ok); } };
+    onAbort(() => finish(false));
+    const COLS = 5, R = Math.min(3, 1 + Math.ceil(df / 2)), ROWS = R + 2;
+    let px = 2, py = ROWS - 1, lives = 3, tLeft = 26 + R * 3;
+    const ms = Math.round(Math.max(520, 740 - df * 40) * (hgear === 'emp' ? 1.2 : 1));
+    const guards = [...Array(R)].map((_, i) => ({ row: i + 1, x: Math.random() * COLS | 0, d: Math.random() < .5 ? -1 : 1 }));
+    const nextX = g => { const n = g.x + g.d; return n < 0 || n >= COLS ? g.x - g.d : n; };
+    el.innerHTML = `
+      <p class="hx-say" id="hsHud"></p>
+      <div class="hx2-grid" id="hsGrid"></div>
+      <div class="hx2-pad"><button class="b" id="hsL" aria-label="Left">◀</button><button class="b" id="hsU" aria-label="Forward">▲</button><button class="b" id="hsR" aria-label="Right">▶</button></div>`;
+    const grid = $('#hsGrid');
+    const draw = () => {
+      let h = '';
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        const g = guards.find(q => q.row === r);
+        let cls = 'hx2-c', face = '';
+        if (r === 0) { cls += ' goal'; face = c === 2 ? '🔓' : ''; }
+        if (g && g.x === c) { cls += ' guard'; face = '💂'; } else if (g && nextX(g) === c) cls += ' next';
+        if (px === c && py === r) { cls += ' me'; face = '🥷'; }
+        h += `<i class="${cls}">${face}</i>`;
+      }
+      grid.innerHTML = h;
+      T('hsHud', `Reach the vault · ${'❤️'.repeat(lives)} · ${Math.max(0, Math.ceil(tLeft))}s`);
+    };
+    const caught = () => {
+      if (!guards.some(g => g.row === py && g.x === px)) return false;
+      lives--; snd(130, .3, 'sawtooth', .18); px = 2; py = ROWS - 1;
+      if (lives <= 0) finish(false);
+      return true;
+    };
+    const move = (dx, dy) => {
+      if (done || rid !== roundId) return;
+      px = Math.max(0, Math.min(COLS - 1, px + dx)); py = Math.max(0, Math.min(ROWS - 1, py + dy));
+      snd(420 + (ROWS - py) * 40, .05, 'triangle', .09);
+      if (!caught() && py === 0) { draw(); snd(900, .2, 'triangle', .16); return finish(true); }
+      draw();
+    };
+    function onKey(e) {
+      const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], a: [-1, 0], d: [1, 0], w: [0, -1] }[e.key];
+      if (m) { e.preventDefault(); move(m[0], m[1]); }
+    }
+    addEventListener('keydown', onKey);
+    $('#hsL').onclick = () => move(-1, 0); $('#hsU').onclick = () => move(0, -1); $('#hsR').onclick = () => move(1, 0);
+    draw();
+    const iv = trackInterval(() => {
+      if (done || rid !== roundId || !el.isConnected) { clearInterval(iv); return finish(false); }
+      tLeft -= ms / 1000;
+      guards.forEach(g => { g.x = nextX(g); if (g.x === 0 || g.x === COLS - 1) g.d = g.x === 0 ? 1 : -1; });
+      caught(); draw();
+      if (tLeft <= 0) { clearInterval(iv); finish(false); }
+    }, ms);
+  });
+}
+
+/* Phase: wires - read the rule card, then cut the wires in the right order */
+function heistWires(el, df, rid) {
+  return new Promise(res => {
+    let done = 0;
+    const finish = ok => { if (!done) { done = 1; res(ok); } };
+    onAbort(() => finish(false));
+    const n = Math.min(5, 3 + Math.floor(df / 2));
+    const pal = [['Red', '#ff3b5c'], ['Blue', '#3b82ff'], ['Green', '#22d37a'], ['Yellow', '#ffd24a'], ['Purple', '#a855f7'], ['White', '#e8e8f4']];
+    const lens = shuf([...Array(n)].map((_, i) => Math.round(38 + i * 52 / (n - 1))));
+    const wires = shuf(pal).slice(0, n).map((c, i) => ({ name: c[0], col: c[1], len: lens[i] }));
+    const kind = ['color', 'short', 'long'][Math.random() * 3 | 0];
+    const order = kind === 'color' ? shuf(wires) : wires.slice().sort((a, b) => kind === 'short' ? a.len - b.len : b.len - a.len);
+    const rule = kind === 'color'
+      ? 'Cut in this order:<div class="hx2-ord">' + order.map((w, i) => `<b style="border-color:${w.col};color:${w.col}">${i + 1} ${w.name}</b>`).join('') + '</div>'
+      : kind === 'short' ? 'Cut the <b>SHORTEST</b> wire first, then the next shortest…' : 'Cut the <b>LONGEST</b> wire first, then the next longest…';
+    let k = 0, lives = hgear === 'stethoscope' ? 3 : 2, tLeft = 22 + n * 3;
+    const total = tLeft;
+    el.innerHTML = `
+      <p class="hx-say" id="hwHud"></p>
+      <div class="hx2-rule">${rule}</div>
+      <div class="hx-bar"><i id="hwBar" class="mid"></i></div>
+      <div class="hx2-wires">${wires.map((w, i) => `<button class="hx2-wire" data-i="${i}" aria-label="${w.name} wire"><span class="ln" style="width:${w.len}%;background:${w.col};box-shadow:0 0 10px ${w.col}"></span><em>${w.name}</em></button>`).join('')}</div>`;
+    const hud = () => {
+      T('hwHud', `✂️ ${k}/${n} · ${'🧯'.repeat(lives)} · ${Math.max(0, Math.ceil(tLeft))}s`);
+      const b = $('#hwBar'); if (b) { b.style.width = Math.max(0, tLeft / total * 100) + '%'; b.className = tLeft < 6 ? 'hi' : 'mid'; }
+    };
+    hud();
+    [...el.querySelectorAll('.hx2-wire')].forEach(b => {
+      b.onclick = () => {
+        if (done || rid !== roundId) return;
+        if (wires[b.dataset.i] === order[k]) {
+          b.classList.add('cut'); k++; snd(600 + k * 70, .1, 'triangle', .15); hud();
+          if (k === n) { snd(900, .25, 'triangle', .16); finish(true); }
+        } else {
+          b.classList.add('bad'); trackTimeout(() => b.classList.remove('bad'), 320);
+          lives--; snd(120, .3, 'sawtooth', .18); hud();
+          if (lives <= 0) finish(false);
+        }
+      };
+    });
+    const iv = trackInterval(() => {
+      if (done || rid !== roundId || !el.isConnected) { clearInterval(iv); return finish(false); }
+      tLeft -= .1; hud();
+      if (tLeft <= 0) { clearInterval(iv); finish(false); }
+    }, 100);
+  });
+}
+
+/* Phase: rooftop run - tap to jump over crates and gaps until the next building */
+function heistRoof(el, df, rid) {
+  return new Promise(res => {
+    let done = 0;
+    const finish = ok => { if (!done) { done = 1; removeEventListener('keydown', onKey); res(ok); } };
+    onAbort(() => finish(false));
+    let lives = hgear === 'armorcar' ? 4 : 3, y = 0, vy = 0, dist = 0, since = 0, gap = 300, inv = 0, obs = [];
+    const speed = 3.8 + df * .5, goal = 1500 + df * 100, G = .85, J = 12.5, GR = 26, RX = 46;
+    el.innerHTML = `
+      <p class="hx-say" id="hrHud"></p>
+      <div class="hx-bar"><i id="hrBar"></i></div>
+      <div class="hx2-roof" id="hrField"><div class="hx2-ground"></div><div class="hx2-run" id="hrMe">🏃</div></div>
+      <div class="row"><button class="b" id="hrJump" style="width:100%">⬆ Jump</button></div>`;
+    const field = $('#hrField'), me = $('#hrMe'), W = field.clientWidth || 300;
+    const hud = () => {
+      const pct = Math.min(100, Math.round(dist / goal * 100));
+      T('hrHud', `Next rooftop ${pct}% · ${'❤️'.repeat(Math.max(0, lives))}`);
+      const b = $('#hrBar'); if (b) b.style.width = pct + '%';
+    };
+    hud();
+    const jump = () => { if (!done && rid === roundId && y === 0) { vy = J; snd(520, .08, 'triangle', .1); } };
+    function onKey(e) { if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w') { e.preventDefault(); jump(); } }
+    addEventListener('keydown', onKey);
+    field.onpointerdown = jump; $('#hrJump').onclick = jump;
+    const hurt = o => {
+      o.el.remove(); o.dead = 1; lives--; inv = 45; me.classList.add('hit');
+      trackTimeout(() => me.classList.remove('hit'), 800);
+      snd(120, .3, 'sawtooth', .2); noise(.15, .25, 250);
+      if (lives <= 0) { clearInterval(iv); finish(false); }
+    };
+    const iv = trackInterval(() => {
+      if (done || rid !== roundId || !el.isConnected) { clearInterval(iv); return finish(false); }
+      dist += speed; since += speed;
+      if (y > 0 || vy > 0) { y += vy; vy -= G; if (y <= 0) { y = 0; vy = 0; } }
+      me.style.bottom = (GR + y) + 'px';
+      if (since >= gap) {
+        since = 0; gap = 300 + Math.random() * 150;
+        const pit = df > 1 && Math.random() < .3, d = document.createElement('div');
+        if (pit) { d.className = 'hx2-pit'; d.style.width = '40px'; } else { d.className = 'hx2-ob'; d.textContent = ['📦', '🗄️', '📡'][Math.random() * 3 | 0]; }
+        d.style.left = W + 'px'; field.appendChild(d);
+        obs.push({ el: d, x: W, pit, w: pit ? 40 : 28 });
+      }
+      if (inv > 0) inv--;
+      obs = obs.filter(o => {
+        if (o.dead) return false;
+        o.x -= speed; o.el.style.left = o.x + 'px';
+        if (!inv) {
+          if (!o.pit && o.x < RX + 18 && o.x + o.w > RX + 12 && y < 18) { hurt(o); return false; }
+          if (o.pit && y <= 1 && RX + 15 > o.x + 10 && RX + 15 < o.x + o.w - 10) { hurt(o); return false; }
+        }
+        if (o.x < -60) { o.el.remove(); return false; }
+        return true;
+      });
+      hud();
+      if (!done && dist >= goal) { clearInterval(iv); snd(900, .2, 'triangle', .16); finish(true); }
+    }, 30);
+  });
+}
+
 /* Before the last phase: bank the loot or push for more */
 function heistPivot(el, loot, trace, rid) {
   return new Promise(res => {
@@ -9634,7 +9869,7 @@ async function heist() {
   const tgt = TG[hsel] || TG[0];
   (P().hcd || (P().hcd = {}))[tgt.short] = Date.now() + tgt.stars * 120000; /* starts now, so leaving early can't skip it */
   save();
-  const df = tgt.stars;
+  const df = Math.min(4, tgt.stars);
   const el = $('#hv');
   const lockEls = ['#hxtiles', '#hxg'].map(s => $(s)).filter(Boolean);
   lockEls.forEach(e => e.classList.add('lock'));
@@ -9719,6 +9954,12 @@ async function heist() {
         ok = resBag.ok;
       } else if (ty === 'drive') {
         ok = await heistDrive(hs, df, rid);
+      } else if (ty === 'sneak') {
+        ok = await heistSneak(hs, df, rid);
+      } else if (ty === 'wires') {
+        ok = await heistWires(hs, df, rid);
+      } else if (ty === 'roof') {
+        ok = await heistRoof(hs, df, rid);
       }
 
       if (rid !== roundId || !el.isConnected) return;
@@ -9729,7 +9970,7 @@ async function heist() {
         results[i] = 'fail';
         trace = Math.min(100, trace + traceGainBase);
         snd(145, .32, 'sawtooth', .16);
-        if (ty === 'drive') loot = Math.floor(loot * 0.45);
+        if (ty === 'drive' || ty === 'roof') loot = Math.floor(loot * 0.45);
         if (trace >= 100) busted = true;
       }
 
@@ -9797,6 +10038,23 @@ function bwAll() {
   save(); refresh(); snd(260, .2, 'sawtooth', .08); bTick();
   toast('🧺 Laundering through ' + n + (n > 1 ? ' businesses' : ' business'));
 }
+/* auto launder: whenever there is dirty cash and a business is free, wash it (best fees first). On by default, per player. */
+const bwOn = () => P().al !== 0;
+function bwAuto() {
+  const p = P();
+  if (!bwOn() || !p.biz || p.dirty < 1) return;
+  let n = 0;
+  [...BIZ].reverse().forEach(b => { if (bwStart(b.id, 1, true)) n++; });
+  if (n) { save(); refresh(); bTick(); }
+}
+function bwToggleAuto() {
+  const p = P();
+  p.al = bwOn() ? 0 : 1;
+  save();
+  toast(bwOn() ? '🤖 Auto launder on' : 'Auto launder off');
+  bwAuto();
+  tBiz();
+}
 function bwTick() {
   const p = P();
   BIZ.forEach(b => {
@@ -9818,6 +10076,7 @@ function bwTick() {
     toast(b.ic + ' ' + bwLast[b.id]);
     save(); refresh();
   });
+  bwAuto();
   if ($('#bzr')) bTick();
 }
 setInterval(bwTick, 500);
@@ -12484,6 +12743,95 @@ function toggleSettingsTheme() {
   settingsThemeOpen = !settingsThemeOpen;
   tSettings();
 }
+/* ---------- EXPORT / IMPORT SAVE DATA ---------- */
+const XFER_KEYS = ['lv1', 'lg_cx_clock', 'lg_cx_style', 'lv_plrisk', 'lg_zoom', 'lv_lang'];
+let xferText = '', xferPending = null, xferConfirm = false, xferOpen = false;
+function toggleXfer() { xferOpen = !xferOpen; tSettings(); }
+function xferBuild() {
+  try { localStorage.setItem('lv1', JSON.stringify(S)); } catch (e) {}
+  const data = {};
+  XFER_KEYS.forEach(k => { try { const v = localStorage.getItem(k); if (v != null) data[k] = v; } catch (e) {} });
+  return JSON.stringify({ game: 'Lucky Gamba', format: 1, exported: new Date().toISOString(), data });
+}
+function xferExport() {
+  try {
+    const blob = new Blob([xferBuild()], { type: 'application/json' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'lucky-gamba-save-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('💾 Save file downloaded');
+  } catch (e) { toast('Download failed, try Copy code'); }
+}
+function xferCopy() {
+  const txt = xferBuild();
+  const fallback = () => {
+    const t = document.createElement('textarea'); t.value = txt; t.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    t.remove(); toast(ok ? '📋 Save code copied' : 'Copy failed, use Download');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast('📋 Save code copied'), fallback);
+  else fallback();
+}
+function xferParse(txt) {
+  const o = JSON.parse(String(txt).trim());
+  let data;
+  if (o && o.data && typeof o.data === 'object' && typeof o.data.lv1 === 'string') data = o.data;
+  else data = { lv1: JSON.stringify(o) };            /* also accepts a raw save from the debug menu */
+  const g = JSON.parse(data.lv1);
+  if (!g || typeof g.p !== 'object' || typeof g.c !== 'string' || !g.p[g.c]) throw 0;
+  const clean = {};
+  XFER_KEYS.forEach(k => { if (typeof data[k] === 'string') clean[k] = data[k]; });
+  return { data: clean, names: Object.keys(g.p), cur: g.c };
+}
+function xferType(v) { xferText = v; xferPending = null; xferConfirm = false; }
+function xferCheck() {
+  if (!xferText.trim()) return toast('Choose a file or paste a save code first');
+  try { xferPending = xferParse(xferText); xferConfirm = false; }
+  catch (e) { xferPending = null; toast('That is not a valid Lucky Gamba save'); }
+  if (tab === 'settings') tSettings();
+}
+function xferPick(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  if (f.size > 8e6) { inp.value = ''; return toast('File is too big to be a save'); }
+  const r = new FileReader();
+  r.onload = () => { xferText = String(r.result || ''); xferCheck(); };
+  r.onerror = () => toast('Could not read that file');
+  r.readAsText(f); inp.value = '';
+}
+function xferApply() {
+  if (!xferPending) return;
+  if (!xferConfirm) { xferConfirm = true; tSettings(); return toast('Tap again to replace this device\'s data'); }
+  window.__lgNoSave = true;
+  try {
+    Object.keys(xferPending.data).forEach(k => localStorage.setItem(k, xferPending.data[k]));
+    toast('✅ Save imported, reloading…');
+    setTimeout(() => location.reload(), 500);
+  } catch (e) { window.__lgNoSave = false; xferConfirm = false; toast('Import failed: storage is full or blocked'); tSettings(); }
+}
+function xferCancel() { xferPending = null; xferConfirm = false; tSettings(); }
+function xferCard() {
+  const pend = xferPending;
+  const head = `<div class="or-h"><h4>📦 Transfer data</h4><button class="chip" type="button" aria-expanded="${xferOpen}" onclick="toggleXfer()">${xferOpen ? 'Hide' : 'Show'}</button></div>`;
+  if (!xferOpen) return `<div class="ch">${head}</div>`;
+  return `<div class="ch">${head}
+  <small class="sx-note" style="margin-top:0">Export your progress, then import it on a new browser or device to continue where you left off.</small>
+  <div class="sx-io">
+    <button class="go" onclick="xferExport()">⬇️ Export<small>Download save file</small></button>
+    <button onclick="xferCopy()">📋 Copy code<small>Paste it anywhere</small></button>
+    <button onclick="document.getElementById('xferFile').click()">⬆️ Import file<small>Choose a save file</small></button>
+    <button onclick="document.getElementById('xferText').focus()">✍️ Paste code<small>Type or paste below</small></button>
+  </div>
+  <input id="xferFile" type="file" accept=".json,application/json,text/plain" hidden onchange="xferPick(this)">
+  <button class="sx-reset ${confirmResetFlag ? 'confirming' : ''}" style="margin-top:12px" onclick="resetCurrentPlayer()"><i>🗑️</i><span>${confirmResetFlag ? 'Tap again to erase everything' : 'Reset my progress'}</span></button>
+  <textarea id="xferText" class="sx-ta" spellcheck="false" placeholder="Paste a save code here to import it" oninput="xferType(this.value)">${escHTML(xferText)}</textarea>
+  <div class="row" style="margin-top:8px"><button class="chip" onclick="xferCheck()">Check save</button></div>
+  ${pend ? `<div class="sx-found">✅ Valid save found<br><b>${pend.names.map(escHTML).join(', ')}</b><br><small>${pend.names.length} profile${pend.names.length === 1 ? '' : 's'}. Importing replaces the data currently on this device.</small></div>
+  <div class="sx-io"><button class="${xferConfirm ? 'confirming' : 'go'}" onclick="xferApply()">${xferConfirm ? 'Tap again to replace' : 'Import now'}<small>${xferConfirm ? 'This cannot be undone' : 'Replaces current data'}</small></button><button onclick="xferCancel()">Cancel<small>Keep current data</small></button></div>` : ''}
+</div>`;
+}
+
 function tSettings() {
   const isGyro = isCheatUser(), connected = isRoomTransportOpen(), sym = cheatCurrency === 'dirty' ? '💵' : '🪙', p = P();
   if (connected) selectedGiftTarget = '__PEER__';
@@ -12520,9 +12868,8 @@ ${settingsThemeOpen ? `<div class="ch" id="settingsThemePanel"><div class="or-h"
     <small class="sx-note">Makes the whole interface bigger or smaller.</small>
   </div>` : ''}
 </div>
-<div class="ch"><div class="or-h"><h4>💾 Data</h4><span>This device</span></div>
-  <button class="sx-reset ${confirmResetFlag ? 'confirming' : ''}" onclick="resetCurrentPlayer()"><i>🗑️</i><span>${confirmResetFlag ? 'Tap again to erase everything' : 'Reset my progress'}</span></button>
-  <small class="sx-note">Install: browser menu, then Add to Home screen.</small></div>`;
+
+${xferCard()}`;
 }
 
 /* ---------- PWA MANIFEST & BOOT ---------- */
@@ -12863,6 +13210,25 @@ function buyItem(id) {
 (function () {
   const AM = window.AimMan; if (!AM) return;
   const W = AM.WEAR, LAY = { chain: 'neck', cape: 'back', wings: 'back', jetpack: 'back', silverch: 'neck', tagch: 'neck', ropech: 'neck', heartch: 'neck', skullch: 'neck', starch: 'neck', icedch: 'neck' };
+  /* PRICE PASS V3 - tuned against what players actually earn (coins per hour of play):
+       jobs ~23k (a shift pays ~300-430 in about a minute, x JPAY), skill & aim games ~15k (x SKPAY), wheel ~0.7k (free, hourly),
+       businesses +80k with all six owned, ~190k fully upgraded (6h cap per collect).
+     Tiers by time to afford, so a price tells you roughly how long it takes:
+       starter <1k (a couple of minutes) · common 1.5k-6k (5-15 min) · rare 8k-25k (up to an hour) · epic 35k-120k (1-3 h)
+       legendary 150k-600k (3-8 h with businesses) · mythic 750k-2M (about a day) · ultimate 4M+ (days of passive income)
+     Only items that sat outside their tier are listed here; everything else keeps its price. Level rewards are untouched. */
+  const PRICE_V3 = {
+    expr: { sleepy: 600, shocked: 800, angry: 1000, smug: 1500, crying: 2000, kawaii: 2000, deadeyes: 2500, hearteyes: 3000 },   // a face swap is cheap
+    top:  { madrid: 4000, barca: 4000, kira: 7000 },                    // recoloured kit / suit: priced like Suit and tie, not like a coat with a lot of detail
+    hat:  { dioband: 4500, jcap: 5000, gyro: 7500 },                    // simple headband and caps sat in the rare tier
+    car:  { gold: 1500000 },                                            // 4x the Hypercar
+    aura: { gear5: 2000000, divine: 4000000, prism: 8000000 }           // the top of the ladder: days of passive income, not hours
+  };
+  for (const k in PRICE_V3) for (const id in PRICE_V3[k]) if (W[k] && W[k].items[id]) W[k].items[id].price = PRICE_V3[k][id];
+  for (const kind in W) {                                           // keep every shelf in price order, free one first, level rewards last
+    const [first, ...rest] = Object.entries(W[kind].items);
+    W[kind].items = Object.fromEntries([first, ...rest.sort(([, a], [, b]) => (!!a.lvl - !!b.lvl) || a.price - b.price)]);
+  }
   ITEMS.length = 0;
   for (const kind of Object.keys(W)) for (const [aid, it] of Object.entries(W[kind].items)) {
     if (aid === 'none' || aid === 'dummy') continue;
@@ -15164,5 +15530,139 @@ window.civShow=id=>{CG.live=false;draw(id)};window.civIds=Object.keys(CIV);
 @keyframes fgwin{0%{transform:scale(1)}45%{transform:scale(1.14);filter:brightness(1.3)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.fg-t,.fg-t *,.ut-time i{animation:none!important;transition:none!important}}
 </style>
+
+<!-- ===== Google login + cloud save (Firebase) ===== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+.su-acct{display:none;flex-direction:column;gap:6px;align-items:center}
+html.lg-cloud .su-acct{display:flex}
+.su-g{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border:0;border-radius:12px;font:800 15px system-ui,sans-serif;color:#3c4043;background:#fff;box-shadow:0 3px 0 #b9b2a0;cursor:pointer}
+.su-g:active{transform:translateY(2px);box-shadow:0 1px 0 #b9b2a0}
+.su-g.on{background:#e9f7ee;color:#14532d;box-shadow:0 3px 0 #86b99a}
+.su-g svg{width:20px;height:20px;flex:none}
+.su-acct small{font-size:12px;opacity:.75;line-height:1.4}
+#acctBtn{flex:none;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:700 15px system-ui,sans-serif;cursor:pointer;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}
+#acctBtn[hidden]{display:none}
+#acctBtn img{width:100%;height:100%;object-fit:cover;display:block}
+#acctBtn.sync{box-shadow:0 0 0 2px var(--ac)}
+</style>
+<script>
+(function(){
+  /* 1) Paste your Firebase web app config here (Project settings > Your apps) */
+  var cfg = {
+    apiKey: "AIzaSyDfYUVMX3bRDsRw8y8fmVXtEx9wPmCCoFo",
+    authDomain: "lucky-g-eddb1.firebaseapp.com",
+    projectId: "lucky-g-eddb1",
+    storageBucket: "lucky-g-eddb1.firebasestorage.app",
+    messagingSenderId: "165471135369",
+    appId: "1:165471135369:web:554bd0f747e24e4669c858"
+  };
+  var btn = document.getElementById('acctBtn');
+  if (!btn || typeof firebase === 'undefined' || /^YOUR_/.test(cfg.apiKey)) return;   /* not configured or offline: game works as before */
+  document.documentElement.classList.add('lg-cloud');
+  var GSVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.1 5.5c4.2-3.9 7.2-9.6 7.2-16.9z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.1-5.5c-2 1.3-4.5 2.1-8.8 2.1-6.3 0-11.6-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>';
+
+  var say = function(t){ try { toast(t); } catch (e) {} };
+  var ls = function(k, v){ try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; };
+
+  firebase.initializeApp(cfg);
+  var auth = firebase.auth(), db = firebase.firestore();
+  var user = null, lastSent = null, busy = false, ready = false;
+  var MAX = 900000;                                   /* Firestore docs max out at 1 MB */
+
+  function paintSetup(){
+    var b = document.getElementById('suG'), h = document.getElementById('suGh');
+    if (!b) return;
+    var nm = user ? (user.displayName || user.email || 'your account') : '';
+    b.classList.toggle('on', !!user);
+    b.innerHTML = user ? '✅ Signed in as ' + nm.replace(/[<>&]/g, '') : GSVG + '<span>Continue with Google</span>';
+    if (h) h.textContent = user ? 'Your progress will be saved to your account. Tap to sign out.' : 'Already played before? Sign in to load your saved game.';
+  }
+  window.lgGoogle = function(){ btn.onclick(); };
+  /* repaint whenever the welcome card is (re)opened */
+  new MutationObserver(function(){ if (document.getElementById('suG') && !document.getElementById('suG').firstChild) paintSetup(); }).observe(document.body, { childList: true });
+
+  function paint(){
+    btn.hidden = false;
+    if (user && user.photoURL) { btn.innerHTML = '<img alt="" referrerpolicy="no-referrer" src="' + user.photoURL + '">'; }
+    else if (user) { btn.textContent = (user.displayName || user.email || '?').charAt(0).toUpperCase(); }
+    else { btn.textContent = 'G'; }
+    btn.classList.toggle('sync', !!user);
+    paintSetup();
+    btn.setAttribute('aria-label', user ? 'Signed in as ' + (user.email || user.displayName) + '. Tap to sign out' : 'Sign in with Google');
+  }
+
+  async function push(){
+    if (!user || busy || !ready) return;
+    var cur = ls('lv1');
+    if (!cur || cur === lastSent) return;
+    if (cur.length > MAX) { say('Save too large to sync'); lastSent = cur; return; }
+    busy = true;
+    try {
+      var ts = Date.now();
+      await db.collection('saves').doc(user.uid).set({ lv1: cur, updated: ts, name: user.displayName || '' });
+      lastSent = cur; ls('lg_cloud_uid', user.uid); ls('lg_cloud_ts', String(ts));
+    } catch (e) { console.warn('cloud save failed', e && e.code); }
+    busy = false;
+  }
+
+  function useCloud(cloud, ts){
+    window.__lgNoSave = true;                         /* stop the game from overwriting what we are about to load */
+    ls('lv1', cloud); ls('lg_cloud_uid', user.uid); ls('lg_cloud_ts', String(ts));
+    say('☁️ Loading your saved game…');
+    setTimeout(function(){ location.reload(); }, 400);
+  }
+
+  async function pull(){
+    ready = false;
+    try {
+      var snap = await db.collection('saves').doc(user.uid).get();
+      var local = ls('lv1');
+      if (snap.exists) {
+        var d = snap.data(), cloud = d.lv1;
+        if (cloud === local) { lastSent = local; ls('lg_cloud_uid', user.uid); ls('lg_cloud_ts', String(d.updated)); }
+        else if (!local || (typeof S !== 'undefined' && S && !S.setup)) { return useCloud(cloud, d.updated); }   /* brand-new device or still on the welcome card: just load it */
+        else if (ls('lg_cloud_uid') === user.uid && ls('lg_cloud_ts') === String(d.updated)) { /* cloud unchanged since this device last synced: local is newer, push below */ }
+        else if (confirm('A saved game was found on your account.\n\nOK = load the cloud save (replaces progress on this device)\nCancel = keep this device\'s progress and overwrite the cloud save')) { return useCloud(cloud, d.updated); }
+      }
+      ready = true;
+      try {   /* no cloud save yet and still on the welcome card: suggest their first name */
+        var inp = document.getElementById('sun');
+        if (!snap.exists && inp && !inp.value && typeof su !== 'undefined') {
+          var nm = String(user.displayName || '').split(' ')[0].replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 14);
+          if (nm.length >= 2) { su.n = nm; inp.value = nm; }
+        }
+      } catch (e) {}
+      await push();
+      say('☁️ Signed in, progress will sync');
+    } catch (e) {
+      console.warn('cloud load failed', e && e.code);
+      say('Could not reach cloud save (check Firestore rules)');
+    }
+  }
+
+  btn.onclick = function(){
+    if (user) {
+      if (confirm('Signed in as ' + (user.email || user.displayName) + '.\nSign out? Your progress stays on this device.')) auth.signOut();
+    } else {
+      auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){
+        if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') say('Sign in failed: ' + (e.code || 'error'));
+      });
+    }
+  };
+
+  paintSetup();
+  auth.onAuthStateChanged(function(u){
+    user = u; ready = false; lastSent = null; paint();
+    if (u) pull();
+  });
+
+  setInterval(push, 45000);                           /* save changes every 45s while playing */
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') push(); });
+  addEventListener('pagehide', push);
+})();
+</script>
 </body>
 </html>
