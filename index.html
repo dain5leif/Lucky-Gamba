@@ -15554,6 +15554,16 @@ header #hav{display:none}
 #acctMenu button small{font:500 12px system-ui,sans-serif;opacity:.7}
 #acctMenu button:active{background:var(--gl)}
 #acctMenu button:disabled{opacity:.5}
+#frCard .fr-search{display:flex;gap:8px;margin:8px 0}
+#frCard .fr-search input{flex:1;min-width:0}
+#frCard .fr-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--bd2)}
+#frCard .fr-n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#frCard .fr-b{display:flex;gap:6px;flex:none;align-items:center}
+#frCard .fr-h{margin:14px 0 2px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+#frCard .fr-note{margin:6px 0;font-size:13px;opacity:.8}
+#frCard .fr-ok{font-size:13px;color:var(--ok);font-weight:700}
+#frCard button:disabled{opacity:.5}
+
 #acctBtn img{width:100%;height:100%;object-fit:cover;display:block}
 #acctBtn.sync{box-shadow:0 0 0 2px var(--ac)}
 </style>
@@ -15643,6 +15653,7 @@ header #hav{display:none}
         else if (confirm('A saved game was found on your account.\n\nOK = load the cloud save (replaces progress on this device)\nCancel = keep this device\'s progress and overwrite the cloud save')) { return useCloud(cloud, d.updated); }
       }
       ready = true;
+      ensureClaim();
       try {   /* no cloud save yet and still on the welcome card: suggest their first name */
         var inp = document.getElementById('sun');
         if (!snap.exists && inp && !inp.value && typeof su !== 'undefined') {
@@ -15709,9 +15720,207 @@ header #hav{display:none}
   document.addEventListener('pointerdown', function(e){ if (!menu.hidden && !menu.contains(e.target) && e.target !== btn && !btn.contains(e.target)) closeMenu(); }, true);
   window.lgGoogle = function(){ if (user) signOutAsk(); else signIn(); };
 
+  /* ---- unique usernames (one Firestore doc per name, owned by one Google account) ---- */
+  var cleanName = function(v){ return String(v || '').trim().replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 14); };
+  async function claimName(n){
+    var id = n.toLowerCase().replace(/\s+/g, '_');
+    var ref = db.collection('usernames').doc(id);
+    try {
+      var res = await db.runTransaction(async function(tx){
+        var d = await tx.get(ref);
+        if (d.exists && d.data().uid !== user.uid) return 'taken';
+        var rec = { uid: user.uid, name: n, ts: Date.now() };
+        if (d.exists) tx.update(ref, rec); else tx.set(ref, rec);
+        return 'ok';
+      });
+      if (res === 'ok') {            /* give up any older name this account held */
+        try {
+          var q = await db.collection('usernames').where('uid', '==', user.uid).get();
+          q.forEach(function(doc){ if (doc.id !== id) doc.ref.delete().catch(function(){}); });
+        } catch (e) {}
+      }
+      return res;
+    } catch (e) { console.warn('claim failed', e && e.code); return 'error'; }
+  }
+  async function ensureClaim(){
+    try {
+      if (typeof S === 'undefined' || !S || !S.setup || !S.c || S.c === 'Player') return;
+      var n = cleanName(S.c);
+      if (n.length < 2) return;
+      var r = await claimName(n);
+      if (r === 'taken') say('⚠️ Your username is taken by another player. Change it in Profile.');
+    } catch (e) {}
+  }
+
+  /* welcome card: sign in first, then the name must be free */
+  var _suGo = window.suGo;
+  window.suGo = async function(){
+    var n = cleanName(typeof su !== 'undefined' ? su.n : '');
+    if (n.length < 2) return _suGo();                       /* the game's own "pick a username" message */
+    var err = document.getElementById('suerr');
+    if (!user) { if (err) err.textContent = 'Sign in with Google first to claim your username'; say('Sign in with Google first'); return; }
+    if (err) err.textContent = 'Checking username…';
+    var r = await claimName(n);
+    if (r === 'taken') { if (err) err.textContent = 'That username is already taken by another player'; return; }
+    if (r === 'error') { if (err) err.textContent = 'Could not check the username, try again'; return; }
+    if (err) err.textContent = '';
+    _suGo();
+  };
+
+  /* renaming in Profile */
+  var _pname = window.pname;
+  window.pname = async function(){
+    var el = document.getElementById('pn');
+    var n = cleanName(el ? el.value : '');
+    if (!n || (typeof S !== 'undefined' && n === S.c)) return _pname();
+    if (!user) { say('Sign in with Google to change your username'); return; }
+    var r = await claimName(n);
+    if (r === 'taken') { say('That username is taken by another player'); return; }
+    if (r === 'error') { say('Could not check the username, try again'); return; }
+    _pname();
+  };
+
+  /* ---- friends (Connect tab): search a username, send / accept invitations ---- */
+  var fr = { q: '', results: null, msg: '', inDocs: [], outDocs: [], inReady: false, outReady: false, names: {}, unsubs: [] };
+  var esc = function(t){ return String(t).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var frCol = function(){ return db.collection('friendReqs'); };
+
+  async function frName(uid){
+    if (fr.names[uid]) return fr.names[uid];
+    try {
+      var q = await db.collection('usernames').where('uid', '==', uid).limit(1).get();
+      if (!q.empty) { fr.names[uid] = q.docs[0].data().name || 'Player'; return fr.names[uid]; }
+    } catch (e) {}
+    return 'Player';
+  }
+  async function frResolve(){
+    var ids = {};
+    fr.inDocs.forEach(function(d){ ids[d.from] = 1; });
+    fr.outDocs.forEach(function(d){ ids[d.to] = 1; });
+    await Promise.all(Object.keys(ids).filter(function(u){ return !fr.names[u]; }).map(frName));
+    frRender();
+  }
+  function frUnwatch(){ fr.unsubs.forEach(function(f){ try { f(); } catch (e) {} }); fr.unsubs = []; }
+  function frReset(){ frUnwatch(); fr.inDocs = []; fr.outDocs = []; fr.inReady = false; fr.outReady = false; fr.results = null; fr.msg = ''; fr.names = {}; }
+  function frWatch(){
+    frUnwatch();
+    var me = user.uid, bad = function(e){ console.warn('friends listener', e && e.code); };
+    fr.unsubs.push(frCol().where('to', '==', me).onSnapshot(function(s){
+      s.docChanges().forEach(function(ch){
+        var d = ch.doc.data();
+        if (ch.type === 'added' && fr.inReady && d.status === 'pending') frName(d.from).then(function(n){ say('👋 ' + n + ' sent you a friend request'); });
+      });
+      fr.inReady = true;
+      fr.inDocs = s.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; });
+      frResolve();
+    }, bad));
+    fr.unsubs.push(frCol().where('from', '==', me).onSnapshot(function(s){
+      s.docChanges().forEach(function(ch){
+        var d = ch.doc.data();
+        if (ch.type === 'modified' && d.status === 'accepted') frName(d.to).then(function(n){ say('🎉 ' + n + ' accepted your friend request'); });
+      });
+      fr.outReady = true;
+      fr.outDocs = s.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; });
+      frResolve();
+    }, bad));
+  }
+  function frView(){
+    var v = { incoming: [], outgoing: [], friends: [] };
+    fr.inDocs.forEach(function(d){ (d.status === 'accepted' ? v.friends : v.incoming).push({ id: d.id, uid: d.from }); });
+    fr.outDocs.forEach(function(d){ (d.status === 'accepted' ? v.friends : v.outgoing).push({ id: d.id, uid: d.to }); });
+    return v;
+  }
+  function frRow(name, btns){ return '<div class="fr-row"><span class="fr-n">' + esc(name) + '</span><span class="fr-b">' + btns + '</span></div>'; }
+  function frRender(){
+    var c = document.getElementById('frCard'); if (!c) return;
+    var act = document.activeElement, keep = act && act.id === 'frQ', pos = keep ? act.selectionStart : 0;
+    var h = '<h3>👥 Friends</h3>';
+    if (!user) {
+      h += '<p class="fr-note">Sign in with Google to add friends and accept invitations.</p><div class="row"><button class="b" data-a="signin">Sign in with Google</button></div>';
+    } else {
+      var v = frView();
+      h += '<div class="fr-search"><input id="frQ" maxlength="14" autocomplete="off" autocapitalize="none" placeholder="Search a username" value="' + esc(fr.q) + '"><button class="b" data-a="search">Search</button></div>';
+      if (fr.msg) h += '<p class="fr-note">' + esc(fr.msg) + '</p>';
+      if (fr.results && fr.results.length) {
+        h += fr.results.map(function(r){
+          var isF = v.friends.some(function(x){ return x.uid === r.uid; });
+          var out = v.outgoing.some(function(x){ return x.uid === r.uid; });
+          var inc = v.incoming.filter(function(x){ return x.uid === r.uid; })[0];
+          var b = isF ? '<span class="fr-ok">✓ Friends</span>' : out ? '<span class="fr-note">Pending</span>' : inc ? '<button class="b" data-a="accept" data-id="' + esc(inc.id) + '">Accept</button>' : '<button class="b" data-a="add" data-uid="' + esc(r.uid) + '">Add</button>';
+          return frRow(r.name, b);
+        }).join('');
+      }
+      if (v.incoming.length) {
+        h += '<div class="fr-h">Invitations (' + v.incoming.length + ')</div>' + v.incoming.map(function(x){
+          return frRow(fr.names[x.uid] || 'Player', '<button class="b" data-a="accept" data-id="' + esc(x.id) + '">Accept</button><button class="chip" data-a="decline" data-id="' + esc(x.id) + '">Decline</button>');
+        }).join('');
+      }
+      if (v.outgoing.length) {
+        h += '<div class="fr-h">Sent</div>' + v.outgoing.map(function(x){
+          return frRow(fr.names[x.uid] || 'Player', '<span class="fr-note">Pending</span><button class="chip" data-a="cancel" data-id="' + esc(x.id) + '">Cancel</button>');
+        }).join('');
+      }
+      h += '<div class="fr-h">Your friends (' + v.friends.length + ')</div>';
+      h += v.friends.length ? v.friends.map(function(x){
+        return frRow(fr.names[x.uid] || 'Player', '<button class="chip danger" data-a="remove" data-id="' + esc(x.id) + '">Remove</button>');
+      }).join('') : '<p class="fr-note">No friends yet. Search a username above to send an invitation.</p>';
+    }
+    c.innerHTML = h;
+    if (keep) { var q = document.getElementById('frQ'); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (e) {} } }
+  }
+  async function frSearch(){
+    var q = cleanName(fr.q).toLowerCase().replace(/\s+/g, '_');
+    if (q.length < 2) { fr.msg = 'Type at least 2 letters'; fr.results = null; return frRender(); }
+    fr.msg = 'Searching…'; frRender();
+    try {
+      var snap = await db.collection('usernames').orderBy(firebase.firestore.FieldPath.documentId()).startAt(q).endAt(q + '\uf8ff').limit(10).get();
+      fr.results = snap.docs.map(function(d){ var x = d.data(); return { uid: x.uid, name: x.name }; }).filter(function(r){ return r.uid && r.uid !== user.uid; });
+      fr.msg = fr.results.length ? '' : 'No players found';
+    } catch (e) { fr.results = null; fr.msg = 'Search failed. Check your Firestore rules.'; console.warn('friend search', e && e.code); }
+    frRender();
+  }
+  async function frAdd(uid){
+    var inc = fr.inDocs.filter(function(d){ return d.from === uid && d.status === 'pending'; })[0];
+    if (inc) { await frCol().doc(inc.id).update({ status: 'accepted' }); say('🎉 Friend added'); return; }
+    if (fr.outDocs.some(function(d){ return d.to === uid; }) || fr.inDocs.some(function(d){ return d.from === uid; })) return;
+    await frCol().doc(user.uid + '_' + uid).set({ from: user.uid, to: uid, status: 'pending', ts: Date.now() });
+    say('📨 Friend request sent');
+  }
+  async function frClick(e){
+    var b = e.target.closest ? e.target.closest('button[data-a]') : null; if (!b) return;
+    var a = b.dataset.a, id = b.dataset.id, uid = b.dataset.uid;
+    if (a === 'signin') return signIn();
+    if (!user) return;
+    if (a === 'search') return frSearch();
+    b.disabled = true;
+    try {
+      if (a === 'add') await frAdd(uid);
+      else if (a === 'accept') { await frCol().doc(id).update({ status: 'accepted' }); say('🎉 Friend added'); }
+      else if (a === 'decline' || a === 'cancel') await frCol().doc(id).delete();
+      else if (a === 'remove') { if (confirm('Remove this friend?')) await frCol().doc(id).delete(); }
+    } catch (err) { console.warn('friend action', err && err.code); say('Something went wrong. Check your Firestore rules.'); }
+    frRender();
+  }
+  function frMount(){
+    var m = document.getElementById('main'); if (!m) return;
+    var c = document.getElementById('frCard');
+    if (!c) {
+      c = document.createElement('div'); c.id = 'frCard'; c.className = 'card';
+      c.addEventListener('click', frClick);
+      c.addEventListener('input', function(e){ if (e.target && e.target.id === 'frQ') fr.q = e.target.value; });
+      c.addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target && e.target.id === 'frQ') { e.preventDefault(); fr.q = e.target.value; frSearch(); } });
+      m.appendChild(c);
+    }
+    frRender();
+  }
+  var _tConnectFr = window.tConnect;
+  window.tConnect = function(){ var r = _tConnectFr.apply(this, arguments); try { frMount(); } catch (e) { console.warn('friends mount', e); } return r; };
+
+  paintSetup();
   auth.onAuthStateChanged(function(u){
     user = u; ready = false; lastSent = null; closeMenu(); paint();
-    if (u) pull();
+    frReset(); frRender();
+    if (u) { pull(); frWatch(); }
   });
 
   setInterval(function(){ push(); }, 45000);                           /* save changes every 45s while playing */
