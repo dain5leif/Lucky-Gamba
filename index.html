@@ -12558,7 +12558,7 @@ function tSettings() {
   const p = P();
   const th = (THEMES.find(x => x[0] === S.t) || THEMES[0])[1], z = getZoom();
   const row = (ic, t, d, on, fn) => `<button class="sx-row" onclick="${fn}"><em>${ic}</em><span><b>${t}</b><small>${d}</small></span><i class="sw2 ${on ? 'on' : ''}"></i></button>`;
-  const cheat = (window.OWNER && OWNER.card) ? OWNER.card() : '';
+  const cheat = '';
   $('#main').innerHTML = `
 <div class="sx-hero"><div class="sx-ava">${charSVG(p, 92, true, true)}</div><h2>Settings</h2><small>${escHTML(S.c)} · ${th} theme</small></div>
 <div class="pr-tiles">
@@ -15136,6 +15136,40 @@ header #hav{display:none}
   menu.id = 'acctMenu'; menu.hidden = true;
   document.body.appendChild(menu);
   function closeMenu(){ menu.hidden = true; }
+
+  /* number pad that guards the debug menu */
+  function lgPinPad(){
+    var old = document.getElementById('lgPin'); if (old) old.remove();
+    var code = '';
+    var ov = document.createElement('div'); ov.id = 'lgPin';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:10050;display:grid;place-items:center;background:#000d;backdrop-filter:blur(6px)';
+    ov.innerHTML = '<div style="width:min(86vw,300px);padding:18px;border-radius:20px;background:var(--card);color:var(--tx);border:1px solid var(--bd);text-align:center;font-family:system-ui,sans-serif"><b style="font-size:16px">Debug menu</b><div style="font-size:12px;opacity:.65;margin:4px 0 14px">Enter the code</div><div id="lgPinDots" style="display:flex;justify-content:center;gap:14px;margin-bottom:16px"></div><div id="lgPinKeys" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div></div>';
+    document.body.appendChild(ov);
+    var dots = ov.querySelector('#lgPinDots'), keys = ov.querySelector('#lgPinKeys');
+    function drawDots(){
+      dots.innerHTML = '';
+      for (var i = 0; i < 4; i++){ var d = document.createElement('i'); d.style.cssText = 'width:14px;height:14px;border-radius:50%;border:2px solid #ffd24a;background:' + (i < code.length ? '#ffd24a' : 'transparent'); dots.appendChild(d); }
+    }
+    function close(){ ov.remove(); }
+    function press(k){
+      if (k === 'x') return close();
+      if (k === 'b') code = code.slice(0, -1);
+      else if (code.length < 4) code += k;
+      drawDots();
+      if (code.length === 4){
+        if (code === '1997'){ close(); try { window.DBG.open(); } catch (e) { say('Debug menu not ready'); } }
+        else { say('Wrong code'); code = ''; setTimeout(drawDots, 150); }
+      }
+    }
+    ['1','2','3','4','5','6','7','8','9','x','0','b'].forEach(function(k){
+      var b = document.createElement('button'); b.type = 'button';
+      b.textContent = k === 'x' ? '✕' : k === 'b' ? '⌫' : k;
+      b.style.cssText = 'height:56px;border-radius:16px;border:1px solid #8886;background:#8882;color:inherit;font:800 22px system-ui;cursor:pointer;touch-action:manipulation';
+      b.onclick = function(){ press(k); };
+      keys.appendChild(b);
+    });
+    drawDots();
+  }
   function openMenu(){
     var who = (user.displayName ? user.displayName + '\n' : '') + (user.email || '');
     menu.innerHTML = '';
@@ -15151,7 +15185,14 @@ header #hav{display:none}
     var lo = document.createElement('button'); lo.type = 'button';
     lo.innerHTML = '<span>🚪 Log out</span><small>Saves first, then returns to the welcome screen</small>';
     lo.onclick = signOutAsk;
-    menu.appendChild(sy); menu.appendChild(lo);
+    menu.appendChild(sy);
+    if (window.OWNER && window.DBG) {
+      var dm = document.createElement('button'); dm.type = 'button';
+      dm.innerHTML = '<span>🛠 Debug menu</span><small>Owner only, needs a code</small>';
+      dm.onclick = function(){ closeMenu(); lgPinPad(); };
+      menu.appendChild(dm);
+    }
+    menu.appendChild(lo);
     var r = btn.getBoundingClientRect();
     menu.style.top = (r.bottom + 8) + 'px'; menu.style.left = Math.max(12, r.left) + 'px';
     menu.hidden = false;
