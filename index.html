@@ -1604,6 +1604,10 @@ body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;b
 @keyframes hxDust{0%{opacity:.6}100%{opacity:0;transform:translate(-12px,-6px)}}
 @keyframes hxAlarm{50%{opacity:.35}}
 </style>
+<style id="arcade-bb">
+.bb-wrap{max-width:330px;background:#0b1030;border-color:#2a3a8a;border-radius:18px}
+.bb-wrap .sn-cv{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+</style>
 </head>
 <body>
 <header>
@@ -2337,12 +2341,13 @@ const ANIME_PACK = (() => {
     const feet = ground - 4 - lift, hip = feet - 74 + bob, neck = hip - 70 + bob * .5, headY = neck - 22;
     return { feet, hip, neck, headY, sway: Math.sin(t * 1.6) * 4 };
   }
-  function armPts(x, neck, sway, holding) {
+  function armPts(x, neck, sway, holding, t) {
+    const wave = t !== undefined && Math.sin(t * 5) > .6 && Math.sin(t * .7) > .8;          // the same wave the body does now and then, so the sleeve goes up with the hand
     if (MANPOSE) {
       const sh = MANPOSE.sh, l = manArm(-1, MANPOSE.l, x, neck + 12 + sh), r = manArm(1, MANPOSE.r, x, neck + 12 + sh);
       return [[x - 16, neck + 12 + sh, l[0], l[1], l[2], l[3]], [x + 16, neck + 12 + sh, r[0], r[1], r[2], r[3]]];
     }
-    return [[x - 16, neck + 12, x - 27, neck + 40 + sway * .3, x - 23, neck + 66 + sway * .6],
+    return [wave ? [x - 16, neck + 12, x - 31, neck + 20, x - 40, neck - 12 + Math.sin(t * 14) * 5] : [x - 16, neck + 12, x - 27, neck + 40 + sway * .3, x - 23, neck + 66 + sway * .6],
       holding ? [x + 16, neck + 12, x + 28, neck + 44, x + 31, neck + 34 + sway * .5] : [x + 16, neck + 12, x + 26, neck + 40, x + 24, neck + 66 - sway * .5]];
   }
   const sleeves = (c, A, col, f1, f2, w) => {
@@ -2354,11 +2359,14 @@ const ANIME_PACK = (() => {
   };
   const pants = (c, x, hip, feet, col, dark, f2, w) => {
     const L = [[x - 7, x - 12 + manStep * .6, hip + 38, x - 17 + manStep, dark], [x + 7, x + 12 - manStep * .4, hip + 37, x + 15 - manStep, col]];
+    c.save(); const sh = (eqNow() || {}).shoes, shoeH = { boots: 16, hover: 12, sneakers: 8, kicks: 8 }[sh] || 5;
+    c.beginPath(); c.rect(x - 300, feet - 2000, 600, 2000 - shoeH); c.clip();      // pants end at the top of the shoe, never over it
     c.lineCap = 'round'; c.lineWidth = w || 12.5;
     L.forEach(([hx, kx, ky, fx, cl]) => {
       c.strokeStyle = cl; c.beginPath(); c.moveTo(hx, hip); c.lineTo(kx, ky); c.stroke();
       if (f2 > 0) { c.beginPath(); c.moveTo(kx, ky); c.lineTo(kx + (fx - kx) * f2, ky + (feet - ky) * f2); c.stroke(); }
     });
+    c.restore();
   };
   const torso = (c, x, neck, hip, fill, hem, flare) => {
     c.fillStyle = fill; c.beginPath(); c.moveTo(x - 21, neck + 7.5); c.lineTo(x + 21, neck + 7.5);
@@ -2946,7 +2954,7 @@ const ANIME_PACK = (() => {
       const gh = typeof GEARSHOW !== 'undefined' && GEARSHOW && HEADGEAR.includes(GEARSHOW.armor);
       if (top) {
         const holding = !!q.hand && q.hand !== 'none';
-        const o = { x, neck: g.neck, hip: g.hip, feet: g.feet, t, sway: g.sway, A: armPts(x, g.neck, g.sway, holding), skin: (worn('skin') || {}).c };
+        const o = { x, neck: g.neck, hip: g.hip, feet: g.feet, t, sway: g.sway, A: armPts(x, g.neck, g.sway, holding, t), skin: (worn('skin') || {}).c };
         c.lineCap = 'round'; c.lineJoin = 'round'; top(c, o);
       }
       if (nk) { c.lineCap = 'round'; c.lineJoin = 'round'; nk(c, x, g.neck, t); }
@@ -3130,8 +3138,8 @@ function drawMan(c, x, ground, t) {
   c.fillStyle = dark; c.beginPath(); if (pl) c.arc(pl[2], pl[3], 5.5, 0, 7); else c.arc(wave ? x - 40 : x - 23, wave ? neck - 14 + Math.sin(t * 14) * 5 : neck + 68 + sway * .6, 5.5, 0, 7); c.fill();
   // legs, with knees
   const legCol = suit ? '#20232c' : track ? cloth : leather ? '#2f3e5c' : resort ? '#8e1b2b' : main, legDark = suit ? '#16181d' : track ? clothDark : leather ? '#222d44' : resort ? '#66111e' : dark;
-  limb(x - 7, hip, x - 12 + manStep * .6, hip + 38, x - 17 + manStep, feet, legDark, 11, 9);
-  limb(x + 7, hip, x + 12 - manStep * .4, hip + 37, x + 15 - manStep, feet, legCol, 11, 9);
+  limb(x - 7, hip, x - 12 + manStep * .6, hip + 38, x - 17 + manStep, feet - 5, legDark, 11, 9);
+  limb(x + 7, hip, x + 12 - manStep * .4, hip + 37, x + 15 - manStep, feet - 5, legCol, 11, 9);
   glowOff();
   if (kit) {                                               // football kit: socks to the knee, baggy shorts above
     const shortsCol = madrid ? '#f7f7f9' : '#0a2a66', sockCol = madrid ? '#f7f7f9' : '#a50044', bandCol = madrid ? '#1b2a5c' : '#004d98';
@@ -3271,10 +3279,17 @@ function drawMan(c, x, ground, t) {
   glowOn();
   if (pr) limb(x + 16, neck + 12 + MANPOSE.sh, ...pr, cloth && !short ? cloth : main, 9, 8);
   else limb(x + 16, neck + 12, x + (holding ? 28 : 26), neck + (holding ? 44 : 40), handX, handY, cloth && !short ? cloth : main, 9, 8);
-  if (short) { c.strokeStyle = cloth; c.lineWidth = 11; c.beginPath(); c.moveTo(x + 16, neck + 12); c.lineTo(x + (resort ? 22 : 21), neck + (resort ? 27 : 24)); c.stroke(); c.strokeStyle = clothDark; c.beginPath(); c.moveTo(x - 16, neck + 12); c.lineTo(x - (resort ? 22 : 21), neck + (resort ? 27 : 24)); c.stroke();
-    if (kit) { c.lineCap = 'butt'; c.lineWidth = 11; c.strokeStyle = madrid ? '#1b2a5c' : '#a50044'; c.beginPath(); c.moveTo(x + 19.4, neck + 21); c.lineTo(x + 21, neck + 24.2); c.moveTo(x - 19.4, neck + 21); c.lineTo(x - 21, neck + 24.2); c.stroke(); c.lineCap = 'round'; }
-    if (resort) { c.fillStyle = '#d62839'; c.beginPath(); c.roundRect(x + 17, neck + 21, 9, 3.4, 1.2); c.fill(); c.fillStyle = '#f9e1e1'; c.beginPath(); c.roundRect(x + 17.5, neck + 24.4, 8, 3.2, 1.2); c.fill();
-      c.fillStyle = '#1f8a4c'; c.beginPath(); c.roundRect(x - 26, neck + 21, 9, 3.4, 1.2); c.fill(); c.fillStyle = '#e8f3ec'; c.beginPath(); c.roundRect(x - 25.5, neck + 24.4, 8, 3.2, 1.2); c.fill(); } }
+  if (short) {                                             // short sleeves sit on the upper arm and turn with it: waving, holding, or hanging
+    const sy = neck + 12 + (MANPOSE ? MANPOSE.sh : 0), slen = resort ? 16 : 13;
+    const elL = pl ? [pl[0], pl[1]] : wave ? [x - 31, neck + 20] : [x - 27, neck + 40 + sway * .3], elR = pr ? [pr[0], pr[1]] : [x + (holding ? 28 : 26), neck + (holding ? 44 : 40)];
+    const sEnd = (sx, el) => { const dx = el[0] - sx, dy = el[1] - sy, d = Math.hypot(dx, dy) || 1; return [sx + dx / d * slen, sy + dy / d * slen]; };
+    const eR = sEnd(x + 16, elR), eL = sEnd(x - 16, elL), oR = [x + (resort ? 22 : 21), neck + (resort ? 27 : 24)], oL = [x - (resort ? 22 : 21), neck + (resort ? 27 : 24)];
+    c.strokeStyle = cloth; c.lineWidth = 11; c.beginPath(); c.moveTo(x + 16, sy); c.lineTo(eR[0], eR[1]); c.stroke(); c.strokeStyle = clothDark; c.beginPath(); c.moveTo(x - 16, sy); c.lineTo(eL[0], eL[1]); c.stroke();
+    if (kit) { c.lineCap = 'butt'; c.lineWidth = 11; c.strokeStyle = madrid ? '#1b2a5c' : '#a50044';
+      c.beginPath(); c.moveTo(eR[0] + (x + 19.4 - oR[0]), eR[1] + (neck + 21 - oR[1])); c.lineTo(eR[0], eR[1]); c.moveTo(eL[0] + (x - 19.4 - oL[0]), eL[1] + (neck + 21 - oL[1])); c.lineTo(eL[0], eL[1]); c.stroke(); c.lineCap = 'round'; }
+    if (resort) {
+      c.save(); c.translate(eR[0] - oR[0], eR[1] - oR[1]); c.fillStyle = '#d62839'; c.beginPath(); c.roundRect(x + 17, neck + 21, 9, 3.4, 1.2); c.fill(); c.fillStyle = '#f9e1e1'; c.beginPath(); c.roundRect(x + 17.5, neck + 24.4, 8, 3.2, 1.2); c.fill(); c.restore();
+      c.save(); c.translate(eL[0] - oL[0], eL[1] - oL[1]); c.fillStyle = '#1f8a4c'; c.beginPath(); c.roundRect(x - 26, neck + 21, 9, 3.4, 1.2); c.fill(); c.fillStyle = '#e8f3ec'; c.beginPath(); c.roundRect(x - 25.5, neck + 24.4, 8, 3.2, 1.2); c.fill(); c.restore(); } }
   c.fillStyle = main; c.beginPath(); c.arc(handX, handY, 5.5, 0, 7); c.fill();
   if (resort && !pr && !holding) { c.strokeStyle = '#cfd5de'; c.lineWidth = 3; c.beginPath(); c.ellipse(handX - .5, handY - 8, 4.4, 1.8, 0, 0, 7); c.stroke(); c.fillStyle = '#eef1f6'; c.fillRect(handX - 2.5, handY - 10.2, 4, 2.6); }
   if (MANPOSE) { c.save(); c.translate(x, neck); c.rotate(MANPOSE.tilt); c.translate(-x, -neck); }
@@ -4457,7 +4472,7 @@ function charChibi(p, sz = 120, head = false, still = false) {
     ${emOn ? emI.eb : ''}<g class="em-root"><g class="cv-aura">${sv('aura')}</g><g class="cv-back">${sv('back')}</g>
     <g class="cv-head">${wrapH(hi ? hi.b : '')}</g><g class="cv-body">${sv('top')}</g>
     <g class="cv-head">${ci(26, 66, 5, '@SK')}${ci(94, 66, 5, '@SK')}${face}<g class="cv-eyes">${eyes}</g>${(g('face') && g('face').mv) ? `<g transform=\"translate(0 ${g('face').mv})\">${ex[4]}</g>` : ex[4]}${wrapH(hi ? hi.f : '')}${sv('face')}${sv('hat')}</g>
-    <g class="cv-hold">${sv('hold')}</g></g>${emOn ? emI.ef : ''}</svg>`;
+    <g class="cv-hold">${sv('hold')}</g>${emOn && emI.fl ? emI.ef : ''}</g>${emOn && !emI.fl ? emI.ef : ''}</svg>`;
   /* Avatars (header, membership card, profile pics) are static: SMIL back/aura animations kept the page repainting forever */
   const res = out.replace(/@HC/g, hc).replace(/@SK/g, skin);
   return head ? res.replace(/<animate(?:Transform|Motion)?\b[^>]*?\/>/g, '').replace(/<animate(?:Transform|Motion)?\b[^>]*>[\s\S]*?<\/animate(?:Transform|Motion)?>/g, '') : res;
@@ -4604,7 +4619,7 @@ C('back','b_wheel','Spinning Roulette',1600,`<g transform="translate(60 92)"><g>
   };
   const heart = (c, s = 1) => `<path transform="scale(${s})" d="M0 7C-13 -2 -10 -13 -4.5 -13Q0 -13 0 -8Q0 -13 4.5 -13C10 -13 13 -2 0 7Z" fill="${c}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
   const bolt = (d, c = '#fde047') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const EM = (id, n, p, b, f) => ITEMS.push({ id, s: 'emote', n, p, c: 1, eb: b || '', ef: f || '' });
+  const EM = (id, n, p, b, f) => ITEMS.push({ id, s: 'emote', n, p, c: 1, eb: b || '', ef: f || '', fl: ['em_lol', 'em_rage', 'em_deal', 'em_love', 'em_jack'].includes(id) });      // fl: face and gestures move with the character, so they stay on the head and clothes
   const eyeCover = '<ellipse cx="46" cy="69" rx="9" ry="10" fill="@SK"/><ellipse cx="74" cy="69" rx="9" ry="10" fill="@SK"/>';
   const drop = '<path d="M0 -5Q-4 1 0 4Q4 1 0 -5Z" fill="#38bdf8" stroke="#0369a1" stroke-width=".8"/>';
   const coin = '<ellipse rx="6" ry="6" fill="#fbbf24" stroke="' + INK + '" stroke-width="1.6"/><ellipse rx="3.6" ry="3.6" fill="none" stroke="#b45309" stroke-width="1"/><path d="M-3 -3Q-1 -5 1 -4" fill="none" stroke="#fff" stroke-width="1" opacity=".8"/>';
@@ -8087,7 +8102,127 @@ async function flashGrid() {
   }
 }
 
-const SKG = [['sc', '🎯', 'Skill Check'], ['rc', '⚡', 'Reaction'], ['cm', '🎨', 'Color Match'], ['nr', '🔢', 'Number Rush'], ['mp', '🧩', 'Memory Pads'], ['sn', '🐍', 'Snake'], ['ut', '🧵', 'Untangle'], ['fg', '🔳', 'Flash Grid'], ['tr', '🏎️', 'Type Race']];
+const SKG = [['sc', '🎯', 'Skill Check'], ['rc', '⚡', 'Reaction'], ['cm', '🎨', 'Color Match'], ['nr', '🔢', 'Number Rush'], ['mp', '🧩', 'Memory Pads'], ['sn', '🐍', 'Snake'], ['ut', '🧵', 'Untangle'], ['fg', '🔳', 'Flash Grid'], ['bb', '🧱', 'Block Blast'], ['tr', '🏎️', 'Type Race']];
+/* ---------- BLOCK BLAST (skill game) ---------- */
+let bbBest = 0;
+const BB_SHAPES = [['X'], ['XX'], ['X', 'X'], ['XXX'], ['X', 'X', 'X'], ['XXXX'], ['X', 'X', 'X', 'X'], ['XXXXX'], ['X', 'X', 'X', 'X', 'X'], ['XX', 'XX'], ['XXX', 'XXX', 'XXX'], ['XXX', 'XXX'], ['XX', 'XX', 'XX'],
+  ['X.', 'XX'], ['.X', 'XX'], ['XX', 'X.'], ['XX', '.X'], ['X..', 'X..', 'XXX'], ['..X', '..X', 'XXX'], ['XXX', 'X..', 'X..'], ['XXX', '..X', '..X'],
+  ['XXX', '.X.'], ['.X.', 'XXX'], ['X.', 'XX', 'X.'], ['.X', 'XX', '.X'], ['.XX', 'XX.'], ['XX.', '.XX'], ['X.', 'XX', '.X'], ['.X', 'XX', 'X.']
+].map(r => { const m = []; r.forEach((row, y) => [...row].forEach((ch, x) => ch === 'X' && m.push([x, y]))); return { m, w: r[0].length, h: r.length }; });
+const BB_COL = ['#ff5d73', '#ffb142', '#ffd93d', '#4ade80', '#38bdf8', '#a78bfa', '#f472b6'];
+function blockBlast() {
+  if (busy) return;
+  const el = $('#sa2');
+  if (!el) return;
+  const rid = startRound();
+  el.innerHTML = `<div class="sn-hud"><span>🧱 <b id="bbsc">0</b></span><span>🪙 <b id="bbrw">0</b></span><span>⭐ Best <b id="bbbs">${bbBest}</b></span></div>
+<div class="sn-wrap bb-wrap"><canvas id="bbcv" class="bcv sn-cv" width="320" height="444"></canvas><div id="bbban" class="sn-ban" hidden></div></div>
+<p class="res" id="bbmsg">Drag a piece onto the grid. Fill a whole row or column to clear it</p>`;
+  const cv = $('#bbcv'), g = cv.getContext('2d'), N = 8, C = 40, LIFT = 58, TRAY_Y = 330;
+  const grid = Array.from({ length: N }, () => Array(N).fill(0));
+  let pieces = [], score = 0, combo = 0, over = false, drag = null, flash = [];
+  const reward = () => sk(Math.min(300, Math.round(score / 20)));
+  const fits = (p, gx, gy) => p.m.every(([x, y]) => { const a = gx + x, b = gy + y; return a >= 0 && b >= 0 && a < N && b < N && !grid[b][a]; });
+  const canAny = p => { for (let gy = 0; gy <= N - p.h; gy++) for (let gx = 0; gx <= N - p.w; gx++) if (fits(p, gx, gy)) return true; return false; };
+  const fullLines = G => {
+    const rows = [], cols = [];
+    for (let i = 0; i < N; i++) { if (G[i].every(v => v)) rows.push(i); if (G.every(r => r[i])) cols.push(i); }
+    return { rows, cols };
+  };
+  const newSet = () => {
+    for (let tries = 0; tries < 60; tries++) {
+      pieces = [0, 1, 2].map(() => { const s = BB_SHAPES[Math.random() * BB_SHAPES.length | 0]; return { ...s, col: 1 + (Math.random() * BB_COL.length | 0) }; });
+      if (pieces.some(canAny)) return;
+    }
+  };
+  const target = d => {
+    const p = pieces[d.i], gx = Math.round((d.x - p.w * C / 2) / C), gy = Math.round((d.y - LIFT - p.h * C / 2) / C);
+    return fits(p, gx, gy) ? [gx, gy] : null;
+  };
+  const cell = (x, y, s, col, a = 1) => {
+    g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.roundRect(x + 1, y + 1, s - 2, s - 2, s * .2); g.fill();
+    g.fillStyle = '#ffffff44'; g.beginPath(); g.roundRect(x + 1 + s * .1, y + 1 + s * .08, s - 2 - s * .2, (s - 2) * .28, s * .1); g.fill(); g.globalAlpha = 1;
+  };
+  const finish = () => {
+    over = true; busy = 0; snd(140, .35, 'sawtooth', .1);
+    const c = reward();
+    if (score > bbBest) bbBest = score;
+    if (c) earn('Block Blast', c); else rec('Block Blast', 0, 0);
+    T('bbbs', bbBest);
+    const b = $('#bbban');
+    b.hidden = false;
+    b.innerHTML = `<div><div class="sh-big">🧱</div><h4>Game over</h4><p class="sh-win">${score} pts · +${c} 🪙</p><p class="ut-best">⭐ Best ${bbBest}</p><button class="b" onclick="blockBlast()">Play Again</button></div>`;
+  };
+  const place = (i, gx, gy) => {
+    const p = pieces[i];
+    p.m.forEach(([x, y]) => { grid[gy + y][gx + x] = p.col; });
+    let gain = p.m.length;
+    const { rows, cols } = fullLines(grid), lines = rows.length + cols.length, now = performance.now();
+    if (lines) {
+      const hit = new Set();
+      rows.forEach(r => { for (let c = 0; c < N; c++) hit.add(r * N + c); });
+      cols.forEach(c => { for (let r = 0; r < N; r++) hit.add(r * N + c); });
+      hit.forEach(k => { const x = k % N, y = k / N | 0; flash.push({ x, y, col: grid[y][x], t: now }); grid[y][x] = 0; });
+      gain += Math.round(lines * lines * 10 * (1 + Math.min(combo, 5) * .5));
+      combo++;
+      if (grid.every(r => r.every(v => !v))) { gain += 100; T('bbmsg', '✨ PERFECT CLEAR +100'); }
+      else T('bbmsg', (lines > 1 ? lines + ' lines! ' : 'Line cleared! ') + (combo > 1 ? '🔥 Combo x' + combo : ''));
+      snd(420 + Math.min(lines, 4) * 110, .12, 'triangle', .16);
+    } else { combo = 0; snd(300, .05, 'square', .06); }
+    score += gain; T('bbsc', score); T('bbrw', reward());
+    pieces[i] = null;
+    if (pieces.every(q => !q)) newSet();
+    if (!pieces.some(q => q && canAny(q))) trackTimeout(() => { if (rid === roundId && cv.isConnected) finish(); }, 450);
+  };
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  cv.onpointerdown = e => {
+    if (over || rid !== roundId) return;
+    const [x, y] = pt(e), i = Math.min(2, Math.max(0, Math.floor(x / (cv.width / 3))));
+    if (y < TRAY_Y - 6 || !pieces[i]) return;
+    drag = { i, x, y }; try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    e.preventDefault();
+  };
+  cv.onpointermove = e => { if (drag) { [drag.x, drag.y] = pt(e); e.preventDefault(); } };
+  const drop = e => {
+    if (!drag) return;
+    const t = e.type === 'pointerup' ? target(drag) : null, i = drag.i;
+    drag = null;
+    if (t && !over && rid === roundId) place(i, t[0], t[1]);
+  };
+  cv.onpointerup = drop; cv.onpointercancel = drop;
+  const draw = () => {
+    const now = performance.now();
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.fillStyle = '#0b1030'; g.fillRect(0, 0, cv.width, cv.height);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      if (grid[y][x]) cell(x * C, y * C, C, BB_COL[grid[y][x] - 1]);
+      else { g.fillStyle = (x + y) % 2 ? '#151d4d' : '#111846'; g.beginPath(); g.roundRect(x * C + 1, y * C + 1, C - 2, C - 2, 6); g.fill(); }
+    }
+    flash = flash.filter(f => now - f.t < 380);
+    flash.forEach(f => { const k = 1 - (now - f.t) / 380; g.globalAlpha = k; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(f.x * C + 1 - (1 - k) * 4, f.y * C + 1 - (1 - k) * 4, C - 2 + (1 - k) * 8, C - 2 + (1 - k) * 8, 8); g.fill(); g.globalAlpha = 1; });
+    g.fillStyle = '#ffffff10'; g.fillRect(0, N * C + 2, cv.width, 2);
+    pieces.forEach((p, i) => {
+      if (!p || (drag && drag.i === i)) return;
+      const s = Math.min(26, 96 / Math.max(p.w, p.h)), cx = (i + .5) * cv.width / 3, cy = TRAY_Y + 56, a = canAny(p) ? 1 : .35;
+      p.m.forEach(([x, y]) => cell(cx - p.w * s / 2 + x * s, cy - p.h * s / 2 + y * s, s, BB_COL[p.col - 1], a));
+    });
+    if (drag) {
+      const p = pieces[drag.i], t = target(drag);
+      if (t) {
+        const G2 = grid.map(r => r.slice());
+        p.m.forEach(([x, y]) => { G2[t[1] + y][t[0] + x] = 1; });
+        const { rows, cols } = fullLines(G2);
+        g.fillStyle = '#ffffff30';
+        rows.forEach(r => g.fillRect(0, r * C, N * C, C)); cols.forEach(c => g.fillRect(c * C, 0, C, N * C));
+        p.m.forEach(([x, y]) => cell((t[0] + x) * C, (t[1] + y) * C, C, BB_COL[p.col - 1], .45));
+      }
+      const ox = drag.x - p.w * C / 2, oy = drag.y - LIFT - p.h * C / 2;
+      p.m.forEach(([x, y]) => cell(ox + x * C, oy + y * C, C, BB_COL[p.col - 1], .92));
+    }
+  };
+  const loop = () => { if (rid !== roundId || !cv.isConnected) return; draw(); trackRAF(loop); };
+  newSet(); trackRAF(loop);
+}
 let skCur = 'sc';
 /* ---------- NEW: AIM GAMES, TYPE RACE, VAULT CODE, HEIST SCENE ---------- */
 function aimSeg() {
@@ -8304,7 +8439,8 @@ function skMode(m) {
     tr: ['🏎️', 'Type Race', 'Type the sentences exactly to drive your car to the finish. Race the pace car here, or a friend from Play with friends.', '<div id="sa2"></div>', 'typeRace()'],
     sn: ['🐍', 'Snake', 'Swipe, use the arrow keys or the pad. Each apple pays 5 coins, hitting a wall or yourself ends the run.', '<div id="sa2"></div>', 'snake()'],
     ut: ['🧵', 'Untangle', 'Drag the chips until no wires cross before the clock runs out. Every board is bigger than the last. Switch crossings off for +40% coins.', '<div id="sa2"></div>', 'untangle()'],
-    fg: ['🔳', 'Flash Grid', 'Memorise the squares that flash white. When they vanish, tap where they were. 3 lives, bigger grids every level.', '<div id="sa2"></div>', 'flashGrid()']
+    fg: ['🔳', 'Flash Grid', 'Memorise the squares that flash white. When they vanish, tap where they were. 3 lives, bigger grids every level.', '<div id="sa2"></div>', 'flashGrid()'],
+    bb: ['🧱', 'Block Blast', 'Drag the three pieces onto the 8×8 grid. Fill whole rows or columns to clear them and chain clears for combos. The run ends when no piece fits.', '<div id="sa2"></div>', 'blockBlast()']
   }[m];
   $('#sa').innerHTML = `<div class="gm-head"><span>${D[0]}</span><div><h3>${D[1]}</h3><small>${D[2]}</small></div></div>${D[3]}<div class="row"><button class="b" onclick="${D[4]}">▶ Start</button></div>`;
 }
@@ -14290,7 +14426,10 @@ function cvMe(c, g, x, ground, s, t, u, tool) {
   c.lineCap = c.lineJoin = 'round';
   const bob = Math.sin(t * 2.2) * 1.6, hip = -78 + bob, neck = hip - 70 + bob * .5, head = neck - 22, sway = Math.sin(t * 1.6) * 4, hx = 31, hy = neck + 34 + sway * .5;
   // trousers (and a sole under each shoe), shirt and sleeves
-  const tr = u.legs || '#2b3646'; for (const [d, kx, fx, col] of [[-7, -12, -16, tint(tr, .72)], [7, 12, 15, tr]]) { cvLine(c, col, 12, d, hip, kx, hip + 38); cvLine(c, col, 10.5, kx, hip + 38, fx, -21); cvBox(c, fx - 8, -4, 22, 5, 2, '#3d2a20'); }
+  const tr = u.legs || '#2b3646', shoeTop = (e.shoes === 'hover' || !e.shoes || e.shoes === 'none' || e.shoes === 'boots') ? -20 : -12;
+  c.save(); c.beginPath(); c.rect(-120, -400, 240, 400 + shoeTop); c.clip();      // trousers stop at the top of the shoe, so the boots stay on top
+  for (const [d, kx, fx, col] of [[-7, -12, -16, tint(tr, .72)], [7, 12, 15, tr]]) { cvLine(c, col, 12, d, hip, kx, hip + 38); cvLine(c, col, 10.5, kx, hip + 38, fx, -21); }
+  c.restore();
   cvLine(c, tint(u.shirt, .72), 12, -16, neck + 13, -24, neck + 32); 
   c.fillStyle = cvLG(c, -18, 0, 18, 0, tint(u.shirt, .72), u.shirt, tint(u.shirt, 1.12)); c.strokeStyle = u.shirt; c.lineWidth = 5; c.beginPath(); c.moveTo(-17, neck + 11); c.lineTo(17, neck + 11); c.lineTo(12, hip + 3); c.lineTo(-12, hip + 3); c.closePath(); c.fill(); c.stroke();
   cvLine(c, u.shirt, 12, 16, neck + 13, 24, neck + 33);
