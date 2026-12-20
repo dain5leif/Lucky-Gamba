@@ -15366,12 +15366,14 @@ header #hav{display:none}
   async function loadOwner(){
     if (ownerTried || window.OWNER) return;
     ownerTried = true;
+    var dbg = location.hash === '#ownerdebug';   /* open the site with #ownerdebug on the end to see why owner tools did not load */
     try {
       var snap = await db.collection('owner').doc('tools').get();
       var code = snap.exists && snap.data().code;
-      if (typeof code !== 'string' || !window.__lgNet) return;
-      new Function('NET', code)(window.__lgNet);
-    } catch (e) { /* permission-denied for everyone except the owner: stay silent */ }
+      if (typeof code !== 'string' || !window.__lgNet) { if (dbg) say('Owner: doc exists=' + snap.exists + ', code is ' + typeof code + ', net=' + !!window.__lgNet); return; }
+      try { new Function('NET', code)(window.__lgNet); if (dbg) say('Owner tools loaded'); }
+      catch (e2) { if (dbg) say('Owner code error: ' + (e2 && e2.message)); }
+    } catch (e) { if (dbg) say('Owner read failed: ' + (e && (e.code || e.message)) + ' (signed in as ' + (user && user.email) + ')'); /* permission-denied for everyone except the owner: stay silent */ }
   }
   paintSetup();
   auth.onAuthStateChanged(function(u){
