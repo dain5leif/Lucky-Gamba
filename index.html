@@ -15547,6 +15547,13 @@ html.lg-cloud .su-acct{display:flex}
 header #hav{display:none}
 #acctBtn{flex:none;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:700 15px system-ui,sans-serif;cursor:pointer;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}
 #acctBtn[hidden]{display:none}
+#acctMenu{position:fixed;z-index:10000;min-width:230px;max-width:calc(100vw - 24px);padding:8px;border-radius:16px;background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:0 12px 32px #000a}
+#acctMenu[hidden]{display:none}
+#acctMenu .am-who{padding:6px 10px 8px;font-size:12px;opacity:.75;line-height:1.4;overflow-wrap:anywhere;border-bottom:1px solid var(--bd2);margin-bottom:6px}
+#acctMenu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:46px;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:var(--tx);font:700 15px system-ui,sans-serif;text-align:left;cursor:pointer}
+#acctMenu button small{font:500 12px system-ui,sans-serif;opacity:.7}
+#acctMenu button:active{background:var(--gl)}
+#acctMenu button:disabled{opacity:.5}
 #acctBtn img{width:100%;height:100%;object-fit:cover;display:block}
 #acctBtn.sync{box-shadow:0 0 0 2px var(--ac)}
 </style>
@@ -15582,7 +15589,6 @@ header #hav{display:none}
     b.innerHTML = user ? '✅ Signed in as ' + nm.replace(/[<>&]/g, '') : GSVG + '<span>Continue with Google</span>';
     if (h) h.textContent = user ? 'Your progress will be saved to your account. Tap to sign out.' : 'Already played before? Sign in to load your saved game.';
   }
-  window.lgGoogle = function(){ btn.onclick(); };
   /* repaint whenever the welcome card is (re)opened */
   new MutationObserver(function(){ if (document.getElementById('suG') && !document.getElementById('suG').firstChild) paintSetup(); }).observe(document.body, { childList: true });
 
@@ -15596,18 +15602,25 @@ header #hav{display:none}
     btn.setAttribute('aria-label', user ? 'Signed in as ' + (user.email || user.displayName) + '. Tap to sign out' : 'Sign in with Google');
   }
 
-  async function push(){
-    if (!user || busy || !ready) return;
+  var lastOk = 0;
+  async function push(force){
+    if (!user || !ready) return false;
+    if (busy) return false;
+    /* grab the game's live state (the sheet/debug menu can change it without a normal save) */
+    try { if (!window.__lgNoSave && typeof S !== 'undefined' && S) ls('lv1', JSON.stringify(S)); } catch (e) {}
     var cur = ls('lv1');
-    if (!cur || cur === lastSent) return;
-    if (cur.length > MAX) { say('Save too large to sync'); lastSent = cur; return; }
+    if (!cur) return false;
+    if (!force && cur === lastSent) return true;
+    if (cur.length > MAX) { say('Save too large to sync'); lastSent = cur; return false; }
     busy = true;
+    var ok = false;
     try {
       var ts = Date.now();
       await db.collection('saves').doc(user.uid).set({ lv1: cur, updated: ts, name: user.displayName || '' });
-      lastSent = cur; ls('lg_cloud_uid', user.uid); ls('lg_cloud_ts', String(ts));
+      lastSent = cur; lastOk = ts; ok = true; ls('lg_cloud_uid', user.uid); ls('lg_cloud_ts', String(ts));
     } catch (e) { console.warn('cloud save failed', e && e.code); }
     busy = false;
+    return ok;
   }
 
   function useCloud(cloud, ts){
@@ -15645,25 +15658,56 @@ header #hav{display:none}
     }
   }
 
-  btn.onclick = function(){
-    if (user) {
-      if (confirm('Signed in as ' + (user.email || user.displayName) + '.\nSign out? Your progress stays on this device.')) auth.signOut();
-    } else {
-      auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){
-        if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') say('Sign in failed: ' + (e.code || 'error'));
-      });
-    }
-  };
+  function signIn(){
+    auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){
+      if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') say('Sign in failed: ' + (e.code || 'error'));
+    });
+  }
+  function signOutAsk(){
+    if (confirm('Log out of ' + (user.email || user.displayName) + '?\nYour progress stays on this device and in your account.')) { closeMenu(); auth.signOut(); }
+  }
 
-  paintSetup();
+  var menu = document.createElement('div');
+  menu.id = 'acctMenu'; menu.hidden = true;
+  document.body.appendChild(menu);
+  function closeMenu(){ menu.hidden = true; }
+  function openMenu(){
+    var who = (user.displayName ? user.displayName + '\n' : '') + (user.email || '');
+    menu.innerHTML = '';
+    var w = document.createElement('div'); w.className = 'am-who'; w.style.whiteSpace = 'pre-line'; w.textContent = 'Signed in as\n' + who; menu.appendChild(w);
+    var sy = document.createElement('button'); sy.type = 'button';
+    sy.innerHTML = '<span>☁️ Sync now</span><small>' + (lastOk ? 'Last synced ' + new Date(lastOk).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'Save your progress to your Google account') + '</small>';
+    sy.onclick = async function(){
+      sy.disabled = true; sy.firstChild.textContent = '☁️ Syncing…';
+      var ok = await push(true);
+      sy.disabled = false;
+      if (ok) { closeMenu(); say('☁️ Progress synced'); } else { sy.firstChild.textContent = '☁️ Sync now'; say('Sync failed, try again'); }
+    };
+    var lo = document.createElement('button'); lo.type = 'button';
+    lo.innerHTML = '<span>🚪 Log out</span><small>Your progress stays saved</small>';
+    lo.onclick = signOutAsk;
+    menu.appendChild(sy); menu.appendChild(lo);
+    var r = btn.getBoundingClientRect();
+    menu.style.top = (r.bottom + 8) + 'px'; menu.style.left = Math.max(12, r.left) + 'px';
+    menu.hidden = false;
+  }
+
+  btn.onclick = function(e){
+    if (e) e.stopPropagation();
+    if (!user) return signIn();
+    if (menu.hidden) openMenu(); else closeMenu();
+  };
+  document.addEventListener('pointerdown', function(e){ if (!menu.hidden && !menu.contains(e.target) && e.target !== btn && !btn.contains(e.target)) closeMenu(); }, true);
+  window.lgGoogle = function(){ if (user) signOutAsk(); else signIn(); };
+
   auth.onAuthStateChanged(function(u){
-    user = u; ready = false; lastSent = null; paint();
+    user = u; ready = false; lastSent = null; closeMenu(); paint();
     if (u) pull();
   });
 
-  setInterval(push, 45000);                           /* save changes every 45s while playing */
+  setInterval(function(){ push(); }, 45000);                           /* save changes every 45s while playing */
   document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') push(); });
-  addEventListener('pagehide', push);
+  addEventListener('pagehide', function(){ push(); });
 })();
 </script>
 </body>
