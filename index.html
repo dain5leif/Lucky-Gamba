@@ -6,6 +6,8 @@
 <meta name="description" content="Lucky Gamba is a colorful minimalist 2D casino and mini-games web app for mobile.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes">
 <script>try{var z=parseInt(localStorage.getItem("lg_zoom"),10);if(z>=60&&z<=200&&z!==100)document.documentElement.style.zoom=z/100}catch(e){}</script>
@@ -12726,14 +12728,10 @@ ${settingsThemeOpen ? `<div class="ch" id="settingsThemePanel"><div class="or-h"
 ${xferCard()}`;
 }
 
-/* ---------- PWA MANIFEST & BOOT ---------- */
-try {
-  const ic = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#000"/><text x="50" y="70" font-size="60" text-anchor="middle">🎰</text></svg>');
-  const l = document.createElement('link');
-  l.rel = 'manifest';
-  l.href = URL.createObjectURL(new Blob([JSON.stringify({ name: 'Lucky Gamba', short_name: 'Gamba', start_url: location.href, display: 'standalone', background_color: '#000000', theme_color: '#000000', icons: [{ src: ic, sizes: 'any', type: 'image/svg+xml' }] })], { type: 'application/manifest+json' }));
-  document.head.appendChild(l);
-} catch (e) {}
+/* ---------- PWA BOOT: offline support (sw.js) ---------- */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 
 /* ---------- WHEEL OF FORTUNE ---------- */
 const WF_CD = 3600000;
