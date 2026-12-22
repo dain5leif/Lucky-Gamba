@@ -4832,6 +4832,8 @@ function normalizeState(raw) {
       qp,
       qc,
       ...cleanCos(value),
+      wk: String(value.wk || '').slice(0, 12), wkE: money(value.wkE), mo: String(value.mo || '').slice(0, 12), moE: money(value.moE),
+      ...(value.ms && typeof value.ms === 'object' ? { ms: { d: money(value.ms.d), earn: money(value.ms.earn), wins: money(value.ms.wins), spent: money(value.ms.spent), streak: money(value.ms.streak), full: money(value.ms.full), got: Object.assign({}, value.ms.got) } } : {}),
       ...cleanWork(value),
       ...(value.cx && value.cx.h && Array.isArray(value.cx.o) && Array.isArray(value.cx.al) && Array.isArray(value.cx.log) ? { cx: value.cx } : {}),
       hcd: Object.fromEntries(Object.entries(value.hcd || {}).filter(([, t]) => Number.isFinite(t)).slice(0, 20))
@@ -5535,11 +5537,12 @@ const TABS = [
   ['biz', '🏢', 'Businesses'],
   ['style', '🕺', 'Cosmetics'],
   ['connect', '🌐', 'Connect'],
+  ['leaders', '🥇', 'Leaderboards'],
   ['profile', '👤', 'Profile'],
   ['achieve', '🏆', 'Achievements'],
   ['settings', '⚙️', 'Settings']
 ];
-const NAVG = [['🏠', 'Home', ['home']], ['🎮', 'Games', ['casino', 'board', 'skill', 'aim', 'quiz']], ['💰', 'Money', ['crypto', 'heist', 'jobs', 'biz']], ['🌐', 'Friends', ['connect']], ['👤', 'Me', ['settings', 'style', 'profile', 'achieve']]];
+const NAVG = [['🏠', 'Home', ['home']], ['🎮', 'Games', ['casino', 'board', 'skill', 'aim', 'quiz']], ['💰', 'Money', ['crypto', 'heist', 'jobs', 'biz']], ['🌐', 'Friends', ['connect', 'leaders']], ['👤', 'Me', ['settings', 'style', 'profile', 'achieve']]];
 const NAVLAST = {};
 function go(t) {
   abortRound();
@@ -5566,10 +5569,16 @@ function go(t) {
     jobs: tJobs,
     biz: tBiz,
     connect: tConnect,
+    leaders: tLeaders,
     profile: tProfile,
     achieve: tAchieve,
     settings: tSettings
   })[t]();
+}
+
+/* replaced by the cloud script; this shows only if Google sync could not load */
+function tLeaders() {
+  $('#main').innerHTML = '<div class="card"><h3>🥇 Leaderboards</h3><p>Leaderboards need an internet connection.</p></div>';
 }
 
 /* ---------- CRYPTO ---------- */
@@ -15196,9 +15205,10 @@ header #hav{display:none}
     btn.setAttribute('aria-label', user ? 'Signed in as ' + (user.email || user.displayName) + '. Tap to sign out' : 'Sign in with Google');
   }
 
-  var lastOk = 0;
+  var lastOk = 0, lastLb = '';
   async function push(force){
     if (!user || !ready) return false;
+    await lbPush();
     if (busy) return false;
     /* grab the game's live state (the sheet/debug menu can change it without a normal save) */
     try { if (!window.__lgNoSave && typeof S !== 'undefined' && S) ls('lv1', JSON.stringify(S)); } catch (e) {}
@@ -15246,6 +15256,7 @@ header #hav{display:none}
         }
       } catch (e) {}
       await push();
+      if (typeof tab !== 'undefined' && tab === 'leaders') window.tLeaders();
       say('☁️ Signed in, progress will sync');
     } catch (e) {
       console.warn('cloud load failed', e && e.code);
@@ -15541,6 +15552,149 @@ header #hav{display:none}
   var _tConnectFr = window.tConnect;
   window.tConnect = function(){ var r = _tConnectFr.apply(this, arguments); try { frMount(); } catch (e) { console.warn('friends mount', e); } return r; };
 
+  /* ---- leaderboards, weekly/season boards, missions, profiles, gifts ---- */
+  var lbRun = 0, view = 'all', scope = 'world', rows = [], champs = {};
+  var today = function(){ return Math.floor(Date.now() / 864e5); };
+  var week = function(){ return 'w' + Math.floor((today() + 3) / 7); };   /* resets Monday 00:00 UTC */
+  var month = function(back){ var d = new Date(); return 'm' + (d.getUTCFullYear() * 12 + d.getUTCMonth() - (back || 0)); };
+  var MIS = [['earn', 'Earn 1,000 coins', 1000, 200], ['wins', 'Collect 10 payouts', 10, 200], ['spent', 'Spend or bet 500 coins', 500, 150]];
+  function me(){ return typeof S !== 'undefined' && S && S.setup ? S.p[S.c] : null; }
+  function track(p){
+    if (p.wk !== week()) { p.wk = week(); p.wkE = 0; }
+    if (p.mo !== month()) { p.mo = month(); p.moE = 0; }
+    if (!p.ms || p.ms.d !== today()) {
+      var old = p.ms || {};
+      p.ms = { d: today(), earn: 0, wins: 0, spent: 0, got: {}, streak: old.full === today() - 1 ? old.streak : 0, full: old.full || 0 };
+    }
+    return p.ms;
+  }
+  var seenP = null, seenC = 0;
+  function sample(){
+    var p = me(); if (!p || window.__lgNoSave) return;
+    var c = Math.floor(Number(p.clean) || 0), m = track(p);
+    if (p === seenP && c !== seenC) {
+      var d = c - seenC;
+      if (d > 0) { p.wkE += d; p.moE += d; m.earn += d; m.wins++; } else m.spent -= d;
+      save();
+    }
+    seenP = p; seenC = c;
+  }
+  setInterval(sample, 500);
+  function pay(n){ sample(); me().clean += n; seenC = Math.floor(me().clean); save(); }  /* rewards don't count as earnings */
+
+  /* other players' looks are untrusted: keep only short plain values */
+  function safe(v, depth){
+    if (typeof v === 'number' || typeof v === 'boolean') return v;
+    if (typeof v === 'string') return /^[\w#-]{0,30}$/.test(v) ? v : '';
+    var o = {};
+    if (v && typeof v === 'object' && depth < 3) Object.keys(v).forEach(function(k){ if (/^\w{1,20}$/.test(k)) o[k] = safe(v[k], depth + 1); });
+    return o;
+  }
+  async function lbPush(){
+    try {
+      var p = me(); if (!user || !ready || window.__lgNoSave || !p) return;
+      sample(); track(p);
+      var name = cleanName(S.c); if (name.length < 2) return;
+      var look = {}; ['bt','sk','hc','hcx','es','ec','ecx','ex','nb','eq'].forEach(function(k){ if (p[k] !== undefined) look[k] = p[k]; });
+      var base = { name: name, look: JSON.stringify(look), items: Object.keys(p.own || {}).length };
+      var list = [[db.collection('leaderboard').doc(user.uid), p.clean], [db.collection('boards').doc(week()).collection('rows').doc(user.uid), p.wkE], [db.collection('boards').doc(month()).collection('rows').doc(user.uid), p.moE]];
+      var key = user.uid + JSON.stringify(base) + list.map(function(x){ return x[0].path + x[1]; }).join();
+      if (key === lastLb) return;
+      await Promise.all(list.map(function(x){ return x[0].set(Object.assign({ coins: Math.max(0, Math.floor(x[1] || 0)), updated: Date.now() }, base)); }));
+      lastLb = key;
+    } catch (e) { console.warn('leaderboard save failed', e && e.code); }
+  }
+
+  var num = function(n){ return Number(n || 0).toLocaleString(); };
+  var btnH = function(a, label, on, extra){ return '<button class="' + (on ? 'b' : 'chip') + '" data-a="' + a + '"' + (extra || '') + '>' + label + '</button>'; };
+  var line = function(left, right, attr, hi){ return '<div' + (attr || '') + ' style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 6px;border-top:1px solid var(--bd2)' + (hi ? ';background:var(--gl);font-weight:800' : '') + '"><span style="min-width:0;overflow-wrap:anywhere">' + left + '</span><span style="flex:none">' + right + '</span></div>'; };
+  function friendIds(){ return frView().friends.map(function(x){ return x.uid; }); }
+
+  window.tLeaders = async function(){
+    var m = document.getElementById('main'); if (!m) return;
+    var run = ++lbRun;
+    m.innerHTML = '<div class="card" id="lbCard"></div>';
+    var c = m.firstChild; c.onclick = lbClick;
+    var head = '<h3>🥇 Leaderboards</h3>';
+    if (!user) { c.innerHTML = head + '<p>Sign in with Google to join.</p>' + btnH('signin', 'Sign in with Google', true); return; }
+    head += '<div class="row">' + [['all','Richest'],['week','This week'],['month','Season'],['daily','Missions & gifts']].map(function(v){ return btnH('view', v[1], view === v[0], ' data-v="' + v[0] + '"'); }).join('') + '</div>';
+    c.innerHTML = head + '<p>Loading…</p>';
+    try {
+      await push();
+      var body = '';
+      if (view === 'daily') {
+        var p = me(); if (!p) return;
+        var ms = track(p);
+        body = '<p>Streak: ' + ms.streak + ' days. Finish all three for a bonus.</p>' + MIS.map(function(x){
+          var done = ms[x[0]] >= x[2];
+          return line(x[1] + '<br><small>' + num(Math.min(ms[x[0]], x[2])) + ' / ' + num(x[2]) + '</small>', ms.got[x[0]] ? '✓ Claimed' : btnH('claim', 'Claim ' + x[3], done, ' data-k="' + x[0] + '"' + (done ? '' : ' disabled')));
+        }).join('');
+        var inbox = await db.collection('gifts').where('to', '==', user.uid).where('claimed', '==', false).get();
+        body += '<h3>🎁 Gifts</h3>';
+        var waiting = inbox.docs.map(function(d){ return line(esc(fr.names[d.data().from] || 'A friend') + ' sent 100 coins', btnH('open', 'Collect', true, ' data-id="' + esc(d.id) + '"')); }).join('');
+        var send = friendIds().map(function(u){ return line(esc(fr.names[u] || 'Player'), btnH('gift', 'Send 100', false, ' data-u="' + esc(u) + '"')); }).join('');
+        body += waiting + (send || '<p>Add friends in Connect to send gifts. It is free, once a day each.</p>');
+      } else {
+        var col = view === 'all' ? db.collection('leaderboard') : db.collection('boards').doc(view === 'week' ? week() : month()).collection('rows');
+        var docs;
+        if (scope === 'world') docs = (await col.orderBy('coins', 'desc').limit(50).get()).docs;
+        else {
+          docs = (await Promise.all(friendIds().concat(user.uid).map(function(u){ return col.doc(u).get(); }))).filter(function(d){ return d.exists; });
+          docs.sort(function(a, b){ return b.data().coins - a.data().coins; });
+        }
+        champs = {};
+        try { (await db.collection('boards').doc(month(1)).collection('rows').orderBy('coins', 'desc').limit(3).get()).docs.forEach(function(d, i){ champs[d.id] = ['👑','🏵️','🎖️'][i]; }); } catch (e) {}
+        rows = docs.map(function(d){ var x = d.data(); x.id = d.id; return x; });
+        body = '<div class="row">' + btnH('scope', 'Everyone', scope === 'world', ' data-v="world"') + btnH('scope', 'Friends', scope === 'friends', ' data-v="friends"') + '</div>';
+        if (view !== 'all') body += '<p>Ranked by coins won ' + (view === 'week' ? 'since Monday.' : 'this month. The top three wear a badge next month.') + '</p>';
+        body += rows.map(function(x, i){
+          return line((['🥇','🥈','🥉'][i] || (i + 1) + '.') + ' ' + esc(x.name || 'Player') + ' ' + (champs[x.id] || ''), '🪙 ' + num(x.coins), ' data-a="who" data-i="' + i + '" role="button" tabindex="0"', x.id === user.uid);
+        }).join('') || '<p>No players yet.</p>';
+      }
+      if (run === lbRun && c.isConnected) c.innerHTML = head + body;
+    } catch (e) {
+      console.warn('leaderboard load', e && e.code);
+      if (run === lbRun) c.innerHTML = head + '<p>Could not load. Check your Firestore rules.</p>';
+    }
+  };
+  async function lbClick(e){
+    var b = e.target.closest('[data-a]'); if (!b || !this.contains(b)) return;
+    var d = b.dataset;
+    if (d.a === 'signin') return signIn();
+    if (d.a === 'view') { view = d.v; return window.tLeaders(); }
+    if (d.a === 'scope') { scope = d.v; return window.tLeaders(); }
+    if (d.a === 'back') return window.tLeaders();
+    if (d.a === 'who') {
+      var x = rows[d.i], art = '';
+      try { art = charSVG(Object.assign(mk(), safe(JSON.parse(x.look || '{}'), 0)), 220, false, true); } catch (err) {}
+      this.innerHTML = '<h3>' + esc(x.name) + ' ' + (champs[x.id] || '') + '</h3><div style="text-align:center">' + art + '</div><p>🪙 ' + num(x.coins) + ' · ' + num(x.items) + ' items owned</p>' + btnH('back', 'Back', true);
+      return;
+    }
+    b.disabled = true;
+    try {
+      if (d.a === 'claim') {
+        var ms = track(me()), q = MIS.filter(function(x){ return x[0] === d.k; })[0];
+        if (ms.got[q[0]] || ms[q[0]] < q[2]) return;
+        ms.got[q[0]] = 1; pay(q[3]); say('+' + q[3] + ' coins');
+        if (MIS.every(function(x){ return ms.got[x[0]]; })) {
+          ms.streak++; ms.full = today();
+          var bonus = 100 * Math.min(ms.streak, 7); pay(bonus); say('Streak bonus: +' + bonus + ' coins');
+        }
+      } else if (d.a === 'gift') {
+        await db.collection('gifts').doc(today() + '_' + user.uid + '_' + d.u).set({ from: user.uid, to: d.u, claimed: false });
+        b.textContent = 'Sent'; say('Gift sent'); return;
+      } else if (d.a === 'open') {
+        if (!me()) return;
+        await db.collection('gifts').doc(d.id).update({ claimed: true });
+        pay(100); say('+100 coins');
+      }
+      await push(); window.tLeaders();
+    } catch (err) {
+      console.warn('leaderboard action', err && err.code);
+      say(d.a === 'gift' ? 'Already sent to them today, or check your rules' : 'Something went wrong');
+    }
+  }
+
   /* Owner tools: fetched only if Firestore rules let this Google account read owner/tools (nobody else can). */
   var ownerTried = false;
   async function loadOwner(){
@@ -15559,6 +15713,8 @@ header #hav{display:none}
   auth.onAuthStateChanged(function(u){
     user = u; ready = false; lastSent = null; closeMenu(); paint();
     frReset(); frRender();
+    lastLb = '';
+    if (typeof tab !== 'undefined' && tab === 'leaders') window.tLeaders();
     if (u) { pull(); frWatch(); loadOwner(); }
   });
 
