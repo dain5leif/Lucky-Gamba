@@ -15725,5 +15725,101 @@ header #hav{display:none}
   addEventListener('pagehide', function(){ push(); });
 })();
 </script>
+<script>
+/* ===== Extras: first-time tour, Ready now, game finder, update button ===== */
+(() => {
+const LI = () => ({ ar: 1, es: 2 }[localStorage.getItem('lv_lang')] || 0);
+const L = (...a) => a[LI()] || a[0];
+const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const css = document.createElement('style');
+css.textContent = `.xt-row{display:flex;gap:8px;flex-wrap:wrap}.xt-q{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #8886;background:transparent;color:inherit;font:inherit;margin-bottom:8px}
+.xt-g{display:flex;gap:6px;margin:6px 0}.xt-g button{border:1px solid #8886;border-radius:12px;background:transparent;color:inherit;font:inherit;padding:10px;cursor:pointer}.xt-g .go{flex:1;text-align:start}
+.xt-ov{position:fixed;inset:0;z-index:99999;background:#000d;display:grid;place-items:center;padding:20px}.xt-box{background:#15151c;color:#fff;border-radius:20px;padding:24px;max-width:320px;text-align:center}.xt-box i{font-size:48px;font-style:normal}
+.xt-up{position:fixed;left:12px;right:12px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:99998}`;
+document.head.appendChild(css);
+
+/* tour */
+const STEPS = () => [
+  ['🎯', L('Earn coins','اكسب العملات','Gana monedas'), L('Play Skill and Aim games to earn clean coins.','العب ألعاب المهارة والتصويب لكسب العملات.','Juega a Skill y Aim para ganar monedas.')],
+  ['🎰', L('Take a chance','جرّب حظك','Prueba suerte'), L('Bet your coins in Casino and Board games.','راهن بعملاتك في الكازينو وألعاب الطاولة.','Apuesta en el casino y los juegos de mesa.')],
+  ['🕵️', L('Heists and businesses','السرقات والأعمال','Atracos y negocios'), L('Heists pay dirty cash. Launder it through your businesses.','السرقات تعطيك مالاً قذراً. اغسله عبر أعمالك.','Los atracos dan dinero sucio. Lávalo en tus negocios.')],
+  ['💾', L('Keep your progress','احفظ تقدمك','Guarda tu progreso'), L('Sign in or export your save from Settings.','سجّل الدخول أو صدّر حفظك من الإعدادات.','Inicia sesión o exporta tu partida en Ajustes.')]];
+window.xtTour = (i = 0) => {
+  document.querySelector('.xt-ov')?.remove();
+  const s = STEPS()[i];
+  if (!s) return put('lg_tour', 1);
+  const o = document.createElement('div'); o.className = 'xt-ov';
+  o.innerHTML = `<div class="xt-box" role="dialog" aria-modal="true"><i>${s[0]}</i><h3>${s[1]}</h3><p>${s[2]}</p><small>${i + 1} / 4</small><div class="xt-row" style="justify-content:center;margin-top:12px"><button class="chip" onclick="xtTour(9)">${L('Skip','تخطّي','Saltar')}</button><button class="b" onclick="xtTour(${i + 1})">${i < 3 ? L('Next','التالي','Siguiente') : L('Start playing','ابدأ اللعب','Jugar')}</button></div></div>`;
+  document.body.appendChild(o);
+};
+
+/* game finder */
+const games = () => [
+  ...Object.entries(CG).map(([k, v]) => ['casino', k, v[0], v[1]]),
+  ...Object.entries(BG).map(([k, v]) => ['board', k, v[0], v[1]]),
+  ...SKG.map(v => ['skill', v[0], v[1], v[2]]),
+  ['aim','d','🎯','Dot Trainer'], ['aim','s','🔫','Shooter Range'], ['aim','r','🪃','Ricochet'], ['aim','b','🗡️','Orb Slice'],
+  ...Object.entries(QM).map(([k, v]) => ['quiz', k, v[0], v[1]])];
+window.xtOpen = (t, k) => {
+  if (t === 'casino') S.cg = k; else if (t === 'board') bgk = k; else if (t === 'skill') skCur = k; else if (t === 'aim') aimM = k;
+  go(t); if (t === 'quiz') startQ(k);
+};
+window.xtFav = id => { const f = get('lg_fav', []); put('lg_fav', f.includes(id) ? f.filter(x => x !== id) : [...f, id]); xtList(); };
+window.xtList = () => {
+  const el = document.getElementById('xtl'); if (!el) return;
+  const q = document.getElementById('xtq').value.trim().toLowerCase(), f = get('lg_fav', []);
+  const list = games().filter(g => q ? g[3].toLowerCase().includes(q) : f.includes(g[0] + ':' + g[1]));
+  el.innerHTML = list.map(([t, k, ic, n]) => `<div class="xt-g"><button class="go" onclick="xtOpen('${t}','${k}')">${ic} ${n}</button><button aria-label="Favorite" aria-pressed="${f.includes(t + ':' + k)}" onclick="xtFav('${t}:${k}')">${f.includes(t + ':' + k) ? '★' : '☆'}</button></div>`).join('')
+    || `<small>${q ? L('No games found','لا توجد ألعاب','No hay juegos') : L('Search for a game and tap ☆ to pin it here.','ابحث عن لعبة واضغط ☆ لتثبيتها هنا.','Busca un juego y toca ☆ para fijarlo.')}</small>`;
+};
+
+/* ready now */
+window.xtClaim = id => { claimQuest(id); go('home'); };
+const ready = () => {
+  const p = P(), b = [], btn = (t, fn) => b.push(`<button class="chip" onclick="${fn}">${t}</button>`);
+  if (!drState().done) btn('🎁 ' + L('Daily reward','المكافأة اليومية','Premio diario'), "document.getElementById('drw').scrollIntoView({behavior:'smooth'})");
+  if (!wfLeft()) btn('🎡 ' + L('Free spin','دورة مجانية','Giro gratis'), "document.getElementById('wfb').scrollIntoView({behavior:'smooth',block:'center'})");
+  if (Object.keys(p.biz || {}).length) btn('🏢 ' + L('Businesses','الأعمال','Negocios'), "go('biz')");
+  QUEST_DEFS.filter(q => (p.qp?.[q.id] || 0) >= q.goal && !p.qc?.[q.id]).forEach(q => btn('🏆 ' + q.title, `xtClaim('${q.id}')`));
+  return b.length ? `<div class="card"><h3>${L('Ready now','جاهز الآن','Listo ahora')}</h3><div class="xt-row">${b.join('')}</div></div>` : '';
+};
+
+const home = tHome;
+tHome = function () {
+  home();
+  document.querySelector('#main .home-hero').insertAdjacentHTML('afterend', ready() + `<div class="card"><h3>${L('Find a game','ابحث عن لعبة','Buscar juego')}</h3><input id="xtq" class="xt-q" type="search" placeholder="${L('Search games','ابحث في الألعاب','Buscar')}" oninput="xtList()"><div id="xtl"></div></div>`);
+  xtList();
+};
+const settings = tSettings;
+tSettings = function () {
+  settings();
+  document.getElementById('main').insertAdjacentHTML('beforeend', `<div class="row" style="justify-content:center"><button class="chip" onclick="xtTour()">❓ ${L('Replay the tour','إعادة الجولة','Ver el tour')}</button></div>`);
+};
+if (document.querySelector('#main .home-hero')) go('home');
+const wait = setInterval(() => {
+  if (get('lg_tour', 0)) return clearInterval(wait);
+  if (S.setup && !document.getElementById('setup')) { clearInterval(wait); xtTour(); }
+}, 800);
+
+/* update button: compare the server's version tag with the one seen at launch */
+let first;
+const check = async () => {
+  try {
+    const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' });
+    const v = r.ok && (r.headers.get('etag') || r.headers.get('last-modified'));
+    if (!v) return;
+    first ??= v;
+    if (v !== first && !document.querySelector('.xt-up')) {
+      const u = document.createElement('button'); u.className = 'b xt-up';
+      u.textContent = '🔄 ' + L('Update available. Tap to refresh','تحديث متوفر. اضغط للتحديث','Actualización disponible. Toca para recargar');
+      u.onclick = () => { save(); location.reload(); };
+      document.body.appendChild(u);
+    }
+  } catch (e) {}
+};
+if (/^https?:$/.test(location.protocol)) { check(); setInterval(check, 300000); document.addEventListener('visibilitychange', () => document.hidden || check()); }
+})();
+</script>
 </body>
 </html>

@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
     const cache = await caches.open(CACHE);
     const key = req.mode === 'navigate' && url.href.startsWith(registration.scope) && /\/(index\.html)?$/.test(url.pathname) ? './' : req;
     try {
-      const res = await fetch(req);
+      const res = await fetch(req, url.origin === location.origin ? { cache: 'no-cache' } : undefined);
       if (res.status === 200 || res.type === 'opaque') e.waitUntil(cache.put(key, res.clone()).catch(() => {}));
       return res;
     } catch (err) {
