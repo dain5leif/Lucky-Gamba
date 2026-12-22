@@ -4877,16 +4877,39 @@ function save() {
   if (window.__lgNoSave) return;
   if (plBatch) { if (!plSaveT) plSaveT = setTimeout(save, 700); return; }
   clearTimeout(plSaveT); plSaveT = 0;
-  try { localStorage.setItem('lv1', JSON.stringify(S)); } catch (e) {}
+  try { const j = JSON.stringify(S); if (j !== localStorage.getItem('lv1')) { localStorage.setItem('lv1', j); localStorage.setItem('lg_local_ts', Date.now()); } } catch (e) {}
 }
 addEventListener('pagehide', () => { if (plSaveT) save(); });
-function toast(t) {
-  const e = $('#toast');
-  e.textContent = t;
-  e.style.opacity = 1;
-  clearTimeout(toast.t);
-  toast.t = setTimeout(() => { e.style.opacity = 0; }, 1750);
+/* one notification system: every card counts down 10s, then expires */
+function lgNote({ icon = '🔔', title, html = '', accept, decline, onAccept, onDecline, onExpire, key, small }) {
+  let box = document.getElementById('lgNotes');
+  if (!box) {
+    const s = document.createElement('style');
+    s.textContent = `#lgNotes{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);width:min(94vw,400px);z-index:100000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.ln{position:relative;overflow:hidden;flex:none;pointer-events:auto;background:var(--card);color:var(--tx);border:1px solid var(--ac);border-radius:18px;padding:12px 12px 15px;box-shadow:0 8px 28px #000b;animation:lnIn .2s ease-out}
+.ln-top{display:flex;align-items:center;gap:10px}.ln-top i{font-style:normal;font-size:24px}.ln-top div{flex:1;min-width:0;overflow-wrap:anywhere}.ln-top b{display:block;font-size:14px}.ln-top small{opacity:.75}
+.ln-x{border:0;background:var(--gl);color:var(--tx);border-radius:50%;width:30px;height:30px;flex:none}
+.ln-btns{display:flex;gap:8px;margin-top:10px}.ln-btns button{flex:1;min-height:42px}
+.ln-bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transform-origin:left;animation:lnBar 10s linear forwards}
+.ln.small{padding:8px 10px 11px}.ln.small i{font-size:18px}
+@keyframes lnBar{to{transform:scaleX(0)}}@keyframes lnIn{from{opacity:0;transform:translateY(-12px)}}`;
+    document.head.appendChild(s);
+    box = document.createElement('div'); box.id = 'lgNotes'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box);
+  }
+  key = key || title + html;
+  [...box.children].forEach(c => { if (c.dataset.k === key) c.remove(); });
+  const n = document.createElement('div'); n.className = 'ln' + (small ? ' small' : ''); n.dataset.k = key;
+  n.innerHTML = '<div class="ln-top"><i></i><div><b></b><small></small></div><button class="ln-x" aria-label="Dismiss">✕</button></div>' + (accept ? '<div class="ln-btns"><button class="b"></button>' + (decline ? '<button class="chip"></button>' : '') + '</div>' : '') + '<span class="ln-bar"></span>';
+  n.querySelector('i').textContent = icon; n.querySelector('b').textContent = title; n.querySelector('small').innerHTML = html;
+  const end = fn => { if (!n.isConnected) return; clearTimeout(t); n.remove(); if (fn) fn(); };
+  const t = setTimeout(() => end(onExpire), 10000);
+  n.querySelector('.ln-x').onclick = () => end(onDecline || onExpire);
+  if (accept) { const [a, d] = n.querySelectorAll('.ln-btns button'); a.textContent = accept; a.onclick = () => end(onAccept); if (d) { d.textContent = decline; d.onclick = () => end(onDecline); } }
+  box.appendChild(n);
+  const plain = box.querySelectorAll('.ln.small'); if (plain.length > 3) plain[0].remove();
+  return n;
 }
+function toast(t) { lgNote({ title: String(t), small: true }); }
 const walLast = {};
 const walFmt = n => n >= 1e9 ? (n / 1e9).toFixed(1).replace('.0', '') + 'B' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.0', '') + 'M' : n >= 1e5 ? Math.round(n / 1e3) + 'K' : n.toLocaleString();
 function walSet(id, box, n) {
@@ -10812,7 +10835,7 @@ function rx(m) {
       sid: typeof m.sid === 'string' ? m.sid : Math.random().toString(36).slice(2, 10),
       series: { target: Math.max(1, Math.min(99, Math.floor(Number(m.series?.target) || 5))), me: Math.max(0, Math.floor(Number(m.series?.opp) || 0)), opp: Math.max(0, Math.floor(Number(m.series?.me) || 0)) }
     };
-    toast(mpIncoming.from + ' invited you to ' + gObj.name);
+    { const sid = mpIncoming.sid, mine = () => mpIncoming && mpIncoming.sid === sid; const no = () => { if (mine()) declineMpInvite(); }; lgNote({ icon: '⚔️', title: mpIncoming.from + ' invited you to ' + gObj.name, key: 'inv', accept: 'Accept', decline: 'Decline', onAccept: () => { if (mine()) { window.go('connect'); acceptMpInvite(); } }, onDecline: no, onExpire: no }); }
     renderMpStage();
   } else if (m.t === 'mp_accept') {
     peerProfile = cleanPeerProfile(m.profile) || peerProfile;
@@ -10874,7 +10897,7 @@ function rx(m) {
       series: { target: Math.max(1, Math.min(99, Math.floor(Number(m.series?.target) || 5))), me: Math.max(0, Math.floor(Number(m.series?.opp) || 0)), opp: Math.max(0, Math.floor(Number(m.series?.me) || 0)) },
       sid: typeof m.sid === 'string' ? m.sid : Math.random().toString(36).slice(2, 10)
     };
-    toast(mpIncoming.from + ' sent a Quiz Duel invite');
+    { const sid = mpIncoming.sid, mine = () => mpIncoming && mpIncoming.sid === sid; const no = () => { if (mine()) declineMpInvite(); }; lgNote({ icon: '⚔️', title: mpIncoming.from + ' sent a Quiz Duel invite', key: 'inv', accept: 'Accept', decline: 'Decline', onAccept: () => { if (mine()) { window.go('connect'); acceptMpInvite(); } }, onDecline: no, onExpire: no }); }
     renderMpStage();
   } else if (m.t === 'ok') {
     if (mpSession && !mpSession.started) {
@@ -13751,15 +13774,8 @@ document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-
   /* ---- modal ---- */
   function closeModal() { const d = document.getElementById('dbgModal'); if (d) d.remove(); }
   function modal(title, bodyHTML, btns) {
-    closeModal();
-    const d = document.createElement('div');
-    d.id = 'dbgModal'; d.className = 'dbg-modal';
-    d.innerHTML = '<div class="dbg-mbox" role="dialog" aria-modal="true"><h3></h3><div class="dbg-mbody"></div><div class="dbg-mbtns"></div></div>';
-    d.querySelector('h3').textContent = title;
-    d.querySelector('.dbg-mbody').innerHTML = bodyHTML;
-    const row = d.querySelector('.dbg-mbtns');
-    btns.forEach((b, i) => { const x = document.createElement('button'); x.className = i === 0 ? 'b' : 'chip' + (b.danger ? ' danger' : ''); x.textContent = b.t; x.onclick = () => { closeModal(); if (b.fn) b.fn(); }; row.appendChild(x); });
-    document.body.appendChild(d);
+    const [a, d] = btns, no = d && d.fn;
+    lgNote({ title, html: bodyHTML, accept: a.t, decline: d && d.t, onAccept: a.fn, onDecline: no, onExpire: no });
   }
 
   /* ---- presence over the public MQTT brokers ---- */
@@ -13963,7 +13979,7 @@ document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-
 <script>
 /* ---------- BUSINESS ROBBERIES ---------- */
 (function () {
-  const CHANCE = .04, EVERY = 30000, WAIT = 45000; /* about one robbery per 12 min */
+  const CHANCE = .04, EVERY = 30000, WAIT = 10000; /* about one robbery per 12 min */
   let live = null;
   const el = (id, html) => { const e = document.createElement('div'); e.id = id; e.innerHTML = html; document.body.appendChild(e); return e; };
   function finish(win) {
@@ -14076,9 +14092,8 @@ document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-
     const b = own.length ? own[Math.random() * own.length | 0] : BIZ[0];
     const cover = p.biz && p.biz[b.id];
     if (bInsured(cover)) return toast(`🛡️ ${BINS[cover.ins.k].n} insurance stopped robbers at ${b.n}`);
-    const note = el('rbn', `🚨 ${b.n} is being robbed! Tap to stop them`);
+    const note = lgNote({ icon: '🚨', title: `${b.n} is being robbed!`, key: 'rob', accept: 'Stop them', onAccept: () => fight() });
     live = { p, b, note, to: setTimeout(() => finish(false), WAIT) };
-    note.onclick = fight;
     try { snd(880, .3, 'sawtooth', .15); } catch (e) {}
   }
   window.simRobbery = () => start(true);
@@ -15242,7 +15257,7 @@ header #hav{display:none}
         if (cloud === local) { lastSent = local; ls('lg_cloud_uid', user.uid); ls('lg_cloud_ts', String(d.updated)); }
         else if (!local || (typeof S !== 'undefined' && S && !S.setup)) { return useCloud(cloud, d.updated); }   /* brand-new device or still on the welcome card: just load it */
         else if (ls('lg_cloud_uid') === user.uid && ls('lg_cloud_ts') === String(d.updated)) { /* cloud unchanged since this device last synced: local is newer, push below */ }
-        else if (confirm('A saved game was found on your account.\n\nOK = load the cloud save (replaces progress on this device)\nCancel = keep this device\'s progress and overwrite the cloud save')) { return useCloud(cloud, d.updated); }
+        else if (await lgChoose(local, cloud, d.updated)) { return useCloud(cloud, d.updated); }
       }
       ready = true;
       ensureClaim();
@@ -15442,7 +15457,7 @@ header #hav{display:none}
     fr.unsubs.push(frCol().where('to', '==', me).onSnapshot(function(s){
       s.docChanges().forEach(function(ch){
         var d = ch.doc.data();
-        if (ch.type === 'added' && fr.inReady && d.status === 'pending') frName(d.from).then(function(n){ say('👋 ' + n + ' sent you a friend request'); });
+        if (ch.type === 'added' && fr.inReady && d.status === 'pending') frName(d.from).then(function(n){ var id = ch.doc.id; lgNote({ icon: '👋', title: n + ' sent you a friend request', key: id, accept: 'Accept', decline: 'Later', onAccept: function(){ frCol().doc(id).update({ status: 'accepted' }).then(function(){ say('🎉 Friend added'); }).catch(function(){ say('Could not accept. Try again in Connect.'); }); } }); });
       });
       fr.inReady = true;
       fr.inDocs = s.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; });
@@ -15733,7 +15748,12 @@ const L = (...a) => a[LI()] || a[0];
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const css = document.createElement('style');
-css.textContent = `.xt-row{display:flex;gap:8px;flex-wrap:wrap}.xt-q{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #8886;background:transparent;color:inherit;font:inherit;margin-bottom:8px}
+css.textContent = `.rn-head{display:flex;justify-content:space-between;align-items:center}.rn-head h3{margin:0}
+.rn-row{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ac) 45%,var(--bd));background:color-mix(in srgb,var(--ac) 9%,var(--card))}
+.rn-row i,.xt-g i{font-style:normal;font-size:24px}.rn-row span{flex:1;min-width:0}.rn-row small{display:block;opacity:.7}.rn-row button{min-width:76px}.rn-row.off{border-color:var(--bd2);background:none}
+.xt-find summary{cursor:pointer;font-weight:800;color:var(--ac);list-style:none;display:flex;justify-content:space-between}.xt-find summary::after{content:'▾'}.xt-find[open] summary::after{content:'▴'}.xt-find[open] summary{margin-bottom:10px}
+#xtl{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:300px;overflow:auto}#xtl .xt-g{margin:0;gap:0;border:1px solid var(--bd);border-radius:12px;background:var(--inp)}#xtl .xt-g.fav{border-color:var(--ac)}#xtl .xt-g button{border:0}#xtl .go{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px}#xtl .st{color:var(--ac);padding:8px}
+.xt-row{display:flex;gap:8px;flex-wrap:wrap}.xt-q{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #8886;background:transparent;color:inherit;font:inherit;margin-bottom:8px}
 .xt-g{display:flex;gap:6px;margin:6px 0}.xt-g button{border:1px solid #8886;border-radius:12px;background:transparent;color:inherit;font:inherit;padding:10px;cursor:pointer}.xt-g .go{flex:1;text-align:start}
 .xt-ov{position:fixed;inset:0;z-index:99999;background:#000d;display:grid;place-items:center;padding:20px}.xt-box{background:#15151c;color:#fff;border-radius:20px;padding:24px;max-width:320px;text-align:center}.xt-box i{font-size:48px;font-style:normal}
 .xt-up{position:fixed;left:12px;right:12px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:99998}`;
@@ -15769,26 +15789,29 @@ window.xtFav = id => { const f = get('lg_fav', []); put('lg_fav', f.includes(id)
 window.xtList = () => {
   const el = document.getElementById('xtl'); if (!el) return;
   const q = document.getElementById('xtq').value.trim().toLowerCase(), f = get('lg_fav', []);
-  const list = games().filter(g => q ? g[3].toLowerCase().includes(q) : f.includes(g[0] + ':' + g[1]));
-  el.innerHTML = list.map(([t, k, ic, n]) => `<div class="xt-g"><button class="go" onclick="xtOpen('${t}','${k}')">${ic} ${n}</button><button aria-label="Favorite" aria-pressed="${f.includes(t + ':' + k)}" onclick="xtFav('${t}:${k}')">${f.includes(t + ':' + k) ? '★' : '☆'}</button></div>`).join('')
-    || `<small>${q ? L('No games found','لا توجد ألعاب','No hay juegos') : L('Search for a game and tap ☆ to pin it here.','ابحث عن لعبة واضغط ☆ لتثبيتها هنا.','Busca un juego y toca ☆ para fijarlo.')}</small>`;
+  const on = g => f.includes(g[0] + ':' + g[1]);
+  const list = games().filter(g => !q || g[3].toLowerCase().includes(q)).sort((a, b) => on(b) - on(a));
+  el.innerHTML = list.map(g => { const [t, k, ic, n] = g; return `<div class="xt-g${on(g) ? ' fav' : ''}"><button class="go" onclick="xtOpen('${t}','${k}')"><i>${ic}</i>${n}</button><button class="st" aria-label="Favorite" aria-pressed="${on(g)}" onclick="xtFav('${t}:${k}')">${on(g) ? '★' : '☆'}</button></div>`; }).join('')
+    || `<small>${L('No games found','لا توجد ألعاب','No hay juegos')}</small>`;
 };
 
 /* ready now */
 window.xtClaim = id => { claimQuest(id); go('home'); };
 const ready = () => {
-  const p = P(), b = [], btn = (t, fn) => b.push(`<button class="chip" onclick="${fn}">${t}</button>`);
-  if (!drState().done) btn('🎁 ' + L('Daily reward','المكافأة اليومية','Premio diario'), "document.getElementById('drw').scrollIntoView({behavior:'smooth'})");
-  if (!wfLeft()) btn('🎡 ' + L('Free spin','دورة مجانية','Giro gratis'), "document.getElementById('wfb').scrollIntoView({behavior:'smooth',block:'center'})");
-  if (Object.keys(p.biz || {}).length) btn('🏢 ' + L('Businesses','الأعمال','Negocios'), "go('biz')");
-  QUEST_DEFS.filter(q => (p.qp?.[q.id] || 0) >= q.goal && !p.qc?.[q.id]).forEach(q => btn('🏆 ' + q.title, `xtClaim('${q.id}')`));
-  return b.length ? `<div class="card"><h3>${L('Ready now','جاهز الآن','Listo ahora')}</h3><div class="xt-row">${b.join('')}</div></div>` : '';
+  const p = P(), b = [], row = (ic, t, sub, act, fn, off) => b.push(`<div class="rn-row${off ? ' off' : ''}"><i>${ic}</i><span><b>${t}</b><small>${sub}</small></span><button class="${off ? 'chip' : 'b'}" onclick="${fn}">${act}</button></div>`);
+  if (window.dcLoad) { const s = dcLoad();
+    row('🔐', L('Daily vault','خزنة اليوم','Bóveda diaria'), s.end ? L('Done for today','انتهت لليوم','Hecha por hoy') : L('Crack the 4-digit code','افتح الشفرة من 4 أرقام','Descifra el código de 4 cifras'), s.end ? L('Result','النتيجة','Resultado') : L('Play','العب','Jugar'), 'dcOpen()', s.end); }
+  if (!drState().done) row('🎁', L('Daily reward','المكافأة اليومية','Premio diario'), L('Waiting for you','بانتظارك','Te espera'), L('Claim','استلم','Cobrar'), "document.getElementById('drw').scrollIntoView({behavior:'smooth'})");
+  if (!wfLeft()) row('🎡', L('Free spin','دورة مجانية','Giro gratis'), L('Wheel of Fortune','عجلة الحظ','Rueda de la fortuna'), L('Spin','أدر','Girar'), "document.getElementById('wfb').scrollIntoView({behavior:'smooth',block:'center'})");
+  if (Object.keys(p.biz || {}).length) row('🏢', L('Businesses','الأعمال','Negocios'), L('Check your earnings','تفقد أرباحك','Revisa tus ganancias'), L('Open','افتح','Abrir'), "go('biz')");
+  QUEST_DEFS.filter(q => (p.qp?.[q.id] || 0) >= q.goal && !p.qc?.[q.id]).forEach(q => row('🏆', q.title, L('Quest complete','اكتملت المهمة','Misión cumplida'), L('Claim','استلم','Cobrar'), `xtClaim('${q.id}')`));
+  return b.length ? `<div class="card rn"><div class="rn-head"><h3>${L('Ready now','جاهز الآن','Listo ahora')}</h3><button class="chip" onclick="lgShare('Come play Lucky Gamba with me!')">📤 ${L('Share','مشاركة','Compartir')}</button></div>${b.join('')}</div>` : '';
 };
 
 const home = tHome;
 tHome = function () {
   home();
-  document.querySelector('#main .home-hero').insertAdjacentHTML('afterend', ready() + `<div class="card"><h3>${L('Find a game','ابحث عن لعبة','Buscar juego')}</h3><input id="xtq" class="xt-q" type="search" placeholder="${L('Search games','ابحث في الألعاب','Buscar')}" oninput="xtList()"><div id="xtl"></div></div>`);
+  document.querySelector('#main .home-hero').insertAdjacentHTML('afterend', ready() + `<details class="card xt-find"${window.xtShown ? ' open' : ''} ontoggle="window.xtShown=this.open"><summary>🔎 ${L('Find a game','ابحث عن لعبة','Buscar juego')}</summary><input id="xtq" class="xt-q" type="search" aria-label="${L('Search games','ابحث في الألعاب','Buscar')}" placeholder="${L('Search games','ابحث في الألعاب','Buscar')}" oninput="xtList()"><div id="xtl"></div></details>`);
   xtList();
 };
 const settings = tSettings;
@@ -15810,16 +15833,65 @@ const check = async () => {
     const v = r.ok && (r.headers.get('etag') || r.headers.get('last-modified'));
     if (!v) return;
     first ??= v;
-    if (v !== first && !document.querySelector('.xt-up')) {
-      const u = document.createElement('button'); u.className = 'b xt-up';
-      u.textContent = '🔄 ' + L('Update available. Tap to refresh','تحديث متوفر. اضغط للتحديث','Actualización disponible. Toca para recargar');
-      u.onclick = () => { save(); location.reload(); };
-      document.body.appendChild(u);
+    if (v !== first) {
+      first = v;
+      lgNote({ icon: '🔄', title: L('Update available','تحديث متوفر','Actualización disponible'), key: 'up', accept: L('Refresh','تحديث','Recargar'), onAccept: () => { save(); location.reload(); } });
     }
   } catch (e) {}
 };
 if (/^https?:$/.test(location.protocol)) { check(); setInterval(check, 300000); document.addEventListener('visibilitychange', () => document.hidden || check()); }
 })();
+</script>
+<style>
+.lgov{position:fixed;inset:0;z-index:10040;display:grid;place-items:center;background:#000d;padding:14px;overflow:auto}
+.lgbox{width:min(100%,340px);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;text-align:center}
+.lgbox .b,.lgbox .chip{width:100%;margin-top:8px}
+.lgbox input{width:9em;text-align:center;font-size:22px;letter-spacing:.3em}
+#lgOff{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--card);border:1px solid var(--bad);border-radius:12px;padding:8px;font-size:12px;text-align:center;pointer-events:none}
+</style>
+<script>
+function lgOverlay(html){const o=document.createElement('div');o.className='lgov';o.innerHTML='<div class="lgbox" role="dialog" aria-modal="true">'+html+'</div>';document.body.appendChild(o);return o}
+/* cloud save choice */
+function lgChoose(local,cloud,cts){
+  const info=(j,t)=>{let x='';try{const s=JSON.parse(j),p=s.p[s.c];x=escHTML(s.c)+': 🪙 '+fmtK(p.clean||0)+', 💵 '+fmtK(p.dirty||0)}catch(e){x='Saved game'}return x+'<br><small>'+(t?new Date(+t).toLocaleString():'Time unknown')+'</small>'};
+  return new Promise(res=>{const o=lgOverlay('<h3>Which save do you want to keep?</h3><p>The other one will be replaced.</p><p><b>This device</b><br>'+info(local,localStorage.getItem('lg_local_ts'))+'</p><button class="chip" data-c="0">Keep this device’s save</button><p><b>Cloud</b><br>'+info(cloud,cts)+'</p><button class="chip" data-c="1">Load the cloud save</button>');
+    o.onclick=e=>{const c=e.target.dataset.c;if(c){o.remove();res(c==='1')}}});
+}
+/* offline notice */
+(()=>{const f=()=>{if(!navigator.onLine)lgNote({icon:'📴',title:'You’re offline',html:'Friends, leaderboards and cloud sync need internet.',key:'off'})};addEventListener('offline',f);f()})();
+/* share */
+async function lgShare(line){
+  const c=document.createElement('canvas');c.width=c.height=1080;const g=c.getContext('2d');
+  g.fillStyle='#000';g.fillRect(0,0,1080,1080);g.textAlign='center';g.fillStyle='#00ffa3';g.font='bold 80px system-ui';g.fillText('Lucky Gamba',540,120);
+  try{const u=window.hxChar&&hxChar();if(u){const i=new Image();i.src=u;await i.decode();g.drawImage(i,220,160,640,720)}}catch(e){}
+  g.fillStyle='#fff';g.font='bold 46px system-ui';g.fillText(line,540,960,1000);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)return;
+  const file=new File([blob],'lucky-gamba.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:line+' '+location.origin+location.pathname})}catch(e){}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+/* daily challenge: same 4-digit vault code for everyone each UTC day */
+const dcDay=()=>new Date().toISOString().slice(0,10);
+function dcCode(day){let x=2166136261;for(const ch of 'vault'+day)x=Math.imul(x^ch.charCodeAt(0),16777619)>>>0;return String(x%10000).padStart(4,'0')}
+function dcLoad(){let s;try{s=JSON.parse(localStorage.getItem('lg_daily'))}catch(e){}return s&&s.day===dcDay()?s:{day:dcDay(),g:[],end:0}}
+function dcMarks(guess,code){let hit=0,any=0;for(let i=0;i<4;i++)if(guess[i]===code[i])hit++;for(let d=0;d<10;d++){const n=s=>s.split(''+d).length-1;any+=Math.min(n(guess),n(code))}return[hit,any-hit]}
+function dcOpen(){
+  const o=lgOverlay('');const box=o.firstChild;
+  const draw=()=>{const s=dcLoad(),code=dcCode(s.day),won=s.g.includes(code);
+    box.innerHTML='<h3>🔐 Daily vault</h3><p>Crack the 4-digit code in 8 guesses. 🟢 right digit, right place. 🟡 right digit, wrong place.</p>'+
+    s.g.map(x=>{const[a,b]=dcMarks(x,code);return'<p><b>'+x+'</b> 🟢'+a+' 🟡'+b+'</p>'}).join('')+
+    (s.end?'<p class="'+(won?'win':'lose')+'">'+(won?'Cracked in '+s.g.length+'!':'Locked. The code was '+code+'.')+'</p><button class="b" id="dcS">Share result</button>':'<input id="dcI" inputmode="numeric" maxlength="4" aria-label="Your 4-digit guess"><button class="b" id="dcG">Guess ('+(8-s.g.length)+' left)</button>')+
+    '<button class="chip" id="dcX">Close</button>';
+    box.querySelector('#dcX').onclick=()=>{o.remove();if(tab==='home')go('home')};
+    const share=box.querySelector('#dcS');if(share)share.onclick=()=>lgShare('Daily vault '+s.day+': '+(won?'cracked in '+s.g.length+'/8':'not cracked'));
+    const go=box.querySelector('#dcG');if(go)go.onclick=()=>{const v=box.querySelector('#dcI').value;if(!/^\d{4}$/.test(v))return toast('Enter 4 digits');
+      const n=dcLoad();if(n.end||n.day!==s.day)return draw();n.g.push(v);n.end=v===code||n.g.length>=8?1:0;
+      try{localStorage.setItem('lg_daily',JSON.stringify(n))}catch(e){return toast('Could not save your guess')}
+      if(v===code){earn('Daily vault',50*(9-n.g.length));save();refresh()}draw()};
+  };draw();
+}
+/* refresh Ready now */
+if(typeof tab!=='undefined'&&tab==='home'&&S.setup)go('home');
 </script>
 </body>
 </html>

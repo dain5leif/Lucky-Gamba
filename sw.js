@@ -1,5 +1,5 @@
 // Lucky Gamba offline support. Network first, so new uploads show up; cache when offline.
-const CACHE = 'lucky-gamba-v1';
+const CACHE = 'lucky-gamba-v2';
 const CORE = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 const SDK = ['app', 'auth', 'firestore'].map(n => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}-compat.js`);
 
@@ -25,14 +25,14 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const key = req.mode === 'navigate' && url.href.startsWith(registration.scope) && /\/(index\.html)?$/.test(url.pathname) ? './' : req;
-    try {
-      const res = await fetch(req, url.origin === location.origin ? { cache: 'no-cache' } : undefined);
-      if (res.status === 200 || res.type === 'opaque') e.waitUntil(cache.put(key, res.clone()).catch(() => {}));
+    const net = fetch(req, url.origin === location.origin ? { cache: 'no-cache' } : undefined).then(async res => {
+      if (res.status === 200 || res.type === 'opaque') await cache.put(key, res.clone()).catch(() => {});
       return res;
-    } catch (err) {
-      const hit = await cache.match(key);
-      if (hit) return hit;
-      throw err;
-    }
+    });
+    e.waitUntil(net.catch(() => {})); // keep updating the saved copy even after we answer from it
+    const hit = await cache.match(key);
+    if (!hit) return net;
+    const slow = new Promise(done => setTimeout(done, 3000, hit));
+    return Promise.race([net.catch(() => hit), slow]);
   })());
 });
