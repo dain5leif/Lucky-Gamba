@@ -15665,9 +15665,13 @@ header #hav{display:none}
     if (d.a === 'scope') { scope = d.v; return window.tLeaders(); }
     if (d.a === 'back') return window.tLeaders();
     if (d.a === 'who') {
-      var x = rows[d.i], art = '';
-      try { art = charSVG(Object.assign(mk(), safe(JSON.parse(x.look || '{}'), 0)), 220, false, true); } catch (err) {}
-      this.innerHTML = '<h3>' + esc(x.name) + ' ' + (champs[x.id] || '') + '</h3><div style="text-align:center">' + art + '</div><p>🪙 ' + num(x.coins) + ' · ' + num(x.items) + ' items owned</p>' + btnH('back', 'Back', true);
+      var x = rows[d.i], look = {};
+      try { look = safe(JSON.parse(x.look || '{}'), 0); } catch (err) {}
+      var main = document.getElementById('main'); lbRun++;
+      /* same card and live canvas as the Home hero, so car, pet, aura and place all animate */
+      main.innerHTML = '<div class="card home-hero" style="min-height:max(420px,62vh)"><div class="hh-txt"><h2>' + esc(x.name || 'Player') + ' ' + (champs[x.id] || '') + '</h2><p><b>🪙 ' + num(x.coins) + '</b><br>' + num(x.items) + ' items owned</p></div><div class="hh-char" style="cursor:default">' + heroFig(look) + '</div></div><div class="row" style="justify-content:center"><button class="b">Back to leaderboards</button></div>';
+      main.querySelector('button').onclick = function(){ window.tLeaders(); };
+      scrollTo(0, 0);
       return;
     }
     b.disabled = true;
