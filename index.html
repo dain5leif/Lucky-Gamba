@@ -55,6 +55,14 @@ html,body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans
 body{padding:0 12px 88px;max-width:560px;margin:auto}
 header{flex-wrap:wrap;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--bd2)}
 header .bal{margin-left:auto;display:flex;gap:6px;flex:none}
+header .hwho{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+header #hname{flex:0 1 auto}
+.hsync{flex:none;width:18px;height:18px;display:grid;place-items:center;font:900 14px system-ui}
+.hsync[hidden]{display:none}
+.hsync.busy::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--bd2);border-top-color:var(--ac);animation:hsSpin .8s linear infinite}
+.hsync.ok::before{content:"✓";color:var(--ok)}
+.hsync.fail::before{content:"!";color:var(--bad)}
+@keyframes hsSpin{to{transform:rotate(360deg)}}
 select,input{background:var(--inp);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px;font:inherit}
 textarea{background:var(--inp);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px;font:12px monospace;color:var(--tx)}
 .card{background:var(--card);border-radius:16px;padding:14px;margin:10px 0;border:1px solid var(--gl);box-shadow:0 0 0 1px var(--gl),0 8px 24px var(--sh)}
@@ -1350,13 +1358,6 @@ svg.cv.em_lol .cv-head,svg.cv.em_rage .cv-head,svg.cv.em_love .cv-head,svg.cv.em
 .sx-reset{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:6px;padding:14px;border-radius:16px;border:2px solid var(--bad);background:none;color:var(--bad);font:800 14px system-ui;cursor:pointer}
 .sx-reset i{font-style:normal;font-size:20px}
 .sx-reset.confirming{background:var(--bad);color:#fff}
-header .hem{margin-left:4px;padding:1px 8px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;line-height:1.5;cursor:pointer;vertical-align:middle}
-.empk{position:absolute;top:100%;left:0;right:0;z-index:30;margin-top:6px;padding:12px;border-radius:18px;border:1px solid var(--bd);background:var(--card);box-shadow:0 12px 30px var(--sh,#0008);max-height:55vh;overflow:auto}
-.empk[hidden]{display:none}
-.empk-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.empk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
-.empk-g button{height:44px;border-radius:12px;border:2px solid var(--bd2);background:var(--gl);font-size:22px;cursor:pointer}
-.empk-g button.on{border-color:var(--ac)}
 svg.cv,.hh-char{contain:layout style}
 .dbg-modal{position:fixed;inset:0;z-index:800;display:grid;place-items:center;padding:16px;background:#000b}
 .dbg-mbox{width:100%;max-width:360px;padding:20px;border-radius:22px;border:1px solid var(--bd);background:var(--card);color:var(--tx);text-align:center}
@@ -1881,9 +1882,23 @@ body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;b
 .cr-mult.cashed{color:#ffd24a}
 .cr-mult.bust{color:var(--bad);animation:mnShake .35s ease}
 .cr-sub{margin-top:4px;font:800 11px system-ui;letter-spacing:1.2px;text-transform:uppercase;opacity:.78}
-.cr-ctrl{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cr-ctrl{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;margin-bottom:10px}
 .cr-auto{display:flex;align-items:center;gap:6px;background:var(--inp);border:1px solid var(--bd);border-radius:10px;padding:4px 8px;font:700 11px system-ui}
-.cr-auto input{width:62px;background:transparent;border:0;color:var(--tx);font:800 13px ui-monospace,monospace;outline:none;text-align:right}
+#crbtn button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cr-ctrl #crbtn{flex:1 1 0;min-width:0;max-width:156px}
+.cr-ctrl .cr-auto{flex:none}
+.cr-ctrl #crgo{width:100%;max-width:none;height:52px;padding:0;margin:0;border:0;border-radius:40px;font:900 16px system-ui;white-space:nowrap;cursor:pointer}
+.cr-ctrl #crgo:disabled{opacity:.65}
+.cr-win{margin-top:6px;font:900 18px ui-monospace,monospace;color:#ffd24a;min-height:22px}
+.cr-sw{display:flex;align-items:center;gap:6px;cursor:pointer;padding:5px 0}
+.cr-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.cr-sw i{width:30px;height:18px;border-radius:20px;background:var(--bd2);position:relative;transition:background .15s}
+.cr-sw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.cr-sw input:checked+i{background:var(--ok)}
+.cr-sw input:checked+i::after{transform:translateX(12px)}
+.cr-sw input:focus-visible+i{outline:2px solid var(--ac)}
+.cr-auto.off>input,.cr-auto.off>span{opacity:.35}
+.cr-auto input#crauto{width:48px;background:transparent;border:0;color:var(--tx);font:800 13px ui-monospace,monospace;outline:none;text-align:right}
 .cr-hist{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:8px;min-height:22px}
 .cr-pill{font:800 11px ui-monospace,monospace;padding:3px 7px;border-radius:999px;border:1px solid var(--bd2)}
 .cr-pill.lo{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
@@ -1985,8 +2000,7 @@ body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;b
 <header>
   <button id="acctBtn" type="button" aria-label="Sign in with Google" title="Sign in to save your progress online" hidden></button>
   <span id="hav" class="av"></span>
-  <span id="hname" class="hname"></span>
-  <div id="empk" class="empk" hidden></div>
+  <span class="hwho"><span id="hname" class="hname"></span><span id="hsync" class="hsync" role="status" hidden></span></span>
   <button id="musBtn" class="wal m mus-btn" onclick="npToggle()" title="Show music player" aria-label="Show music player" style="display:none"><i id="musIc">🎵</i><span class="meq"><span></span><span></span><span></span></span></button>
   <div class="bal"><div class="wal c" id="wc"><i>🪙</i><b id="bc"></b></div><div class="wal d" id="wd"><i>💵</i><b id="bd"></b></div></div>
 <div id="np" class="np"></div>
@@ -5164,7 +5178,7 @@ function refresh() {
   const sb = $('#sndBtn');
   if (sb) sb.textContent = S.muted ? '🔇' : '🔊';
   const hn = $('#hname');
-  if (hn) { hn.innerHTML = escHTML(S.c) + ' <button class="hem" aria-label="Choose your status emoji" onclick="emPickToggle(event)">' + (P().em || '＋') + '</button>'; }
+  if (hn) { hn.innerHTML = escHTML(S.c); }
   if (window.lfApply) lfApply();
   document.documentElement.dataset.t = S.t;
   try { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = ({ white: '#eef0f5', neon: '#05000d', ocean: '#020b14', sunset: '#0f0507' })[S.t] || '#000000'; } catch (e) {}
@@ -7697,7 +7711,46 @@ function mnCashout() {
 }
 
  
-let cr = null, crHist = [];
+let cr = null, crHist = [], crBustAt = 0;
+let crAutoOn = true;
+try { crAutoOn = localStorage.getItem('lg_cr_auto') !== '0'; } catch (e) {}
+function crAutoNum() {
+  const i = $('#crauto'), n = i ? parseFloat(i.value) : 0;
+  return crAutoOn && Number.isFinite(n) && n >= 1.1 ? n : 0;
+}
+function crAutoSync() {
+  const i = $('#crauto'), box = $('#crautobox');
+  if (i) { i.disabled = !crAutoOn; if (cr) cr.auto = i.value; }
+  if (box) box.classList.toggle('off', !crAutoOn);
+  if (!cr || !cr.active || cr.cashed) return;
+  const t = crAutoNum();
+  cr.autoTarget = t > cr.mult ? t : 0;
+  T('crsub', cr.autoTarget ? `Auto cash-out @ ${cr.autoTarget.toFixed(2)}×` : 'Rising… cash out!');
+}
+function crAutoToggle(on) {
+  crAutoOn = !!on;
+  try { localStorage.setItem('lg_cr_auto', on ? '1' : '0'); } catch (e) {}
+  crAutoSync();
+}
+let crDownLive = null;
+function crSetBtn(state) {
+  const el = $('#crgo');
+  if (!el) return;
+  el.className = 'b ' + (state === 'launch' ? 'rl-spin' : 'mn-cash');
+  el.disabled = state === 'wait';
+  el.textContent = state === 'launch' ? '🚀 Launch' : state === 'live' ? '💰 Cash Out' : 'Watching…';
+}
+function crDown(e) {
+  if (e.button !== 0) return;
+  crDownLive = !!(cr && cr.active);
+  if (crDownLive) crCashout();
+}
+function crClick() {
+  const live = crDownLive;
+  crDownLive = null;
+  if (cr && cr.active) crCashout();
+  else if (!live) crStart();
+}
 function crRoll() {
   const r = Math.random();
   if (r < 0.03) return 1.00;
@@ -7715,11 +7768,12 @@ G.crash = el => {
       <div class="cr-overlay">
         <div id="crmult" class="cr-mult">1.00×</div>
         <div id="crsub" class="cr-sub">Place bet &amp; launch</div>
+        <div id="crwin" class="cr-win"></div>
       </div>
     </div>
     <div class="cr-ctrl">
-      <label class="cr-auto"><span>AUTO</span><input id="crauto" type="number" step="0.1" min="1.1" max="100" value="${autoVal}" onchange="if(cr)cr.auto=this.value"><span>×</span></label>
-      <div id="crbtn"><button class="b rl-spin" onclick="crStart()">🚀 Launch</button></div>
+      <div id="crautobox" class="cr-auto${crAutoOn ? '' : ' off'}"><label class="cr-sw"><input type="checkbox" ${crAutoOn ? 'checked' : ''} onchange="crAutoToggle(this.checked)"><i></i><span>AUTO</span></label><input id="crauto" type="number" step="0.1" min="1.1" max="100" value="${autoVal}" aria-label="Auto cash-out multiplier" oninput="crAutoSync()" ${crAutoOn ? '' : 'disabled'}><span>×</span></div>
+      <div id="crbtn"><button type="button" id="crgo" class="b rl-spin" onpointerdown="crDown(event)" onclick="crClick()">🚀 Launch</button></div>
     </div>
     <p id="res" class="res"></p>
     <div id="crhist" class="cr-hist"></div>
@@ -7792,19 +7846,19 @@ function crDraw(m, state) {
   }
 }
 function crStart() {
-  if (busy) return;
+  if (busy || performance.now() - crBustAt < 600) return;
   const b = stake();
   if (!b) return;
   const rid = startRound();
   const autoInput = $('#crauto');
-  const autoNum = autoInput ? parseFloat(autoInput.value) : 0;
-  const autoTarget = Number.isFinite(autoNum) && autoNum >= 1.1 ? autoNum : 0;
+  const autoTarget = crAutoNum();
   const bust = crRoll();
   cr = { active: 1, cashed: 0, mult: 1, bust, b, auto: autoInput ? autoInput.value : '2.00', autoTarget, t0: performance.now(), lastTick: 0 };
   T('res', '');
   const sub = $('#crsub'); if (sub) sub.textContent = autoTarget ? `Auto cash-out @ ${autoTarget.toFixed(2)}×` : 'Rising… cash out!';
   const mu = $('#crmult'); if (mu) { mu.className = 'cr-mult live'; mu.textContent = '1.00×'; }
-  const btn = $('#crbtn'); if (btn) btn.innerHTML = `<button class="b mn-cash" onclick="crCashout()">💰 Cash Out</button>`;
+  crSetBtn('live');
+  T('crwin', `🪙 ${fmtK(b)}`);
   snd(340, .1, 'triangle', .1);
   const tick = now => {
     if (rid !== roundId || !cr || !cr.active || !$('#crcv')) return;
@@ -7827,7 +7881,9 @@ function crStart() {
       crDraw(bust, 'bust');
       if (mu) { mu.className = 'cr-mult bust'; mu.textContent = bust.toFixed(2) + '×'; }
       if (sub) sub.textContent = 'CRASHED!';
-      if (btn) btn.innerHTML = `<button class="b rl-spin" onclick="crStart()">🚀 Launch</button>`;
+      crBustAt = performance.now();
+      crSetBtn('launch');
+      if (!cr.cashed) T('crwin', '');
       if (!cr.cashed) {
         noise(.26, .2, 500);
         snd(110, .3, 'sawtooth', .15);
@@ -7840,10 +7896,7 @@ function crStart() {
       return;
     }
     if (mu) mu.textContent = cr.mult.toFixed(2) + '×';
-    if (!cr.cashed && btn) {
-      const bEl = btn.querySelector('button');
-      if (bEl) bEl.textContent = `💰 Cash Out 🪙 ${fmtK(Math.round(b * cr.mult))}`;
-    }
+    if (!cr.cashed) T('crwin', `🪙 ${fmtK(Math.round(b * cr.mult))}`);
     crDraw(cr.mult, cr.cashed ? 'cashed' : 'live');
     trackRAF(tick);
   };
@@ -7855,7 +7908,8 @@ function crCashout() {
   const m = cr.mult, b = cr.b;
   const mu = $('#crmult'); if (mu) mu.className = 'cr-mult cashed';
   const sub = $('#crsub'); if (sub) sub.textContent = `Cashed out @ ${m.toFixed(2)}×`;
-  const btn = $('#crbtn'); if (btn) btn.innerHTML = `<button class="b" disabled style="opacity:.65">Watching rocket…</button>`;
+  crSetBtn('wait');
+  T('crwin', `🪙 ${fmtK(Math.round(b * m))}`);
   try { navigator.vibrate?.([20, 25, 20]); } catch (e) {}
   done('Crash', b, m, `🚀 Cashed at ${m.toFixed(2)}×`);
 }
@@ -13822,22 +13876,6 @@ function pname() {
   refresh();
   tProfile();
 }
-function emPickClose() { const e = $('#empk'); if (e) e.hidden = true; }
-function emPickToggle(ev) {
-  if (ev) ev.stopPropagation();
-  const e = $('#empk'); if (!e) return;
-  if (!e.hidden) return emPickClose();
-  const cur = P().em;
-  e.innerHTML = `<div class="empk-h"><b>Status emoji</b><button class="chip" onclick="setAvatarEmoji('')">✖ None</button></div><div class="empk-g">${AVATARS.map(a => `<button class="${cur === a ? 'on' : ''}" onclick="setAvatarEmoji('${a}')">${a}</button>`).join('')}</div>`;
-  e.hidden = false;
-}
-document.addEventListener('pointerdown', ev => { const e = $('#empk'); if (e && !e.hidden && !e.contains(ev.target) && !ev.target.closest('.hem')) e.hidden = true; });
-function setAvatarEmoji(e) {
-  P().em = e;
-  save();
-  refresh();
-  emPickClose();
-}
  
 let achOpen = 'General';
 function achList() {
@@ -16594,6 +16632,22 @@ header #hav{display:none}
   firebase.initializeApp(cfg);
   var auth = firebase.auth(), db = firebase.firestore();
   var user = null, lastSent = null, busy = false, ready = false;
+  var syncT = 0, syncAt = 0;
+  function syncMark(state){
+    var el = document.getElementById('hsync');
+    if (!el) return;
+    clearTimeout(syncT);
+    var apply = function(){
+      el.hidden = !state;
+      el.className = 'hsync ' + (state || '');
+      var label = state === 'busy' ? 'Syncing progress…' : state === 'ok' ? 'Progress saved' : state === 'fail' ? 'Sync failed' : '';
+      el.title = label; el.setAttribute('aria-label', label);
+      if (state === 'ok') syncT = setTimeout(function(){ el.hidden = true; }, 2000);
+    };
+    if (state === 'busy') { syncAt = Date.now(); apply(); }
+    else if (state) syncT = setTimeout(apply, Math.max(0, 900 - (Date.now() - syncAt)));
+    else apply();
+  }
   var MAX = 900000;                                    
 
   function paintSetup(){
@@ -16629,12 +16683,14 @@ header #hav{display:none}
     if (!force && cur === lastSent) return true;
     if (cur.length > MAX) { say('Save too large to sync'); lastSent = cur; return false; }
     busy = true;
+    syncMark('busy');
     var ok = false;
     try {
       var ts = Date.now();
       await db.collection('saves').doc(user.uid).set({ lv1: cur, updated: ts, name: user.displayName || '' });
       lastSent = cur; lastOk = ts; ok = true; ls('lg_cloud_uid', user.uid); ls('lg_cloud_ts', String(ts));
     } catch (e) { console.warn('cloud save failed', e && e.code); }
+    syncMark(ok ? 'ok' : 'fail');
     busy = false;
     return ok;
   }
@@ -16648,6 +16704,7 @@ header #hav{display:none}
 
   async function pull(){
     ready = false;
+    syncMark('busy');
     try {
       var snap = await db.collection('saves').doc(user.uid).get();
       var local = ls('lv1');
@@ -16667,11 +16724,13 @@ header #hav{display:none}
           if (nm.length >= 2) { su.n = nm; inp.value = nm; }
         }
       } catch (e) {}
+      syncMark('ok');
       await push();
       if (typeof tab !== 'undefined' && tab === 'leaders') window.tLeaders();
       say('☁️ Signed in, progress will sync');
     } catch (e) {
       console.warn('cloud load failed', e && e.code);
+      syncMark('fail');
       say('Could not reach cloud save (check Firestore rules)');
     }
   }
@@ -17129,6 +17188,7 @@ header #hav{display:none}
   auth.onAuthStateChanged(function(u){
     user = u; ready = false; lastSent = null; closeMenu(); paint();
     frReset(); frRender();
+    if (!u) syncMark('');
     lastLb = '';
     if (typeof tab !== 'undefined' && tab === 'leaders') window.tLeaders();
     if (u) { pull(); frWatch(); loadOwner(); }
