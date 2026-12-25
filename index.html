@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-t="crimson">
 <head>
 <meta charset="utf-8">
 <title>Lucky Gamba</title>
 <meta name="description" content="Lucky Gamba is a colorful minimalist 2D casino and mini-games web app for mobile.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#050001">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -1681,7 +1681,29 @@ body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;b
 .jb-hud{display:flex;gap:6px;font-weight:800;margin:4px 0 10px}
 .jb-hud span{flex:1;text-align:center;background:#ffffff0a;border:1px solid var(--gl);border-radius:10px;padding:6px 4px;font-size:13px}
 .bz-head h3{margin:0}
-.bz-note{display:block;opacity:.7;text-align:center;margin-top:6px}
+.bz-note{display:block;opacity:.7;text-align:center;margin-top:10px}
+.bz-head .jb-info{gap:4px}
+.bz-head .jb-info>div{border:0;background:none;padding:4px}
+.bz-head .gp{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--tx) 12%,transparent)}
+.gp-status{display:flex;align-items:center;gap:8px}
+.gp-status>div:first-of-type{flex:1;min-width:0}
+.gp-status.on{--c:#4ade80}.gp-status.part{--c:#fbbf24}.gp-status.off{--c:#f87171}
+.gp-status b{display:block;font-size:14px;color:var(--c)}
+.gp-status small{display:block;font-size:11px;opacity:.65}
+.gp-left{text-align:right;white-space:nowrap}
+.gp-left[hidden]{display:none}
+.gp-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.bz-head .gp-plans button{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:44px;padding:6px 2px;border-radius:10px;border:0;background:color-mix(in srgb,var(--tx) 8%,transparent);color:var(--tx);font:inherit;cursor:pointer}
+.gp-plans span{font-size:11px;opacity:.75}
+.gp-plans b{font-size:13px;color:var(--ac)}
+.gp-cash{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:12px;margin-bottom:8px}
+.gp-cash b{color:var(--ac)}
+.gp-wash{display:flex;gap:8px}
+.bz-head .gp-wash .bw-all{flex:1;margin:0}
+.bz-head .gp-auto{display:flex;align-items:center;gap:6px;padding:0 10px;border:0;border-radius:12px;background:color-mix(in srgb,var(--tx) 8%,transparent);color:var(--tx);font:700 12px system-ui;cursor:pointer}
+.gp-info{margin-top:10px;font-size:11px;opacity:.65;text-align:center}
+.gp-info summary{cursor:pointer;list-style:none;padding:6px}
+.gp-info p{margin:4px 0}
 .bz-bar{height:9px;border-radius:5px;background:#ffffff14;margin:10px 0 6px;overflow:hidden}
 .bz-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb347,#ffd86b)}
 .bz-bar.full i{background:#46e07a}
@@ -5013,7 +5035,7 @@ const THEMES = [
 ];
 const AVATARS = ['😎', '🤠', '🦊', '👑', '🐺', '🎩', '🤖', '👻', '😀', '😂', '🥳', '😴', '🤔', '😡', '😭', '🥶', '🥵', '🤑', '😈', '💀', '🔥', '💯', '💎', '🍀', '🎰', '🎲', '🃏', '🕵️', '🧺', '🎯', '🏆', '🚀', '⚡', '🌙', '☀️', '🌸', '🍜', '🍣', '🧋', '🎧', '🎮', '🎵', '❤️', '💜', '🐱', '🐉', '🦈', '🦁', '🐸'];
 const mk = () => ({ clean: 500, dirty: 0, laundered: 0, st: {}, wl: 0, em: '😎', av: null, job: null, qp: {}, qc: {}, sk: 0, own: { skin_chalk: 1 }, eq: {}, wf: 0, fs: 0, dr: { d: 0, n: 0 }, bt: 'm', hc: 0, hcx: '', biz: {}, jb: {} });
-const freshState = () => ({ p: { Player: mk() }, c: 'Player', t: 'amoled', bet: 10, cg: 'blackjack', wmsg: '', muted: false, vol: .8, jp: 2500 });
+const freshState = () => ({ p: { Player: mk() }, c: 'Player', t: 'crimson', td: 1, bet: 10, cg: 'blackjack', wmsg: '', muted: false, vol: .8, jp: 2500 });
 
 function cleanWork(v) {
   const biz = {}, jb = {}, ids = ['lemon', 'truck', 'wash', 'arcade', 'deal', 'hotel'], jobs = ['cash', 'ride', 'fire', 'crane'];
@@ -5092,7 +5114,7 @@ function normalizeState(raw) {
   base.music = Boolean(raw.music);
   base.npHide = Boolean(raw.npHide);
   base.track = Number.isInteger(raw.track) ? Math.min(2, Math.max(0, raw.track)) : 0;
-  base.t = THEMES.some(x => x[0] === raw.t) ? raw.t : 'amoled';
+  base.t = THEMES.some(x => x[0] === raw.t) && !(raw.t === 'amoled' && !raw.td) ? raw.t : 'crimson';
   base.bet = Number.isFinite(Number(raw.bet)) && Math.floor(Number(raw.bet)) >= 1 ? Math.floor(Number(raw.bet)) : 100;
   base.cg = ['blackjack', 'slots', 'roulette', 'coin', 'plinko', 'keno', 'poker'].includes(raw.cg) ? raw.cg : 'blackjack';
   base.wmsg = typeof raw.wmsg === 'string' ? raw.wmsg.slice(0, 80) : '';
@@ -5181,7 +5203,7 @@ function refresh() {
   if (hn) { hn.innerHTML = escHTML(S.c); }
   if (window.lfApply) lfApply();
   document.documentElement.dataset.t = S.t;
-  try { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = ({ white: '#eef0f5', neon: '#05000d', ocean: '#020b14', sunset: '#0f0507' })[S.t] || '#000000'; } catch (e) {}
+  try { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = ({ white: '#eef0f5', neon: '#05000d', ocean: '#020b14', sunset: '#0f0507', crimson: '#050001' })[S.t] || '#000000'; } catch (e) {}
 }
 function rec(g, net, win, who) {
   const p = S.p[who || S.c];
@@ -6474,15 +6496,53 @@ function bInsText(o) {
   const s = Math.ceil((o.ins.x - Date.now()) / 1000), h = s / 3600 | 0, m = (s / 60 | 0) % 60;
   return `🛡️ ${BINS[o.ins.k].n} · ${h ? h + 'h ' + m + 'm' : m + 'm ' + s % 60 + 's'} left`;
 }
-function bInsure(id, k) {
-  const p = P(), b = BIZ.find(x => x.id === id), o = p.biz && p.biz[id], t = BINS[k];
-  if (!b || !o || !t) return;
-  const cost = bInsCost(b, o.lv, k);
+const bOwned = p => BIZ.filter(b => p.biz && p.biz[b.id]);
+const bBundleOff = n => Math.min(25, Math.max(0, n - 1) * 5);
+function bGroupCost(p, k) {
+  const owned = bOwned(p);
+  const full = owned.reduce((s, b) => s + bInsCost(b, p.biz[b.id].lv, k), 0);
+  return Math.round(full * (100 - bBundleOff(owned.length)) / 100);
+}
+function bLeft(ms) {
+  const t = Math.ceil(ms / 1000), h = t / 3600 | 0, m = (t / 60 | 0) % 60;
+  return h ? `${h}h ${m}m` : `${m}m ${t % 60}s`;
+}
+function bEndAt(x) {
+  const d = new Date(x), days = Math.round((new Date(x).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5);
+  const day = days === 0 ? 'today' : days === 1 ? 'tomorrow' : d.toLocaleDateString([], { day: 'numeric', month: 'short' });
+  return `${day} at ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+}
+function bGroupStatus(p) {
+  const owned = bOwned(p), on = owned.filter(b => bInsured(p.biz[b.id]));
+  if (!on.length) return { cls: 'off', title: 'Not insured', sub: 'Robbers can hit your businesses', left: '' };
+  const x = Math.min(...on.map(b => p.biz[b.id].ins.x)), all = on.length === owned.length;
+  return {
+    cls: all ? 'on' : 'part',
+    title: all ? 'Insured' : `${on.length} of ${owned.length} insured`,
+    sub: `${all ? 'Ends' : 'First cover ends'} ${bEndAt(x)}`,
+    left: bLeft(x - Date.now())
+  };
+}
+function bPaintPolicy(p) {
+  const el = $('#bzpol');
+  if (!el) return;
+  const st = bGroupStatus(p);
+  el.className = 'gp-status ' + st.cls;
+  T('bzpt', st.title); T('bzps', st.sub); T('bzpl', st.left);
+  $('#bzpw').hidden = !st.left;
+}
+function bInsureAll(k) {
+  const p = P(), t = BINS[k], owned = bOwned(p);
+  if (!t || !owned.length) return;
+  const cost = bGroupCost(p, k);
   if (p.clean < cost) return toast('Not enough coins');
   p.clean -= cost;
-  o.ins = { k, x: Math.max(Date.now(), bInsured(o) ? o.ins.x : 0) + t.h * 36e5 };
+  owned.forEach(b => {
+    const o = p.biz[b.id];
+    o.ins = { k, x: Math.max(Date.now(), bInsured(o) ? o.ins.x : 0) + t.h * 36e5 };
+  });
   save(); refresh(); jingle(4); bTick();
-  toast(`${t.ic} ${b.n} is insured with ${t.n}`);
+  toast(`${t.ic} All your businesses are insured with ${t.n}`);
 }
 
 function bBannerSVG(id, active, lv) {
@@ -6598,10 +6658,19 @@ function tBiz() {
       <div><small>INCOME / HR</small><b>+${inc.toLocaleString()}</b></div>
       <div><small>READY</small><b id="bzr">0</b></div>
     </div>
-    <div class="bw-head"><div><small>Dirty cash</small><b id="bwd"></b></div><div><small>Laundered all-time</small><b id="bwl"></b></div></div>
-    <button class="b bw-all" onclick="bwAll()">🧺 Launder all</button>
-    <button class="sx-row" onclick="bwToggleAuto()" style="margin-top:8px"><em>🤖</em><span><b>Auto launder</b><small>${bwOn() ? 'On: dirty cash is washed automatically' : 'Off: wash it yourself'}</small></span><i class="sw2 ${bwOn() ? 'on' : ''}"></i></button>
-    <small class="bz-note">Each business stores up to ${BCAP}h of earnings. Each one also launders dirty cash: bigger businesses take bigger loads for a lower fee.</small>
+    ${owned.length ? `<section class="gp">
+      <div class="gp-status off" id="bzpol"><span>🛡️</span><div><b id="bzpt"></b><small id="bzps"></small></div><div class="gp-left" id="bzpw"><b id="bzpl"></b><small>left</small></div></div>
+      <div class="gp-plans">${BINS.map((t, k) => `<button onclick="bInsureAll(${k})"><span>${t.ic} ${t.n} ${t.h}h</span><b>🪙 ${bGroupCost(p, k).toLocaleString()}</b></button>`).join('')}</div>
+    </section>` : ''}
+    <section class="gp">
+      <div class="gp-cash"><span>Dirty <b id="bwd"></b></span><span>Laundered all-time <b id="bwl"></b></span></div>
+      <div class="gp-wash"><button class="b bw-all" onclick="bwAll()">🧺 Launder all</button><button class="gp-auto" onclick="bwToggleAuto()" aria-pressed="${!!bwOn()}">🤖 Auto <i class="sw2 ${bwOn() ? 'on' : ''}"></i></button></div>
+    </section>
+    <details class="gp-info"><summary>ⓘ How it works</summary>
+      <p>Each business stores up to ${BCAP}h of earnings.</p>
+      <p>Each one also launders dirty cash: bigger businesses take bigger loads for a lower fee. Auto launder washes dirty cash for you.</p>
+      <p>One insurance policy covers every business you own${bBundleOff(owned.length) ? `, with a ${bBundleOff(owned.length)}% bundle discount` : ''}.</p>
+    </details>
   </div>`
     + '<div class="bx-grid">' + BIZ.map((b, i) => {
       const o = p.biz[b.id], open = i === 0 || p.biz[BIZ[i - 1].id];
@@ -6619,7 +6688,7 @@ function tBiz() {
           <div class="bx-act"><button class="bx-main" id="bzc_${b.id}" onclick="bCollect('${b.id}')">Collect</button>${o.lv < BMAX
             ? `<button class="bx-alt" onclick="bUp('${b.id}')">Upgrade 🪙 ${up.toLocaleString()} (+${Math.round(b.inc * .35).toLocaleString()}/hr)</button>`
             : '<span>★ MAX LEVEL</span>'}</div>
-          <div class="bins"><b id="bzi_${b.id}">${bInsText(o)}</b><div>${BINS.map((t, k) => `<button onclick="bInsure('${b.id}',${k})">${t.ic} ${t.n}<small>${t.h}h · 🪙 ${bInsCost(b, o.lv, k).toLocaleString()}</small></button>`).join('')}</div></div>`);
+          <div class="bins"><b id="bzi_${b.id}">${bInsText(o)}</b></div>`);
       }
       if (open) return card('sale', bBannerSVG(b.id, false, 1), '<span class="bz-badge off"><i></i>For Sale</span>', b.tag,
         `${stats('INCOME / HR', `+${b.inc.toLocaleString()} 🪙`, 'ROI', `~${Math.round(b.cost / b.inc)}h`)}
@@ -6648,6 +6717,7 @@ function bTick() {
     if (bar) { bar.style.width = Math.min(100, v / cap * 100) + '%'; bar.parentNode.classList.toggle('full', v >= cap); }
   });
   T('bzr', tot.toLocaleString() + ' 🪙');
+  bPaintPolicy(p);
   const ca = $('#bzca'); if (ca) ca.disabled = tot < 1;
   T('bwd', p.dirty.toLocaleString() + ' 💵');
   T('bwl', (p.laundered || 0).toLocaleString() + ' 💵');
