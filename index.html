@@ -5918,9 +5918,6 @@ const TABS = [
 const NAVG = [['🏠', 'Home', ['home']], ['🎮', 'Games', ['casino', 'board', 'skill', 'aim', 'quiz']], ['💰', 'Money', ['crypto', 'heist', 'jobs', 'biz']], ['🌐', 'Friends', ['connect', 'leaders']], ['👤', 'Me', ['settings', 'style', 'profile', 'achieve']]];
 const NAVLAST = {};
 const fsActive = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
-function fsButton() {
-  return `<button type="button" id="fsbtn" onclick="fsToggle()" aria-pressed="${fsActive()}"><b>⛶</b><span>${fsActive() ? 'Exit full' : 'Full screen'}</span></button>`;
-}
 async function fsToggle() {
   const el = document.documentElement, on = fsActive();
   const fn = on ? document.exitFullscreen || document.webkitExitFullscreen : el.requestFullscreen || el.webkitRequestFullscreen;
@@ -5928,10 +5925,6 @@ async function fsToggle() {
   try { await fn.call(on ? document : el, { navigationUI: 'hide' }); }
   catch (e) { toast('Full screen was blocked by the browser'); }
 }
-['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => {
-  const b = $('#fsbtn');
-  if (b) b.outerHTML = fsButton();
-}));
 function go(t) {
   abortRound();
   tab = t;
@@ -5943,7 +5936,6 @@ function go(t) {
   const sub = $('#subnav');
   sub.hidden = grp[2].length < 2;
   sub.innerHTML = grp[2].map(id => { const x = TABS.find(y => y[0] === id); return `<button data-tab="${id}" class="${id === t ? 'on' : ''}" onclick="go('${id}')"><b>${x[1]}</b><span>${x[2]}</span></button>`; }).join('');
-  if (grp[1] === 'Me') sub.insertAdjacentHTML('beforeend', fsButton());
   scrollTo(0, 0);
   ({
     home: tHome,
@@ -15542,7 +15534,6 @@ document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-
 .jcv{display:block;width:100%;max-width:360px;margin:8px auto;border-radius:14px;touch-action:none;user-select:none}
 #subnav{display:flex;gap:6px;margin:8px 0;padding:5px;border-radius:18px;background:var(--card);border:1px solid var(--gl)}
 #subnav[hidden]{display:none}
-#subnav:has(#fsbtn){gap:2px;padding:4px}#subnav:has(#fsbtn) button{font-size:10px;letter-spacing:-.3px;padding-inline:0}
 #subnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:6px 2px;border:0;border-radius:13px;background:none;color:var(--tx);font:700 11px system-ui;opacity:.65;cursor:pointer}
 #subnav b{font-size:20px}
 #subnav span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -16956,6 +16947,10 @@ header #hav{display:none}
       dm.onclick = function(){ closeMenu(); lgPinPad(); };
       menu.appendChild(dm);
     }
+    var fsb = document.createElement('button'); fsb.type = 'button';
+    fsb.innerHTML = fsActive() ? '<span>⛶ Exit full screen</span><small>Bring back the browser bars</small>' : '<span>⛶ Full screen</span><small>Hide the browser top and bottom bars</small>';
+    fsb.onclick = function(){ closeMenu(); fsToggle(); };
+    menu.appendChild(fsb);
     menu.appendChild(lo);
     var r = btn.getBoundingClientRect();
     menu.style.top = (r.bottom + 8) + 'px'; menu.style.left = Math.max(12, r.left) + 'px';
