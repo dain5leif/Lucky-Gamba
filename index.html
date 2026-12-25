@@ -1911,6 +1911,8 @@ body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;b
 .cr-ctrl .cr-auto{flex:none}
 .cr-ctrl #crgo{width:100%;max-width:none;height:52px;padding:0;margin:0;border:0;border-radius:40px;font:900 16px system-ui;white-space:nowrap;cursor:pointer}
 .cr-ctrl #crgo:disabled{opacity:.65}
+.cr-loop{display:block;width:100%;min-height:40px;margin-bottom:10px;border-radius:40px;border:1.5px solid var(--ac);background:transparent;color:var(--tx,#fff);font:800 13px system-ui;cursor:pointer;touch-action:manipulation}
+.cr-loop[aria-pressed=true]{background:var(--ac);color:#fff}
 .cr-win{margin-top:6px;font:900 18px ui-monospace,monospace;color:#ffd24a;min-height:22px}
 .cr-sw{display:flex;align-items:center;gap:6px;cursor:pointer;padding:5px 0}
 .cr-sw input{position:absolute;opacity:0;width:1px;height:1px}
@@ -1934,21 +1936,27 @@ body.mx-chat:has(#mpArena) .ch{display:block;position:fixed;left:8px;right:8px;b
 .ng-cv.focus-ac{border-color:var(--ac)}
 @media (prefers-reduced-motion:reduce){
 .mn-tile.gem,.mn-tile.boom,.cr-mult.bust{animation:none}}
-.dc-stage{background:var(--inp);border:1.5px solid var(--bd);border-radius:14px;padding:16px 12px 14px;margin-bottom:10px;text-align:center}
-.dc-readout{font:900 42px/1 ui-monospace,monospace;letter-spacing:-1px;margin-bottom:10px;transition:color .18s}
-.dc-readout.win{color:var(--ok);text-shadow:0 0 18px color-mix(in srgb,var(--ok) 45%,transparent)}
-.dc-readout.lose{color:var(--bad);animation:mnShake .32s ease}
-.dc-track{position:relative;height:20px;border-radius:999px;background:var(--bad);overflow:visible;margin:14px 4px 10px;box-shadow:inset 0 2px 6px #0008}
-.dc-fill{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--ok);transition:left .08s,width .08s}
-.dc-pin{position:absolute;top:-7px;width:4px;height:34px;border-radius:4px;background:#fff;box-shadow:0 0 10px #fff;transform:translateX(-50%);transition:left .35s cubic-bezier(.2,1.4,.3,1);pointer-events:none}
-.dc-slider{width:100%;accent-color:var(--ac);cursor:pointer;margin-top:2px}
-.dc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;text-align:center}
+.dc-table{padding:26px 12px 14px;margin-bottom:10px;border-radius:18px;border:2px solid var(--bd);background:radial-gradient(90% 90% at 50% 30%,color-mix(in srgb,var(--ac) 30%,var(--inp)),var(--inp));text-align:center;transition:border-color .2s,box-shadow .2s}
+.dc-table.win{border-color:var(--ok);box-shadow:0 0 22px color-mix(in srgb,var(--ok) 40%,transparent)}
+.dc-table.lose{border-color:var(--bad,#ff4d6d)}
+.dc-dice{display:flex;justify-content:center;gap:36px}
+.dc-die{width:72px;height:72px;perspective:500px}
+.dc-cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.8,.25,1)}
+.dc-face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center;padding:9px;box-sizing:border-box;border-radius:14px;background:linear-gradient(145deg,#fff,#d9dbe1);box-shadow:inset 0 0 8px #0004;backface-visibility:hidden}
+.dc-face i.on{width:13px;height:13px;border-radius:50%;background:#b3001b}
+.dc-face.f1{transform:translateZ(36px)}.dc-face.f6{transform:rotateY(180deg) translateZ(36px)}
+.dc-face.f2{transform:rotateY(90deg) translateZ(36px)}.dc-face.f5{transform:rotateY(-90deg) translateZ(36px)}
+.dc-face.f3{transform:rotateX(90deg) translateZ(36px)}.dc-face.f4{transform:rotateX(-90deg) translateZ(36px)}
+.dc-total{margin-top:22px;font:900 34px/1 ui-monospace,monospace}
+.dc-slider{width:100%;min-height:32px;accent-color:var(--ac);cursor:pointer;margin-bottom:8px}
+.dc-mode{display:flex;gap:8px;margin-bottom:8px}
+.dc-mode button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--bd);background:var(--inp);color:var(--tx,#f5f5f7);font:800 13px system-ui;cursor:pointer}
+.dc-mode button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 30%,var(--inp))}
+.dc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
 .dc-stats>div{background:var(--inp);border:1px solid var(--bd2);border-radius:10px;padding:7px 4px}
-.dc-stats small{display:block;font:700 9px system-ui;opacity:.6;text-transform:uppercase;letter-spacing:.5px}
-.dc-stats b{font:900 13px ui-monospace,monospace;color:var(--tx)}
-.dc-mode{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
-.dc-mode button{flex:1;max-width:140px;padding:8px;border-radius:10px;border:1.5px solid var(--bd);background:var(--inp);color:var(--tx);font:800 12px system-ui;cursor:pointer}
-.dc-mode button.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--card))}
+.dc-stats small{display:block;font:700 9px system-ui;opacity:.6;letter-spacing:.5px}
+.dc-stats b{font:900 15px ui-monospace,monospace}
+#dcgo:disabled{opacity:.6}
 .hl-stage{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 0 8px}
 .hl-card{width:92px;height:130px;border-radius:14px;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 22px #0008,inset 0 0 0 2px #0001;font-family:system-ui;position:relative;animation:mnPop .24s cubic-bezier(.2,1.4,.4,1)}
 .hl-card.rd{color:#e11d48}
@@ -5909,6 +5917,21 @@ const TABS = [
 ];
 const NAVG = [['🏠', 'Home', ['home']], ['🎮', 'Games', ['casino', 'board', 'skill', 'aim', 'quiz']], ['💰', 'Money', ['crypto', 'heist', 'jobs', 'biz']], ['🌐', 'Friends', ['connect', 'leaders']], ['👤', 'Me', ['settings', 'style', 'profile', 'achieve']]];
 const NAVLAST = {};
+const fsActive = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+function fsButton() {
+  return `<button type="button" id="fsbtn" onclick="fsToggle()" aria-pressed="${fsActive()}"><b>⛶</b><span>${fsActive() ? 'Exit full' : 'Full screen'}</span></button>`;
+}
+async function fsToggle() {
+  const el = document.documentElement, on = fsActive();
+  const fn = on ? document.exitFullscreen || document.webkitExitFullscreen : el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!fn) return toast('This browser has no full screen. Use "Add to Home Screen" instead');
+  try { await fn.call(on ? document : el, { navigationUI: 'hide' }); }
+  catch (e) { toast('Full screen was blocked by the browser'); }
+}
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => {
+  const b = $('#fsbtn');
+  if (b) b.outerHTML = fsButton();
+}));
 function go(t) {
   abortRound();
   tab = t;
@@ -5920,6 +5943,7 @@ function go(t) {
   const sub = $('#subnav');
   sub.hidden = grp[2].length < 2;
   sub.innerHTML = grp[2].map(id => { const x = TABS.find(y => y[0] === id); return `<button data-tab="${id}" class="${id === t ? 'on' : ''}" onclick="go('${id}')"><b>${x[1]}</b><span>${x[2]}</span></button>`; }).join('');
+  if (grp[1] === 'Me') sub.insertAdjacentHTML('beforeend', fsButton());
   scrollTo(0, 0);
   ({
     home: tHome,
@@ -7803,6 +7827,31 @@ function crAutoToggle(on) {
   crAutoSync();
 }
 let crDownLive = null;
+let crLoop = false, crLoopT = 0;
+function crLoopSet(on) {
+  crLoop = !!on && !mpLive;
+  clearTimeout(crLoopT);
+  const el = $('#crloop');
+  if (!el) return;
+  el.setAttribute('aria-pressed', crLoop);
+  el.textContent = crLoop ? '⏹ Stop auto launch' : '🔁 Auto launch';
+}
+function crLoopToggle() {
+  crLoopSet(!crLoop);
+  if (!crLoop) return;
+  if (!crAutoNum()) toast('Auto cash-out is off: cash out yourself each round');
+  if (!cr.active) crStart();
+}
+function crLoopNext() {
+  clearTimeout(crLoopT);
+  if (!crLoop) return;
+  const rid = roundId;
+  crLoopT = setTimeout(() => {
+    if (!crLoop || rid !== roundId || !$('#crcv') || cr.active) return;
+    if (document.hidden || busy) return crLoopNext();
+    crStart();
+  }, 2000);
+}
 function crSetBtn(state) {
   const el = $('#crgo');
   if (!el) return;
@@ -7845,9 +7894,11 @@ G.crash = el => {
       <div id="crautobox" class="cr-auto${crAutoOn ? '' : ' off'}"><label class="cr-sw"><input type="checkbox" ${crAutoOn ? 'checked' : ''} onchange="crAutoToggle(this.checked)"><i></i><span>AUTO</span></label><input id="crauto" type="number" step="0.1" min="1.1" max="100" value="${autoVal}" aria-label="Auto cash-out multiplier" oninput="crAutoSync()" ${crAutoOn ? '' : 'disabled'}><span>×</span></div>
       <div id="crbtn"><button type="button" id="crgo" class="b rl-spin" onpointerdown="crDown(event)" onclick="crClick()">🚀 Launch</button></div>
     </div>
+    <button type="button" id="crloop" class="cr-loop" aria-pressed="false" onclick="crLoopToggle()">🔁 Auto launch</button>
     <p id="res" class="res"></p>
     <div id="crhist" class="cr-hist"></div>
     <p style="text-align:center;opacity:.55;font-size:11px;margin-top:6px">97% RTP · Cash out before the rocket crashes</p>`;
+  crLoopSet(false);
   crDrawHist();
   crDraw(1, 'idle');
 };
@@ -7917,8 +7968,9 @@ function crDraw(m, state) {
 }
 function crStart() {
   if (busy || performance.now() - crBustAt < 600) return;
+  clearTimeout(crLoopT);
   const b = stake();
-  if (!b) return;
+  if (!b) return crLoopSet(false);
   const rid = startRound();
   const autoInput = $('#crauto');
   const autoTarget = crAutoNum();
@@ -7963,6 +8015,7 @@ function crStart() {
       } else {
         busy = 0;
       }
+      crLoopNext();
       return;
     }
     if (mu) mu.textContent = cr.mult.toFixed(2) + '×';
@@ -7985,55 +8038,61 @@ function crCashout() {
 }
 
  
-let dcg = { target: 50, over: 0, last: null, hist: [] };
+let dcg = { target: 7, over: 0, d: [3, 4], spin: 0, hist: [] };
 function dcStats() {
-  const chance = dcg.over ? Math.max(2, 100 - dcg.target) : Math.max(2, dcg.target);
-  const mult = Math.floor((97 / chance) * 100) / 100;
-  return { chance, mult };
+  let ways = 0;
+  for (let x = 1; x <= 6; x++) for (let y = 1; y <= 6; y++) if (dcg.over ? x + y > dcg.target : x + y < dcg.target) ways++;
+  return { chance: Math.round(ways / 36 * 1000) / 10, mult: Math.floor(97 * 36 / ways) / 100 };
+}
+function dcTurn(v) {
+  const [x, y] = [[0, 0], [0, -90], [-90, 0], [90, 0], [0, 90], [0, 180]][v - 1];
+  return `rotateX(${x + dcg.spin * 360}deg) rotateY(${y + dcg.spin * 360}deg)`;
+}
+function dcDie(i) {
+  const PIPS = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
+  return `<div class="dc-die"><div class="dc-cube" id="dcd${i}" style="transform:${dcTurn(dcg.d[i])}">${PIPS.map((on, f) =>
+    `<div class="dc-face f${f + 1}">${Array.from({ length: 9 }, (_, c) => `<i class="${on.includes(c) ? 'on' : ''}"></i>`).join('')}</div>`).join('')}</div></div>`;
 }
 G.dice = el => {
-  const { chance, mult } = dcStats();
   el.innerHTML = `
-    <div class="dc-stage">
-      <div id="dcnum" class="dc-readout">${dcg.last == null ? '50.00' : dcg.last.toFixed(2)}</div>
-      <div class="dc-track">
-        <div id="dcfill" class="dc-fill" style="left:${dcg.over ? dcg.target : 0}%;width:${dcg.over ? 100 - dcg.target : dcg.target}%"></div>
-        <div id="dcpin" class="dc-pin" style="left:${dcg.last == null ? 50 : dcg.last}%"></div>
-      </div>
-      <input id="dcsl" class="dc-slider" type="range" min="2" max="98" value="${dcg.target}" oninput="dcSlide(this.value)">
+    <div class="dc-table" id="dctable">
+      <div class="dc-dice">${dcDie(0)}${dcDie(1)}</div>
+      <div class="dc-total" id="dctot">${dcg.d[0] + dcg.d[1]}</div>
     </div>
+    <input id="dcsl" class="dc-slider" type="range" min="3" max="11" value="${dcg.target}" aria-label="Target total" oninput="dcSlide(this.value)">
     <div class="dc-mode">
       <button type="button" class="${!dcg.over ? 'on' : ''}" onclick="dcMode(0)">▼ Roll Under</button>
       <button type="button" class="${dcg.over ? 'on' : ''}" onclick="dcMode(1)">▲ Roll Over</button>
     </div>
-    <div class="dc-stats">
-      <div><small>TARGET</small><b id="dctgt">${dcg.over ? '>' : '<'} ${dcg.target}</b></div>
-      <div><small>CHANCE</small><b id="dcch">${chance}%</b></div>
-      <div><small>MULTI</small><b id="dcmul" style="color:var(--ac)">${mult.toFixed(2)}×</b></div>
-    </div>
+    <div class="dc-stats"><div><small>TARGET</small><b id="dctgt"></b></div><div><small>CHANCE</small><b id="dcch"></b></div><div><small>MULTI</small><b id="dcmul"></b></div></div>
     <p id="res" class="res"></p>
-    <div class="row"><button class="b rl-spin" onclick="dcRoll()">🎲 Roll Dice</button></div>
-    <div id="dchist" class="cr-hist"></div>
-    <p style="text-align:center;opacity:.55;font-size:11px;margin-top:6px">97% RTP · Slide to dial in your risk &amp; multiplier</p>`;
+    <div class="row"><button class="b rl-spin" id="dcgo" onclick="dcRoll()">🎲 Roll</button></div>
+    <div id="dchist" class="cr-hist"></div>`;
+  dcPaint();
   dcDrawHist();
 };
-function dcSlide(v) {
-  dcg.target = Math.max(2, Math.min(98, parseInt(v, 10) || 50));
+function dcPaint() {
   const { chance, mult } = dcStats();
-  const f = $('#dcfill'); if (f) { f.style.left = (dcg.over ? dcg.target : 0) + '%'; f.style.width = (dcg.over ? 100 - dcg.target : dcg.target) + '%'; }
   T('dctgt', (dcg.over ? '> ' : '< ') + dcg.target);
   T('dcch', chance + '%');
   T('dcmul', mult.toFixed(2) + '×');
 }
+function dcSlide(v) {
+  if (busy) { $('#dcsl').value = dcg.target; return; }
+  dcg.target = Math.max(3, Math.min(11, parseInt(v, 10) || 7));
+  dcPaint();
+}
 function dcMode(o) {
+  if (busy) return;
   dcg.over = o ? 1 : 0;
   snd(480, .04, 'triangle', .07);
-  if (S.cg === 'dice' && $('#gv')) G.dice($('#gv'));
+  document.querySelectorAll('.dc-mode button').forEach((b, i) => b.classList.toggle('on', i === dcg.over));
+  dcPaint();
 }
 function dcDrawHist() {
   const h = $('#dchist');
   if (!h) return;
-  h.innerHTML = dcg.hist.slice(0, 10).map(x => `<span class="cr-pill ${x.w ? 'md' : 'lo'}">${x.v.toFixed(2)}</span>`).join('');
+  h.innerHTML = dcg.hist.map(x => `<span class="cr-pill ${x.w ? 'md' : 'lo'}">${x.a}+${x.b}</span>`).join('');
 }
 function dcRoll() {
   if (busy) return;
@@ -8041,23 +8100,36 @@ function dcRoll() {
   if (!b) return;
   const rid = startRound();
   const { mult } = dcStats();
-  const roll = Math.floor(Math.random() * 10000) / 100;
-  const win = dcg.over ? roll > dcg.target : roll < dcg.target;
-  dcg.last = roll;
-  const pin = $('#dcpin'), num = $('#dcnum');
-  if (pin) pin.style.left = roll + '%';
-  if (num) { num.className = 'dc-readout'; num.textContent = (Math.random() * 99).toFixed(2); }
-  noise(.08, .1, 1400); snd(420, .08, 'triangle', .1);
+  const d = [0, 1].map(() => 1 + (Math.random() * 6 | 0));
+  const total = d[0] + d[1], win = dcg.over ? total > dcg.target : total < dcg.target;
+  dcg.d = d;
+  dcg.spin += 2;
+  [0, 1].forEach(i => { const c = $('#dcd' + i); if (c) c.style.transform = dcTurn(d[i]); });
+  const table = $('#dctable'), go = $('#dcgo');
+  if (table) table.className = 'dc-table rolling';
+  if (go) go.disabled = true;
+  T('res', '');
+  T('dctot', '…');
+  noise(.25, .14, 1400); snd(320, .12, 'triangle', .1);
+  let paid = false;
+  const settle = () => {
+    if (paid) return;
+    paid = true;
+    dcg.hist.unshift({ a: d[0], b: d[1], w: win });
+    if (dcg.hist.length > 8) dcg.hist.pop();
+    done('Dice', b, win ? mult : 0, win ? `🎲 Rolled ${total} (${mult.toFixed(2)}×)` : `🎲 Rolled ${total}`);
+  };
+  onAbort(settle);
   trackTimeout(() => {
     if (rid !== roundId) return;
-    if (num) { num.textContent = roll.toFixed(2); num.className = 'dc-readout ' + (win ? 'win' : 'lose'); }
-    dcg.hist.unshift({ v: roll, w: win });
-    if (dcg.hist.length > 10) dcg.hist.pop();
-    dcDrawHist();
     busy = 0;
+    if (table) table.className = 'dc-table ' + (win ? 'win' : 'lose');
+    if (go) go.disabled = false;
+    T('dctot', total);
+    settle();
+    dcDrawHist();
     try { navigator.vibrate?.(win ? 20 : [30, 20, 30]); } catch (e) {}
-    done('Dice', b, win ? mult : 0, win ? `🎲 Rolled ${roll.toFixed(2)} (${mult.toFixed(2)}×)` : `🎲 Rolled ${roll.toFixed(2)}`);
-  }, 220);
+  }, 1000);
 }
 
  
@@ -15470,6 +15542,7 @@ document.addEventListener('visibilitychange',function(){b.classList.toggle('tab-
 .jcv{display:block;width:100%;max-width:360px;margin:8px auto;border-radius:14px;touch-action:none;user-select:none}
 #subnav{display:flex;gap:6px;margin:8px 0;padding:5px;border-radius:18px;background:var(--card);border:1px solid var(--gl)}
 #subnav[hidden]{display:none}
+#subnav:has(#fsbtn){gap:2px;padding:4px}#subnav:has(#fsbtn) button{font-size:10px;letter-spacing:-.3px;padding-inline:0}
 #subnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:6px 2px;border:0;border-radius:13px;background:none;color:var(--tx);font:700 11px system-ui;opacity:.65;cursor:pointer}
 #subnav b{font-size:20px}
 #subnav span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
