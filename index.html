@@ -4569,7 +4569,7 @@ function suDraw() { $('#suprev').innerHTML = window.cardFig ? cardFig({ eq: {} }
   $('#suhair').innerHTML = HAIRC.map((c, i) => `<button aria-label="Hair color ${i + 1}" class="sk ${su.hc === i ? 'on' : ''}" style="background:${c}" onclick="su.hc=${i};su.hcx='';suDraw()"></button>`).join('') + hairPicker(su.hcx || HAIRC[su.hc], !!su.hcx, 'suHex');
 }
 function suGo() {
-  const n = String(su.n || '').trim().replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 14);
+  const n = String(su.n || '').replace(/[^a-zA-Z0-9 _-]/g, '').replace(/ +/g, ' ').trim().slice(0, 14).trim();
   const err = t => { $('#suerr').textContent = t; snd(200, .15, 'square', .08); };
   if (n.length < 2) return err('Pick a username (2+ letters or numbers)');
   const old = S.c;
@@ -14004,7 +14004,7 @@ $('#main').innerHTML = `<div class="card mx-lobby"><div class="mx-head"><h3>Play
 
  
 function pname() {
-  const n = $('#pn').value.trim().replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 14);
+  const n = $('#pn').value.replace(/[^a-zA-Z0-9 _-]/g, '').replace(/ +/g, ' ').trim().slice(0, 14).trim();
   if (!n || n === S.c) return;
   if (S.p[n]) return toast('Name taken');
   S.p[n] = S.p[S.c];
@@ -14409,7 +14409,7 @@ function drHTML(pop) {
     prize = `<div class="dr-prize ${pop ? 'pop' : ''}" role="status">
       <div class="dr-art">${i ? charSVG(Object.assign({}, p, { eq: Object.assign({}, p.eq, { [i.s]: i.id }) }), 84, false, true) : '🎡'}</div>
       <div><b>${i ? escHTML(i.n) : `${w.spins} free spin${w.spins > 1 ? 's' : ''}`}</b>
-      <p>${i ? 'New cosmetic added to your wardrobe' + (w.spins ? `, plus ${w.spins} free spins` : '') : 'Saved up for the wheel above'}</p>
+      <p>${i ? 'New cosmetic added to your wardrobe' + (w.spins ? `, plus ${w.spins} free spins` : '') : 'Saved up for the Lucky Wheel'}</p>
       ${i ? `<button class="chip" ${worn ? 'disabled' : ''} onclick="drWear('${i.id}')">${worn ? 'Wearing' : 'Wear it'}</button>` : ''}</div></div>`;
   }
   return `<div class="cz-table daily" style="--h:265"><div class="cz-title"><span>🎁 Daily Reward</span><small>🔥 ${st.streak} day streak</small></div>
@@ -14427,8 +14427,23 @@ function drTick() {
  
 let styleSlot = 'hat';
 function dainClick(){P().dirty+=1;save();refresh();try{snd(988,.06,'square',.1)}catch(e){}}
+// Wheel and daily reward share one slot on the home page
+let homeTab = null;
+function homePick(k) {
+  homeTab = k;
+  const w = $('#hwheel'), d = $('#drw'); if (!w || !d) return;
+  w.hidden = k !== 'wheel'; d.hidden = k !== 'daily';
+  document.querySelectorAll('.htabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k));
+  homeDots();
+}
+function homeDots() {
+  const set = (k, on) => { const b = document.querySelector(`.htabs [data-k="${k}"]`); if (b) b.classList.toggle('dot', on); };
+  set('wheel', !wfLeft() || P().fs > 0); set('daily', !drState().done);
+}
+setInterval(homeDots, 1000);
 function tHome() {
   const p = P();
+  if (!homeTab) homeTab = drState().done ? 'wheel' : 'daily';
   const steps = [['🎯', 'Earn', 'Skill & Aim games pay out clean coins.'], ['🎰', 'Play', 'Risk them on blackjack, slots, roulette and more.'], ['🕵️', 'Heist', 'Pull jobs for dirty cash, then launder it through your businesses.'], ['🕺', 'Cosmetics', 'Spend coins dressing your character in the Style tab.']];
   $('#main').innerHTML = `
     <div class="card home-hero">
@@ -14439,7 +14454,8 @@ function tHome() {
       <div class="hh-char" onclick="go('style')">${heroFig(p)}</div>
     </div>
     <div class="row home-go" style="justify-content:center;flex-wrap:wrap;margin:10px 0 14px"><button class="b" onclick="go('casino')">🎰 Play now</button><button class="chip" onclick="go('style')">🕺 Dress up</button><button class="chip" onclick="go('connect')">🌐 Friends</button></div>
-    <div class="cz-table" style="--h:40"><div class="cz-title"><span>🎡 Wheel of Fortune</span><small>Free spin every hour</small></div>
+    <div class="htabs" role="tablist"><button type="button" role="tab" data-k="wheel" onclick="homePick('wheel')">🎡 Lucky Wheel</button><button type="button" role="tab" data-k="daily" onclick="homePick('daily')">🎁 Daily Reward</button></div>
+    <div class="cz-table" id="hwheel" style="--h:40"><div class="cz-title"><span>🎡 Wheel of Fortune</span><small>Free spin every hour</small></div>
       <div class="card" style="text-align:center">
         <div class="rl-wheel">${wheelSVG()}<div class="rl-res" id="wfres"></div></div>
         <div class="rl-hist" id="wfh"></div>
@@ -14453,6 +14469,7 @@ function tHome() {
     <div class="wip-banner"><span>🚧</span>Work in progress<span>🚧</span></div>
     <div class="dain-credit"><div class="dc" onclick="dainClick()"><i>⚔</i><small>designed by</small><b>dain5leif</b><i>⚔</i></div></div>`;
   _wfInit();
+  homePick(homeTab);
 }
 let tryId = null;
 function stageSVG() {
@@ -16973,7 +16990,7 @@ header #hav{display:none}
   window.lgGoogle = function(){ if (user) signOutAsk(); else signIn(); };
 
    
-  var cleanName = function(v){ return String(v || '').trim().replace(/[^a-zA-Z0-9 _-]/g, '').slice(0, 14); };
+  var cleanName = function(v){ return String(v || '').replace(/[^a-zA-Z0-9 _-]/g, '').replace(/ +/g, ' ').trim().slice(0, 14).trim(); };
   async function claimName(n){
     var id = n.toLowerCase().replace(/\s+/g, '_');
     var ref = db.collection('usernames').doc(id);
@@ -17211,6 +17228,8 @@ header #hav{display:none}
       var p = me(); if (!user || !ready || window.__lgNoSave || !p) return;
       sample(); track(p);
       var name = cleanName(S.c); if (name.length < 2) return;
+      var own = await db.collection('usernames').doc(name.toLowerCase().replace(/\s+/g, '_')).get();
+      if (own.exists && own.data().uid !== user.uid) name = 'Player';
       var look = {}; ['bt','sk','hc','hcx','es','ec','ecx','ex','nb','eq'].forEach(function(k){ if (p[k] !== undefined) look[k] = p[k]; });
       var base = { name: name, look: JSON.stringify(look), items: Object.keys(p.own || {}).length };
       var list = [[db.collection('leaderboard').doc(user.uid), p.clean], [db.collection('boards').doc(week()).collection('rows').doc(user.uid), p.wkE], [db.collection('boards').doc(month()).collection('rows').doc(user.uid), p.moE]];
@@ -17448,8 +17467,8 @@ const ready = () => {
   const p = P(), b = [], row = (ic, t, sub, act, fn) => b.push(`<button type="button" class="rn-tile" aria-label="${t}: ${sub}. ${act}" onclick="${fn}"><i aria-hidden="true">${ic}</i><span>${t}</span></button>`);
   if (window.dcLoad && !dcLoad().end) {
     row('🔐', L('Daily vault','خزنة اليوم','Bóveda diaria'), L('Crack the 4-digit code','افتح الشفرة من 4 أرقام','Descifra el código de 4 cifras'), L('Play','العب','Jugar'), 'dcOpen()'); }
-  if (!drState().done) row('🎁', L('Daily reward','المكافأة اليومية','Premio diario'), L('Waiting for you','بانتظارك','Te espera'), L('Claim','استلم','Cobrar'), "document.getElementById('drw').scrollIntoView({behavior:'smooth'})");
-  if (!wfLeft()) row('🎡', L('Free spin','دورة مجانية','Giro gratis'), L('Wheel of Fortune','عجلة الحظ','Rueda de la fortuna'), L('Spin','أدر','Girar'), "document.getElementById('wfb').scrollIntoView({behavior:'smooth',block:'center'})");
+  if (!drState().done) row('🎁', L('Daily reward','المكافأة اليومية','Premio diario'), L('Waiting for you','بانتظارك','Te espera'), L('Claim','استلم','Cobrar'), "homePick('daily');document.getElementById('drw').scrollIntoView({behavior:'smooth'})");
+  if (!wfLeft()) row('🎡', L('Free spin','دورة مجانية','Giro gratis'), L('Wheel of Fortune','عجلة الحظ','Rueda de la fortuna'), L('Spin','أدر','Girar'), "homePick('wheel');document.getElementById('wfb').scrollIntoView({behavior:'smooth',block:'center'})");
   if (BIZ.some(x => p.biz?.[x.id] && bPending(p, x) >= bIncome(x, p.biz[x.id].lv))) row('🏢', L('Businesses','الأعمال','Negocios'), L('Check your earnings','تفقد أرباحك','Revisa tus ganancias'), L('Open','افتح','Abrir'), "go('biz')");
   QUEST_DEFS.filter(q => (p.qp?.[q.id] || 0) >= q.goal && !p.qc?.[q.id]).forEach(q => row('🏆', q.title, L('Quest complete','اكتملت المهمة','Misión cumplida'), L('Claim','استلم','Cobrar'), `xtClaim('${q.id}')`));
   return b.length ? `<div class="card rn"><div class="rn-head"><h3>${L('Ready now','جاهز الآن','Listo ahora')}</h3></div><div class="rn-row">${b.join('')}</div></div>` : '';
@@ -17504,6 +17523,18 @@ if (/^https?:$/.test(location.protocol)) { check(); setInterval(check, 300000); 
 .lgbox{width:min(100%,340px);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;text-align:center}
 .lgbox .b,.lgbox .chip{width:100%;margin-top:8px}
 .lgbox input{width:9em;text-align:center;font-size:22px;letter-spacing:.3em}
+.htabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0;padding:5px;border-radius:16px;background:var(--card);border:1px solid var(--bd2)}
+.htabs button{position:relative;min-height:44px;border:0;border-radius:12px;background:none;color:var(--tx);font:800 14px system-ui,sans-serif;cursor:pointer;opacity:.65}
+.htabs button[aria-selected=true]{opacity:1;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#000}
+[data-t=crimson] .htabs button[aria-selected=true],[data-t=white] .htabs button[aria-selected=true]{color:#fff}
+.htabs button.dot::after{content:"";position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:#ffd24a;box-shadow:0 0 8px #ffd24a}
+#hwheel[hidden],#drw[hidden]{display:none}
+.dcv h3{margin:0}.dcv-h{margin:6px 0;font-size:12px;opacity:.75}
+.dcv-log{max-height:148px;overflow:auto;margin-bottom:8px}
+.dcv-r{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:4px;padding:5px;border-radius:10px;background:var(--inp);border:1px solid var(--bd2);font-size:14px}
+.dcv-r b{font:900 18px ui-monospace,monospace;letter-spacing:5px;direction:ltr}
+.dcv-r.ok{border-color:var(--ok);color:var(--ok)}
+.dcv .kp-g button{height:44px}
 
 </style>
 <script>
@@ -17531,22 +17562,33 @@ const dcDay=()=>new Date().toISOString().slice(0,10);
 function dcCode(day){let x=2166136261;for(const ch of 'vault'+day)x=Math.imul(x^ch.charCodeAt(0),16777619)>>>0;return String(x%10000).padStart(4,'0')}
 function dcLoad(){let s;try{s=JSON.parse(localStorage.getItem('lg_daily'))}catch(e){}return s&&s.day===dcDay()?s:{day:dcDay(),g:[],end:0}}
 function dcMarks(guess,code){let hit=0,any=0;for(let i=0;i<4;i++)if(guess[i]===code[i])hit++;for(let d=0;d<10;d++){const n=s=>s.split(''+d).length-1;any+=Math.min(n(guess),n(code))}return[hit,any-hit]}
+const DC_PAY=[15000,14000,12500,11000,9500,8000,6500,5000];   // coins for cracking it on guess 1..8
 function dcOpen(){
-  const o=lgOverlay('');const box=o.firstChild;
-  const draw=()=>{const s=dcLoad(),code=dcCode(s.day),won=s.g.includes(code);
-    box.innerHTML='<h3>🔐 Daily vault</h3><p>Crack the 4-digit code in 8 guesses. 🟢 right digit, right place. 🟡 right digit, wrong place.</p>'+
-    s.g.map(x=>{const[a,b]=dcMarks(x,code);return'<p><b>'+x+'</b> 🟢'+a+' 🟡'+b+'</p>'}).join('')+
-    (s.end?'<p class="'+(won?'win':'lose')+'">'+(won?'Cracked in '+s.g.length+'!':'Locked. The code was '+code+'.')+'</p><button class="b" id="dcS">Share result</button>':'<input id="dcI" inputmode="numeric" maxlength="4" aria-label="Your 4-digit guess"><button class="b" id="dcG">Guess ('+(8-s.g.length)+' left)</button>')+
+  const o=lgOverlay('');const box=o.firstChild;box.classList.add('dcv');
+  let typed='';
+  const draw=()=>{const s=dcLoad(),code=dcCode(s.day),won=s.g.includes(code),n=s.g.length;
+    const rows=s.g.map(x=>{const[a,b]=dcMarks(x,code);return'<div class="dcv-r'+(x===code?' ok':'')+'"><b>'+x+'</b><span>🟢 '+a+'</span><span>🟡 '+b+'</span></div>'}).join('');
+    box.innerHTML='<h3>🔐 Daily vault</h3><p class="dcv-h">🟢 right digit, right place · 🟡 right digit, wrong place</p>'+
+    '<div class="dcv-log">'+rows+'</div>'+
+    (s.end?'<div class="kp-s">'+(won?s.g[n-1]:code)+'</div><p class="'+(won?'win':'lose')+'">'+(won?'Vault open! +'+fmtK(DC_PAY[n-1])+' 🪙':'Locked. Try again tomorrow.')+'</p>':
+    '<p class="dcv-h">'+(8-n)+' guesses left · win '+fmtK(DC_PAY[n])+' 🪙</p><div class="kp"><div class="kp-s" id="dcS" aria-live="polite"></div><div class="kp-g">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'✔'].map(k=>'<button type="button" data-k="'+k+'">'+k+'</button>').join('')+'</div></div>')+
     '<button class="chip" id="dcX">Close</button>';
     box.querySelector('#dcX').onclick=()=>{o.remove();if(tab==='home')go('home')};
-    const share=box.querySelector('#dcS');if(share)share.onclick=()=>lgShare('Daily vault '+s.day+': '+(won?'cracked in '+s.g.length+'/8':'not cracked'));
-    const go=box.querySelector('#dcG');if(go)go.onclick=()=>{const v=box.querySelector('#dcI').value;if(!/^\d{4}$/.test(v))return toast('Enter 4 digits');
-      const n=dcLoad();if(n.end||n.day!==s.day)return draw();n.g.push(v);n.end=v===code||n.g.length>=8?1:0;
-      try{localStorage.setItem('lg_daily',JSON.stringify(n))}catch(e){return toast('Could not save your guess')}
-      if(v===code){earn('Daily vault',50*(9-n.g.length));save();refresh()}draw()};
+    const log=box.querySelector('.dcv-log');log.scrollTop=log.scrollHeight;
+    if(s.end)return;
+    const show=()=>{box.querySelector('#dcS').textContent=typed.padEnd(4,'•')};show();
+    box.querySelector('.kp-g').onclick=e=>{const btn=e.target.closest('button');if(!btn)return;const k=btn.dataset.k;snd(440+(+k||0)*40,.05,'square',.07);
+      if(k==='⌫')typed=typed.slice(0,-1);
+      else if(k!=='✔')typed=(typed+k).slice(0,4);
+      else{if(typed.length<4)return toast('Enter 4 digits');
+        const d=dcLoad(),v=typed;if(d.end||d.day!==s.day){typed='';return draw()}
+        d.g.push(v);d.end=v===code||d.g.length>=8?1:0;
+        try{localStorage.setItem('lg_daily',JSON.stringify(d))}catch(err){return toast('Could not save your guess')}
+        typed='';if(v===code){earn('Daily vault',DC_PAY[d.g.length-1]);save();refresh()}return draw()}
+      show()};
   };draw();
 }
- 
+
 if(typeof tab!=='undefined'&&tab==='home'&&S.setup)go('home');
 </script>
 </body>
