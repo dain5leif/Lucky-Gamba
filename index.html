@@ -36,6 +36,8 @@
 [data-t=crimson]{--bg:#050001;--card:#13040a;--ac:#e11d2e;--ac2:#ff6b7d;--inp:#13040a;--bd:#5a0f1a;--bd2:#2a070d;--ok:#00ffa3;--gl:#e11d2e22;--nav:#0a0002e6;--sh:#b3001b55}
 [data-t=crimson] .b,[data-t=crimson] .tl,[data-t=crimson] .bc.on,[data-t=crimson] #toast,[data-t=crimson] .np-b.play{color:#fff}
 [data-t=crimson] .card{box-shadow:0 0 14px #b3001b40}
+/* in these mini game parts red means "danger / wrong", so keep the good side green */
+[data-t=crimson] :is(#arena,#qrf,.qz-dots,.hx-key,.mn-tile,.tw-row){--ac:#00ffa3;--ac2:#7a5cff}
 [data-t=white]{
   --bg:#eef0f5;--card:#ffffff;--ac:#0a9a68;--ac2:#5b3df5;--tx:#0f1220;--ok:#00ffa3;--bad:#dc2626;
   --bd:#cfd4de;--bd2:#e1e4ec;--gl:#0f122014;--nav:#fffffff2;--sh:#1a237e1f;--inp:#f5f6fa;--mut:#6b7280;
@@ -4551,7 +4553,7 @@ function openSetup() {
       </div>
     </div>
     <div id="suerr" class="su-err" role="alert"></div>
-    <div class="su-acct"><button id="suG" type="button" class="su-g" onclick="window.lgGoogle&&lgGoogle()"></button><small id="suGh"></small></div>
+    <div class="su-acct"><button id="suG" type="button" class="su-g" onclick="window.lgGoogle&&lgGoogle()"></button><small id="suGh"></small><button id="suPw" type="button" class="chip" style="display:none" onclick="window.lgPass&&lgPass()">🔑 Use username and password</button></div>
     <p>Meet your character. You can dress them up in the Cosmetics tab.</p>
     <div class="su-foot"><button class="su-go" onclick="suGo()">🎰 Enter Lucky Gamba</button></div></div>`;
   document.body.appendChild(d);
@@ -7867,6 +7869,8 @@ function crRoll() {
   if (r < 0.03) return 1.00;
   return Math.min(100, Math.max(1.01, Math.floor((0.97 / (1 - r)) * 100) / 100));
 }
+// crimson's accent is red, which these games use for hazards: give them their green/violet instead
+const gameCol = (v, f) => S.t === 'crimson' ? f : crThemeCol(v, f);
 function crThemeCol(varName, fallback) {
   try { return getComputedStyle(document.documentElement).getPropertyValue(varName).trim() || fallback; } catch (e) { return fallback; }
 }
@@ -9268,7 +9272,7 @@ function orbitTap(el = $('#sa2')) {
   const rid = startRound();
   el.innerHTML = `<div class="ng-hud"><div><small>SCORE</small><b id="ot-sc">0</b></div><div><small>COMBO</small><b id="ot-cb">×1</b></div><div><small>LIVES</small><b id="ot-lf">❤️❤️❤️</b></div></div><canvas id="otcv" class="ng-cv" width="320" height="320"></canvas><p class="res" id="otm">Tap inside the glowing arc!</p>`;
   const cv = $('#otcv'), c = cv.getContext('2d'), W = 320, H = 320, CX = 160, CY = 160, R = 104;
-  const ac = crThemeCol('--ac', '#00ffa3'), ac2 = crThemeCol('--ac2', '#7a5cff'), bad = crThemeCol('--bad', '#ff4d6d');
+  const ac = gameCol('--ac', '#00ffa3'), ac2 = gameCol('--ac2', '#7a5cff'), bad = crThemeCol('--bad', '#ff4d6d');
   let ang = -Math.PI / 2, dir = 1, spd = 1.9, arcA = 0.8, arcW = 1.05, sc = 0, combo = 0, bestCb = 0, lives = 3, over = 0;
   let flash = 0, shake = 0, ring = 0, parts = [], trail = [], last = performance.now();
   const spawnBurst = (x, y, col, n = 14) => {
@@ -9396,7 +9400,7 @@ function ufoDash(el = $('#sa2')) {
   const rid = startRound();
   el.innerHTML = `<div class="ng-hud"><div><small>GATES</small><b id="ud-sc">0</b></div><div><small>STARS</small><b id="ud-st">0</b></div><div><small>SPEED</small><b id="ud-sp">1.0×</b></div></div><canvas id="udcv" class="ng-cv" width="320" height="360"></canvas><p class="res" id="udm">Tap to fly!</p>`;
   const cv = $('#udcv'), c = cv.getContext('2d'), W = 320, H = 360;
-  const ac = crThemeCol('--ac', '#00ffa3'), ac2 = crThemeCol('--ac2', '#7a5cff'), bad = crThemeCol('--bad', '#ff4d6d');
+  const ac = gameCol('--ac', '#00ffa3'), ac2 = gameCol('--ac2', '#7a5cff'), bad = crThemeCol('--bad', '#ff4d6d');
   let y = H / 2, vy = 0, started = 0, sc = 0, stars = 0, over = 0, spawnT = 0.7, spd = 165, last = performance.now();
   let gates = [], coins = [], parts = [], bg = Array.from({ length: 28 }, () => ({ x: Math.random() * W, y: Math.random() * H, s: 1 + Math.random() * 2, v: 25 + Math.random() * 55 }));
   const burst = (x, y, col, n = 14) => {
@@ -9524,7 +9528,7 @@ function neonCatch(el = $('#sa2')) {
   const rid = startRound();
   el.innerHTML = `<div class="ng-hud"><div><small>SCORE</small><b id="nc-sc">0</b></div><div><small>COMBO</small><b id="nc-cb">×1</b></div><div><small>LIVES</small><b id="nc-lf">❤️❤️❤️</b></div></div><canvas id="nccv" class="ng-cv" width="320" height="360"></canvas><p class="res" id="ncm">Slide to catch orbs, dodge spikes!</p>`;
   const cv = $('#nccv'), c = cv.getContext('2d'), W = 320, H = 360;
-  const ac = crThemeCol('--ac', '#00ffa3'), ac2 = crThemeCol('--ac2', '#7a5cff'), bad = crThemeCol('--bad', '#ff4d6d');
+  const ac = gameCol('--ac', '#00ffa3'), ac2 = gameCol('--ac2', '#7a5cff'), bad = crThemeCol('--bad', '#ff4d6d');
   let px = W / 2, pw = 66, sc = 0, combo = 0, lives = 3, over = 0, spawnT = 0.35, items = [], parts = [], keys = { l: 0, r: 0 }, last = performance.now();
   const burst = (x, y, col, n = 12) => {
     for (let i = 0; i < n; i++) {
@@ -14236,6 +14240,7 @@ function tSettings() {
   const cheat = '';
   $('#main').innerHTML = `
 <div class="sx-hero"><div class="sx-ava">${charSVG(p, 92, true, true)}</div><h2>Settings</h2><small>${escHTML(S.c)} · ${th} theme</small></div>
+${window.lgSignedOut && lgSignedOut() ? '<button class="sx-row" onclick="lgPass()"><em>🔑</em><span><b>Username login</b><small>Save your progress with a username and password</small></span></button>' : ''}
 <div class="pr-tiles">
   <button type="button" aria-expanded="${settingsThemeOpen}" aria-controls="settingsThemePanel" onclick="toggleSettingsTheme()"><i>🎨</i><b>${th}</b>Theme <small>${settingsThemeOpen ? 'Tap to close' : 'Change theme'}</small></button>
   <button type="button" aria-pressed="${!S.muted}" onclick="toggleMute();tSettings()"><i>${S.muted ? '🔇' : '🔊'}</i><b>${S.muted ? 'Muted' : 'On'}</b>Effects <small>${S.muted ? 'Tap to unmute' : 'Tap to mute'}</small></button>
@@ -16787,9 +16792,11 @@ header #hav{display:none}
   function paintSetup(){
     var b = document.getElementById('suG'), h = document.getElementById('suGh');
     if (!b) return;
-    var nm = user ? (user.displayName || user.email || 'your account') : '';
+    var nm = user ? nameOf(user) : '';
     b.classList.toggle('on', !!user);
     b.innerHTML = user ? '✅ Signed in as ' + nm.replace(/[<>&]/g, '') : GSVG + '<span>Continue with Google</span>';
+    var pw = document.getElementById('suPw');
+    if (pw) pw.style.display = user ? 'none' : '';
     if (h) h.textContent = user ? 'Your progress will be saved to your account. Tap to sign out.' : 'Already played before? Sign in to load your saved game.';
   }
    
@@ -16798,11 +16805,11 @@ header #hav{display:none}
   function paint(){
     btn.hidden = false;
     if (user && user.photoURL) { btn.innerHTML = '<img alt="" referrerpolicy="no-referrer" src="' + user.photoURL + '">'; }
-    else if (user) { btn.textContent = (user.displayName || user.email || '?').charAt(0).toUpperCase(); }
+    else if (user) { btn.textContent = (nameOf(user) || '?').charAt(0).toUpperCase(); }
     else { btn.textContent = 'G'; }
     btn.classList.toggle('sync', !!user);
     paintSetup();
-    btn.setAttribute('aria-label', user ? 'Signed in as ' + (user.email || user.displayName) + '. Tap to sign out' : 'Sign in with Google');
+    btn.setAttribute('aria-label', user ? 'Signed in as ' + (mailOf(user) || nameOf(user)) + '. Tap to sign out' : 'Sign in with Google');
   }
 
   var lastOk = 0, lastLb = '';
@@ -16821,7 +16828,7 @@ header #hav{display:none}
     var ok = false;
     try {
       var ts = Date.now();
-      await db.collection('saves').doc(user.uid).set({ lv1: cur, updated: ts, name: user.displayName || '' });
+      await db.collection('saves').doc(user.uid).set({ lv1: cur, updated: ts, name: user.displayName || (mailOf(user) ? '' : nameOf(user)) });
       lastSent = cur; lastOk = ts; ok = true; ls('lg_cloud_uid', user.uid); ls('lg_cloud_ts', String(ts));
     } catch (e) { console.warn('cloud save failed', e && e.code); }
     syncMark(ok ? 'ok' : 'fail');
@@ -16876,7 +16883,7 @@ header #hav{display:none}
   }
   async function signOutAsk(){
     if (!user) return;
-    if (!confirm('Log out of ' + (user.email || user.displayName) + '?\nYour progress is saved to your account, and this device goes back to the welcome screen.')) return;
+    if (!confirm('Log out of ' + (mailOf(user) || nameOf(user)) + '?\nYour progress is saved to your account, and this device goes back to the welcome screen.')) return;
     closeMenu();
     say('☁️ Saving your progress…');
     var ok = await push(true);
@@ -16926,11 +16933,11 @@ header #hav{display:none}
     drawDots();
   }
   function openMenu(){
-    var who = (user.displayName ? user.displayName + '\n' : '') + (user.email || '');
+    var who = mailOf(user) ? (user.displayName ? user.displayName + '\n' : '') + user.email : nameOf(user);
     menu.innerHTML = '';
     var w = document.createElement('div'); w.className = 'am-who'; w.style.whiteSpace = 'pre-line'; w.textContent = 'Signed in as\n' + who; menu.appendChild(w);
     var sy = document.createElement('button'); sy.type = 'button';
-    sy.innerHTML = '<span>☁️ Sync now</span><small>' + (lastOk ? 'Last synced ' + new Date(lastOk).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'Save your progress to your Google account') + '</small>';
+    sy.innerHTML = '<span>☁️ Sync now</span><small>' + (lastOk ? 'Last synced ' + new Date(lastOk).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'Save your progress to your account') + '</small>';
     sy.onclick = async function(){
       sy.disabled = true; sy.firstChild.textContent = '☁️ Syncing…';
       var ok = await push(true);
@@ -17323,14 +17330,77 @@ header #hav{display:none}
     } catch (e) { if (dbg) say('Owner read failed: ' + (e && (e.code || e.message)) + ' (' + (auth.currentUser ? (auth.currentUser.email || 'no email') + ' / uid ' + auth.currentUser.uid : 'no auth user') + ')');   }
   }
   paintSetup();
-  auth.onAuthStateChanged(function(u){
+  // Username + password accounts. Firebase Auth stores the password; the address below is only an internal ID.
+  var PW_DOMAIN = '@players.lucky-g-eddb1.firebaseapp.com';
+  var holdAuth = false;                      // true while a new account is still being checked
+  function pwForm(){
+    if (user) return;
+    var old = document.getElementById('lgPw'); if (old) old.remove();
+    var ov = document.createElement('div'); ov.id = 'lgPw';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:#000d';
+    var f = 'width:100%;box-sizing:border-box;margin-top:8px;';
+    ov.innerHTML = '<form style="width:min(100%,320px);padding:18px;border-radius:20px;background:var(--card);color:var(--tx);border:1px solid var(--bd)">'
+      + '<b style="font-size:17px">Username login</b>'
+      + '<input name="u" maxlength="14" autocomplete="username" autocapitalize="none" placeholder="Username" style="' + f + '">'
+      + '<input name="p" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" style="' + f + '">'
+      + '<div role="alert" style="min-height:20px;margin-top:6px;font-size:12px;color:var(--bad)"></div>'
+      + '<button class="b" type="submit" style="' + f + '">Log in</button>'
+      + '<button class="chip" type="button" data-a="new" style="' + f + '">Create account</button>'
+      + '<button class="chip" type="button" data-a="x" style="' + f + '">Cancel</button>'
+      + '<small style="display:block;margin-top:10px;opacity:.65">There is no password reset, so keep your password safe.</small></form>';
+    document.body.appendChild(ov);
+    var form = ov.firstChild, err = form.querySelector('[role=alert]');
+    var run = async function(create){
+      var n = cleanName(form.u.value), pass = form.p.value;
+      if (n.length < 2) { err.textContent = 'Username needs 2+ letters or numbers'; return; }
+      if (pass.length < 6) { err.textContent = 'Password needs 6+ characters'; return; }
+      var id = n.toLowerCase().replace(/\s+/g, '_'), mail = id + PW_DOMAIN;
+      var btns = form.querySelectorAll('button'), lock = function(v){ btns.forEach(function(b){ b.disabled = v; }); };
+      lock(true); err.textContent = '';
+      try {
+        if (!create) await auth.signInWithEmailAndPassword(mail, pass);
+        else {
+          holdAuth = true;
+          var cred = await auth.createUserWithEmailAndPassword(mail, pass);
+          var taken = false;
+          try { var d = await db.collection('usernames').doc(id).get(); taken = d.exists && d.data().uid !== cred.user.uid; } catch (e) {}
+          if (taken) { await cred.user.delete(); holdAuth = false; lock(false); err.textContent = 'That username is already taken'; return; }
+          try { await cred.user.updateProfile({ displayName: n }); } catch (e) {}
+          holdAuth = false; onAuth(auth.currentUser);
+        }
+        var inp = document.getElementById('sun');
+        if (create && inp && typeof su !== 'undefined') { su.n = n; inp.value = n; }
+        ov.remove();
+      } catch (e) {
+        holdAuth = false; lock(false);
+        var c = e && e.code;
+        err.textContent = c === 'auth/email-already-in-use' ? 'That username is already taken'
+          : c === 'auth/operation-not-allowed' ? 'Username login is not switched on yet'
+          : c === 'auth/network-request-failed' ? 'No connection, try again'
+          : c === 'auth/too-many-requests' ? 'Too many tries, wait a bit'
+          : /invalid|wrong-password|user-not-found/.test(c || '') ? 'Wrong username or password'
+          : 'Could not sign in (' + (c || 'error') + ')';
+      }
+    };
+    form.onsubmit = function(e){ e.preventDefault(); run(false); };
+    form.querySelector('[data-a=new]').onclick = function(){ run(true); };
+    form.querySelector('[data-a=x]').onclick = function(){ ov.remove(); };
+  }
+  window.lgPass = pwForm;
+  window.lgSignedOut = function(){ return !user; };
+  // what to show for a player: password accounts show the username, never the internal address
+  var mailOf = function(u){ return u.email && u.email.slice(-PW_DOMAIN.length) !== PW_DOMAIN ? u.email : ''; };
+  var nameOf = function(u){ return u.displayName || (u.email || '').split('@')[0]; };
+
+  function onAuth(u){
     user = u; ready = false; lastSent = null; closeMenu(); paint();
     frReset(); frRender();
     if (!u) syncMark('');
     lastLb = '';
     if (typeof tab !== 'undefined' && tab === 'leaders') window.tLeaders();
     if (u) { pull(); frWatch(); loadOwner(); }
-  });
+  }
+  auth.onAuthStateChanged(function(u){ if (!holdAuth) onAuth(u); });
 
   setInterval(function(){ push(); }, 45000);                            
   document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') push(); });
