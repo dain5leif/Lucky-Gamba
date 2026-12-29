@@ -27,6 +27,13 @@
 [data-t=amoled] .kn.dr{background:#000}
 [data-t=amoled] .card{box-shadow:none}
 [data-t=amoled] nav button.on{background:#000;box-shadow:0 0 0 1px var(--ac),0 0 12px color-mix(in srgb,var(--ac) 35%,transparent)}
+[data-t=mono]{--bg:#000;--card:#000;--inp:#000;--ac:#fff;--ac2:#d4d4d8;--ok:#00ffa3;--bad:#ff4d6d;--tx:#f5f5f7;--bd:#333338;--bd2:#1c1c1f;--gl:#ffffff24;--nav:#000;--sh:#0000;--mut:#9a9aa2}
+[data-t=mono] .pbar{background:#0c0c0e;box-shadow:inset 0 0 0 1px #1f1f23}
+[data-t=mono] .tl,[data-t=mono] .seg-b,[data-t=mono] .kn.dr{background:#000}
+[data-t=mono] .tl.on{background:hsl(var(--h) 70% 16%)}
+[data-t=mono] .seg-b.on{background:hsl(var(--h) 65% 16%)}
+[data-t=mono] .card{box-shadow:none}
+[data-t=mono] nav button.on{background:#000;color:#fff;box-shadow:0 0 0 1px #fff}
 [data-t=neon]{--bg:#05000d;--card:#0f0420;--inp:#0a0216;--ac:#ff2bd6;--ac2:#00e5ff;--tx:#f7ecff;--ok:#00ffa3;--bad:#ff4d6d;--bd:#4b1b73;--bd2:#25103d;--gl:#ff2bd626;--nav:#07000fee;--sh:#ff2bd640;--mut:#a183c6}
 [data-t=ocean]{--bg:#020b14;--card:#071b2c;--inp:#04121f;--ac:#38bdf8;--ac2:#2dd4bf;--tx:#e8f5ff;--ok:#00ffa3;--bad:#ff5d7a;--bd:#17496c;--bd2:#0c2b42;--gl:#38bdf826;--nav:#020b14ee;--sh:#0284c73a;--mut:#80a8c4}
 [data-t=sunset]{--bg:#0f0507;--card:#22100f;--inp:#180a09;--ac:#ff8a3d;--ac2:#ff3d7f;--tx:#fff1e8;--ok:#00ffa3;--bad:#ff4d6d;--bd:#6d2f1d;--bd2:#3b1a12;--gl:#ff8a3d26;--nav:#0f0507ee;--sh:#ff3d7f3a;--mut:#c99c88}
@@ -468,6 +475,15 @@ header .hname{flex:1;min-width:0;font-weight:800;font-size:14px;white-space:nowr
 .su-panel .su-acct{gap:10px;border-top:1px solid #e9c46a33;padding-top:12px}
 #suPw{width:100%;padding:12px;border-radius:12px;background:transparent;color:#fff6e0;border:1px solid #e9c46a88;font-weight:700}
 .su-card p{margin:0;font-size:12px;opacity:.7}
+[data-t=mono] #lgPw .t [aria-pressed=true]{color:#000}
+[data-t=mono] #setup{background:#000;color:#fff}
+[data-t=mono] #setup .su-head small{color:#fff}
+[data-t=mono] .su-stage{background:#000;border-color:#fff;box-shadow:inset 0 0 0 5px #000,inset 0 0 0 6px #ffffff66}
+[data-t=mono] .su-stage::before,[data-t=mono] .su-stage::after{color:#fff}
+[data-t=mono] .su-panel{background:#000;border-color:#ffffff55}
+[data-t=mono] .su-panel input{background:#000;color:#fff;border-color:#555}
+[data-t=mono] .su-go{background:#fff;color:#000;box-shadow:0 5px 0 #8a8a90}
+[data-t=mono] #suPw{color:#fff;border-color:#ffffff88}
 
 
 .sl-pt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
@@ -9465,6 +9481,7 @@ const cleanCos = v => {
  
 const THEMES = [
   ['amoled', 'AMOLED'],
+  ['mono', 'AMOLED White'],
   ['neon', 'Neon'],
   ['ocean', 'Ocean'],
   ['sunset', 'Sunset'],
@@ -11611,8 +11628,7 @@ function bjE() {
     let m = 0, t = 'Dealer wins';
      
      
-    if (hd.down && d > 21) { m = 2; t = 'You win'; }
-    else if (p > 21) t = 'Bust';
+    if (p > 21) t = 'Bust';
     else if (!isSplit && p === 21 && hd.c.length === 2 && !(d === 21 && bj.d.length === 2)) { m = 2.5; t = 'Blackjack!'; }
     else if (d > 21 || p > d) { m = 2; t = 'You win'; }
     else if (p === d) { m = 1; t = 'Push'; }
